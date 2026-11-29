@@ -1638,35 +1638,39 @@ int main(int argc, char* argv[]) {
 				continue;
 			}
 
-			if (handlingAnalyzer) {
-				if (collectTelemetry(localCopy, soundsDirectory, audioDevice, handlingCalibrator)) {
-					if (remainder(counter, 200) == 0)
-						writeTelemetry(localCopy, handlingCalibrator);
+			if ((localCopy->mGameState == GAME_INGAME_PLAYING) || (localCopy->mGameState == GAME_INGAME_INMENU_TIME_TICKING)) {
+				if (handlingAnalyzer) {
+					if (collectTelemetry(localCopy, soundsDirectory, audioDevice, handlingCalibrator)) {
+						if (remainder(counter, 200) == 0)
+							writeTelemetry(localCopy, handlingCalibrator);
+
+						Sleep(10);
+					}
+					else
+						break;
+				}
+				else if (positionTrigger) {
+					checkCoordinates(sharedData);
 
 					Sleep(10);
 				}
-				else
-					break;
+				else if (trackHints) {
+					loadTrackHints();
+
+					checkCoordinates(sharedData);
+
+					Sleep(10);
+				}
+				else if (lineHints) {
+					loadLineHints();
+
+					checkLine(sharedData);
+
+					Sleep(10);
+				}
 			}
-			else if (positionTrigger) {
-				checkCoordinates(sharedData);
-
-				Sleep(10);
-			}
-			else if (trackHints) {
-				loadTrackHints();
-
-				checkCoordinates(sharedData);
-
-				Sleep(10);
-			}
-			else if (lineHints) {
-				loadLineHints();
-
-				checkLine(sharedData);
-
-				Sleep(10);
-			}
+			else
+				Sleep(50);
 		}
 	}
 

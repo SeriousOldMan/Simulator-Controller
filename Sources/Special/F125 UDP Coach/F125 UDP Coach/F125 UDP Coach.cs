@@ -1723,7 +1723,9 @@ namespace F125UDPCoach {
                         var motionEx = receiver.GetMotionExData();
                         var lapData = receiver.GetLapData();
 
-                        if (positionTrigger)
+                        if (receiver.IsPaused())
+							Thread.Sleep(50);
+						else if (positionTrigger)
                         {
                             if (motion != null && lapData != null)
                                 checkCoordinates(motion, lapData, playerIdx);

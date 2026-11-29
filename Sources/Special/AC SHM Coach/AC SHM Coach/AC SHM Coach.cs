@@ -1772,7 +1772,9 @@ namespace ACSHMCoach {
 				staticInfo = ReadStaticInfo();
                 cars = ReadCars();
 
-                if (handlingAnalyzer)
+				if (graphics.Status == AC_STATUS.AC_REPLAY || graphics.Status == AC_STATUS.AC_PAUSE)
+					Thread.Sleep(50);
+				else if (handlingAnalyzer)
                 {
                     if (collectTelemetry(soundsDirectory, audioDevice))
 					{

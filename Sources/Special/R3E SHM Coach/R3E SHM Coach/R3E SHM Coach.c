@@ -2289,7 +2289,9 @@ int main(int argc, char* argv[])
 			if (playerID == -1)
 				continue;
 
-			if (handlingAnalyzer) {
+			if (map_buffer->game_paused)
+				Sleep(50);
+			else if (handlingAnalyzer) {
 				if (collectTelemetry(soundsDirectory, handlingCalibrator)) {
 					if (remainder(counter, 200) == 0)
 						writeTelemetry(handlingCalibrator);

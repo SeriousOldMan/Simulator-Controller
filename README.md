@@ -144,6 +144,8 @@ Beside the quite extensive documentation (more than 900 pages - I know, nobody r
 
 42. [Using the Setup Engineer](https://youtu.be/LlJ-YgZJqFg) - You will learn in this video how to configure and use the new Setup Engineer.
 
+43. [Learning the Ideal Line](https://youtu.be/aTlNVK5sQas) - This video introduces a new capability of the Driving Coach, who now can teach you to position the car perfectly on the track for the best possible corner entry and the best line through a corner.
+
 This list will be extended from time to time to cover new functionalities.
 
 ### Discord Community
@@ -179,6 +181,8 @@ The Driving Coach can even use telemetry data to give you instructions how to im
 [![](https://img.youtube.com/vi/mgfFkNh2_Lw/0.jpg)](https://youtu.be/mgfFkNh2_Lw)
 
 [![](https://img.youtube.com/vi/ADI3DvOu_bw/0.jpg)](https://youtu.be/ADI3DvOu_bw)
+
+[![](https://img.youtube.com/vi/aTlNVK5sQas/0.jpg)](https://youtu.be/aTlNVK5sQas)
 
 The AI Driving Coach can use GPT services of OpenAI, Mistral and alike, but if your PC is powerful enough, you can also use an integrated runtime for a variety of LLM architectures, like Llama, Falcon, Mistral, GPT, and so on, using a local runtime, which comes with Simulator Controller or using tools like Ollama or GPT4All.
 

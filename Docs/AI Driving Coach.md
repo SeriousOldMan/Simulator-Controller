@@ -416,7 +416,7 @@ Beside the general instructions for upcoming corners, the Driving Coach can give
 
 The following video gives you a good demonstration of this:
 
-[![](*)](*)
+[![](https://img.youtube.com/vi/aTlNVK5sQas/0.jpg)](https://youtu.be/aTlNVK5sQas)
 
 ##### Notes
 

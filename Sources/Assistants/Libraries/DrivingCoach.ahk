@@ -993,7 +993,7 @@ class DrivingCoach extends GridRaceAssistant {
 				setMultiMapValue(state, "Coaching", "Brake", false)
 				setMultiMapValue(state, "Coaching", "Motivation", false)
 			}
-			else {
+			else if (auto = "Motivation") {
 				this.updateConfigurationValues({RaceMotivation: true, OnTrackCoaching: false
 											  , LineCoaching: false, BrakeCoaching: false})
 
@@ -1369,7 +1369,7 @@ class DrivingCoach extends GridRaceAssistant {
 				setMultiMapValue(state, "Coaching", "Track", false)
 				setMultiMapValue(state, "Coaching", "Motivation", false)
 			}
-			else {
+			else if (auto = "Motivation") {
 				this.updateConfigurationValues({RaceMotivation: true, OnTrackCoaching: false
 											  , LineCoaching: false, BrakeCoaching: false})
 

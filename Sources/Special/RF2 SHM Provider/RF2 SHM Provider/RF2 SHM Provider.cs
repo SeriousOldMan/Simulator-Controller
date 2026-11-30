@@ -13,6 +13,268 @@ using System.Threading;
 using static RF2SHMProvider.rFactor2Constants.rF2GamePhase;
 using static RF2SHMProvider.rFactor2Constants.rF2PitState;
 
+/*
+Weather Slots .wet File:
+
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Text.RegularExpressions;
+
+public class WeatherSlot
+{
+    public int SlotIndex { get; set; }
+    public int StartTimeMinutes { get; set; }
+    public int DurationMinutes { get; set; }
+    public int Sky { get; set; }          // 0 = Clear, 1 = Light Clouds, 2 = Partially Cloudy, 3 = Mostly Cloudy, 4 = Overcast
+    public int RainChance { get; set; }   // 0 - 100%
+    public double Temperature { get; set; } // Celsius
+    public int Humidity { get; set; }     // 0 - 100%
+    public double WindSpeed { get; set; }
+    public int WindDirection { get; set; }
+}
+
+public static class Rf2WeatherParser
+{
+    /// <summary>
+    /// Parses an rFactor 2 .wet file and returns the 5 planned weather slots for the requested session.
+    /// </summary>
+    /// <param name="wetFilePath">Full path to the .wet file (e.g., ...\UserData\player\Settings\Monza\Monza.wet)</param>
+    /// <param name="sessionName">"PRACTICE", "QUALIFY", or "RACE"</param>
+    public static WeatherSlot[] GetWeatherSlots(string wetFilePath, string sessionName)
+    {
+        if (!File.Exists(wetFilePath))
+            throw new FileNotFoundException("Could not find the .wet file.", wetFilePath);
+
+        var slots = new WeatherSlot[5];
+        for (int i = 0; i < 5; i++)
+        {
+            slots[i] = new WeatherSlot { SlotIndex = i + 1 };
+        }
+
+        string targetSection = $"[{sessionName.ToUpperInvariant()}]";
+        bool inTargetSection = false;
+        
+        // Track how many times we've seen StartTime to determine which of the 5 slots we are currently reading
+        int currentSlotIndex = -1;
+
+        foreach (string rawLine in File.ReadLines(wetFilePath))
+        {
+            string line = rawLine.Trim();
+
+            // Skip empty lines and comments
+            if (string.IsNullOrEmpty(line) || line.StartsWith("//") || line.StartsWith("#"))
+                continue;
+
+            // Check for section headers like [PRACTICE], [QUALIFY], [RACE]
+            if (line.StartsWith("[") && line.EndsWith("]"))
+            {
+                if (inTargetSection)
+                    break; // We finished reading our target session
+
+                inTargetSection = line.Equals(targetSection, StringComparison.OrdinalIgnoreCase);
+                continue;
+            }
+
+            if (!inTargetSection)
+                continue;
+
+            // Parse Key=Value (stripping inline // comments if present)
+            int commentIdx = line.IndexOf("//", StringComparison.Ordinal);
+            if (commentIdx >= 0)
+                line = line.Substring(0, commentIdx).Trim();
+
+            string[] parts = line.Split('=', 2);
+            if (parts.Length != 2)
+                continue;
+
+            string key = parts[0].Trim();
+            string val = parts[1].Trim().Trim('"');
+
+            // Each slot block in a .wet file begins with StartTime
+            if (key.Equals("StartTime", StringComparison.OrdinalIgnoreCase))
+            {
+                currentSlotIndex++;
+                if (currentSlotIndex >= 5) break;
+            }
+
+            if (currentSlotIndex < 0 || currentSlotIndex >= 5)
+                continue;
+
+            var slot = slots[currentSlotIndex];
+
+            switch (key.ToLowerInvariant())
+            {
+                case "starttime":
+                    slot.StartTimeMinutes = ParseInt(val);
+                    break;
+                case "duration":
+                    slot.DurationMinutes = ParseInt(val);
+                    break;
+                case "sky":
+                    slot.Sky = ParseInt(val);
+                    break;
+                case "rainchance":
+                    slot.RainChance = ParseInt(val);
+                    break;
+                case "temperature":
+                    slot.Temperature = ParseDouble(val);
+                    break;
+                case "humidity":
+                    slot.Humidity = ParseInt(val);
+                    break;
+                case "wind":
+                    // Wind is often formatted as "(speed, direction)" e.g., "(5.0, 180)"
+                    ParseWind(val, slot);
+                    break;
+            }
+        }
+
+        return slots;
+    }
+
+    private static int ParseInt(string value) =>
+        int.TryParse(value, NumberStyles.Any, CultureInfo.InvariantCulture, out int result) ? result : 0;
+
+    private static double ParseDouble(string value) =>
+        double.TryParse(value, NumberStyles.Any, CultureInfo.InvariantCulture, out double result) ? result : 0.0;
+
+    private static void ParseWind(string value, WeatherSlot slot)
+    {
+        var match = Regex.Match(value, @"\(([^,]+),\s*([^)]+)\)");
+        if (match.Success)
+        {
+            slot.WindSpeed = ParseDouble(match.Groups[1].Value);
+            slot.WindDirection = ParseInt(match.Groups[2].Value);
+        }
+    }
+}
+
+-----------------------------
+
+string rf2Path = @"C:\Program Files (x86)\Steam\steamapps\common\rFactor 2";
+string trackFolder = "Monza"; // Map from Shared Memory mTrackName
+string layoutFile = "Monza.wet";
+
+string fullPath = Path.Combine(rf2Path, "UserData", "player", "Settings", trackFolder, layoutFile);
+
+WeatherSlot[] raceWeather = Rf2WeatherParser.GetWeatherSlots(fullPath, "RACE");
+
+foreach (var slot in raceWeather)
+{
+    Console.WriteLine($"Slot {slot.SlotIndex}: Starts at {slot.StartTimeMinutes}m | Rain: {slot.RainChance}% | Temp: {slot.Temperature}°C");
+}
+
+-----------------------------
+
+Weather Slots REST/JSON:
+
+using System;
+using System.Net.Http;
+using System.Text.Json;
+using System.Threading.Tasks;
+
+public class WeatherSlot
+{
+    public int SlotIndex { get; set; }
+    public int StartTimeMinutes { get; set; }
+    public int DurationMinutes { get; set; }
+    public int Sky { get; set; }
+    public int RainChance { get; set; }
+    public double Temperature { get; set; }
+    public int Humidity { get; set; }
+    public double WindSpeed { get; set; }
+    public int WindDirection { get; set; }
+}
+
+public static class Rf2WebUiWeatherClient
+{
+    private static readonly HttpClient _httpClient = new HttpClient
+    {
+        BaseAddress = new Uri("http://localhost:5397"),
+        Timeout = TimeSpan.FromSeconds(3)
+    };
+
+    /// <summary>
+    /// Queries the rFactor 2 internal WebUI REST API for the 5 planned weather slots.
+    /// </summary>
+    /// <param name="sessionName">"PRACTICE", "QUALIFY", or "RACE"</param>
+    public static async Task<WeatherSlot[]> GetWeatherSlotsFromApiAsync(string sessionName)
+    {
+        // Note: Depending on your rF2 build, check /swagger/index.html to verify if the endpoint
+        // expects a query parameter (e.g., ?session=RACE) or returns an object grouped by session.
+        string endpoint = $"/rest/sessions/weather?session={Uri.EscapeDataString(sessionName.ToUpperInvariant())}";
+
+        HttpResponseMessage response = await _httpClient.GetAsync(endpoint);
+        response.EnsureSuccessStatusCode();
+
+        string json = await response.Content.ReadAsStringAsync();
+
+        var slots = new WeatherSlot[5];
+        for (int i = 0; i < 5; i++)
+        {
+            slots[i] = new WeatherSlot { SlotIndex = i + 1 };
+        }
+
+        using (JsonDocument doc = JsonDocument.Parse(json))
+        {
+            JsonElement root = doc.RootElement;
+
+            // Handle both direct JSON array responses and wrapped object responses (e.g., { "slots": [...] })
+            JsonElement slotArray = root.ValueKind == JsonValueKind.Array
+                ? root
+                : (root.TryGetProperty("slots", out var s) ? s : root);
+
+            if (slotArray.ValueKind == JsonValueKind.Array)
+            {
+                int index = 0;
+                foreach (JsonElement item in slotArray.EnumerateArray())
+                {
+                    if (index >= 5) break;
+
+                    slots[index] = new WeatherSlot
+                    {
+                        SlotIndex = index + 1,
+                        StartTimeMinutes = GetIntProperty(item, "startTime", "startTimeMinutes"),
+                        DurationMinutes = GetIntProperty(item, "duration", "durationMinutes"),
+                        Sky = GetIntProperty(item, "sky", "skyCondition"),
+                        RainChance = GetIntProperty(item, "rainChance", "precipitation"),
+                        Temperature = GetDoubleProperty(item, "temperature", "ambientTemp"),
+                        Humidity = GetIntProperty(item, "humidity"),
+                        WindSpeed = GetDoubleProperty(item, "windSpeed"),
+                        WindDirection = GetIntProperty(item, "windDirection")
+                    };
+                    index++;
+                }
+            }
+        }
+
+        return slots;
+    }
+
+    private static int GetIntProperty(JsonElement element, params string[] possibleNames)
+    {
+        foreach (string name in possibleNames)
+        {
+            if (element.TryGetProperty(name, out JsonElement prop) && prop.TryGetInt32(out int val))
+                return val;
+        }
+        return 0;
+    }
+
+    private static double GetDoubleProperty(JsonElement element, params string[] possibleNames)
+    {
+        foreach (string name in possibleNames)
+        {
+            if (element.TryGetProperty(name, out JsonElement prop) && prop.TryGetDouble(out double val))
+                return val;
+        }
+        return 0.0;
+    }
+}
+*/
+
 namespace RF2SHMProvider {
 	public class SHMProvider {
 		bool connected = false;

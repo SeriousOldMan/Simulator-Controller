@@ -312,7 +312,7 @@ Many settings are available in the ["Session Database"](https://github.com/Serio
    
    - *Name of reference lap from Database*
    
-     If loading of a reference lap from the database is enabled, the Driving Coach will normally look for the fastest lap in the database. Using this setting you can specify the name of the reference lap to use and since settings can be weather specific, it is possible to specify different reference laps for different conditions. If you want to use a specifi reference lap from the community database, this can also be defined explicitely by name.
+     If loading of a reference lap from the database is enabled, the Driving Coach will normally look for the fastest lap in the database. Using this setting you can specify the name of the reference lap to use and since settings can be weather specific, it is possible to specify different reference laps for different conditions. If you want to use a specific reference lap from the community database, this can also be defined explicitely by name.
 
    - *Save fastest lap to Database*
    
@@ -402,7 +402,7 @@ If this mode is active, Aiden will not only give you instructions for the corner
 
 ### Practicing the ideal line
 
-Beside the general instructions for upcoming corners, the Driving Coach can give you very specific instructions regarding the ideal line or perfect braking (see next section). The coaching mode for the ideal line by asking the Coach to tell you how to position the car. Example:
+Beside the general instructions for upcoming corners, the Driving Coach can give you very specific instructions regarding the ideal line or perfect braking (see next section). The coaching mode for the ideal line can be activated by asking the Coach to tell you how to position the car. Example:
 
 **Aiden:** Hold left
 

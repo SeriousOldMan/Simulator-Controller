@@ -1225,30 +1225,32 @@ class DrivingCoach extends GridRaceAssistant {
 				if answer {
 					answer := normalizeAnswer(answer)
 
-					report := true
+					if (Trim(answer) != true) {
+						report := true
 
-					if (this.CoachingActive && !InStr(kVersion, "-release")) {
-						if !FileExist(kTempDirectory . "Driving Coach\Conversations")
-							conversationNr := 1
+						if (this.CoachingActive && !InStr(kVersion, "-release")) {
+							if !FileExist(kTempDirectory . "Driving Coach\Conversations")
+								conversationNr := 1
 
-						DirCreate(kTempDirectory . "Driving Coach\Conversations")
+							DirCreate(kTempDirectory . "Driving Coach\Conversations")
 
-						folder := (kTempDirectory . "Driving Coach\Conversations\" . Format("{:03}", conversationNr) . "\")
+							folder := (kTempDirectory . "Driving Coach\Conversations\" . Format("{:03}", conversationNr) . "\")
 
-						DirCreate(folder)
+							DirCreate(folder)
 
-						telemetry := telemetry := this.getTelemetry(&reference := true)
+							telemetry := telemetry := this.getTelemetry(&reference := true)
 
-						if telemetry {
-							FileAppend(telemetry.JSON, folder . "Telemetry.JSON")
+							if telemetry {
+								FileAppend(telemetry.JSON, folder . "Telemetry.JSON")
 
-							if reference
-								FileAppend(reference.JSON, folder . "Reference.JSON")
+								if reference
+									FileAppend(reference.JSON, folder . "Reference.JSON")
+							}
+
+							FileAppend(translate("-- Driver --------") . "`n`n" . text . "`n`n" . translate("-- Coach ---------") . "`n`n" . answer . "`n`n", folder . "Conversation.txt", "UTF-16")
+
+							conversationNr += 1
 						}
-
-						FileAppend(translate("-- Driver --------") . "`n`n" . text . "`n`n" . translate("-- Coach ---------") . "`n`n" . answer . "`n`n", folder . "Conversation.txt", "UTF-16")
-
-						conversationNr += 1
 					}
 				}
 				else if (this.Speaker && report) {
@@ -1287,29 +1289,31 @@ class DrivingCoach extends GridRaceAssistant {
 		if answer {
 			answer := StrReplace(answer, "*", "")
 
-			if this.Speaker
-				if this.VoiceManager.UseTalking
-					this.getSpeaker().speak(answer, false, false, {Noise: false, Rephrase: false})
-				else if InStr(answer, "。") {
-					for ignore, part in string2Values("。", answer)
-						if (Trim(part) != "")
-							this.getSpeaker().speak(part . "。", false, false, {Noise: false, Rephrase: false, Click: (A_Index = 1)})
-				}
-				else if InStr(answer, translate(". ")) {
-					for ignore, part in string2Values(translate(". "), answer)
-						if (Trim(part) != "")
-							this.getSpeaker().speak(part . translate("."), false, false, {Noise: false, Rephrase: false, Click: (A_Index = 1)})
-				}
-				else
-					this.getSpeaker().speak(answer, false, false, {Noise: false, Rephrase: false})
+			if (Trim(answer) != true) {
+				if this.Speaker
+					if this.VoiceManager.UseTalking
+						this.getSpeaker().speak(answer, false, false, {Noise: false, Rephrase: false})
+					else if InStr(answer, "。") {
+						for ignore, part in string2Values("。", answer)
+							if (Trim(part) != "")
+								this.getSpeaker().speak(part . "。", false, false, {Noise: false, Rephrase: false, Click: (A_Index = 1)})
+					}
+					else if InStr(answer, translate(". ")) {
+						for ignore, part in string2Values(translate(". "), answer)
+							if (Trim(part) != "")
+								this.getSpeaker().speak(part . translate("."), false, false, {Noise: false, Rephrase: false, Click: (A_Index = 1)})
+					}
+					else
+						this.getSpeaker().speak(answer, false, false, {Noise: false, Rephrase: false})
 
-			if (this.Transcript && (this.Mode != "Coaching"))
-				try {
-					FileAppend(translate("-- Driver --------") . "`n`n" . (originalText ? originalText : text) . "`n`n" . translate("-- Coach ---------") . "`n`n" . answer . "`n`n", this.Transcript, "UTF-16")
-				}
-				catch Any as exception {
-					logError(exception)
-				}
+				if (this.Transcript && (this.Mode != "Coaching"))
+					try {
+						FileAppend(translate("-- Driver --------") . "`n`n" . (originalText ? originalText : text) . "`n`n" . translate("-- Coach ---------") . "`n`n" . answer . "`n`n", this.Transcript, "UTF-16")
+					}
+					catch Any as exception {
+						logError(exception)
+					}
+			}
 		}
 	}
 

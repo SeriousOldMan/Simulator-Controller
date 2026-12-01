@@ -5908,10 +5908,10 @@ createTools(assistant, type, target := false, categories := ["Custom", "Builtin"
 		local knowledgeBase := assistant.KnowledgeBase
 		local index, parameter, argument, script, context, message
 
-		if knowledgeBase {
-			if !runAction(enoughData, confirm)
-				return
+		if !runAction(enoughData, confirm)
+			return
 
+		if knowledgeBase {
 			context := scriptOpenContext()
 
 			try {
@@ -6068,10 +6068,10 @@ createTools(assistant, type, target := false, categories := ["Custom", "Builtin"
 		local index, parameter, names, variables
 		local productions, reductions, includes, ignore, rule, rules
 
-		if knowledgeBase {
-			if !runAction(enoughData, confirm)
-				return
+		if !runAction(enoughData, confirm)
+			return
 
+		if knowledgeBase {
 			if !loadedRules.Has(ruleFileName) {
 				rules := FileRead(getFileName(ruleFileName, kUserHomeDirectory . "Actions\", kResourcesDirectory . "Actions\"))
 
@@ -6124,10 +6124,10 @@ createTools(assistant, type, target := false, categories := ["Custom", "Builtin"
 	callControllerMethod(method, enoughData, confirm, parameters, arguments*) {
 		local ignore, methodArguments
 
-		if assistant.RemoteHandler {
-			if !runAction(enoughData, confirm)
-				return
+		if !runAction(enoughData, confirm)
+			return
 
+		if assistant.RemoteHandler {
 			for ignore, method in StrSplit(method, "`n") {
 				if (Trim(method) != "") {
 					normalizeCall(&method, parameters, &methodArguments := arguments)
@@ -6144,10 +6144,10 @@ createTools(assistant, type, target := false, categories := ["Custom", "Builtin"
 	callControllerFunction(function, enoughData, confirm, parameters, arguments*) {
 		local ignore, functionArguments
 
-		if assistant.RemoteHandler {
-			if !runAction(enoughData, confirm)
-				return
+		if !runAction(enoughData, confirm)
+			return
 
+		if assistant.RemoteHandler {
 			for ignore, function in StrSplit(function, "`n") {
 				if (Trim(function) != "") {
 					normalizeCall(&function, parameters, &functionArguments := arguments)

@@ -1,5 +1,38 @@
 # Latest stable release
 
+## 7.4.0.0
+
+#### Date: 12/04/26
+
+#### Fixes
+
+  - Fixed several command grammars for the Russian language.
+  - Fixed some errors in the Polish grammars.
+  - Also fixed a few commands for the Japanese language.
+  - Fixed a race condition in the "Session Database", when selecting car, track, and so on, that caused the reloading of the current data in the main list to be reloaded correctly.
+
+#### Changes
+
+  - The Driving Coach supports a new coaching mode, which helps you to position the car optimal on the track for a perfect entry into the next corner. This is comparable to the ideal line display offered by some simulators, though without those unsightly green markings on the track, which don’t exactly help with immersion, do they?
+    - [Documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Driving-Coach#practicing-the-ideal-line) has been added for the Driving Coach.
+	- A [new voice command](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Driving-Coach#list-of-all-voice-commands) has been added to activate this mode.
+	- The ideal line coaching mode can also be activated from the tray menu of the "Simulator Controller" process.
+	- And of course, it is also available as controller action for your Stream Deck, Button Box or your steering wheel.
+	- Lastly, it is available as [selectable function](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles) for a Startup Profile.
+	- Several new settings are available in the ["Session Database"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings#driving-coach-settings), which can be used to fine-tune the ideal line coaching.
+      - Coach: Deviation from Ideal Line
+      - Coach: Start Ideal Line coaching before the start of the Corner
+      - Coach: Stop Ideal Line coaching after the start of the Straight
+	- A new controller action function ["startLineCoaching"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions) lets you start ideal line coaching from scripts, rules or any other programmatic source.
+    - A new icon has been added to the Stream Deck icon set, which can be used to represent the action to activate the new coaching mode.
+  - [Experts] A new compression and expansion method named "Internal" has been added. It is now the default method to ZIP archive files. The old methods "PowerShell" and "Tar" can still be activated using the [core settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings#archive-settings).
+  
+# Upcoming release
+
+Not yet planned...
+
+# Release history
+
 ## 7.3.6.0
 
 #### Date: 11/27/26
@@ -24,37 +57,6 @@
   - Added a new article for the tipps and tricks system about custom coaching modes.
   - [Developer] Special logging has been implemented for knowledge and session state handover between different drivers in a team session. This logging can be enabled in the [core settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings#development-settings).
   
-# Upcoming release
-
-## 7.4.0.0
-
-#### Date: 12/04/26 (planned)
-
-#### Fixes
-
-  - Fixed several command grammars for the Russian language.
-  - Fixed some errors in the Polish grammars.
-  - Also fixed a few commands for the Japanese language.
-  - Fixed a race condition in the "Session Database", when selecting car, track, and so on, that caused the reloading of the current data in the main list to be reloaded correctly.
-
-#### Changes
-
-  - The Driving Coach supports a new coaching mode, which helps you to position the car optimal on the track for a perfect entry into the next corner. This is comparable to the ideal line display offered by some simulators, though without those unsightly green markings on the track, which don’t exactly help with immersion, do they?
-    - [Documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Driving-Coach#practicing-the-ideal-line) has been added for the Driving Coach.
-	- A [new voice command](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Driving-Coach#list-of-all-voice-commands) has been added to activate this mode.
-	- The ideal line coaching mode can also be activated from the tray menu of the "Simulator Controller" process.
-	- And of course, it is also available as controller action for your Stream Deck, Button Box or your steering wheel.
-	- Lastly, it is available as [selectable function](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles) for a Startup Profile.
-	- Several new settings are available in the ["Session Database"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings#driving-coach-settings), which can be used to fine-tune the ideal line coaching.
-      - Coach: Deviation from Ideal Line
-      - Coach: Start Ideal Line coaching before the start of the Corner
-      - Coach: Stop Ideal Line coaching after the start of the Straight
-	- A new controller action function ["startLineCoaching"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions) lets you start ideal line coaching from scripts, rules or any other programmatic source.
-    - A new icon has been added to the Stream Deck icon set, which can be used to represent the action to activate the new coaching mode.
-  - [Experts] A new compression and expansion method named "Internal" has been added. It is now the default method to ZIP archive files. The old methods "PowerShell" and "Tar" can still be activated using the [core settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings#archive-settings).
-
-# Release history
-
 ## 7.3.5.0
 
 #### Date: 11/20/26

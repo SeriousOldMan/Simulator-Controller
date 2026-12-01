@@ -1981,12 +1981,12 @@ int main(int argc, char* argv[])
 					else
 						tries = 0;
 
+					char result[64];
+
 					if (trackLength == 0.0) {
-						char buffer[64];
+						getYamlValue(result, irsdk_getSessionInfoStr(), "WeekendInfo:TrackLength:");
 
-						getYamlValue(buffer, irsdk_getSessionInfoStr(), "WeekendInfo:TrackLength:");
-
-						trackLength = atof(buffer) * 1000;
+						trackLength = atof(result) * 1000;
 					}
 
 					if (playerCarIndex == -1) {
@@ -1997,7 +1997,38 @@ int main(int argc, char* argv[])
 						playerCarIndex = atoi(playerCarIdx);
 					}
 
-					if (handlingAnalyzer) {
+					bool running = true;
+					
+					getDataValue(result, pHeader, g_data, "IsOnTrack");
+					if (!atoi(result))
+						running = false;
+
+					if (running) {
+						getDataValue(result, pHeader, g_data, "IsOnTrackCar");
+						if (!atoi(result))
+							running = false;
+					}
+
+					if (running) {
+						getDataValue(result, pHeader, g_data, "IsInGarage");
+						if (atoi(result))
+							running = false;
+					}
+
+					if (running) {
+						getDataValue(result, pHeader, g_data, "IsReplayPlaying");
+
+						if (atoi(result))
+							running = false;
+
+						if (getYamlValue(result, irsdk_getSessionInfoStr(), "WeekendInfo:SimMode:"))
+							if (strcmp(result, "full") != 0)
+								running = false;
+					}
+					
+					if (!running)
+						Sleep(50);
+					else if (handlingAnalyzer) {
 						if (collectTelemetry(pHeader, g_data, soundsDirectory, audioDevice, handlingCalibrator)) {
 							if (remainder(counter, 200) == 0)
 								writeTelemetry(pHeader, g_data, handlingCalibrator);

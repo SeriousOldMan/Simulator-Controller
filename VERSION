@@ -1,25 +1,22 @@
 [Current]
 Type=Development
 [Development]
-Version=7.4.0.0-dev
+Version=7.4.0.0-release
 Target=7.4.0.0-release
-Date=11/26/26
-Download=
-Changes=New ideal line coaching mode, Fixed some commands in Russian grammars, Fixed some errors in Japanese grammars, Fixed some errors in Polish grammars, Special logging for team sessions, Added "Internal" compression tool
+Date=12/04/26
+Download=http://%master%/Releases/Simulator Controller 7.4.0.0-update.zip;https://simulatorcontroller.s3.eu-central-1.amazonaws.com/Releases/Simulator+Controller+7.4.0.0-update.zip
+Changes=New ideal line coaching mode, Fixed some commands in Russian grammars, Fixed some errors in Japanese grammars, Fixed some errors in Polish grammars, Special logging for team sessions, Added "Internal" compression tool, Fixed race condition in "Session Database" selections
 Components=Media->6.9.0,Configuration->7.4.0,Utilities->7.3.1
 [Release]
-Version=7.3.6.0-release
-Date=11/27/26
-Download=https://cutt.ly/ZyDV5UXv;https://fileshare.impresion3d.pro/filebrowser/api/public/dl/ZBS8Oxyj?inline=true;https://www.dropbox.com/scl/fi/jsb5sp963i419n0f2t1qz/Simulator-Controller-7.3.6.0-update.zip?rlkey=0wqe0qoussqulpj4qcykesrpi&st=gt53klxe&dl=1;http://%master%/Releases/Simulator Controller 7.3.6.0-update.zip;https://simulatorcontroller.s3.eu-central-1.amazonaws.com/Releases/Simulator+Controller+7.3.6.0-update.zip
-Changes=More Russian grammar correction, Improved data-driven tyre wear prediction, Fixed logbook resizing for recommendations, Phrase editor for Booster event phrases, Fixed session restart in Team Center, Fixed WelcomeBack message in team sessions, Special logging for team sessions, Fixed external literal in Rule Engine, Fixed Japanese Spotter phrases, Fixed default units in profile creation
-Components=Media->6.9.0,Configuration->7.3.1,Utilities->7.3.1
+Version=7.4.0.0-release
+Date=12/04/26
+Download=http://%master%/Releases/Simulator Controller 7.4.0.0-update.zip;https://simulatorcontroller.s3.eu-central-1.amazonaws.com/Releases/Simulator+Controller+7.4.0.0-update.zip
+Changes=New ideal line coaching mode, Fixed some commands in Russian grammars, Fixed some errors in Japanese grammars, Fixed some errors in Polish grammars, Special logging for team sessions, Added "Internal" compression tool, Fixed race condition in "Session Database" selections
+Components=Media->6.9.0,Configuration->7.4.0,Utilities->7.3.1
 [Components]
 Media.6.9.0.Path=Resources
 Media.6.9.0.Content=Splash Media
 Media.6.9.0.Download=https://fileshare.impresion3d.pro/filebrowser/api/public/dl/y93MJ67x/Components/Media%206.9.0.zip;https://www.dropbox.com/scl/fi/hq0zwosm0ajjefnafm6ug/Media-6.9.0.zip?rlkey=3j92oswbm0yg3x9uf7qpkxwuq&st=hy0ea71c&dl=1;http://%master%/Components/Media 5.6.1.zip;https://simulatorcontroller.s3.eu-central-1.amazonaws.com/Components/Media+6.9.0.zip
-Configuration.7.3.1.Path=Resources
-Configuration.7.3.1.Content=Setup
-Configuration.7.3.1.Download=https://fileshare.impresion3d.pro/filebrowser/api/public/dl/FjGl_JA9?inline=true;https://www.dropbox.com/scl/fi/vga5tlfal32d0w62hjajg/Configuration-7.3.1.zip?rlkey=klld6dlmayp50r7yfqjedzhsp&st=bnru3dph&dl=1;http://%master%/Components/Configuration 7.3.1.zip
 Configuration.7.4.0.Path=Resources
 Configuration.7.4.0.Content=Setup
 Configuration.7.4.0.Download=https://fileshare.impresion3d.pro/filebrowser/api/public/dl/Ib5tepsp?inline=true;https://www.dropbox.com/scl/fi/zihu45hmujxsdf3r03lhb/Configuration-7.4.0.zip?rlkey=tanhymv43l56jr15egvhypajb&st=mdjkirk6&dl=1;http://%master%/Components/Configuration 7.4.0.zip

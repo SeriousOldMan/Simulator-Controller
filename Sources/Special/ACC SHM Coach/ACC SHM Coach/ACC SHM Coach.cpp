@@ -1696,7 +1696,9 @@ int main(int argc, char* argv[])
 	while (true) {
 		counter += 1;
 
-		if (handlingAnalyzer) {
+		if ((gf->status == AC_PAUSE) || (gf->status == AC_REPLAY))
+			Sleep(50);
+		else if (handlingAnalyzer) {
 			if (collectTelemetry(soundsDirectory, audioDevice, handlingCalibrator)) {
 				if (remainder(counter, 200) == 0)
 					writeTelemetry(handlingCalibrator);

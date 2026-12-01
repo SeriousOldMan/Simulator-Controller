@@ -1751,7 +1751,9 @@ namespace RF2SHMCoach {
 					if (connected) {
 						ref rF2VehicleScoring playerScoring = ref GetPlayerScoring(ref scoring);
 
-						if (positionTrigger)
+						if (scoring.mScoringInfo.mGamePhase <= (byte)GridWalk || scoring.mScoringInfo.mGamePhase == (byte)PausedOrHeartbeat)
+							Thread.Sleep(50);
+						else if (positionTrigger)
 						{
 							checkCoordinates(ref playerScoring);
 

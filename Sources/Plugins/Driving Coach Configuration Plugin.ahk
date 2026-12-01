@@ -11,6 +11,7 @@
 ;;;-------------------------------------------------------------------------;;;
 
 #Include "..\Framework\Extensions\LLMConnector.ahk"
+#Include "..\Configuration\Libraries\AssistantBoosterEditor.ahk"
 
 
 ;;;-------------------------------------------------------------------------;;;
@@ -26,6 +27,12 @@ class DrivingCoachConfigurator extends ConfiguratorPanel {
 	iCurrentProvider := false
 
 	iTemplates := false
+
+	Assistant {
+		Get {
+			return "Driving Coach"
+		}
+	}
 
 	Providers {
 		Get {
@@ -187,6 +194,10 @@ class DrivingCoachConfigurator extends ConfiguratorPanel {
 			}
 		}
 
+		editActions(title, *) {
+			this.editActions(title)
+		}
+
 		window.SetFont("Norm", "Arial")
 
 		x0 := x + 8
@@ -258,6 +269,9 @@ class DrivingCoachConfigurator extends ConfiguratorPanel {
 		widget19 := window.Add("UpDown", "x" . x1 . " yp w60 h23 Range0-100 Hidden")
 		widget20 := window.Add("Text", "x" . (x1 + 65) . " yp w100 h23 +0x200 Hidden", translate("%"))
 
+		widget39 := window.Add("Button", "x" . (x1 + w1 - 100) . " yp w100 h23 vdcActionsButton X:Move", translate("Actions..."))
+		widget39.OnEvent("Click", editActions.Bind(translate("Conversation")))
+
 		widget21 := window.Add("Text", "x" . x0 . " yp+24 w120 h23 +0x200 Hidden", translate("Memory"))
 		widget22 := window.Add("Edit", "x" . x1 . " yp w60 h23 Number Limit2 vdcMaxHistoryEdit Hidden")
 		widget22.OnValidate("LoseFocus", (field, operation, value?) {
@@ -287,7 +301,7 @@ class DrivingCoachConfigurator extends ConfiguratorPanel {
 		widget30.OnEvent("Click", reloadInstructions)
 		setButtonIcon(widget30, kIconsDirectory . "Renew.ico", 1)
 
-		loop 38
+		loop 39
 			editor.registerWidget(this, widget%A_Index%)
 	}
 
@@ -692,6 +706,19 @@ class DrivingCoachConfigurator extends ConfiguratorPanel {
 							, "dcLLMRTTokensLabel", "dcLLMRTMaxTokensEdit", "dcLLMRTMaxTokensRange"
 							, "dcLLMRTGPULayersEdit", "dcLLMRTGPULayersRange"]
 			this.Control[field].Visible := llmRuntime
+	}
+
+	editActions(title) {
+		local window := this.Window
+
+		window.Block()
+
+		try {
+			return ActionsEditor(this, "Conversation.Actions", title, ["Builtin", "Custom"]).editActions(window)
+		}
+		finally {
+			window.Unblock()
+		}
 	}
 }
 

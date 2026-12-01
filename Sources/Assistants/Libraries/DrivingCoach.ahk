@@ -777,6 +777,22 @@ class DrivingCoach extends GridRaceAssistant {
 					, (instruction) => (instruction && (Trim(instruction) != "")))
 	}
 
+	getTools() {
+		static lastKnowledgeBase := false
+		static conversationTools := false
+
+		if (this.KnowledgeBase != lastKnowledgeBase) {
+			lastKnowledgeBase := this.KnowledgeBase
+
+			conversationTools := false
+		}
+
+		if !conversationTools
+			conversationTools := this.createConversationTools()
+
+		return conversationTools
+	}
+
 	startConversation() {
 		local service := this.Options["Driving Coach.Service"]
 		local ignore, instruction

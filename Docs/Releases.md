@@ -10,6 +10,7 @@
   - Fixed some errors in the Polish grammars.
   - Also fixed a few commands for the Japanese language.
   - Fixed a race condition in the "Session Database", when selecting car, track, and so on, that caused the reloading of the current data in the main list to be reloaded correctly.
+  - Fixed a bug in the GIF viewer, that caused an endless loop of exceptions when the parent window has been closed.
 
 #### Changes
 
@@ -25,6 +26,7 @@
       - Coach: Stop Ideal Line coaching after the start of the Straight
 	- A new controller action function ["startLineCoaching"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions) lets you start ideal line coaching from scripts, rules or any other programmatic source.
     - A new icon has been added to the Stream Deck icon set, which can be used to represent the action to activate the new coaching mode.
+  - [Experts] The Driving Coach configuration now supports the definition of actions to enhance the conversational capabilities of the Driving Coach, similar to the [*Conversation* booster](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#conversation-booster). See [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-driving-coach) for more information.
   - [Experts] A new compression and expansion method named "Internal" has been added. It is now the default method to ZIP archive files. The old methods "PowerShell" and "Tar" can still be activated using the [core settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings#archive-settings).
   
 # Upcoming release

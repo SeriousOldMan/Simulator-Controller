@@ -625,9 +625,9 @@ class DrivingCoachPlugin extends RaceAssistantPlugin {
 			this.DrivingCoach.startTelemetryCoaching(confirm, auto)
 	}
 
-	finishTelemetryCoaching() {
+	finishTelemetryCoaching(confirm := true) {
 		if this.DrivingCoach
-			this.DrivingCoach.finishTelemetryCoaching()
+			this.DrivingCoach.finishTelemetryCoaching(confirm)
 	}
 
 	startTrackCoaching(confirm := true) {
@@ -676,7 +676,7 @@ startTelemetryCoaching(confirm := true, auto := false) {
 	}
 }
 
-finishTelemetryCoaching() {
+finishTelemetryCoaching(confirm := true) {
 	local controller := SimulatorController.Instance
 	local plugin := controller.findPlugin(kDrivingCoachPlugin)
 
@@ -684,7 +684,7 @@ finishTelemetryCoaching() {
 
 	try {
 		if (plugin && controller.isActive(plugin))
-			plugin.finishTelemetryCoaching()
+			plugin.finishTelemetryCoaching(confirm)
 	}
 	finally {
 		protectionOff()

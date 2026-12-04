@@ -2064,7 +2064,7 @@ class DrivingCoach extends GridRaceAssistant {
 		local theLap := false
 		local bestLap := false
 		local lastLap := false
-		local ignore, lap, found, fileName, info, driver, lapTime, sectorTimes, lapNr, telemetry
+		local ignore, lap, found, fileName, info, driver, lapTime, sectorTimes, lapNr, telemetry, name
 
 		for ignore, lap in bubbleSort(&laps, (a, b) => (a < b)) {
 			if (theLap && (mode = "None"))
@@ -2098,6 +2098,12 @@ class DrivingCoach extends GridRaceAssistant {
 
 					this.AvailableTelemetry[lapNr] := this.TelemetryAnalyzer.createTelemetry(lapNr ? lapNr : "Reference"
 																						   , fileName, driver, lapTime, sectorTimes)
+
+					if (!lapNr && getMultiMapValue(info, "Telemetry", "Name", false)) {
+						SplitPath(getMultiMapValue(info, "Telemetry", "Name"), , , , &name)
+
+						this.AvailableTelemetry[lapNr].Name := name
+					}
 				}
 				else {
 					this.AvailableTelemetry[lapNr] := false
@@ -3386,7 +3392,7 @@ class DrivingCoach extends GridRaceAssistant {
 							try {
 								telemetry := this.getTelemetry(&reference := true)
 
-								if (telemetry && (telemetry.Sections.Length > 0) && reference)
+								if (telemetry && (telemetry.Sections.Length > 0) && reference) {
 									this.setReference(reference)
 
 									command := substituteVariables(this.Instructions["Motivation.TimeLoss"]

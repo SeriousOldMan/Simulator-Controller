@@ -1015,6 +1015,10 @@ class Telemetry {
 			else
 				return translate("Unknown")
 		}
+
+		Set {
+			return (this.iName := value)
+		}
 	}
 
 	FileName {

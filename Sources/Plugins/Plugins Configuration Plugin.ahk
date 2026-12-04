@@ -25,7 +25,7 @@
 ;;;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -;;;
 
 class PluginsConfigurator extends ConfigurationItemList {
-	iConversationBoosterConfiguration := false
+	iBoosterConfiguration := false
 
 	Plugins {
 		Get {
@@ -156,10 +156,10 @@ class PluginsConfigurator extends ConfigurationItemList {
 		for name, arguments in getMultiMapValues(configuration, "Plugins")
 			this.ItemList.Push(Plugin(name, configuration))
 
-		this.iConversationBoosterConfiguration := newMultiMap()
+		this.iBoosterConfiguration := newMultiMap()
 
-		setMultiMapValues(this.iConversationBoosterConfiguration, "Conversation Booster", getMultiMapValues(configuration, "Conversation Booster"))
-		setMultiMapValues(this.iConversationBoosterConfiguration, "Agent Booster", getMultiMapValues(configuration, "Agent Booster"))
+		setMultiMapValues(this.iBoosterConfiguration, "Conversation Booster", getMultiMapValues(configuration, "Conversation Booster"))
+		setMultiMapValues(this.iBoosterConfiguration, "Agent Booster", getMultiMapValues(configuration, "Agent Booster"))
 	}
 
 	saveToConfiguration(configuration) {
@@ -170,7 +170,7 @@ class PluginsConfigurator extends ConfigurationItemList {
 		for ignore, thePlugin in this.ItemList
 			thePlugin.saveToConfiguration(configuration, true, ["speakerBooster", "listenerBooster", "conversationBooster", "agentBooster"])
 
-		addMultiMapValues(configuration, this.iConversationBoosterConfiguration)
+		addMultiMapValues(configuration, this.iBoosterConfiguration)
 	}
 
 	updateState() {
@@ -485,7 +485,7 @@ class PluginsConfigurator extends ConfigurationItemList {
 			availableBooster := ((assistant = "Driving Coach") ? ["Speaker", "Listener", "Agent"]
 															   : ["Speaker", "Listener", "Conversation", "Agent"])
 
-			configuration := AssistantBoosterEditor(assistant, this.iConversationBoosterConfiguration
+			configuration := AssistantBoosterEditor(assistant, this.iBoosterConfiguration
 												  , availableBooster).editBooster(window)
 
 			if configuration {
@@ -500,11 +500,11 @@ class PluginsConfigurator extends ConfigurationItemList {
 					for ignore, otherAssistant in kRaceAssistants
 						if (otherAssistant != assistant)
 							for ignore, type in ["Conversation Booster", "Agent Booster"]
-								for key, value in getMultiMapValues(this.iConversationBoosterConfiguration, type)
+								for key, value in getMultiMapValues(this.iBoosterConfiguration, type)
 									if (InStr(key, otherAssistant) = 1)
 										setMultiMapValue(configuration, type, key, value)
 
-					this.iConversationBoosterConfiguration := configuration
+					this.iBoosterConfiguration := configuration
 
 					if getMultiMapValue(configuration, "Conversation Booster", assistant . ".Speaker", false)
 						thePlugin.setArgumentValue("speakerBooster", assistant)

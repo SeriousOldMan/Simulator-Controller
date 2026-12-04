@@ -168,39 +168,41 @@ class GIF {
 		local tHeight := 0
 		local hBitmap, pBitmap, tBitmap, tGraphics, tHBitmap
 
-		this.iCurrentFrame := Mod(++this.iCurrentFrame, this.iFrameCount)
+		try {
+			this.iCurrentFrame := Mod(++this.iCurrentFrame, this.iFrameCount)
 
-		DllCall("Gdiplus\GdipImageSelectActiveFrame", "ptr", this.iBitmap, "uptr", this.iDimensionIDs.Ptr, "int", this.iCurrentFrame)
+			DllCall("Gdiplus\GdipImageSelectActiveFrame", "ptr", this.iBitmap, "uptr", this.iDimensionIDs.Ptr, "int", this.iCurrentFrame)
 
-		hBitmap := Gdip_CreateHBITMAPFromBitmap(this.iBitmap)
+			hBitmap := Gdip_CreateHBITMAPFromBitmap(this.iBitmap)
 
-		pBitmap := Gdip_CreateBitmapFromHBITMAP(hBitmap)
+			pBitmap := Gdip_CreateBitmapFromHBITMAP(hBitmap)
 
-		Gdip_GetImageDimensions(pBitmap, &hWidth, &hHeight)
+			Gdip_GetImageDimensions(pBitmap, &hWidth, &hHeight)
 
-		ControlGetPos( , , &tWidth, &tHeight, this.Control)
+			ControlGetPos( , , &tWidth, &tHeight, this.Control)
 
-		tBitmap := Gdip_CreateBitmap(tWidth, tHeight)
+			tBitmap := Gdip_CreateBitmap(tWidth, tHeight)
 
-		tGraphics := Gdip_GraphicsFromImage(tBitmap)
+			tGraphics := Gdip_GraphicsFromImage(tBitmap)
 
-		Gdip_DrawImage(tGraphics, pBitmap, 0, 0, tWidth, tHeight, 0, 0, hWidth, hHeight)
+			Gdip_DrawImage(tGraphics, pBitmap, 0, 0, tWidth, tHeight, 0, 0, hWidth, hHeight)
 
-		tHBitmap := Gdip_CreateHBITMAPFromBitmap(tBitmap)
+			tHBitmap := Gdip_CreateHBITMAPFromBitmap(tBitmap)
 
-		SetImage(this.Control.Hwnd, tHBitmap)
+			SetImage(this.Control.Hwnd, tHBitmap)
 
-		Gdip_DeleteGraphics(tGraphics)
+			Gdip_DeleteGraphics(tGraphics)
 
-		Gdip_DisposeImage(pBitmap)
-		DeleteObject(hBitmap)
-		Gdip_DisposeImage(tBitmap)
-		DeleteObject(tHBitmap)
+			Gdip_DisposeImage(pBitmap)
+			DeleteObject(hBitmap)
+			Gdip_DisposeImage(tBitmap)
+			DeleteObject(tHBitmap)
 
-		if (next && this.iCurrentFrame < (this.iCycle ? 0xFFFFFFFF : this.iFrameCount - 1)) {
-			fn := this._fn
+			if (next && this.iCurrentFrame < (this.iCycle ? 0xFFFFFFFF : this.iFrameCount - 1)) {
+				fn := this._fn
 
-			SetTimer(fn, -1 * this.iFrameDelays[this.iCurrentFrame])
+				SetTimer(fn, -1 * this.iFrameDelays[this.iCurrentFrame])
+			}
 		}
 	}
 }

@@ -33,6 +33,8 @@ class DrivingCoachPlugin extends RaceAssistantPlugin {
 	iBrakeCoachingActive := false
 	iRaceMotivationActive := false
 
+	iReference := false
+
 	class RemoteDrivingCoach extends RaceAssistantPlugin.RemoteRaceAssistant {
 		__New(plugin, remotePID) {
 			super.__New(plugin, "Driving Coach", remotePID)
@@ -246,6 +248,8 @@ class DrivingCoachPlugin extends RaceAssistantPlugin {
 					local line := (active && getMultiMapValue(state, "Coaching", "Line", false))
 					local brake := (active && getMultiMapValue(state, "Coaching", "Brake", false))
 					local motivation := (active && getMultiMapValue(state, "Coaching", "Motivation", false))
+
+					this.iReference := (active && getMultiMapValue(state, "Coaching", "Reference", false))
 
 					if (active != this.TelemetryCoachingActive) {
 						this.iTelemetryCoachingActive := active
@@ -469,6 +473,8 @@ class DrivingCoachPlugin extends RaceAssistantPlugin {
 						setMultiMapValue(configuration, this.Plugin, "State", "Active")
 					}
 
+					setMultiMapValue(configuration, this.Plugin, "Reference", this.iReference)
+
 					information := (translate("Started: ") . translate(this.RaceAssistant ? "Yes" : "No"))
 
 					if (this.iServiceState = "Available") {
@@ -625,9 +631,9 @@ class DrivingCoachPlugin extends RaceAssistantPlugin {
 			this.DrivingCoach.startTelemetryCoaching(confirm, auto)
 	}
 
-	finishTelemetryCoaching() {
+	finishTelemetryCoaching(confirm := true) {
 		if this.DrivingCoach
-			this.DrivingCoach.finishTelemetryCoaching()
+			this.DrivingCoach.finishTelemetryCoaching(confirm)
 	}
 
 	startTrackCoaching(confirm := true) {
@@ -676,7 +682,7 @@ startTelemetryCoaching(confirm := true, auto := false) {
 	}
 }
 
-finishTelemetryCoaching() {
+finishTelemetryCoaching(confirm := true) {
 	local controller := SimulatorController.Instance
 	local plugin := controller.findPlugin(kDrivingCoachPlugin)
 
@@ -684,7 +690,7 @@ finishTelemetryCoaching() {
 
 	try {
 		if (plugin && controller.isActive(plugin))
-			plugin.finishTelemetryCoaching()
+			plugin.finishTelemetryCoaching(confirm)
 	}
 	finally {
 		protectionOff()

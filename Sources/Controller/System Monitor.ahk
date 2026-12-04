@@ -1689,6 +1689,10 @@ systemMonitor(command := false, arguments*) {
 					}
 					else if getMultiMapValue(controllerState, key, "Muted", false)
 						state .= translate(" (Muted)")
+
+					if getMultiMapValue(controllerState, key, "Reference", false)
+						state .= (translate(" (") . translate("Reference") . translate(":") . A_Space
+								. getMultiMapValue(controllerState, key, "Reference") . translate(")"))
 				}
 				else if (state = "Waiting") {
 					if (overallState = "Disabled")

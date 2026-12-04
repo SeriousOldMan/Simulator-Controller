@@ -1868,10 +1868,16 @@ Now let's have a look at each oject:
 				"Silent": true,
 				"State": "Active"
 			},
+			"Driving Coach": {
+				"State": "Active",
+				"Reference": "TBO 27 32 67L Dry"
+			},
 			"Session": "Race"
 		}
 		
    Beside information about the current type of session ("Practice", "Qualifying", "Race", ...), as well as the current mode ("Solo", "Team"), this object contains the current state of each Assistant. Available properties are: "Silent", "Muted" and "State" (with values "Active", "Waiting", "Disabled" and "Finished"). Please noite, that "Muted" and "Silent" will only be present, if applicable.
+   
+   An additional property named "Reference" may be present for the Driving Coach, if a reference lap is currently loaded and in use.
    
 2. *Session*
 

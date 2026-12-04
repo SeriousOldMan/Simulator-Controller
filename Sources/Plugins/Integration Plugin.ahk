@@ -906,6 +906,9 @@ class IntegrationPlugin extends ControllerPlugin {
 
 				if getMultiMapValue(configuration, "Voice", "Muted", false)
 					assistantsState[key]["Muted"] := kTrue
+
+				if getMultiMapValue(controllerState, key, "Reference", false)
+					assistantsState[key]["Reference"] := getMultiMapValue(controllerState, key, "Reference")
 			}
 		}
 

@@ -33,6 +33,8 @@ class DrivingCoachPlugin extends RaceAssistantPlugin {
 	iBrakeCoachingActive := false
 	iRaceMotivationActive := false
 
+	iReference := false
+
 	class RemoteDrivingCoach extends RaceAssistantPlugin.RemoteRaceAssistant {
 		__New(plugin, remotePID) {
 			super.__New(plugin, "Driving Coach", remotePID)
@@ -246,6 +248,8 @@ class DrivingCoachPlugin extends RaceAssistantPlugin {
 					local line := (active && getMultiMapValue(state, "Coaching", "Line", false))
 					local brake := (active && getMultiMapValue(state, "Coaching", "Brake", false))
 					local motivation := (active && getMultiMapValue(state, "Coaching", "Motivation", false))
+
+					this.iReference := (active && getMultiMapValue(state, "Coaching", "Reference", false))
 
 					if (active != this.TelemetryCoachingActive) {
 						this.iTelemetryCoachingActive := active
@@ -468,6 +472,8 @@ class DrivingCoachPlugin extends RaceAssistantPlugin {
 						setMultiMapValue(configuration, "Race Assistants", this.Plugin, "Active")
 						setMultiMapValue(configuration, this.Plugin, "State", "Active")
 					}
+
+					setMultiMapValue(configuration, this.Plugin, "Reference", this.iReference)
 
 					information := (translate("Started: ") . translate(this.RaceAssistant ? "Yes" : "No"))
 

@@ -87,6 +87,9 @@ namespace SimulatorController.SimHub.Plugin
 
         [JsonProperty("State")]
         public string? State { get; set; }
+		
+        [JsonProperty("Reference")]
+        public string? Reference { get; set; }
     }
 
     #endregion

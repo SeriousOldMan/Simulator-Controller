@@ -8,7 +8,11 @@ All AI Assistants like the [Race Engineer](https://github.com/SeriousOldMan/Simu
 
 The rule sets for the Race Assistants can be found in the *Resources\Rules* directory in the installation folder of Simulator Controller. But as with most of the configuration files of Simulator Controller, they can be locally customized or extended. Simply make a copy of one of the rule files and place it in the *Simulator Controller\Rules* directory, which can be found in your user *Documents* folder. Modifying or extending the rule sets of a given Assistant require programming skills and good understanding of logical programming languages. A good introduction and reference for the builtin Hybrid Rule Engine can be found [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine).
 
-The [Driving Coach](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Driving-Coach) is already different than the other Assistants, since the purpose of this Assistant is a natural conversation with you as a driver using a lot of real world knowledge about sim racing and motorsports in general. The Driving Coach therefore is based on the famous GPT (aka general pretrained transformer, a kind of neural network) technology using a large language model (also termed LLM).
+> ###### Good to know
+>
+> Additionally to overwriting complete rule files (which can become a problem when new versions of the original rules are released), you can add individual rule sets by using the standard extension method of the rule engine for the Assistants. You can find more information about this [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine#customizing-the-assistant-rules).
+
+The [Driving Coach](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Driving-Coach), although using the rule engine as well, is already different than the other Assistants, since the purpose of this Assistant is a natural conversation with you as a driver using a lot of real world knowledge about sim racing and motorsports in general. The Driving Coach therefore is based on the famous GPT (aka general pretrained transformer, a kind of neural network) technology using a large language model (also termed LLM).
 
 But is also possible to connect the rule based Assistants to a LLM to improve the cnversational capabilities or to alter or even extend the behavior of them. This all can be achieved by configuring the so called Assistant Boosters. The following documentation will give you all information you need to setup the Assistant Boosters.
 
@@ -29,7 +33,7 @@ Please note, that the first three conversation-related boosters all share a GPT 
 
 Please take a look at the documentation for the [GPT Services](https://github.com/SeriousOldMan/Simulator-Controller/wiki/GPT-Services) for a description of the different providers and LLMs which can be configured here. Please note, that *GPT4All* does not support the so called function or tool calling of LLMs at the time of this writing. This provider therefore cannot be used for the *Conversation* booster with activated actions and absolutely not for the *Resoning* booster. This may change in the future.
 
-As said, the Driving Coach is a bit different in the sense, that it allows free conversation with a LLM using a GPT service. But it also uses several pattern-based grammars for pre-defined commands like the other Assistants, therefore the Driving Coach is a kind of a hybrid, when it comes to voice interaction. For the pattern-based voice commands, the Driving Coach also supports the *Rephrasing* booster and the *Understanding* booster described a described below.
+As said, the Driving Coach is a bit different in the sense, that it allows free conversation with a LLM using a GPT service. But it also uses several pattern-based grammars for pre-defined commands like the other Assistants, therefore the Driving Coach is a kind of a hybrid, when it comes to voice interaction. For the pattern-based voice commands, the Driving Coach also supports the *Rephrasing*, the *Understanding* booster and the *Reasoning* booster as described below.
 
 > ###### Important
 >
@@ -74,7 +78,6 @@ Normally an Assistant will tell you that he didn't understand you, when the spok
 | Race Engineer    | Telemetry data incl. tyre pressures, tyre temperatures, tyre wear, brake temperatures, brake wear, fuel level, fuel consumption, damage, and so on. All this is available as real time values as well as historic values for the past 5 laps. Full pitstop history is also included and when a pitstop is planned, the plan is available, otherwise a forecast of the next pitstop will be part of the knowledge. |
 | Race Strategist  | Basic telemetry data (both real time and historic) but no detailed information about tyres, brakes and car damage. A reduced pitstop history is available and full information about the active strategy is included. Current position incl. detailed standings with gap and lap time information for all opponents is also available. |
 | Race Spotter     | Very basic telemetry data (both real time and historic) and no pitstop information. But current position incl. detailed standings with gap and lap time information for all opponents is provided. |
-| Driving Coach    | Beside the [instructions](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-driving-coach) that can be configured for the Driving Coach in general, the same information available to the Race Strategist is available to the Driving Coach as well. |
 
 ###### Notes
 
@@ -372,6 +375,8 @@ Here is an example of the knowledge supplied by the Race Engineer to the LLM:
 - The number of pitstops in the pitstop history is unlimited.
 
 Additionally, you can allow the LLM to *call* [predefined or custom actions](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#managing-actions) as a result of your conversation. For example, if you ask the Strategist whether an undercut might be possible in one of the next laps, the LLM may call the Monte Carlo traffic simulation using an internal action. Which actions will be available to the LLM depends on the current Assistant. Be sure, to check out the [examples](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#examples) down below.
+
+As already mentioned, the Driving Coach does not support the *Conversation* booster, because it is already based on GPT technology. Nevertheless, you can define actions for the Driving Coach as well. See [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-driving-coach) for more information. |
 
 Please be aware that you are talking to an AI based on GPT technology when using the *Conversation* booster. And AIs can lie or can give wrong answers. More details on that can be found below in the [How it works section](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#how-it-works). To indicate that the upcoming answer will be generated by a LLM using the the *Conversation* booster, a short sound is played before the answer is given. As with the *Push-to-Talk* sound, you can route this acknowledge sound to a different device in a streaming setup, if required.
 

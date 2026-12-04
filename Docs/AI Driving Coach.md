@@ -312,7 +312,7 @@ Many settings are available in the ["Session Database"](https://github.com/Serio
    
    - *Name of reference lap from Database*
    
-     If loading of a reference lap from the database is enabled, the Driving Coach will normally look for the fastest lap in the database. Using this setting you can specify the name of the reference lap to use and since settings can be weather specific, it is possible to specify different reference laps for different conditions. If you want to use a specifi reference lap from the community database, this can also be defined explicitely by name.
+     If loading of a reference lap from the database is enabled, the Driving Coach will normally look for the fastest lap in the database. Using this setting you can specify the name of the reference lap to use and since settings can be weather specific, it is possible to specify different reference laps for different conditions. If you want to use a specific reference lap from the community database, this can also be defined explicitely by name.
 
    - *Save fastest lap to Database*
    

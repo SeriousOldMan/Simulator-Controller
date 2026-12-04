@@ -34,21 +34,19 @@ Here is a short video which shows how to configure Simulator Controller for the 
 
 #### Latest release build
 
-[7.3.6.0-release](https://cutt.ly/AyDBabwe) (Changes: More Russian grammar correction, Improved data-driven tyre wear prediction, Fixed logbook resizing for recommendations, Phrase editor for Booster event phrases, Fixed session restart in Team Center, Fixed WelcomeBack message in team sessions, Special logging for team sessions, Fixed external literal in Rule Engine, Fixed Japanese Spotter phrases, Fixed default units in profile creation.)
+[7.4.0.0-release](https://cutt.ly/VyGoI7B3) (Changes: New ideal line coaching mode, Fixed some commands in Russian grammars, Fixed some errors in Japanese grammars, Fixed some errors in Polish grammars, Added "Internal" compression tool, Fixed race condition in "Session Database" selections, Fixed GIF viewer exceptions, Added actions to Driving Coach.)
 
-Please read the [Release Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Release-Notes#7360) and - sometimes even more important - the release specific [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-736) of this version and all the versions you might have skipped, before installing and using this version.
+Please read the [Release Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Release-Notes#7400) and - sometimes even more important - the release specific [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-740) of this version and all the versions you might have skipped, before installing and using this version.
 
 ##### Earlier release builds
 
-[7.3.5.0-release](https://cutt.ly/SyA6dHvQ) (Changes: Migrated to AHK 2.1-alpha.39, Editable session names in logbook, Full session view in logbook, Fixed wing settings for M4 in LMU, Fixed active state of track sections, Suppress Strategist race review when muted, Fixed wrong number of tyre laps in "System Monitor", Fixed wrong number of tyre laps in SimHub plugin, Added setting value to chart in logbook, Fixed zoom factor in Telemetry Viewer, Updated documentation, Date column for session list in "Session Database", Fixed reference lap loading in "Driving Coach".)
+[7.3.6.0-release](https://cutt.ly/AyDBabwe) (Changes: More Russian grammar correction, Improved data-driven tyre wear prediction, Fixed logbook resizing for recommendations, Phrase editor for Booster event phrases, Fixed session restart in Team Center, Fixed WelcomeBack message in team sessions, Special logging for team sessions, Fixed external literal in Rule Engine, Fixed Japanese Spotter phrases, Fixed default units in profile creation.)
 
-[7.3.4.0-release](https://cutt.ly/syPnwocs) (Changes: Setup recommendations are noted in the log book, Removed UTF errors from LMU track names, Grammar correction for Russian language, Fixed settings in "System Monitor", Rework of "Solo Center" startup, Optimized Spotter Multiclass warnings, Select active session in logbook, Fixed coaching restart for session restarts, Fixed unit selection in startup profiles.)
+[7.3.5.0-release](https://cutt.ly/SyA6dHvQ) (Changes: Migrated to AHK 2.1-alpha.39, Editable session names in logbook, Full session view in logbook, Fixed wing settings for M4 in LMU, Fixed active state of track sections, Suppress Strategist race review when muted, Fixed wrong number of tyre laps in "System Monitor", Fixed wrong number of tyre laps in SimHub plugin, Added setting value to chart in logbook, Fixed zoom factor in Telemetry Viewer, Updated documentation, Date column for session list in "Session Database", Fixed reference lap loading in "Driving Coach".)
 
 #### Current development build
 
-[7.4.0.0-beta](https://fileshare.impresion3d.pro/filebrowser/api/public/dl/W7DeeLVD?inline=true) (Test build for 7.4.0. Changes: New ideal line coaching mode, Fixed some commands in Russian grammars, Fixed some errors in Japanese grammars, Fixed some errors in Polish grammars, Added "Internal" compression tool, Fixed race condition in "Session Database" selections.)
-
-Please read the [Release Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Release-Notes#7400) and - sometimes even more important - the release specific [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-740) of this version and all the versions you might have skipped, before installing and using this version.
+None for the moment...
 
 ### Documentation
 

@@ -1287,7 +1287,7 @@ class AssistantBoosterEditor extends ConfiguratorPanel {
 ;;;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -;;;
 
 class CallbacksEditor {
-	iEditor := false
+	iManager := false
 	iType := false
 	iTitle := StrSplit(A_ScriptName, ".")[1]
 	iCategories := ["Builtin", "Custom"]
@@ -1341,9 +1341,9 @@ class CallbacksEditor {
 		}
 	}
 
-	Editor {
+	Manager {
 		Get {
-			return this.iEditor
+			return this.iManager
 		}
 	}
 
@@ -1367,7 +1367,7 @@ class CallbacksEditor {
 
 	Assistant {
 		Get {
-			return this.Editor.Assistant
+			return this.Manager.Assistant
 		}
 	}
 
@@ -1435,8 +1435,8 @@ class CallbacksEditor {
 		}
 	}
 
-	__New(editor, type, title, categories := ["Builtin", "Custom"]) {
-		this.iEditor := editor
+	__New(manager, type, title, categories := ["Builtin", "Custom"]) {
+		this.iManager := manager
 		this.iType := type
 		this.iTitle := title
 		this.iCategories := categories
@@ -1534,7 +1534,7 @@ class CallbacksEditor {
 		this.iCallbacksListView.OnEvent("ItemSelect", chooseCallback)
 
 		editorGui.Add("Text", "x16 yp+146 w90 h23 +0x200 Y:Move(0.25) Hidden", translate("Assistant"))
-		editorGui.Add("Text", "x113 yp w200 h23 +0x200 Y:Move(0.25) Hidden", translate(this.Editor.Assistant))
+		editorGui.Add("Text", "x113 yp w200 h23 +0x200 Y:Move(0.25) Hidden", translate(this.Manager.Assistant))
 
 		editorGui.Add("Button", "x726 yp-4 w23 h23 Center +0x200 X:Move Y:Move(0.25) vaddCallbackButton").OnEvent("Click", (*) => this.addCallback())
 		setButtonIcon(editorGui["addCallbackButton"], kIconsDirectory . "Plus.ico", 1, "L4 T4 R4 B4")

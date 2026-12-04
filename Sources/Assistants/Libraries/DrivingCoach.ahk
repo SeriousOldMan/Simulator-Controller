@@ -1873,7 +1873,7 @@ class DrivingCoach extends GridRaceAssistant {
 
 							info := newMultiMap()
 
-							setMultiMapValue(info, "Telemetry", "Name", bestLap)
+							setMultiMapValue(info, "Telemetry", "Name", bestLap . ".telemetry")
 
 							setMultiMapValue(info, "Info", "Driver", getMultiMapValue(bestInfo, "Lap", "Driver", SessionDatabase.getName("Creator")))
 							setMultiMapValue(info, "Info", "LapTime", bestLapTime)

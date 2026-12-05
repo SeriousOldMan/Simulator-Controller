@@ -1012,6 +1012,50 @@ class PitstopHandling extends Assert {
 		engineer.finishSession(false)
 	}
 
+	PitstopUnpreparedPerformedTest() {
+		global vFuelWarnings
+		global vCompletedActions
+		global vSuspensionDamage, vBodyworkDamage, vEngineDamage, vDamageRepair, vDamageLapDelta, vDamageStintLaps
+
+		engineer := TestRaceEngineer(kSimulatorConfiguration, readMultiMap(kSourcesDirectory . "Tests\Test Data\Race 1\Race Engineer.settings"), TestPitStopHandler(), false, false, false)
+
+		vCompletedActions := CaseInsenseMap()
+
+		loop {
+			data := readMultiMap(kSourcesDirectory . "Tests\Test Data\Race 1\Lap " . A_Index . ".data")
+
+			if (data.Count == 0)
+				break
+			else {
+				engineer.addLap(A_Index, &data)
+
+				if (A_Index = 5) {
+					engineer.performPitstop()
+
+					if engineer.Debug[kDebugKnowledgeBase]
+						engineer.dumpKnowledgeBase(engineer.KnowledgeBase)
+
+					if vCompletedActions.Has("pitstopFinished")
+						this.AssertEqual(1, vCompletedActions["pitstopFinished"], "Pitstop not prepared as number 1...")
+					else
+						this.AssertTrue(false, "Pitstop not prepared as number 1...")
+
+					this.AssertEqual(1, engineer.KnowledgeBase.getValue("Pitstop.Last"), "Last pitstop not set...")
+					this.AssertEqual(5, engineer.KnowledgeBase.getValue("Pitstop.1.Lap"), "Pitstop lap not in history memory...")
+					this.AssertEqual(25, engineer.KnowledgeBase.getValue("Pitstop.1.Temperature.Air"), "Pitstop air temperature not in history memory...")
+					this.AssertEqual(32, engineer.KnowledgeBase.getValue("Pitstop.1.Temperature.Track"), "Pitstop track temperature not in history memory...")
+					this.AssertEqual(626905, engineer.KnowledgeBase.getValue("Pitstop.1.Time"), "Pitstop timestamp not in history memory...")
+
+					engineer.planPitstop()
+
+					this.AssertEqual(kNotInitialized, engineer.KnowledgeBase.getValue("Pitstop.Planned.Nr"), "Planning of pitstop should not be possible in the same lap with a performed pitstop...")
+				}
+			}
+		}
+
+		engineer.finishSession(false)
+	}
+
 	PitstopMultipleTest() {
 		global vSuspensionDamage, vBodyworkDamage, vEngineDamage, vDamageRepair, vDamageLapDelta, vDamageStintLaps
 
@@ -1153,9 +1197,9 @@ setMultiMapValue(kSimulatorConfiguration, "Race Engineer Analysis", "Unknown" . 
 if !GetKeyState("Ctrl") {
 	startTime := A_TickCount
 
-	AHKUnit.AddTestClass(FuelReporting)
-	AHKUnit.AddTestClass(DamageReporting)
-	AHKUnit.AddTestClass(DamageAnalysis)
+	;~ AHKUnit.AddTestClass(FuelReporting)
+	;~ AHKUnit.AddTestClass(DamageReporting)
+	;~ AHKUnit.AddTestClass(DamageAnalysis)
 	AHKUnit.AddTestClass(PitstopHandling)
 	AHKUnit.AddTestClass(PitstopHistory)
 

@@ -1873,8 +1873,7 @@ class DrivingCoach extends GridRaceAssistant {
 
 							info := newMultiMap()
 
-							setMultiMapValue(info, "Telemetry", "Name", bestLap)
-
+							setMultiMapValue(info, "Info", "Name", bestLap)
 							setMultiMapValue(info, "Info", "Driver", getMultiMapValue(bestInfo, "Lap", "Driver", SessionDatabase.getName("Creator")))
 							setMultiMapValue(info, "Info", "LapTime", bestLapTime)
 
@@ -2101,11 +2100,8 @@ class DrivingCoach extends GridRaceAssistant {
 					this.AvailableTelemetry[lapNr] := this.TelemetryAnalyzer.createTelemetry(lapNr ? lapNr : "Reference"
 																						   , fileName, driver, lapTime, sectorTimes)
 
-					if (!lapNr && getMultiMapValue(info, "Telemetry", "Name", false)) {
-						SplitPath(getMultiMapValue(info, "Telemetry", "Name"), , , , &name)
-
+					if (!lapNr && getMultiMapValue(info, "Info", "Name", false))
 						this.AvailableTelemetry[lapNr].Name := name
-					}
 				}
 				else {
 					this.AvailableTelemetry[lapNr] := false

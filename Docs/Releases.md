@@ -40,6 +40,8 @@
 
   - Fixed a couple of track names for *Le Mans Ultimate*.
   - Fixed a wrong question dialog definition when manually adding drivers to the stint plan in "Team Center".
+  - Fixed another bug that prevented the state and Assistant knowledge handover to the next driver in team races with *Le Mans Ultimate*.
+  - Fixed the lap history cleanup in the knowledge base of the Race Assistants.
 
 #### Changes
 

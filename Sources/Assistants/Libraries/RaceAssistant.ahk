@@ -2414,6 +2414,7 @@ class RaceAssistant extends ConfigurationItem {
 		local sessionTimeRemaining := getDeprecatedValue(data, "Session Data", "Stint Data", "SessionTimeRemaining", 0)
 		local sessionLapsRemaining := getDeprecatedValue(data, "Session Data", "Stint Data", "SessionLapsRemaining", 0)
 		local dataDuration := Round((sessionTimeRemaining + lapTime) / 1000)
+		local sessionMode := getMultiMapValue(data, "Session Data", "Mode", "Solo")
 		local laps := sessionLapsRemaining
 		local duration := dataDuration
 		local settingsDuration
@@ -2427,7 +2428,7 @@ class RaceAssistant extends ConfigurationItem {
 		else if (dataDuration > 0)
 			duration := dataDuration
 
-		if facts
+		if facts {
 			if isInstance(facts, KnowledgeBase) {
 				if (facts.getValue("Session.Duration", 0) == 0)
 					facts.setFact("Session.Duration", duration)
@@ -2437,6 +2438,8 @@ class RaceAssistant extends ConfigurationItem {
 
 				facts.setFact("Session.Format", sessionFormat)
 				facts.setFact("Session.AdditionalLaps", additionalLaps)
+
+				facts.setFact("Session.Mode", sessionMode)
 			}
 			else {
 				if (!facts.Has("Session.Duration") || (facts["Session.Duration"] == 0))
@@ -2447,12 +2450,15 @@ class RaceAssistant extends ConfigurationItem {
 
 				facts["Session.Format"] := sessionFormat
 				facts["Session.AdditionalLaps"] := additionalLaps
+
+				facts["Session.Mode"] := sessionMode
 			}
+		}
 
 		if update
 			this.updateSessionValues({TrackType: getMultiMapValue(settings, ("Simulator." . simulatorName), "Track.Type", "Circuit")
 									, TrackLength: getMultiMapValue(data, "Track Data", "Length", 0)
-									, SessionDuration: duration * 1000, SessionLaps: laps, TeamSession: (getMultiMapValue(data, "Session Data", "Mode", "Solo") = "Team")})
+									, SessionDuration: duration * 1000, SessionLaps: laps, TeamSession: (sessionMode = "Team")})
 	}
 
 	readSettings(simulator, car, track, &settings) {
@@ -2825,7 +2831,7 @@ class RaceAssistant extends ConfigurationItem {
 		local driverForname, driverSurname, driverNickname, tyreSet, airTemperature, trackTemperature, sessionTimeRemaining, driverTimeRemaining
 		local weatherNow, weather10Min, weather30Min, lapTime, settingsLapTime, overallTime, values, result, baseLap, enoughData
 		local fuelRemaining, avgFuelConsumption, tyrePressures, tyreTemperatures, tyreWear, brakeTemperatures, brakeWear, key, noBaseLap
-		local mixedCompounds, tyreSet, index, tyre, axle, start
+		local sessionMode, mixedCompounds, tyreSet, index, tyre, axle, start
 
 		if (knowledgeBase && (knowledgeBase.getValue("Lap", 0) == lapNumber))
 			return false
@@ -2833,6 +2839,10 @@ class RaceAssistant extends ConfigurationItem {
 		data := this.prepareData(lapNumber, data)
 
 		knowledgeBase := this.KnowledgeBase
+
+		sessionMode := getMultiMapValue(data, "Session Data", "Mode", "Solo")
+
+		knowledgeBase.setFact("Session.Mode", sessionMode)
 
 		knowledgeBase.setFact("Lap", lapNumber)
 		knowledgeBase.setFact("Sector", getMultiMapValue(data, "Stint Data", "Sector", 0))
@@ -2872,7 +2882,7 @@ class RaceAssistant extends ConfigurationItem {
 		driverNickname := getMultiMapValue(data, "Stint Data", "DriverNickname", "JD")
 
 		this.updateSessionValues({Driver: driverForname, DriverFullName: driverName(driverForname, driverSurname, driverNickname)
-								, TeamSession: (getMultiMapValue(data, "Session Data", "Mode", "Solo") = "Team")})
+								, TeamSession: (sessionMode = "Team")})
 
 		knowledgeBase.addFact("Lap." . lapNumber . ".Driver.Forname", driverForname)
 		knowledgeBase.addFact("Lap." . lapNumber . ".Driver.Surname", driverSurname)

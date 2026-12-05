@@ -9,7 +9,9 @@
   - Fixed several command grammars for the Russian language.
   - Fixed some errors in the Polish grammars.
   - Also fixed a few commands for the Japanese language.
-  - Fixed a race condition in the "Session Database", when selecting car, track, and so on, that caused the reloading of the current data in the main list to be reloaded correctly.
+  - Fixed a race condition in the "Session Database", when selecting car, track, and so on, that caused the reloading of the current data in the main list to fail.
+  - Fixed a bug in the GIF viewer, that caused an endless loop of exceptions when the parent window has been closed.
+  - Fixed a bug that prevented the file chooser dialog to be opened from the track automation dialog.
 
 #### Changes
 
@@ -25,11 +27,28 @@
       - Coach: Stop Ideal Line coaching after the start of the Straight
 	- A new controller action function ["startLineCoaching"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions) lets you start ideal line coaching from scripts, rules or any other programmatic source.
     - A new icon has been added to the Stream Deck icon set, which can be used to represent the action to activate the new coaching mode.
+  - [Experts] The Driving Coach configuration now supports the definition of actions to let you define your own voice commands for the Driving Coach, similar to the actions in the [*Conversation* booster](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#conversation-booster). See [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-driving-coach) for more information.
   - [Experts] A new compression and expansion method named "Internal" has been added. It is now the default method to ZIP archive files. The old methods "PowerShell" and "Tar" can still be activated using the [core settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings#archive-settings).
   
 # Upcoming release
 
-Not yet planned...
+## 7.4.1.0
+
+#### Date: 12/11/26 (planned)
+
+#### Fixes
+
+  - Fixed a couple of track names for *Le Mans Ultimate*.
+
+#### Changes
+
+  - The current reference lap chosen by the Driving Coach is now available in several places in Simulator Controller.
+    - The name of the reference lap is displayed in the [dashboard of the "System Monitor"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#monitoring-health-and-activities).
+	- The currently chosen reference lap is also available in the "Session State.json" file created by the ["Integration" plugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-integration).
+	- And you can display the name of the reference lap also in dashboards and overlays using the [SimHub plugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#simhub-plugin).
+  - The complete collection of car, tyres and track data for *RaceRoom Racing Experience* has been updated by @inthebagbud UK.
+  - Updated 137 car definition files for *RaceRoom Racing Experience* for the "Setup Workbench" by @inthebagbud UK.
+  - Added 93 car definition files for *RaceRoom Racing Experience* for the "Setup Workbench" by @inthebagbud UK.
 
 # Release history
 

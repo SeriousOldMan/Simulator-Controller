@@ -7283,13 +7283,13 @@ actionDialog(xOrCommand := false, y := false, action := false, *) {
 	else if (xOrCommand = "Update") {
 		actionLabel.Text := translate(["Hotkey(s)", "Action(s)", "Command", "Speech", "Audio"][actionTypeDropDown.Value])
 
-		commandChooserButton.Enabled := ((actionTypeDropDown.Value = 2) || (actionTypeDropDown.Value = 4))
+		commandChooserButton.Enabled := ((actionTypeDropDown.Value = 3) || (actionTypeDropDown.Value = 5))
 	}
 	else if (xOrCommand = "File") {
 		actionDialogGui.Opt("+OwnDialogs")
 
 		OnMessage(0x44, translateSelectCancelButtons)
-		if (actionTypeDropDown.Value = 2)
+		if (actionTypeDropDown.Value = 3)
 			fileName := withBlockedWindows(FileSelect, 1, actionEdit.Text, translate("Select executable file..."), "Script (*.*)")
 		else
 			fileName := withBlockedWindows(FileSelect, 1, actionEdit.Text, translate("Select Sound File..."), "Audio (*.*)")

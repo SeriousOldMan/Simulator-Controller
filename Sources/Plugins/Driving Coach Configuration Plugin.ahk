@@ -269,7 +269,7 @@ class DrivingCoachConfigurator extends ConfiguratorPanel {
 		widget19 := window.Add("UpDown", "x" . x1 . " yp w60 h23 Range0-100 Hidden")
 		widget20 := window.Add("Text", "x" . (x1 + 65) . " yp w100 h23 +0x200 Hidden", translate("%"))
 
-		widget39 := window.Add("Button", "x" . (x1 + w1 - 100) . " yp w100 h23 vdcActionsButton X:Move", translate("Actions..."))
+		widget39 := window.Add("Button", "x" . (x1 + w1 - 100) . " yp w100 h23 vdcActionsButton X:Move Hidden", translate("Actions..."))
 		widget39.OnEvent("Click", editActions.Bind(translate("Conversation")))
 
 		widget21 := window.Add("Text", "x" . x0 . " yp+24 w120 h23 +0x200 Hidden", translate("Memory"))

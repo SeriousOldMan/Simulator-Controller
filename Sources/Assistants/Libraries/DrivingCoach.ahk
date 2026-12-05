@@ -391,6 +391,8 @@ class DrivingCoach extends GridRaceAssistant {
 		OnExit(ObjBindMethod(this, "shutdownLineTrigger", true))
 		OnExit(ObjBindMethod(this, "shutdownBrakeTrigger", true))
 
+		this.setReference(false)
+
 		Task.startTask(() {
 			local speaker := this.VoiceManager.getLocalSpeaker()
 			local ignore, phrase, count
@@ -750,9 +752,12 @@ class DrivingCoach extends GridRaceAssistant {
 							command := substituteVariables(this.Instructions["Coaching"] . "`n`n%telemetry%"
 														 , {telemetry: telemetry.JSON})
 
-							if reference
+							if reference {
+								this.setReference(reference)
+
 								command .= ("`n`n" . substituteVariables(this.Instructions["Coaching.Reference"]
 																	   , {telemetry: reference.JSON}))
+							}
 
 							return command
 						}
@@ -763,9 +768,12 @@ class DrivingCoach extends GridRaceAssistant {
 				if ((knowledgeBase || isDebug()) && (this.Mode = "Motivation")) {
 					telemetry := this.getTelemetry(&reference := true)
 
-					if (telemetry && reference)
+					if (telemetry && reference) {
+						this.setReference(reference)
+
 						return substituteVariables(this.Instructions["Coaching.Reference"]
 												 , {telemetry: reference.JSON})
+					}
 				}
 		}
 
@@ -1000,7 +1008,7 @@ class DrivingCoach extends GridRaceAssistant {
 				setMultiMapValue(state, "Coaching", "Brake", false)
 				setMultiMapValue(state, "Coaching", "Motivation", false)
 			}
-			else if ((auto == true) || (auto = "Track")) {
+			else if (auto = "Track") {
 				this.updateConfigurationValues({OnTrackCoaching: true, LineCoaching: false
 											  , BrakeCoaching: false, RaceMotivation: false})
 
@@ -1050,9 +1058,12 @@ class DrivingCoach extends GridRaceAssistant {
 						command := substituteVariables(this.Instructions["Coaching.Corner"]
 													 , {telemetry: telemetry.JSON, corner: cornerNr})
 
-						if reference
+						if reference {
+							this.setReference(reference)
+
 							command .= ("`n`n" . substituteVariables(this.Instructions["Coaching.Reference"]
 																   , {telemetry: reference.JSON}))
+						}
 
 						this.handleVoiceText("TEXT", command, true, values2String(A_Space, words*))
 					}
@@ -1080,9 +1091,12 @@ class DrivingCoach extends GridRaceAssistant {
 			if (this.TelemetryAnalyzer && telemetry && (telemetry.Sections.Length > 0)) {
 				command := substituteVariables(this.Instructions["Coaching.Lap"], {telemetry: telemetry.JSON})
 
-				if reference
+				if reference {
+					this.setReference(reference)
+
 					command .= ("`n`n" . substituteVariables(this.Instructions["Coaching.Reference"]
 														   , {telemetry: reference.JSON}))
+				}
 
 				this.handleVoiceText("TEXT", command, true, values2String(A_Space, words*))
 			}
@@ -1238,7 +1252,7 @@ class DrivingCoach extends GridRaceAssistant {
 
 							DirCreate(folder)
 
-							telemetry := telemetry := this.getTelemetry(&reference := true)
+							telemetry := this.getTelemetry(&reference := true)
 
 							if telemetry {
 								FileAppend(telemetry.JSON, folder . "Telemetry.JSON")
@@ -1317,6 +1331,22 @@ class DrivingCoach extends GridRaceAssistant {
 		}
 	}
 
+	setReference(reference) {
+		local state := readMultiMap(kTempDirectory . "Driving Coach\Coaching.state")
+
+		setMultiMapValue(state, "Coaching", "Reference", reference ? reference.Name : false)
+
+		writeMultiMap(kTempDirectory . "Driving Coach\Coaching.state", state)
+	}
+
+	startIssueCollector(arguments*) {
+		if this.iIssueCollector {
+			this.iIssueCollector.loadFromSettings()
+
+			this.iIssueCollector.startIssueCollector(arguments*)
+		}
+	}
+
 	stopIssueCollector(arguments*) {
 		if ((arguments.Length > 0) && inList(["Logoff", "Shutdown"], arguments[1]))
 			return false
@@ -1341,9 +1371,7 @@ class DrivingCoach extends GridRaceAssistant {
 			this.iIssueCollector := %this.CollectorClass%(this.Simulator, knowledgeBase.getValue("Session.Car"), knowledgeBase.getValue("Session.Track")
 														, {Handling: true, Suspension: true, Frequency: 5000})
 
-			this.iIssueCollector.loadFromSettings()
-
-			this.iIssueCollector.startIssueCollector()
+			this.startIssueCollector()
 		}
 
 		return this.iIssueCollector
@@ -1371,7 +1399,7 @@ class DrivingCoach extends GridRaceAssistant {
 				setMultiMapValue(state, "Coaching", "Line", false)
 				setMultiMapValue(state, "Coaching", "Motivation", false)
 			}
-			else if ((auto == true) || (auto = "Track")) {
+			else if (auto = "Track") {
 				this.updateConfigurationValues({OnTrackCoaching: true, BrakeCoaching: false
 											  , LineCoaching: false, RaceMotivation: false})
 
@@ -1528,6 +1556,8 @@ class DrivingCoach extends GridRaceAssistant {
 
 			if isDebug()
 				logMessage(kLogDebug, "Telemetry collection started...")
+
+			this.setReference(false)
 		}
 		else if !this.TelemetryCollector
 			if isDebug()
@@ -1553,6 +1583,8 @@ class DrivingCoach extends GridRaceAssistant {
 		setMultiMapValue(state, "Coaching", "Active", false)
 
 		writeMultiMap(kTempDirectory . "Driving Coach\Coaching.state", state)
+
+		this.setReference(false)
 
 		this.iCoachingActive := false
 
@@ -1841,6 +1873,7 @@ class DrivingCoach extends GridRaceAssistant {
 
 							info := newMultiMap()
 
+							setMultiMapValue(info, "Info", "Name", bestLap)
 							setMultiMapValue(info, "Info", "Driver", getMultiMapValue(bestInfo, "Lap", "Driver", SessionDatabase.getName("Creator")))
 							setMultiMapValue(info, "Info", "LapTime", bestLapTime)
 
@@ -1887,11 +1920,15 @@ class DrivingCoach extends GridRaceAssistant {
 				if !reference
 					reference := telemetry
 
-				if (this.iBrakeTriggerPID && reference)
-					this.updateBrakeTrigger(reference)
+				if reference {
+					this.setReference(reference)
 
-				if (this.iIdealLinePID && reference)
-					this.updateIdealLine(reference)
+					if this.iBrakeTriggerPID
+						this.updateBrakeTrigger(reference)
+
+					if this.iIdealLinePID
+						this.updateIdealLine(reference)
+				}
 			}
 		}
 	}
@@ -2028,7 +2065,7 @@ class DrivingCoach extends GridRaceAssistant {
 		local theLap := false
 		local bestLap := false
 		local lastLap := false
-		local ignore, lap, found, fileName, info, driver, lapTime, sectorTimes, lapNr, telemetry
+		local ignore, lap, found, fileName, info, driver, lapTime, sectorTimes, lapNr, telemetry, name
 
 		for ignore, lap in bubbleSort(&laps, (a, b) => (a < b)) {
 			if (theLap && (mode = "None"))
@@ -2062,6 +2099,9 @@ class DrivingCoach extends GridRaceAssistant {
 
 					this.AvailableTelemetry[lapNr] := this.TelemetryAnalyzer.createTelemetry(lapNr ? lapNr : "Reference"
 																						   , fileName, driver, lapTime, sectorTimes)
+
+					if (!lapNr && getMultiMapValue(info, "Info", "Name", false))
+						this.AvailableTelemetry[lapNr].Name := name
 				}
 				else {
 					this.AvailableTelemetry[lapNr] := false
@@ -2538,8 +2578,11 @@ class DrivingCoach extends GridRaceAssistant {
 				if !reference
 					reference := telemetry
 
-				if reference
+				if reference {
+					this.setReference(reference)
+
 					this.updateIdealLine(reference)
+				}
 			}
 		}
 
@@ -2788,8 +2831,11 @@ class DrivingCoach extends GridRaceAssistant {
 					if !reference
 						reference := telemetry
 
-					if reference
+					if reference {
+						this.setReference(reference)
+
 						this.updateBrakeTrigger(reference)
+					}
 				}
 			}
 		}
@@ -3345,6 +3391,8 @@ class DrivingCoach extends GridRaceAssistant {
 								telemetry := this.getTelemetry(&reference := true)
 
 								if (telemetry && (telemetry.Sections.Length > 0) && reference) {
+									this.setReference(reference)
+
 									command := substituteVariables(this.Instructions["Motivation.TimeLoss"]
 																 , {telemetry: telemetry.JSON})
 
@@ -3522,6 +3570,9 @@ class DrivingCoach extends GridRaceAssistant {
 			telemetry := this.getTelemetry(&reference := true, cornerNr)
 
 			if telemetry {
+				if reference
+					this.setReference(reference)
+
 				if (A_TickCount < nextRecommendation)
 					return
 				else {

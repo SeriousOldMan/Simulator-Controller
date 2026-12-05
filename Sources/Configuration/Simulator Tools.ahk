@@ -1817,6 +1817,10 @@ updateInstallationForV500() {
 }
 */
 
+updateConfigurationForV741() {
+	updateConfigurationForV734()
+}
+
 updateConfigurationForV734() {
 	deleteFile(kUserHomeDirectory . "Simulator Data\LMU\Track Data.ini")
 }

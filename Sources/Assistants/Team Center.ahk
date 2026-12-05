@@ -1670,15 +1670,15 @@ class TeamCenter extends ConfigurationItem {
 				msgResult := withBlockedWindows(MsgDlg, translate("Do you want to add the new entry before or after the currently selected entry?")
 													  , translate("Insert")
 													  , {Options: 262179, Mode: "Question"
-													   , Buttons: collect(["Yes", "No"], translate)})
+													   , Buttons: collect(["Before", "After", "Cancel"], translate)})
 
 				if (msgResult = translate("Cancel"))
 					return
 
-				if (msgResult = translate("Yes"))
+				if (msgResult = translate("Before"))
 					center.withExceptionhandler(ObjBindMethod(center, "addPlan", "Before"))
 
-				if (msgResult = translate("No"))
+				if (msgResult = translate("After"))
 					center.withExceptionhandler(ObjBindMethod(center, "addPlan", "After"))
 			}
 			else

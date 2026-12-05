@@ -39,6 +39,7 @@
 #### Fixes
 
   - Fixed a couple of track names for *Le Mans Ultimate*.
+  - Fixed a wrong question dialog definition when manually adding drivers to the stint plan in "Team Center".
 
 #### Changes
 

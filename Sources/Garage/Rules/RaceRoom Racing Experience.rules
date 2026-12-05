@@ -14,13 +14,17 @@
 				 (Prove: addCharacteristics("RaceRoom Racing Experience", *, *, *)),
 				 (Prove: addSettings("RaceRoom Racing Experience", *, *)),
 				 (Prove: removeSettings("RaceRoom Racing Experience", *,
-										[Electronics.Turbo, Electronics.MGUH.Mode,
+										[Electronics.Engine.Limiter, Electronics.Turbo,
 										 Brake.Duct.Front, Brake.Duct.Rear,
+										 Aero.Wing.Front.Left, Aero.Wing.Front.Right,
+										 Aero.Wing.Rear.Left, Aero.Wing.Rear.Right,
+										 Aero.Height.Front, Aero.Height.Rear
+										 Bumpstop.Rate.Front.Left, Bumpstop.Rate.Front.Right,
+										 Bumpstop.Rate.Rear.Left, Bumpstop.Rate.Rear.Right,
 										 Bumpstop.Range.Front.Left, Bumpstop.Range.Front.Right,
 										 Bumpstop.Range.Rear.Left, Bumpstop.Range.Rear.Right,
 										 Radiator.Blanket.Water, Radiator.Blanket.Oil,
 										 Geometry.Caster.Left, Geometry.Caster.Right]))
-
 
 ;;;-------------------------------------------------------------------------;;;
 ;;;                         Setup Recommendations                           ;;;

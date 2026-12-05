@@ -110,7 +110,7 @@ class RF2RESTProvider extends Sector397RESTProvider {
 
 					if data.Has(name) {
 						try {
-							return this.getWeather(data[name]["WNV_RAIN_CHANCE"]["currentValue"])
+							return data[name]["WNV_RAIN_CHANCE"]["currentValue"]
 						}
 						catch Any as exception {
 							logError(exception)
@@ -125,29 +125,13 @@ class RF2RESTProvider extends Sector397RESTProvider {
 					return false
 			}
 			else
-				throw ("Unsupported time " . time . " detected in WeatherData.getRainLevel...")
+				throw ("Unsupported time " . time . " detected in WeatherData.getRainChance...")
 		}
 
 		getRainLevel(session, time) {
 			local data, name
 
-			if (session = "Now") {
-				data := this.read("http://localhost:5397/rest/sessions/GetGameState", false)
-
-				if (data && data.Has("closeestWeatherNode")) {
-					try {
-						return this.getWeather(data["closeestWeatherNode"]["Sky"])
-					}
-					catch Any as exception {
-						logError(exception)
-
-						return false
-					}
-				}
-				else
-					return false
-			}
-			else if isNumber(time) {
+			if isNumber(time) {
 				if InStr(session, "Qualif")
 					session := "QUALIFY"
 				else
@@ -185,7 +169,7 @@ class RF2RESTProvider extends Sector397RESTProvider {
 					return false
 			}
 			else
-				throw ("Unsupported time " . time . " detected in WeatherData.getRainChance...")
+				throw ("Unsupported time " . time . " detected in WeatherData.getRainLevel...")
 		}
 	}
 }

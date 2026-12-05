@@ -1913,7 +1913,7 @@ class LMURESTProvider extends Sector397RESTProvider {
 
 				if (data && data.Has("closeestWeatherNode")) {
 					try {
-						return this.getWeather(data["closeestWeatherNode"]["RainChance"])
+						return data["closeestWeatherNode"]["RainChance"]
 					}
 					catch Any as exception {
 						logError(exception)
@@ -1947,7 +1947,7 @@ class LMURESTProvider extends Sector397RESTProvider {
 
 					if data.Has(name) {
 						try {
-							return this.getWeather(data[name]["WNV_RAIN_CHANCE"]["currentValue"])
+							return data[name]["WNV_RAIN_CHANCE"]["currentValue"]
 						}
 						catch Any as exception {
 							logError(exception)
@@ -1962,7 +1962,7 @@ class LMURESTProvider extends Sector397RESTProvider {
 					return false
 			}
 			else
-				throw ("Unsupported time " . time . " detected in WeatherData.getRainLevel...")
+				throw ("Unsupported time " . time . " detected in WeatherData.getRainChance...")
 		}
 
 		getRainLevel(session, time) {
@@ -2022,7 +2022,7 @@ class LMURESTProvider extends Sector397RESTProvider {
 					return false
 			}
 			else
-				throw ("Unsupported time " . time . " detected in WeatherData.getRainChance...")
+				throw ("Unsupported time " . time . " detected in WeatherData.getRainLevel...")
 		}
 	}
 

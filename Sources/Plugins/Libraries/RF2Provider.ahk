@@ -310,7 +310,7 @@ class Sector397Provider extends SimulatorProvider {
 		local track := this.Track
 		local data := super.readSessionData(options, protocol?)
 		local tyreCompound, tyreCompoundColor, ignore, section, postFix
-		local sessionData, lap, session, remainingTime, weatherData, weather
+		local lap, session, remainingTime, weatherData, weather
 
 		static tyres := ["Front", "Rear"]
 
@@ -325,45 +325,54 @@ class Sector397Provider extends SimulatorProvider {
 		if !track
 			track := getMultiMapValue(data, "Session Data", "Track", false)
 
-		sessionData := RF2RESTProvider.SessionData()
-
-		if data.Has("Weather Data") {
+		if (!InStr(options, "Standings=true") && !InStr(options, "Setup=true")) {
 			lap := getMultiMapValue(data, "Stint Data", "Laps", 0)
+			remainingTime := getMultiMapValue(data, "Session Data", "SessionTimeRemaining", 0)
 
 			if ((lap < lastLap) || (lap = 0) || (lap > (lastLap + 1)) || (duration = 0)) {
 				lastLap := -1
+				duration := 0
 
-				lastWeather10Min := getMultiMapValue(data, "Weather Data", "Weather10Min", "Dry")
-				lastWeather30Min := getMultiMapValue(data, "Weather Data", "Weather30Min", "Dry")
-
-				duration := (sessionData.Duration[getMultiMapValue(data, "Session Data"
-																	   , "Session", "Race")] * 1000)
+				if data.Has("Weather Data") {
+					lastWeather10Min := getMultiMapValue(data, "Weather Data", "Weather10Min", "Dry")
+					lastWeather30Min := getMultiMapValue(data, "Weather Data", "Weather30Min", "Dry")
+				}
 			}
-		}
 
-		if !InStr(options, "Standings=true") {
-			session := getMultiMapValue(data, "Session Data", "Session", "Race")
-			remainingTime := getMultiMapValue(data, "Session Data", "SessionTimeRemaining", 0)
+			if (lap != lastLap) {
+				lastLap := lap
 
-			if ((remainingTime = 0) && (lap < 3))
-				remainingTime := duration
+				if ((duration = 0) && (remainingTime != 0)) {
+					lapTime := getMultiMapValue(this.Data, "Stint Data", "LapLastTime", 0)
 
-			weatherData := RF2RestProvider.WeatherData()
+					if (lapTime > 0)
+						duration := (remainingTime - (lap * lapTime))
+				}
 
-			time := ((duration > 0) ? Round(100 - (Max(0, remainingTime - 600000) / duration * 100)) : 0)
-			weather := weatherData.Weather[session, time]
+				if (data.Has("Weather Data") && (duration != 0)) {
+					session := getMultiMapValue(data, "Session Data", "Session", "Race")
 
-			if weather
-				lastWeather10Min := weather
+					if ((remainingTime = 0) && (lap < 3))
+						remainingTime := duration
 
-			time := ((duration > 0) ? Round(100 - (Max(0, remainingTime - 1800000) / duration * 100)) : 0)
-			weather := weatherData.Weather[session, time]
+					weatherData := RF2RestProvider.WeatherData()
 
-			if weather
-				lastWeather30Min := weather
+					time := ((duration > 0) ? Round(100 - (Max(0, remainingTime - 600000) / duration * 100)) : 0)
+					weather := weatherData.Weather[session, time]
 
-			setMultiMapValue(data, "Weather Data", "Weather10Min", lastWeather10Min)
-			setMultiMapValue(data, "Weather Data", "Weather30Min", lastWeather30Min)
+					if weather
+						lastWeather10Min := weather
+
+					time := ((duration > 0) ? Round(100 - (Max(0, remainingTime - 1800000) / duration * 100)) : 0)
+					weather := weatherData.Weather[session, time]
+
+					if weather
+						lastWeather30Min := weather
+
+					setMultiMapValue(data, "Weather Data", "Weather10Min", lastWeather10Min)
+					setMultiMapValue(data, "Weather Data", "Weather30Min", lastWeather30Min)
+				}
+			}
 		}
 
 		for ignore, section in ["Car Data", "Setup Data"]

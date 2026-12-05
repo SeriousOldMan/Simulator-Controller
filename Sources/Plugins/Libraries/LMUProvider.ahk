@@ -354,7 +354,6 @@ class LMUProvider extends Sector397Provider {
 
 		static wasActive := false
 		static waitForFinish := false
-		; static waitForDriverSwap := false
 
 		static lmuApplication := Application("Le Mans Ultimate", kSimulatorConfiguration)
 
@@ -619,31 +618,6 @@ class LMUProvider extends Sector397Provider {
 					logMessage(kLogWarn, "Deferred LMU Session State: Continue [" . sessionState . "](" . sessionData.State[true] . ")...")
 
 				wasActive := active
-
-				/*
-				if (false && getMultiMapValue(data, "Stint Data", "InPit", false)) {
-					setMultiMapValue(data, "Session Data", "Active", true)
-					setMultiMapValue(data, "Session Data", "Paused", true)
-
-					setMultiMapValue(data, "Stint Data", "Driving", false)
-					setMultiMapValue(data, "Stint Data", "DriverForname", "-")
-					setMultiMapValue(data, "Stint Data", "DriverSurname", "-")
-					setMultiMapValue(data, "Stint Data", "DriverNickname", "-")
-				}
-				else if (!waitForDriverSwap && getMultiMapValue(data, "Stint Data", "InPit", false))
-					waitForDriverSwap := true
-				else if waitForDriverSwap {
-					waitForDriverSwap := false
-
-					setMultiMapValue(data, "Session Data", "Active", true)
-					setMultiMapValue(data, "Session Data", "Paused", true)
-
-					setMultiMapValue(data, "Stint Data", "Driving", false)
-					setMultiMapValue(data, "Stint Data", "DriverForname", "-")
-					setMultiMapValue(data, "Stint Data", "DriverSurname", "-")
-					setMultiMapValue(data, "Stint Data", "DriverNickname", "-")
-				}
-				*/
 
 				if car
 					setMultiMapValue(data, "Session Data", "Car", car)

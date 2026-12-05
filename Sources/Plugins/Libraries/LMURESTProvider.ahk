@@ -13,16 +13,14 @@
 #Include "..\..\Framework\Extensions\HTTP.ahk"
 #Include "..\..\Framework\Extensions\JSON.ahk"
 #Include "..\..\Database\Libraries\SessionDatabase.ahk"
+#Include "Sector397RESTProvider.ahk"
 
 
 ;;;-------------------------------------------------------------------------;;;
 ;;;                          Public Classes Section                         ;;;
 ;;;-------------------------------------------------------------------------;;;
 
-class LMURESTProvider {
-	static kLogRequests := getMultiMapValue(readMultiMap(getFileName("Core Settings.ini"
-																   , kUserConfigDirectory, kConfigDirectory))
-										  , "Debug", "LogSimulator", false)
+class LMURESTProvider extends Sector397RESTProvider {
 	static kHTTPTimeout := getMultiMapValue(readMultiMap(getFileName("Core Settings.ini"
 																   , kUserConfigDirectory, kConfigDirectory))
 										  , "Simulator.Le Mans Ultimate", "Timeout", 1000)
@@ -33,124 +31,26 @@ class LMURESTProvider {
 									   , "Front Left", "frontLeft", "Front Right", "frontRight"
 									   , "Rear Left", "rearLeft", "Rear Right", "rearRight")
 
-	class RESTData {
-		iSimulator := false
-		iCar := false
-		iTrack := false
-
-		iData := false
-
-		GETURL {
-			Get {
-				return "Virtual property RESTData.GETURL must be implemented in a subclass..."
-			}
-		}
-
-		POSTURL {
-			Get {
-				return "Virtual property RESTData.POSTURL must be implemented in a subclass..."
-			}
-		}
-
+	class LMURESTData extends Sector397RESTProvider.RestData {
 		Simulator {
 			Get {
-				return this.iSimulator
+				local simulator := super.Simulator
+
+				if !simulator
+					simulator := "Le Mans Ultimate"
+
+				return simulator
 			}
 		}
 
-		Car {
+		Timeout {
 			Get {
-				return this.iCar
+				return LMURESTProvider.kHTTPTimeout
 			}
-		}
-
-		Track {
-			Get {
-				return this.iTrack
-			}
-		}
-
-		Data {
-			Get {
-				if (!this.iData || this.iData.Has("error"))
-					this.read()
-
-				return ((!this.iData || this.iData.Has("error")) ? false : this.iData)
-			}
-		}
-
-		__New(simulator := false, car := false, track := false) {
-			this.iSimulator := simulator
-			this.iCar := car
-			this.iTrack := track
-		}
-
-		read(url := this.GETURL, update := true, timeout := LMURESTProvider.kHTTPTimeout) {
-			local data, tickCount
-
-			static lmuApplication := Application("Le Mans Ultimate", kSimulatorConfiguration)
-
-			if lmuApplication.isRunning() {
-				try {
-					tickCount := A_TickCount
-
-					data := WinHttpRequest({Timeouts: [0, timeout, timeout, timeout]}).GET(url, "", false, {Encoding: "UTF-8", Content: "application/json"}).JSON
-
-					if LMURestProvider.kLogRequests
-						logMessage(kLogInfo, "LMU REST GET: " . url . " took " . (A_TickCount - tickCount) . " ms...")
-
-					if !isObject(data)
-						data := false
-
-					if update
-						this.iData := data
-				}
-				catch Any as exception {
-					if LMURestProvider.kLogRequests
-						logMessage(kLogWarn, "LMU REST GET: " . url . " failed...")
-
-					logError(exception)
-
-					if update
-						this.iData := false
-
-					data := false
-				}
-			}
-			else
-				data := false
-
-			return data
-		}
-
-		write(url := this.POSTURL, data := this.Data, timeout := LMURESTProvider.kHTTPTimeout) {
-			local tickCount
-
-			static lmuApplication := Application("Le Mans Ultimate", kSimulatorConfiguration)
-
-			if (data && lmuApplication.isRunning()) {
-				data := JSON.print(data)
-
-				try {
-					tickCount := A_TickCount
-
-					WinHttpRequest({Timeouts: [0, timeout, timeout, timeout]}).POST(url, data, false, {Object: true, Encoding: "UTF-8"})
-
-					if LMURestProvider.kLogRequests
-						logMessage(kLogInfo, "LMU REST POST: " . url . " took " . (A_TickCount - tickCount) . " ms...")
-				}
-				catch Any as exception {
-					logError(exception, true)
-				}
-			}
-		}
-
-		reload() {
-			this.iData := false
 		}
 	}
 
-	class PitstopData extends LMURESTProvider.RESTData {
+	class PitstopData extends LMURESTProvider.LMURESTData {
 		iCachedObjects := CaseInsenseMap()
 
 		GETURL {
@@ -714,7 +614,7 @@ class LMURESTProvider {
 		}
 	}
 
-	class ServiceData extends LMURESTProvider.RESTData {
+	class ServiceData extends LMURESTProvider.LMURESTData {
 		GETURL {
 			Get {
 				return "http://localhost:6397/rest/garage/UIScreen/RepairAndRefuel"
@@ -735,7 +635,7 @@ class LMURESTProvider {
 		}
 	}
 
-	class SetupData extends LMURESTProvider.RESTData {
+	class SetupData extends LMURESTProvider.LMURESTData {
 		GETURL {
 			Get {
 				return "http://localhost:6397/rest/garage/UIScreen/CarSetupOverview"
@@ -889,7 +789,7 @@ class LMURESTProvider {
 		}
 	}
 
-	class CarData extends LMURESTProvider.RESTData {
+	class CarData extends LMURESTProvider.LMURESTData {
 		GETURL {
 			Get {
 				return "http://localhost:6397/rest/garage/getVehicleCondition"
@@ -995,7 +895,7 @@ class LMURESTProvider {
 
 	}
 
-	class BrakeDiscData extends LMURESTProvider.RESTData {
+	class BrakeDiscData extends LMURESTProvider.LMURESTData {
 		GETURL {
 			Get {
 				return "http://localhost:6397/rest/garage/brakeinfo"
@@ -1030,7 +930,7 @@ class LMURESTProvider {
 		}
 	}
 
-	class WheelData extends LMURESTProvider.RESTData {
+	class WheelData extends LMURESTProvider.LMURESTData {
 		GETURL {
 			Get {
 				return "http://localhost:6397/rest/garage/UIScreen/TireManagement"
@@ -1107,7 +1007,7 @@ class LMURESTProvider {
 		}
 	}
 
-	class EnergyData extends LMURESTProvider.RESTData {
+	class EnergyData extends LMURESTProvider.LMURESTData {
 		GETURL {
 			Get {
 				return "http://localhost:6397/rest/garage/UIScreen/RepairAndRefuel"
@@ -1161,7 +1061,7 @@ class LMURESTProvider {
 		}
 	}
 
-	class SessionData extends LMURESTProvider.RESTData {
+	class SessionData extends LMURESTProvider.LMURESTData {
 		iStateData := false
 
 		GETURL {
@@ -1270,7 +1170,7 @@ class LMURESTProvider {
 		}
 	}
 
-	class TrackData extends LMURESTProvider.RESTData {
+	class TrackData extends LMURESTProvider.LMURESTData {
 		iCachedTrack := false
 
 		GETURL {
@@ -1314,13 +1214,13 @@ class LMURESTProvider {
 		}
 	}
 
-	class TeamData extends LMURESTProvider.RESTData {
+	class TeamData extends LMURESTProvider.LMURESTData {
 		iTeamData := false
 
 		iCachedCar := false
 		iCachedTeam := false
 
-		class TeamData extends LMURESTProvider.RESTData {
+		class TeamData extends LMURESTProvider.LMURESTData {
 			iTeamSession := kUndefined
 			iCachedTeams := CaseInsenseMap()
 
@@ -1531,7 +1431,7 @@ class LMURESTProvider {
 		}
 	}
 
-	class DriversData extends LMURESTProvider.RESTData {
+	class DriversData extends LMURESTProvider.LMURESTData {
 		static sCachedData := false
 
 		iCachedCars := CaseInsenseMap()
@@ -1651,12 +1551,12 @@ class LMURESTProvider {
 		}
 	}
 
-	class GridData extends LMURESTProvider.RESTData {
+	class GridData extends LMURESTProvider.LMURESTData {
 		static sCarData := false
 
 		iCachedCars := CaseInsenseMap()
 
-		class CarData extends LMURESTProvider.RESTData {
+		class CarData extends LMURESTProvider.LMURESTData {
 			iCachedCars := CaseInsenseMap()
 
 			GETURL {
@@ -1814,7 +1714,7 @@ class LMURESTProvider {
 		}
 	}
 
-	class StandingsData extends LMURESTProvider.RESTData {
+	class StandingsData extends LMURESTProvider.LMURESTData {
 		iStandings := false
 		iDriver := false
 
@@ -1899,7 +1799,7 @@ class LMURESTProvider {
 		}
 	}
 
-	class WeatherData extends LMURESTProvider.RESTData {
+	class WeatherData extends LMURESTProvider.LMURESTData {
 		GETURL {
 			Get {
 				return "http://localhost:6397/rest/sessions/weather"
@@ -2126,7 +2026,7 @@ class LMURESTProvider {
 		}
 	}
 
-	class GarageData extends LMURESTProvider.RESTData {
+	class GarageData extends LMURESTProvider.LMURESTData {
 		POSTURL {
 			Get {
 				return "http://localhost:6397/rest/garage/refreshsetups/"
@@ -2145,7 +2045,7 @@ class LMURESTProvider {
 		}
 	}
 
-	class ChatData extends LMURESTProvider.RESTData {
+	class ChatData extends LMURESTProvider.LMURESTData {
 		POSTURL {
 			Get {
 				return "http://localhost:6397/rest/chat/"

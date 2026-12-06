@@ -18,6 +18,10 @@
 ;;;-------------------------------------------------------------------------;;;
 
 class Sector397Provider extends SimulatorProvider {
+	static kRESTAPI := getMultiMapValue(readMultiMap(getFileName("Core Settings.ini"
+															   , kUserConfigDirectory, kConfigDirectory))
+									  , "Simulator.rFactor 2", "REST API", true)
+
 	static Protocols {
 		Get {
 			local protocols := super.Protocols
@@ -308,6 +312,7 @@ class Sector397Provider extends SimulatorProvider {
 		local simulator := this.Simulator
 		local car := this.Car
 		local track := this.Track
+		local rf2RESTAPI := RF2Provider.kRESTAPI
 		local data := super.readSessionData(options, protocol?)
 		local tyreCompound, tyreCompoundColor, ignore, section, postFix
 		local lap, session, remainingTime, weatherData, weather
@@ -325,7 +330,7 @@ class Sector397Provider extends SimulatorProvider {
 		if !track
 			track := getMultiMapValue(data, "Session Data", "Track", false)
 
-		if (!InStr(options, "Standings=true") && !InStr(options, "Setup=true")) {
+		if (rf2RESTAPI && !InStr(options, "Standings=true") && !InStr(options, "Setup=true")) {
 			lap := getMultiMapValue(data, "Stint Data", "Laps", 0)
 			remainingTime := getMultiMapValue(data, "Session Data", "SessionTimeRemaining", 0)
 
@@ -346,7 +351,7 @@ class Sector397Provider extends SimulatorProvider {
 					lapTime := getMultiMapValue(this.Data, "Stint Data", "LapLastTime", 0)
 
 					if (lapTime > 0)
-						duration := (remainingTime - (lap * lapTime))
+						duration := (remainingTime + (lap * lapTime))
 				}
 
 				if (data.Has("Weather Data") && (duration != 0)) {

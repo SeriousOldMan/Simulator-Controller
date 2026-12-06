@@ -55,7 +55,8 @@
   - The complete collection of car, tyres and track data for *RaceRoom Racing Experience* has been updated by @inthebagbud UK.
   - Updated 137 car definition files for *RaceRoom Racing Experience* for the "Setup Workbench" by @inthebagbud UK.
   - Added 93 car definition files for *RaceRoom Racing Experience* for the "Setup Workbench" by @inthebagbud UK.
-
+  - [Internal] Migrated to AHK 2.1-alpha.40.
+  
 # Release history
 
 ## 7.3.6.0

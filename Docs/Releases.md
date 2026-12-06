@@ -51,6 +51,7 @@
 	- And you can display the name of the reference lap also in dashboards and overlays using the [SimHub plugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#simhub-plugin).
   - Full support for the weather forecast has been added for *rFactor 2*. This data is acquired by using the REST/JSON API of *rFactor 2*.
     - New [core settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings#simulator-settings) have been introduced to finetune the handling of the REST/JSON API.
+  - Extensive update of the Russian grammars by @Samat Gimadeev.
   - The complete collection of car, tyres and track data for *RaceRoom Racing Experience* has been updated by @inthebagbud UK.
   - Updated 137 car definition files for *RaceRoom Racing Experience* for the "Setup Workbench" by @inthebagbud UK.
   - Added 93 car definition files for *RaceRoom Racing Experience* for the "Setup Workbench" by @inthebagbud UK.

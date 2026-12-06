@@ -19,10 +19,21 @@ Rules = {}
 ---                          Public Functions Section                       ---
 -------------------------------------------------------------------------------
 
+function Assistant.Ask(question, ...)
+	local arguments = table.pack(...)
+	
+	assert(#arguments == 0 or (#arguments == 1 and type(arguments[1]) == "boolean"))
+	
+	return __Assistant_Ask(question, table.unpack(arguments))
+end
 
-Assistant.Ask = __Assistant_Ask
-
-Assistant.Command = __Assistant_Command
+function Assistant.Command(grammar, ...)
+	local arguments = table.pack(...)
+	
+	assert(#arguments == 0 or (#arguments == 1 and type(arguments[1]) == "string"))
+	
+	return __Assistant_Command(grammar, table.unpack(arguments))
+end
 
 function Assistant.Speak(message, ...)
 	local arguments = table.pack(...)

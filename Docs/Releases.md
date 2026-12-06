@@ -42,6 +42,8 @@
   - Fixed a wrong question dialog definition when manually adding drivers to the stint plan in "Team Center".
   - Fixed another bug that prevented the state and Assistant knowledge handover to the next driver in team races with *Le Mans Ultimate*.
   - Fixed the lap history cleanup in the knowledge base of the Race Assistants.
+  - Fixed several bugs in the Lua script interface for the Race Assistants, especially for the *Assistant.Ask* and *Assistant.Command* functions, that did not handle the optional arguments correctly.
+  - Fixed a crash, when *Assistant.Command* is called from a rule or script with a supplied optional argument.
 
 #### Changes
 

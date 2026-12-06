@@ -553,13 +553,15 @@ class RaceAssistant extends ConfigurationItem {
 						scriptSetGlobal(context, "__Rules_Execute")
 
 						scriptPushValue(context, (c) {
-							ask(this.RaceAssistant, scriptGetString(c))
+							ask(this.RaceAssistant, scriptGetString(c)
+							  , (scriptGetArgsCount(c) > 1) ? scriptGetBoolean(c, 2) : unset)
 
 							return Integer(0)
 						})
 						scriptSetGlobal(context, "__Assistant_Ask")
 						scriptPushValue(context, (c) {
-							command(this.RaceAssistant, scriptGetString(c))
+							command(this.RaceAssistant, scriptGetString(c)
+								  , (scriptGetArgsCount(c) > 1) ? scriptGetString(c, 2) : unset)
 
 							return Integer(0)
 						})
@@ -1799,7 +1801,7 @@ class RaceAssistant extends ConfigurationItem {
 		}
 	}
 
-	ask(grammar, question, command?) {
+	ask(grammar, question?, command?) {
 		local words, index, literal
 
 		if (grammar = "TEXT") {
@@ -1810,7 +1812,7 @@ class RaceAssistant extends ConfigurationItem {
 					this.handleVoiceText("TEXT", question)
 		}
 		else if this.Listener {
-			words := string2Values(A_Space, question)
+			words := (isSet(question) ? string2Values(A_Space, question) : [])
 
 			for index, literal in words
 				words[index] := RegExReplace(literal, "[:!?¿\-;。，！？：；]", "")
@@ -5710,7 +5712,7 @@ ask(assistant, question, command?) {
 
 Assistant_Ask := ask
 
-command(assistant, grammar, command := false) {
+command(assistant, grammar, command?) {
 	local pid
 
 	try {
@@ -5718,7 +5720,7 @@ command(assistant, grammar, command := false) {
 			pid := ProcessExist(assistant . ".exe")
 
 			if pid {
-				messageSend(kFileMessage, assistant, "ask:" . grammar . (command ? (";" . command) : ""), pid)
+				messageSend(kFileMessage, assistant, "ask:" . grammar . (isSet(command) ? (";" . command) : ""), pid)
 
 				return true
 			}
@@ -5728,7 +5730,7 @@ command(assistant, grammar, command := false) {
 		else {
 			assistant := (isInstance(assistant, RaceAssistant) ? assistant : assistant.KnowledgeBase.RaceAssistant)
 
-			assistant.ask(grammar, (command ? [command] : [])*)
+			assistant.ask(grammar, command?)
 
 			return true
 		}
@@ -5993,13 +5995,15 @@ createTools(assistant, type, target := false, categories := ["Custom", "Builtin"
 				scriptSetGlobal(context, "__Rules_Execute")
 
 				scriptPushValue(context, (c) {
-					ask(assistant, scriptGetString(c))
+					ask(assistant, scriptGetString(c)
+					  , (scriptGetArgsCount(c) > 1) ? scriptGetBoolean(c, 2) : unset)
 
 					return Integer(0)
 				})
 				scriptSetGlobal(context, "__Assistant_Ask")
 				scriptPushValue(context, (c) {
-					command(assistant, scriptGetString(c))
+					command(assistant, scriptGetString(c)
+						  , (scriptGetArgsCount(c) > 1) ? scriptGetString(c, 2) : unset)
 
 					return Integer(0)
 				})

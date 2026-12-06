@@ -364,16 +364,20 @@ class Sector397Provider extends SimulatorProvider {
 						weatherData := RF2RestProvider.WeatherData()
 
 						time := ((duration > 0) ? Round(100 - (Max(0, remainingTime - 600000) / duration * 100)) : 0)
-						weather := weatherData.Weather[session, time]
+						weather := (weatherData ? weatherData.Weather[session, time] : false)
 
 						if weather
 							lastWeather10Min := weather
+						else
+							lastWeather10Min := getMultiMapValue(data, "Weather Data", "Weather10Min", "Dry")
 
 						time := ((duration > 0) ? Round(100 - (Max(0, remainingTime - 1800000) / duration * 100)) : 0)
-						weather := weatherData.Weather[session, time]
+						weather := (weatherData ? weatherData.Weather[session, time] : false)
 
 						if weather
 							lastWeather30Min := weather
+						else
+							lastWeather30Min := getMultiMapValue(data, "Weather Data", "Weather30Min", "Dry")
 					}
 					else {
 						lastWeather10Min := getMultiMapValue(data, "Weather Data", "Weather10Min", "Dry")

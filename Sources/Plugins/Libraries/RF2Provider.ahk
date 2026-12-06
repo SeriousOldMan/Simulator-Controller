@@ -348,35 +348,42 @@ class Sector397Provider extends SimulatorProvider {
 				lastLap := lap
 
 				if ((duration = 0) && (remainingTime != 0)) {
-					lapTime := getMultiMapValue(this.Data, "Stint Data", "LapLastTime", 0)
+					lapTime := getMultiMapValue(data, "Stint Data", "LapLastTime", 0)
 
 					if (lapTime > 0)
 						duration := (remainingTime + (lap * lapTime))
 				}
 
-				if (data.Has("Weather Data") && (duration != 0)) {
-					session := getMultiMapValue(data, "Session Data", "Session", "Race")
+				if data.Has("Weather Data")
+					if (duration != 0) {
+						session := getMultiMapValue(data, "Session Data", "Session", "Race")
 
-					if ((remainingTime = 0) && (lap < 3))
-						remainingTime := duration
+						if ((remainingTime = 0) && (lap < 3))
+							remainingTime := duration
 
-					weatherData := RF2RestProvider.WeatherData()
+						weatherData := RF2RestProvider.WeatherData()
 
-					time := ((duration > 0) ? Round(100 - (Max(0, remainingTime - 600000) / duration * 100)) : 0)
-					weather := weatherData.Weather[session, time]
+						time := ((duration > 0) ? Round(100 - (Max(0, remainingTime - 600000) / duration * 100)) : 0)
+						weather := weatherData.Weather[session, time]
 
-					if weather
-						lastWeather10Min := weather
+						if weather
+							lastWeather10Min := weather
 
-					time := ((duration > 0) ? Round(100 - (Max(0, remainingTime - 1800000) / duration * 100)) : 0)
-					weather := weatherData.Weather[session, time]
+						time := ((duration > 0) ? Round(100 - (Max(0, remainingTime - 1800000) / duration * 100)) : 0)
+						weather := weatherData.Weather[session, time]
 
-					if weather
-						lastWeather30Min := weather
+						if weather
+							lastWeather30Min := weather
+					}
+					else {
+						lastWeather10Min := getMultiMapValue(data, "Weather Data", "Weather10Min", "Dry")
+						lastWeather30Min := getMultiMapValue(data, "Weather Data", "Weather30Min", "Dry")
+					}
+			}
 
-					setMultiMapValue(data, "Weather Data", "Weather10Min", lastWeather10Min)
-					setMultiMapValue(data, "Weather Data", "Weather30Min", lastWeather30Min)
-				}
+			if data.Has("Weather Data") {
+				setMultiMapValue(data, "Weather Data", "Weather10Min", lastWeather10Min)
+				setMultiMapValue(data, "Weather Data", "Weather30Min", lastWeather30Min)
 			}
 		}
 

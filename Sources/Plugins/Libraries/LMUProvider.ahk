@@ -541,6 +541,11 @@ class LMUProvider extends Sector397Provider {
 							splitTime := A_TickCount
 						}
 					}
+					else {
+						lastWeather := getMultiMapValue(data, "Weather Data", "Weather", "Dry")
+						lastWeather10Min := getMultiMapValue(data, "Weather Data", "Weather10Min", "Dry")
+						lastWeather30Min := getMultiMapValue(data, "Weather Data", "Weather30Min", "Dry")
+					}
 				}
 			}
 

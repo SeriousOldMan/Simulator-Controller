@@ -3073,7 +3073,14 @@ class RaceAssistantPlugin extends ControllerPlugin {
 					if (getMultiMapValue(data, "Stint Data", "InPit", false) && (dataLastLap > 0)) {
 						; Car is in the Pit
 
-						if !this.InPit {
+						if (dataLastLap > (lastLap + 1)) {
+							; Regained the car - wait until the car has left the pit
+
+							return
+						}
+						else if !this.InPit {
+							; Perform a pitstop
+
 							this.sStintStartTime := false
 
 							this.performAssistantsPitstop(dataLastLap)
@@ -3127,7 +3134,7 @@ class RaceAssistantPlugin extends ControllerPlugin {
 								joinedSession := true
 							}
 							else if (lastLap < (dataLastLap - 1)) {
-								; Regained the car after a driver swap, stint
+								; Regained the car after a driver swap
 
 								if !this.TeamSessionActive
 									return

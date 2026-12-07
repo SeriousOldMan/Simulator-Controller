@@ -1584,7 +1584,7 @@ class CallbacksEditor {
 		widget3.OnEvent("Click", (*) {
 			local newPhrase := editPhrase(this, editorGui["callbackPhraseEdit"].Value)
 
-			if newPhrase
+			if (newPhrase != false)
 				editorGui["callbackPhraseEdit"].Value := newPhrase
 
 		})

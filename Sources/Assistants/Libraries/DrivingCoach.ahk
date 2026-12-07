@@ -2101,7 +2101,7 @@ class DrivingCoach extends GridRaceAssistant {
 																						   , fileName, driver, lapTime, sectorTimes)
 
 					if (!lapNr && getMultiMapValue(info, "Info", "Name", false))
-						this.AvailableTelemetry[lapNr].Name := name
+						this.AvailableTelemetry[lapNr].Name := getMultiMapValue(info, "Info", "Name")
 				}
 				else {
 					this.AvailableTelemetry[lapNr] := false

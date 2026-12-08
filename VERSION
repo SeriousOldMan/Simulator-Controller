@@ -3,8 +3,8 @@ Type=Development
 [Development]
 Version=7.4.1.0-dev
 Target=7.4.1.0-release
-Date=12/05/26
-Download=
+Date=12/08/26
+Download=https://fileshare.impresion3d.pro/filebrowser/api/public/dl/q4MdqFfS?inline=true
 Changes=Fixed some track naes for LMU, Driving Coach reference lap is shown in "System Monitor", Driving Coach reference lap is available in "Session State.json", Driving Coach reference lap is available in SimHub plugin, Weather forecast for rF2, Fixed lap history cleanup, Fixed state transfer in team races, Updated Russian grammars
 Components=Media->6.9.0,Configuration->7.4.0,Utilities->7.3.1
 [Release]

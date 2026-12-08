@@ -785,20 +785,24 @@ class DrivingCoach extends GridRaceAssistant {
 					, (instruction) => (instruction && (Trim(instruction) != "")))
 	}
 
-	getTools() {
+	getTools(type?) {
 		static lastKnowledgeBase := false
 		static conversationTools := false
 
-		if (this.KnowledgeBase != lastKnowledgeBase) {
-			lastKnowledgeBase := this.KnowledgeBase
+		if isSet(type)
+			return super.getTools(type)
+		else {
+			if (this.KnowledgeBase != lastKnowledgeBase) {
+				lastKnowledgeBase := this.KnowledgeBase
 
-			conversationTools := false
+				conversationTools := false
+			}
+
+			if !conversationTools
+				conversationTools := this.createConversationTools()
+
+			return conversationTools
 		}
-
-		if !conversationTools
-			conversationTools := this.createConversationTools()
-
-		return conversationTools
 	}
 
 	startConversation() {

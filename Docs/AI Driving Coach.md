@@ -340,7 +340,7 @@ When working with the Driving Coach on track, it is quite important that you alr
 How the Driving Coach interprets the telemetry data and what instructions will be given by him is largely determined by the instructions. Especially the "Coaching.Corner.Approaching" instruction has a big influence. Let's have a look at the default instruction:
 
 	Evaluate the data from the last lap below and take a look at corner %corner%.
-	Tell me the twomost important areas for improvement for this particular corner.
+	Tell me the two most important areas for improvement for this particular corner.
 	The shorter the time through the corner and the following section, the better.
 	Only mention aspects that I can actually influence, such as braking point and
 	brake pressure, start of acceleration, pedal and steering smoothness, line choice

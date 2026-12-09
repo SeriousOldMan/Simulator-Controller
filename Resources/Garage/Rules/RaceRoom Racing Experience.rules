@@ -18,7 +18,7 @@
 										 Brake.Duct.Front, Brake.Duct.Rear,
 										 Aero.Wing.Front.Left, Aero.Wing.Front.Right,
 										 Aero.Wing.Rear.Left, Aero.Wing.Rear.Right,
-										 Aero.Height.Front, Aero.Height.Rear
+										 Aero.Height.Front, Aero.Height.Rear,
 										 Bumpstop.Rate.Front.Left, Bumpstop.Rate.Front.Right,
 										 Bumpstop.Rate.Rear.Left, Bumpstop.Rate.Rear.Right,
 										 Bumpstop.Range.Front.Left, Bumpstop.Range.Front.Right,

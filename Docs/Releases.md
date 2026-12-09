@@ -44,6 +44,8 @@
   - Fixed the lap history cleanup in the knowledge base of the Race Assistants.
   - Fixed several bugs in the Lua script interface for the Race Assistants, especially for the *Assistant.Ask* and *Assistant.Command* functions, that did not handle the optional arguments correctly.
   - Fixed a crash, when *Assistant.Command* is called from a rule or script with a supplied optional argument.
+  - Fixed the LLM tool/function handling for the Driving Coach. An exception was thrown due to a wrong signature of *getTools* when a *Reasoning* booster had been activated for the Coach.
+  - Fixed the signature of the builtin action "report_low_energy" for the *Reasoning* booster of the Race Engineer.
 
 #### Changes
 

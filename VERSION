@@ -3,9 +3,9 @@ Type=Development
 [Development]
 Version=7.4.1.0-dev
 Target=7.4.1.0-release
-Date=12/05/26
+Date=12/09/26
 Download=
-Changes=Fixed some track naes for LMU, Driving Coach reference lap is shown in "System Monitor", Driving Coach reference lap is available in "Session State.json", Driving Coach reference lap is available in SimHub plugin, Weather forecast for rF2, Fixed lap history cleanup, Fixed state transfer in team races, Updated Russian grammars
+Changes=Fixed some track naes for LMU, Driving Coach reference lap is shown in "System Monitor", Driving Coach reference lap is available in "Session State.json", Driving Coach reference lap is available in SimHub plugin, Weather forecast for rF2, Fixed lap history cleanup, Fixed state transfer in team races, Updated Russian grammars, Added LMU car & tracks, New car models for "Setup Workbench"
 Components=Media->6.9.0,Configuration->7.4.0,Utilities->7.3.1
 [Release]
 Version=7.4.0.0-release

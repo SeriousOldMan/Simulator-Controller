@@ -46,7 +46,7 @@ Please read the [Release Notes](https://github.com/SeriousOldMan/Simulator-Contr
 
 #### Current development build
 
-[7.4.1.0-dev]() (Early build for 7.4.1. Changes: Fixed some track naes for LMU, Driving Coach reference lap is shown in "System Monitor", Driving Coach reference lap is available in "Session State.json", Driving Coach reference lap is available in SimHub plugin, Weather forecast for rF2, Fixed lap history cleanup, Fixed state transfer in team races, Updated Russian grammars.)
+[7.4.1.0-dev]() (Early build for 7.4.1. Changes: Fixed some track naes for LMU, Driving Coach reference lap is shown in "System Monitor", Driving Coach reference lap is available in "Session State.json", Driving Coach reference lap is available in SimHub plugin, Weather forecast for rF2, Fixed lap history cleanup, Fixed state transfer in team races, Updated Russian grammars, Added LMU car & tracks, New car models for "Setup Workbench".)
 
 Please read the [Release Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Release-Notes#7410) and - sometimes even more important - the release specific [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-741) of this version and all the versions you might have skipped, before installing and using this version.
 
@@ -145,6 +145,8 @@ Beside the quite extensive documentation (more than 900 pages - I know, nobody r
 42. [Using the Setup Engineer](https://youtu.be/LlJ-YgZJqFg) - You will learn in this video how to configure and use the new Setup Engineer.
 
 43. [Learning the Ideal Line](https://youtu.be/aTlNVK5sQas) - This video introduces a new capability of the Driving Coach, who now can teach you to position the car perfectly on the track for the best possible corner entry and the best line through a corner.
+
+44. [Custom Coaching Mode](https://youtu.be/I9u09qsp1j0) - Learn how you can create your own coaching mode for the Drving Coach using a few lines of script code.
 
 This list will be extended from time to time to cover new functionalities.
 

@@ -1,5 +1,7 @@
 #### General
   1. Increase compatibility for installations, where the user is Administrator by default
+  2. Different names for different roles in Profile
+  3. Save telemetry laps always according to naming convention
 
 #### Simulation Support
   1. Full support for fully electric cars

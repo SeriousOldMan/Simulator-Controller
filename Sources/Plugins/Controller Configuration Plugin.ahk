@@ -341,7 +341,7 @@ class FunctionsList extends ConfigurationItemList {
 		window.SetFont("Norm", "Arial")
 
 		window.Add("Edit", "x124 y484 w136 h21 Y:Move W:Grow(0.5) VfunctionOnActionEdit")
-		window.Add("Button", "x259 yp-1 w23 h23 X:Move(0.5) Y:Move Center +0x200 vonActionEditButton")
+		window.Add("Button", "x261 yp-1 w23 h23 X:Move(0.5) Y:Move Center +0x200 vonActionEditButton")
 		window["onActionEditButton"].OnEvent("Click", (*) {
 			local newAction := editAction(editor, window["functionOnActionEdit"].Value)
 
@@ -352,7 +352,7 @@ class FunctionsList extends ConfigurationItemList {
 		setButtonIcon(window["onActionEditButton"], kIconsDirectory . "Pencil.ico", 1, "L4 T4 R4 B4")
 
 		window.Add("Edit", "x303 y484 w136 h21 Y:Move X:Move(0.5) W:Grow(0.5) VfunctionOffActionEdit")
-		window.Add("Button", "x438 yp-1 w23 h23 X:Move Y:Move Center +0x200 voffActionEditButton")
+		window.Add("Button", "x440 yp-1 w23 h23 X:Move Y:Move Center +0x200 voffActionEditButton")
 		window["offActionEditButton"].OnEvent("Click", (*) {
 			local newAction := editAction(editor, window["functionOffActionEdit"].Value)
 

@@ -213,7 +213,7 @@ The left-hand side of a production rule is evaluated whenever the knowledge base
 
     Syntax: {Any: Condition1, ..., ConditionN}
 
-    This composite condition is macthed, if at least one of the enclosed conditions is matched. For the special case, that exactly one and only one of the supplied conditions must macth, use:
+    This composite condition is matched, if at least one of the enclosed conditions is matched. For the special case, that exactly one and only one of the supplied conditions must macth, use:
 
     Syntax: {One: Condition1, ..., ConditionN}
 
@@ -221,7 +221,7 @@ The left-hand side of a production rule is evaluated whenever the knowledge base
 
     Syntax: {All: Condition1, ..., ConditionN}
 
-    This composite condition is macthed, if all of the enclosed conditions are matched.
+    This composite condition is matched, if all of the enclosed conditions are matched.
 
   - Non-Exists Quantor
 

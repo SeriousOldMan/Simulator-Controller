@@ -1378,33 +1378,19 @@ class TelemetryViewer {
 			lapTime := ((lap[3] != translate("-")) ? lap[3] : false)
 			sectorTimes := lap[4]
 
-			if isSet(fuel)
-				fuel := false
-
-			if isSet(weather)
-				weather := false
-
-			if isSet(airT)
-				airT := false
-
-			if isSet(trackT)
-				trackT := false
+			fuel := false
+			weather := false
+			airT := false
+			trackT := false
 
 			result := true
 		}
 		else if this.Manager.getLapInformation(lap, &driver, &lapTime, &sectorTimes
 												  , &mFuel, &mWeather, &mAirT, &mTrackT) {
-			if isSet(fuel)
-				fuel := mFuel
-
-			if isSet(weather)
-				weather := mWeather
-
-			if isSet(airT)
-				airT := mAirT
-
-			if isSet(trackT)
-				trackT := mTrackT
+			fuel := mFuel
+			weather := mWeather
+			airT := mAirT
+			trackT := mTrackT
 
 			result := true
 		}
@@ -1422,17 +1408,10 @@ class TelemetryViewer {
 			if sectorTimes
 				sectorTimes := string2Values(",", sectorTimes)
 
-			if isSet(fuel)
-				fuel := (hasMultiMapValue(info, "Info", "Fuel") ? getMultiMapValue(info, "Info", "Fuel") : false)
-
-			if isSet(weather)
-				weather := (hasMultiMapValue(info, "Info", "Weather") ? getMultiMapValue(info, "Info", "Weather") : false)
-
-			if isSet(airT)
-				airT := (hasMultiMapValue(info, "Info", "AirTemperature") ? getMultiMapValue(info, "Info", "AirTemperature") : false)
-
-			if isSet(trackT)
-				trackT := (hasMultiMapValue(info, "Info", "TrackTemperature") ? getMultiMapValue(info, "Info", "TrackTemperature") : false)
+			fuel := (hasMultiMapValue(info, "Info", "Fuel") ? getMultiMapValue(info, "Info", "Fuel") : false)
+			weather := (hasMultiMapValue(info, "Info", "Weather") ? getMultiMapValue(info, "Info", "Weather") : false)
+			airT := (hasMultiMapValue(info, "Info", "AirTemperature") ? getMultiMapValue(info, "Info", "AirTemperature") : false)
+			trackT := (hasMultiMapValue(info, "Info", "TrackTemperature") ? getMultiMapValue(info, "Info", "TrackTemperature") : false)
 
 			result := true
 		}

@@ -1859,8 +1859,6 @@ class TelemetryViewer {
 				dirName := ""
 
 			if isNumber(lap) {
-				fileName := false
-
 				if this.getLapInformation(lap, fileName, &driver, &lapTime, &sectorTimes
 													   , &fuel, &weather, &airT, &trackT) {
 					if (fuel && weather && airT && trackT) {
@@ -1868,13 +1866,14 @@ class TelemetryViewer {
 
 						nickName := StrUpper(nickName)
 
-						fileName := (nickname . A_Space . airT . A_Space . trackT . A_Space . weather
-											  . A_Space . Round(fuel, 0) . "L"
-											  . " - " . Round(lapTime, 2))
+						fileName := (dirName . "\" . nickname . A_Space
+												   . airT . A_Space . trackT . A_Space . weather . A_Space
+												   . Round(fuel, 0) . "L" . " - " . Round(lapTime, 2))
 					}
+					else
+						fileName := (dirName . "\Lap " . lap . translate(" (") . "John Doe (JD)" . translate(")"))
 				}
-
-				if !fileName
+				else
 					fileName := (dirName . "\Lap " . lap . translate(" (") . "John Doe (JD)" . translate(")"))
 			}
 			else {

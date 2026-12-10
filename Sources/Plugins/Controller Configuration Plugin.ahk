@@ -199,7 +199,7 @@ class ControllerList extends ConfigurationItemList {
 	buildItemFromEditor(isNew := false) {
 		if ((Trim(this.Control["controllerEdit"].Text) = "") || (this.Control["controllerLayoutDropDown"].Text = "") || !this.Control["controllerLayoutDropDown"].Value) {
 			withBlockedWindows(MsgDlg, translate("Invalid values detected - please correct..."), translate("Error"), 262160)
-			
+
 			return false
 		}
 		else
@@ -340,8 +340,27 @@ class FunctionsList extends ConfigurationItemList {
 
 		window.SetFont("Norm", "Arial")
 
-		window.Add("Edit", "x124 y484 w160 h21 Y:Move W:Grow(0.5) VfunctionOnActionEdit")
-		window.Add("Edit", "x303 y484 w160 h21 Y:Move X:Move(0.5) W:Grow(0.5) VfunctionOffActionEdit")
+		window.Add("Edit", "x124 y484 w136 h21 Y:Move W:Grow(0.5) VfunctionOnActionEdit")
+		window.Add("Button", "x261 yp-1 w23 h23 X:Move(0.5) Y:Move Center +0x200 vonActionEditButton")
+		window["onActionEditButton"].OnEvent("Click", (*) {
+			local newAction := editAction(editor, window["functionOnActionEdit"].Value)
+
+			if (newAction != false)
+				window["functionOnActionEdit"].Value := newAction
+
+		})
+		setButtonIcon(window["onActionEditButton"], kIconsDirectory . "Pencil.ico", 1, "L4 T4 R4 B4")
+
+		window.Add("Edit", "x303 y484 w136 h21 Y:Move X:Move(0.5) W:Grow(0.5) VfunctionOffActionEdit")
+		window.Add("Button", "x440 yp-1 w23 h23 X:Move Y:Move Center +0x200 voffActionEditButton")
+		window["offActionEditButton"].OnEvent("Click", (*) {
+			local newAction := editAction(editor, window["functionOffActionEdit"].Value)
+
+			if (newAction != false)
+				window["functionOffActionEdit"].Value := newAction
+
+		})
+		setButtonIcon(window["offActionEditButton"], kIconsDirectory . "Pencil.ico", 1, "L4 T4 R4 B4")
 
 		/*
 		window.Add("Button", "x264 y530 w46 h23 Y:Move X:Move VfunctionAddButton", translate("Add"))
@@ -396,20 +415,24 @@ class FunctionsList extends ConfigurationItemList {
 
 		if (functionType = 5) {
 			this.Control["functionOnActionEdit"].Enabled := true
+			this.Control["onActionEditButton"].Enabled := true
 			this.Control["functionOffHotkeysEdit"].Enabled := false
 			this.Control["functionOffHotkeysEdit"].Text := ""
 			this.Control["functionOffActionEdit"].Enabled := false
 			this.Control["functionOffActionEdit"].Text := ""
+			this.Control["offActionEditButton"].Enabled := false
 		}
 		else if ((functionType == 2) || (functionType == 4)) {
 			this.Control["functionOffHotkeysEdit"].Enabled := true
 			this.Control["functionOffActionEdit"].Enabled := true
+			this.Control["offActionEditButton"].Enabled := true
 		}
 		else {
 			this.Control["functionOffHotkeysEdit"].Enabled := false
 			this.Control["functionOffActionEdit"].Enabled := false
 			this.Control["functionOffHotkeysEdit"].Text := ""
 			this.Control["functionOffActionEdit"].Text := ""
+			this.Control["offActionEditButton"].Enabled := false
 		}
 	}
 
@@ -539,7 +562,7 @@ class FunctionsList extends ConfigurationItemList {
 				logError(exception, true)
 
 			withBlockedWindows(MsgDlg, translate("Invalid values detected - please correct..."), translate("Error"), 262160)
-			
+
 			return false
 		}
 	}
@@ -571,7 +594,7 @@ class FunctionsList extends ConfigurationItemList {
 		if function
 			if (function.Descriptor != this.ItemList[this.CurrentItem].Descriptor) {
 				withBlockedWindows(MsgDlg, translate("The type and number of an existing function may not be changed..."), translate("Error"), 262160)
-				
+
 				return false
 			}
 			else {
@@ -586,6 +609,73 @@ class FunctionsList extends ConfigurationItemList {
 ;;;-------------------------------------------------------------------------;;;
 ;;;                   Private Function Declaration Section                  ;;;
 ;;;-------------------------------------------------------------------------;;;
+
+editAction(editorOrCommand, arguments*) {
+	global kOk, kCancel
+
+	local x, y, w, h, actions
+
+	static actionGui, result, actionEdit
+
+	if (editorOrCommand == kOk)
+		result := kOk
+	else if (editorOrCommand == kCancel)
+		result := kCancel
+	else {
+		result := false
+
+		actionGui := Window({Descriptor: "Controller Editor.Action", Resizeable: true, Options: "0x400000"}, translate("Action"))
+
+		actionGui.SetFont("Norm", "Arial")
+
+		choices := []
+
+		actions := (InStr(arguments[1], "|") ? string2Values("|", arguments[1])
+											 : string2Values(";", arguments[1]))
+
+		actionGui.Add("Edit", "x16 y16 w484 h200 Multi vactionEdit W:Grow H:Grow", values2String("`n", actions*))
+
+		actionGui.Add("Button", "x175 yp+210 w80 h23 Default Y:Move X:Move(0.5)", translate("Ok")).OnEvent("Click", editAction.Bind(kOk))
+		actionGui.Add("Button", "x261 yp w80 h23 Y:Move X:Move(0.5)", translate("&Cancel")).OnEvent("Click", editAction.Bind(kCancel))
+
+		actionGui.Opt("+Owner" . editorOrCommand.Window.Hwnd)
+
+		actionGui.Show("AutoSize Center")
+
+		if getWindowPosition("Controller Editor.Action", &x, &y)
+			actionGui.Show("x" . x . " y" . y)
+		else
+			actionGui.Show("AutoSize Center")
+
+		if getWindowSize("Controller Editor.Action", &w, &h)
+			actionGui.Resize("Initialize", w, h)
+
+		editorOrCommand.Window.Block()
+
+		try {
+			loop
+				Sleep(200)
+			until result
+		}
+		finally {
+			editorOrCommand.Window.Unblock()
+			editorOrCommand.Window.Show("NoActivate")
+		}
+
+		try {
+			if (result == kCancel)
+				return false
+			else if (result == kOk)
+				if InStr(actionGui["actionEdit"].Value, "|")
+					return StrReplace(actionGui["actionEdit"].Value, "`n", "; ")
+				else
+					return StrReplace(actionGui["actionEdit"].Value, "`n", " | ")
+		}
+		finally {
+			actionGui.Destroy()
+		}
+	}
+}
 
 initializeControllerConfigurator() {
 	local editor

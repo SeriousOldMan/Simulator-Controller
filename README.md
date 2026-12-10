@@ -34,21 +34,19 @@ Here is a short video which shows how to configure Simulator Controller for the 
 
 #### Latest release build
 
-[7.4.0.0-release](https://cutt.ly/VyGoI7B3) (Changes: New ideal line coaching mode, Fixed some commands in Russian grammars, Fixed some errors in Japanese grammars, Fixed some errors in Polish grammars, Added "Internal" compression tool, Fixed race condition in "Session Database" selections, Fixed GIF viewer exceptions, Added actions to Driving Coach.)
+[7.4.1.0-release](https://cutt.ly/XyJtbNDh) (Changes: Fixed some track naes for LMU, Driving Coach reference lap is shown in "System Monitor", Driving Coach reference lap is available in "Session State.json", Driving Coach reference lap is available in SimHub plugin, Weather forecast for rF2, Fixed lap history cleanup, Fixed state transfer in team races, Updated Russian grammars, Added LMU car & tracks, New car models for "Setup Workbench".)
 
-Please read the [Release Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Release-Notes#7400) and - sometimes even more important - the release specific [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-740) of this version and all the versions you might have skipped, before installing and using this version.
+Please read the [Release Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Release-Notes#7410) and - sometimes even more important - the release specific [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-741) of this version and all the versions you might have skipped, before installing and using this version.
 
 ##### Earlier release builds
 
-[7.3.6.0-release](https://cutt.ly/AyDBabwe) (Changes: More Russian grammar correction, Improved data-driven tyre wear prediction, Fixed logbook resizing for recommendations, Phrase editor for Booster event phrases, Fixed session restart in Team Center, Fixed WelcomeBack message in team sessions, Special logging for team sessions, Fixed external literal in Rule Engine, Fixed Japanese Spotter phrases, Fixed default units in profile creation.)
+[7.4.0.0-release](https://cutt.ly/VyGoI7B3) (Changes: New ideal line coaching mode, Fixed some commands in Russian grammars, Fixed some errors in Japanese grammars, Fixed some errors in Polish grammars, Added "Internal" compression tool, Fixed race condition in "Session Database" selections, Fixed GIF viewer exceptions, Added actions to Driving Coach.)
 
-[7.3.5.0-release](https://cutt.ly/SyA6dHvQ) (Changes: Migrated to AHK 2.1-alpha.39, Editable session names in logbook, Full session view in logbook, Fixed wing settings for M4 in LMU, Fixed active state of track sections, Suppress Strategist race review when muted, Fixed wrong number of tyre laps in "System Monitor", Fixed wrong number of tyre laps in SimHub plugin, Added setting value to chart in logbook, Fixed zoom factor in Telemetry Viewer, Updated documentation, Date column for session list in "Session Database", Fixed reference lap loading in "Driving Coach".)
+[7.3.6.0-release](https://cutt.ly/AyDBabwe) (Changes: More Russian grammar correction, Improved data-driven tyre wear prediction, Fixed logbook resizing for recommendations, Phrase editor for Booster event phrases, Fixed session restart in Team Center, Fixed WelcomeBack message in team sessions, Special logging for team sessions, Fixed external literal in Rule Engine, Fixed Japanese Spotter phrases, Fixed default units in profile creation.)
 
 #### Current development build
 
-[7.4.1.0-dev]() (Early build for 7.4.1. Changes: Fixed some track naes for LMU, Driving Coach reference lap is shown in "System Monitor", Driving Coach reference lap is available in "Session State.json", Driving Coach reference lap is available in SimHub plugin, Weather forecast for rF2, Fixed lap history cleanup, Fixed state transfer in team races.)
-
-Please read the [Release Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Release-Notes#7410) and - sometimes even more important - the release specific [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-741) of this version and all the versions you might have skipped, before installing and using this version.
+None for the moment...
 
 ### Documentation
 
@@ -145,6 +143,8 @@ Beside the quite extensive documentation (more than 900 pages - I know, nobody r
 42. [Using the Setup Engineer](https://youtu.be/LlJ-YgZJqFg) - You will learn in this video how to configure and use the new Setup Engineer.
 
 43. [Learning the Ideal Line](https://youtu.be/aTlNVK5sQas) - This video introduces a new capability of the Driving Coach, who now can teach you to position the car perfectly on the track for the best possible corner entry and the best line through a corner.
+
+44. [Custom Coaching Mode](https://youtu.be/I9u09qsp1j0) - Learn how you can create your own coaching mode for the Drving Coach using a few lines of script code.
 
 This list will be extended from time to time to cover new functionalities.
 

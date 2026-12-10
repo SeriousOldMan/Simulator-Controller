@@ -1,5 +1,44 @@
 # Latest stable release
 
+## 7.4.1.0
+
+#### Date: 12/11/26
+
+#### Fixes
+
+  - Fixed a couple of track names for *Le Mans Ultimate*.
+  - Fixed a wrong question dialog definition when manually adding drivers to the stint plan in "Team Center".
+  - Fixed another bug that prevented the state and Assistant knowledge handover to the next driver in team races with *Le Mans Ultimate*.
+  - Fixed the lap history cleanup in the knowledge base of the Race Assistants.
+  - Fixed several bugs in the Lua script interface for the Race Assistants, especially for the *Assistant.Ask* and *Assistant.Command* functions, that did not handle the optional arguments correctly.
+  - Fixed a crash, when *Assistant.Command* is called from a rule or script with a supplied optional argument.
+  - Fixed the LLM tool/function handling for the Driving Coach. An exception was thrown due to a wrong signature of *getTools* when a *Reasoning* booster had been activated for the Coach.
+  - Fixed the signature of the builtin action "report_low_energy" for the *Reasoning* booster of the Race Engineer.
+
+#### Changes
+
+  - The current reference lap chosen by the Driving Coach is now available in several places in Simulator Controller.
+    - The name of the reference lap is displayed in the [dashboard of the "System Monitor"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#monitoring-health-and-activities).
+	- The currently chosen reference lap is also available in the "Session State.json" file created by the ["Integration" plugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-integration).
+	- And you can display the name of the reference lap also in dashboards and overlays using the [SimHub plugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#simhub-plugin).
+  - Full support for the weather forecast has been added for *rFactor 2*. This data is acquired by using the REST/JSON API of *rFactor 2*.
+    - New [core settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings#simulator-settings) have been introduced to finetune the handling of the REST/JSON API.
+  - Extensive update of the Assistant grammars for Russian by @Samat Gimadeev.
+  - The complete collection of car, tyres and track data for *RaceRoom Racing Experience* has been updated by @inthebagbud UK.
+  - Updated 137 car definition files for *RaceRoom Racing Experience* for the "Setup Workbench" by @inthebagbud UK.
+  - Added 93 car definition files for *RaceRoom Racing Experience* for the "Setup Workbench" by @inthebagbud UK.
+  - The actions input field for controller actions in "Simulator Configuration" now supports an additional pop-up editor for very long actions.
+  - [Internal] Migrated to AHK 2.1-alpha.40.
+  - New car models for "Setup Workbench":
+    - Le Mans Ultimate
+	  - Chevrolet Camaro ZL1
+
+# Upcoming release
+
+Not yet planned...
+  
+# Release history
+
 ## 7.4.0.0
 
 #### Date: 12/04/26
@@ -30,33 +69,6 @@
   - [Experts] The Driving Coach configuration now supports the definition of actions to let you define your own voice commands for the Driving Coach, similar to the actions in the [*Conversation* booster](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#conversation-booster). See [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-driving-coach) for more information.
   - [Experts] A new compression and expansion method named "Internal" has been added. It is now the default method to ZIP archive files. The old methods "PowerShell" and "Tar" can still be activated using the [core settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings#archive-settings).
   
-# Upcoming release
-
-## 7.4.1.0
-
-#### Date: 12/11/26 (planned)
-
-#### Fixes
-
-  - Fixed a couple of track names for *Le Mans Ultimate*.
-  - Fixed a wrong question dialog definition when manually adding drivers to the stint plan in "Team Center".
-  - Fixed another bug that prevented the state and Assistant knowledge handover to the next driver in team races with *Le Mans Ultimate*.
-  - Fixed the lap history cleanup in the knowledge base of the Race Assistants.
-
-#### Changes
-
-  - The current reference lap chosen by the Driving Coach is now available in several places in Simulator Controller.
-    - The name of the reference lap is displayed in the [dashboard of the "System Monitor"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#monitoring-health-and-activities).
-	- The currently chosen reference lap is also available in the "Session State.json" file created by the ["Integration" plugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-integration).
-	- And you can display the name of the reference lap also in dashboards and overlays using the [SimHub plugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#simhub-plugin).
-  - Full support for the weather forecast has been added for *rFactor 2*. This data is acquired by using the REST/JSON API of *rFactor 2*.
-    - New [core settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings#simulator-settings) have been introduced to finetune the handling of the REST/JSON API.
-  - The complete collection of car, tyres and track data for *RaceRoom Racing Experience* has been updated by @inthebagbud UK.
-  - Updated 137 car definition files for *RaceRoom Racing Experience* for the "Setup Workbench" by @inthebagbud UK.
-  - Added 93 car definition files for *RaceRoom Racing Experience* for the "Setup Workbench" by @inthebagbud UK.
-
-# Release history
-
 ## 7.3.6.0
 
 #### Date: 11/27/26

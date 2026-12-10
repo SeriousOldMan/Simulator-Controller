@@ -2060,7 +2060,7 @@ class RaceEngineer extends RaceAssistant {
 				else if (inList(words, fragments["Decrease"]) || inList(words, fragments["Less"]))
 					action := kDecrease
 
-				pointPosition := inList(words, fragments[(getFloatSeparator() = ".") ? "Point" : "Coma"])
+				pointPosition := inList(words, fragments[(getFloatSeparator() = ".") ? "Point" : "Comma"])
 				found := false
 
 				if pointPosition {

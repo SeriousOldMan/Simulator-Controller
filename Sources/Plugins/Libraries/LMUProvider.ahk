@@ -513,27 +513,37 @@ class LMUProvider extends Sector397Provider {
 
 						weatherData := LMURestProvider.WeatherData()
 
-						if false
-							weather := weatherData.Weather["Now"]
-						else {
-							time := ((duration > 0) ? Round(100 - (Max(0, remainingTime) / duration * 100)) : 0)
-							weather := weatherData.Weather[session, time]
+						if weatherData {
+							if false
+								weather := weatherData.Weather["Now"]
+							else {
+								time := ((duration > 0) ? Round(100 - (Max(0, remainingTime) / duration * 100)) : 0)
+								weather := weatherData.Weather[session, time]
+							}
 						}
+						else
+							weather := false
 
 						if weather
 							lastWeather := weather
+						else
+							lastWeather := getMultiMapValue(data, "Weather Data", "Weather", "Dry")
 
 						time := ((duration > 0) ? Round(100 - (Max(0, remainingTime - 600000) / duration * 100)) : 0)
-						weather := weatherData.Weather[session, time]
+						weather := (weatherData ? weatherData.Weather[session, time] : false)
 
 						if weather
 							lastWeather10Min := weather
+						else
+							lastWeather10Min := getMultiMapValue(data, "Weather Data", "Weather10Min", "Dry")
 
 						time := ((duration > 0) ? Round(100 - (Max(0, remainingTime - 1800000) / duration * 100)) : 0)
-						weather := weatherData.Weather[session, time]
+						weather := (weatherData ? weatherData.Weather[session, time] : false)
 
 						if weather
 							lastWeather30Min := weather
+						else
+							lastWeather30Min := getMultiMapValue(data, "Weather Data", "Weather30Min", "Dry")
 
 						if logRequests {
 							logMessage(kLogInfo, "Read LMU session data (" . options . "->Weather):" . (A_TickCount - splitTime) . " ms...")

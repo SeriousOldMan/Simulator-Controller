@@ -1,11 +1,10 @@
 [Current]
-Type=Release
+Type=Development
 [Development]
-Version=7.4.1.0-release
-Target=7.4.1.0-release
-Date=12/11/26
-Download=https://cutt.ly/5yJthdgc;https://fileshare.impresion3d.pro/filebrowser/api/public/dl/umjA0xIT?inline=true;https://www.dropbox.com/scl/fi/r9k2mbj1jioorftm3xpm4/Simulator-Controller-7.4.1.0-update.zip?rlkey=hwdzkq8yuusyxzywpo8k385kj&st=9sxmpc72&dl=1;http://%master%/Releases/Simulator Controller 7.4.1.0-update.zip;https://simulatorcontroller.s3.eu-central-1.amazonaws.com/Releases/Simulator+Controller+7.4.1.0-update.zip
-Changes=Fixed some track naes for LMU, Driving Coach reference lap is shown in "System Monitor", Driving Coach reference lap is available in "Session State.json", Driving Coach reference lap is available in SimHub plugin, Weather forecast for rF2, Fixed lap history cleanup, Fixed state transfer in team races, Updated Russian grammars, Added LMU car & tracks, New car models for "Setup Workbench"
+Version=7.4.2.0-dev
+Target=7.4.2.0-release
+Date=12/10/26
+Download=Telemetry default file name according to conventions
 Components=Media->6.9.0,Configuration->7.4.0,Utilities->7.3.1
 [Release]
 Version=7.4.1.0-release

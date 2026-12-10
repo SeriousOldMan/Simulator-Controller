@@ -1868,8 +1868,8 @@ class TelemetryViewer {
 
 						nickName := StrUpper(nickName)
 
-						fileName := (nickname . A_Space . airT . A_Space . trackT . A_Space . weather
-											  . A_Space . Round(fuel, 0) . "L"
+						fileName := (nickname . A_Space . Round(airT) . A_Space . Round(trackT) . A_Space . weather
+											  . A_Space . Round(fuel) . "L"
 											  . " - " . Round(lapTime, 2))
 					}
 				}

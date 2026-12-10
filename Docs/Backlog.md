@@ -1,5 +1,6 @@
 #### General
   1. Increase compatibility for installations, where the user is Administrator by default
+  2. Default name of saved telemetry files should follow the naming conventions everywhere.
 
 #### Simulation Support
   1. Full support for fully electric cars

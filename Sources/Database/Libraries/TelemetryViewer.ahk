@@ -1864,11 +1864,10 @@ class TelemetryViewer {
 					if (fuel && weather && airT && trackT) {
 						parseDriverName(driver, , , &nickname)
 
-						nickName := StrUpper(nickName)
-
-						fileName := (dirName . "\" . nickname . A_Space
-												   . airT . A_Space . trackT . A_Space . weather . A_Space
-												   . Round(fuel, 0) . "L" . " - " . Round(lapTime, 2))
+						fileName := (dirName . "\" . StrUpper(nickName) . A_Space
+												   . Round(airT) . A_Space . Round(trackT) . A_Space
+												   . weather . A_Space . Round(fuel, 0) . "L" . " - "
+												   . Round(lapTime, 2))
 					}
 					else
 						fileName := (dirName . "\Lap " . lap . translate(" (") . "John Doe (JD)" . translate(")"))

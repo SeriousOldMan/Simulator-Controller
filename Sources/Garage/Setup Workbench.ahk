@@ -2807,11 +2807,15 @@ class SetupWorkbench extends ConfigurationItem {
 			track := false
 	}
 
-	getLapInformation(lapNumber, &driver, &lapTime, &sectorTimes) {
+	getLapInformation(lapNumber, &driver, &lapTime, &sectorTimes, &fuel, &weather, &airT, &trackT) {
 		driver := SessionDatabase.getName("Creator")
 
 		lapTime := "-"
 		sectorTimes := ["-"]
+		fuel := false
+		weather := false
+		airT := false
+		trackT := false
 
 		return false
 	}

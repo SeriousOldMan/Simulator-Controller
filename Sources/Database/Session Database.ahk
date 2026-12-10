@@ -162,10 +162,15 @@ class SessionDatabaseEditor extends ConfigurationItem {
 			track := this.iSessionDatabase.SelectedTrack
 		}
 
-		getLapInformation(lapNumber, &driver, &lapTime, &sectorTimes) {
+		getLapInformation(lapNumber, &driver, &lapTime, &sectorTimes, &fuel, &weather, &airT, &trackT) {
 			driver := "John Doe (JD)"
 			lapTime := "-"
 			sectorTimes := ["-"]
+
+			fuel := false
+			weather := false
+			airT := false
+			trackT := false
 
 			return false
 		}

@@ -14,7 +14,7 @@ The automatic Installer will always download and install the latest version of S
 
 The same applies, if you want to run an update manually or go back to a previous version. Download the installation package, unzip it at any location you want and run "Install.exe". It will detect that a version of Simulator Controller is alraedy installed on your Computer and will update it accordingly. If you decide to install an earlier version than your current one this way, you might also have to use a backup copy of an earlier version of the *Simulator Controller* folder fron your user *Documents* folder, since there may be incompatibilities in some cases. Additionally, when running a manual installation, it might be necessary to unblock the applications and DLLs afterwars, since Windows may block them against execution. You can do this on the second page of the "Simulator Setup" application as [described further down below](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#unblocking-of-applications--dlls).
 
-> ###### Technical Mote
+> ###### Technical Note
 >
 > You will find an application "Simulator Download" in the *Binaries* folder. This application is identical to the automated installer mentioned above. Under normal circumstances it is not necessary to run this application on your own, but it might be helpful in situations where automatic updates have been deactivated during the initial installation and the "Simulator Startup" is not available. The installation options you have chosen during your initial installation will be saved in the file "Simulator Controller.install", which is located in the *Simulator Controller\Config* folder in your user *Documents* folder. This file looks like this:
 >

@@ -1387,6 +1387,18 @@ class TelemetryViewer {
 		}
 		else if this.Manager.getLapInformation(lap, &driver, &lapTime, &sectorTimes
 												  , &mFuel, &mWeather, &mAirT, &mTrackT) {
+			if !isNumber(mFuel)
+				mFuel := false
+
+			if !isNumber(mAirT)
+				mAirT := false
+
+			if !isNumber(mTrackT)
+				mTrackT := false
+
+			if !inList(kWeatherConditions, mWeather)
+				mWeather := false
+
 			fuel := mFuel
 			weather := mWeather
 			airT := mAirT

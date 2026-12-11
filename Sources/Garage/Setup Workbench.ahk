@@ -2808,7 +2808,7 @@ class SetupWorkbench extends ConfigurationItem {
 	}
 
 	getLapInformation(lapNumber, &driver, &lapTime, &sectorTimes, &fuel, &weather, &airT, &trackT) {
-		driver := SessionDatabase.getName("Creator")
+		driver := SessionDatabase.getName("Driver")
 
 		lapTime := "-"
 		sectorTimes := ["-"]
@@ -6636,7 +6636,7 @@ class SetupEngineer extends ConfigurationItem {
 						}
 
 					if !driver
-						driver := SessionDatabase.getName("Creator")
+						driver := SessionDatabase.getName("Driver")
 
 					try {
 						date := FormatTime(getMultiMapValue(info, "Telemetry", "Date"), "ShortDate")
@@ -7126,7 +7126,7 @@ class SetupEngineer extends ConfigurationItem {
 						}
 
 						if !driver
-							driver := SessionDatabase.getName("Creator")
+							driver := SessionDatabase.getName("Driver")
 
 						if !lapTime {
 							lapTime := translate("-")

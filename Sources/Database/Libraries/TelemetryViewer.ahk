@@ -1428,7 +1428,7 @@ class TelemetryViewer {
 		}
 
 		if !driver
-			driver := SessionDatabase.getName("Creator")
+			driver := SessionDatabase.getName("Driver")
 
 		if !lapTime
 			lapTime := translate("-")
@@ -2223,7 +2223,7 @@ class TelemetryViewer {
 									setMultiMapValue(info, "Info", "TrackTemperature", trackT)
 							}
 							else {
-								setMultiMapValue(info, "Info", "Driver", SessionDatabase.getName("Creator"))
+								setMultiMapValue(info, "Info", "Driver", SessionDatabase.getName("Driver"))
 
 								this.getSessionInformation(&simulator, &car, &track)
 

@@ -3229,8 +3229,8 @@ class SessionDatabaseEditor extends ConfigurationItem {
 
 			for index, name in sessions {
 				origin := getMultiMapValue(infos[index], "Creator", "ID", this.SessionDatabase.ID)
-
-				origin := this.SessionDatabase.getDriverName(this.SelectedSimulator, origin)
+				origin := getMultiMapValue(infos[index], "Creator", "Name"
+													   , this.SessionDatabase.getDriverName(this.SelectedSimulator, origin))
 
 				if (infos && infos.Has(index)) {
 					date := getMultiMapValue(infos[index], "Session", "Date", kUndefined)
@@ -3291,7 +3291,6 @@ class SessionDatabaseEditor extends ConfigurationItem {
 			}
 			else {
 				origin := getMultiMapValue(info, "Origin", "Driver", this.SessionDatabase.ID)
-
 				origin := this.SessionDatabase.getDriverName(this.SelectedSimulator, origin)
 
 				date := getMultiMapValue(info, "General", "Date", kUndefined)
@@ -3373,7 +3372,6 @@ class SessionDatabaseEditor extends ConfigurationItem {
 			}
 			else {
 				origin := getMultiMapValue(info, "Origin", "Driver", this.SessionDatabase.ID)
-
 				origin := this.SessionDatabase.getDriverName(this.SelectedSimulator, origin)
 
 				date := getMultiMapValue(info, "General", "Date", kUndefined)
@@ -3456,7 +3454,6 @@ class SessionDatabaseEditor extends ConfigurationItem {
 				}
 				else {
 					origin := getMultiMapValue(info, "Origin", "Driver", this.SessionDatabase.ID)
-
 					origin := this.SessionDatabase.getDriverName(this.SelectedSimulator, origin)
 
 					date := getMultiMapValue(info, "General", "Date", kUndefined)

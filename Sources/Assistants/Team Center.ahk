@@ -9958,7 +9958,7 @@ class TeamCenter extends ConfigurationItem {
 			local car := this.Car
 			local track := this.Track
 			local sessionDB, info, directory, dirName, translator, folder, file, size, dataFile
-			local session, configuration, fileName, newFileName
+			local session, sessionInfo, configuration, fileName, newFileName
 
 			this.showMessage(translate("Saving session"))
 
@@ -10068,6 +10068,13 @@ class TeamCenter extends ConfigurationItem {
 																 , !this.HasTelemetry && sessionDB.getShareDefault("Sessions")
 																 , !this.HasTelemetry && sessionDB.getSynchronizeDefault("Sessions")
 																 , SessionDatabase.ID)
+
+											sessioInfo := sessionDB.readSessionInfo(simulator, car, track, "Team", fileName)
+
+											setMultiMapValue(sessioInfo, "Creator", "ID", SessionDatabase.ID)
+											setMultiMapValue(sessioInfo, "Creator", "Name", SessionDatabase.getName("Creator"))
+
+											sessionDB.writeSessionInfo(simulator, car, track, "Team", fileName, sessioInfo)
 
 											return
 										}

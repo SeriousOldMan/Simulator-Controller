@@ -35,7 +35,17 @@
 
 # Upcoming release
 
-Not yet planned...
+## 7.4.2.0
+
+#### Date: 12/18/26 (planned)
+
+#### Fixes
+
+  - None this time...
+
+#### Changes
+
+  - When saving a lap telemetry, that was recorded with the "Solo Canter" or "Team Center", the default name now follows the [naming conventions from the documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#naming-conventions).
   
 # Release history
 

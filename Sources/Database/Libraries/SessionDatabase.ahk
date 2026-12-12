@@ -2142,7 +2142,7 @@ class SessionDatabase extends ConfigurationItem {
 				if (time > 0)
 					setMultiMapValue(info, "Info", "LapTime", Round(time, 2))
 
-				setMultiMapValue(info, "Info", "Driver", SessionDatabase.getUserName())
+				setMultiMapValue(info, "Info", "Driver", SessionDatabase.getName("Driver"))
 
 				if FileExist(importFileName) {
 					infoFileName := temporaryFileName("Import", "info")
@@ -2176,7 +2176,7 @@ class SessionDatabase extends ConfigurationItem {
 				info := readMultiMap(directory . "\" . name . ".info")
 
 				setMultiMapValue(info, "Info", "Track", track)
-				setMultiMapValue(info, "Info", "Driver", SessionDatabase.getUserName())
+				setMultiMapValue(info, "Info", "Driver", SessionDatabase.getName("Driver"))
 
 				try {
 					importFileName := temporaryFileName("Import", "telemetry")

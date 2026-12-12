@@ -2030,7 +2030,7 @@ class SoloCenter extends ConfigurationItem {
 		track := this.Track
 	}
 
-	getLapInformation(lapNumber, &driver, &lapTime, &sectorTimes) {
+	getLapInformation(lapNumber, &driver, &lapTime, &sectorTimes, &fuel, &weather, &airT, &trackT) {
 		local lap
 
 		driver := "John Doe (JD)"
@@ -2047,13 +2047,23 @@ class SoloCenter extends ConfigurationItem {
 				lapTime := "-"
 
 			if (!sectorTimes || (isObject(sectorTimes) && (sectorTimes.Length = 0)))
-				sectorTiems := ["-"]
+				sectorTimes := ["-"]
+
+			fuel := lap.FuelRemaining
+			weather := lap.Weather
+			airT := lap.AirTemperature
+			trackT := lap.TrackTemperature
 
 			return true
 		}
 		else {
 			lapTime := "-"
 			sectorTimes := ["-"]
+
+			fuel := false
+			weather := false
+			airT := false
+			trackT := false
 
 			return false
 		}

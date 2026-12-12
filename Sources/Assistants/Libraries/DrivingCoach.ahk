@@ -1878,7 +1878,7 @@ class DrivingCoach extends GridRaceAssistant {
 							info := newMultiMap()
 
 							setMultiMapValue(info, "Info", "Name", bestLap)
-							setMultiMapValue(info, "Info", "Driver", getMultiMapValue(bestInfo, "Lap", "Driver", SessionDatabase.getName("Creator")))
+							setMultiMapValue(info, "Info", "Driver", getMultiMapValue(bestInfo, "Lap", "Driver", SessionDatabase.getName("Driver")))
 							setMultiMapValue(info, "Info", "LapTime", bestLapTime)
 
 							sectorTimes := getMultiMapValue(bestInfo, "Lap", "SectorTimes", false)
@@ -2027,6 +2027,8 @@ class DrivingCoach extends GridRaceAssistant {
 
 				file := FileOpen(directory . "\" . fileName, "r-wd")
 
+				nickName := StrUpper(nickName)
+
 				fileName := (nickname . A_Space . Round(getMultiMapValue(bestInfo, "Info", "AirTemperature", 23))
 									  . A_Space . Round(getMultiMapValue(bestInfo, "Info", "TrackTemperature", 27))
 									  . A_Space . getMultiMapValue(bestInfo, "Info", "Weather", "Dry")
@@ -2087,7 +2089,7 @@ class DrivingCoach extends GridRaceAssistant {
 
 				info := readMultiMap(fileName . ".info")
 
-				driver := getMultiMapValue(info, "Info", "Driver", SessionDatabase.getName("Creator"))
+				driver := getMultiMapValue(info, "Info", "Driver", SessionDatabase.getName("Driver"))
 				lapTime := getMultiMapValue(info, "Info", "LapTime", false)
 				sectorTimes := getMultiMapValue(info, "Info", "SectorTimes", false)
 
@@ -2298,8 +2300,8 @@ class DrivingCoach extends GridRaceAssistant {
 							setMultiMapValue(info, "Info", "LapTime", lapTime)
 
 							driver := driverName(knowledgeBase.getValue("Lap." . lap . ".Driver.Forname")
-										   , knowledgeBase.getValue("Lap." . lap . ".Driver.Surname")
-										   , knowledgeBase.getValue("Lap." . lap . ".Driver.Nickname"))
+											   , knowledgeBase.getValue("Lap." . lap . ".Driver.Surname")
+											   , knowledgeBase.getValue("Lap." . lap . ".Driver.Nickname"))
 
 							setMultiMapValue(info, "Info", "Driver", driver)
 

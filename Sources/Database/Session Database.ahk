@@ -162,10 +162,15 @@ class SessionDatabaseEditor extends ConfigurationItem {
 			track := this.iSessionDatabase.SelectedTrack
 		}
 
-		getLapInformation(lapNumber, &driver, &lapTime, &sectorTimes) {
+		getLapInformation(lapNumber, &driver, &lapTime, &sectorTimes, &fuel, &weather, &airT, &trackT) {
 			driver := "John Doe (JD)"
 			lapTime := "-"
 			sectorTimes := ["-"]
+
+			fuel := false
+			weather := false
+			airT := false
+			trackT := false
 
 			return false
 		}
@@ -3224,8 +3229,8 @@ class SessionDatabaseEditor extends ConfigurationItem {
 
 			for index, name in sessions {
 				origin := getMultiMapValue(infos[index], "Creator", "ID", this.SessionDatabase.ID)
-
-				origin := this.SessionDatabase.getDriverName(this.SelectedSimulator, origin)
+				origin := getMultiMapValue(infos[index], "Creator", "Name"
+													   , this.SessionDatabase.getDriverName(this.SelectedSimulator, origin))
 
 				if (infos && infos.Has(index)) {
 					date := getMultiMapValue(infos[index], "Session", "Date", kUndefined)
@@ -3286,7 +3291,6 @@ class SessionDatabaseEditor extends ConfigurationItem {
 			}
 			else {
 				origin := getMultiMapValue(info, "Origin", "Driver", this.SessionDatabase.ID)
-
 				origin := this.SessionDatabase.getDriverName(this.SelectedSimulator, origin)
 
 				date := getMultiMapValue(info, "General", "Date", kUndefined)
@@ -3368,7 +3372,6 @@ class SessionDatabaseEditor extends ConfigurationItem {
 			}
 			else {
 				origin := getMultiMapValue(info, "Origin", "Driver", this.SessionDatabase.ID)
-
 				origin := this.SessionDatabase.getDriverName(this.SelectedSimulator, origin)
 
 				date := getMultiMapValue(info, "General", "Date", kUndefined)
@@ -3451,7 +3454,6 @@ class SessionDatabaseEditor extends ConfigurationItem {
 				}
 				else {
 					origin := getMultiMapValue(info, "Origin", "Driver", this.SessionDatabase.ID)
-
 					origin := this.SessionDatabase.getDriverName(this.SelectedSimulator, origin)
 
 					date := getMultiMapValue(info, "General", "Date", kUndefined)
@@ -6855,7 +6857,7 @@ class SessionDatabaseEditor extends ConfigurationItem {
 							info := readMultiMap(info)
 
 							driver := this.SessionDatabase.getDriverID(this.SelectedSimulator
-																	 , getMultiMapValue(info, "Info", "Driver", this.SessionDatabase.getName("Creator")))
+																	 , getMultiMapValue(info, "Info", "Driver", this.SessionDatabase.getName("Driver")))
 						}
 						else
 							driver := this.SessionDatabase.ID
@@ -6866,12 +6868,12 @@ class SessionDatabaseEditor extends ConfigurationItem {
 														  , driver)
 
 						if info {
-							driver := getMultiMapValue(info, "Info", "Driver", this.SessionDatabase.getName("Creator"))
+							driver := getMultiMapValue(info, "Info", "Driver", this.SessionDatabase.getName("Driver"))
 							lapTime := getMultiMapValue(info, "Info", "LapTime", false)
 							sectorTimes := getMultiMapValue(info, "Info", "SectorTimes", false)
 						}
 						else {
-							driver := this.SessionDatabase.getName("Creator")
+							driver := this.SessionDatabase.getName("Driver")
 							lapTime := false
 							sectorTimes := false
 						}

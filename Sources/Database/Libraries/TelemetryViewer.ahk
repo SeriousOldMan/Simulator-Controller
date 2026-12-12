@@ -1369,18 +1369,43 @@ class TelemetryViewer {
 		this.Manager.getSessionInformation(&simulator, &car, &track)
 	}
 
-	getLapInformation(lap, fileName, &driver, &lapTime, &sectorTimes) {
-		local result, info
+	getLapInformation(lap, fileName, &driver, &lapTime, &sectorTimes
+					, &fuel?, &weather?, &airT?, &trackT?) {
+		local result, info, mFuel, mWeather, mAirT, mTrackT
 
 		if isObject(lap) {
 			driver := lap[2]
 			lapTime := ((lap[3] != translate("-")) ? lap[3] : false)
 			sectorTimes := lap[4]
 
+			fuel := false
+			weather := false
+			airT := false
+			trackT := false
+
 			result := true
 		}
-		else if this.Manager.getLapInformation(lap, &driver, &lapTime, &sectorTimes)
+		else if this.Manager.getLapInformation(lap, &driver, &lapTime, &sectorTimes
+												  , &mFuel, &mWeather, &mAirT, &mTrackT) {
+			if !isNumber(mFuel)
+				mFuel := false
+
+			if !isNumber(mAirT)
+				mAirT := false
+
+			if !isNumber(mTrackT)
+				mTrackT := false
+
+			if !inList(kWeatherConditions, mWeather)
+				mWeather := false
+
+			fuel := mFuel
+			weather := mWeather
+			airT := mAirT
+			trackT := mTrackT
+
 			result := true
+		}
 		else if (fileName && FileExist(fileName . ".info")) {
 			info := readMultiMap(fileName . ".info")
 
@@ -1395,18 +1420,27 @@ class TelemetryViewer {
 			if sectorTimes
 				sectorTimes := string2Values(",", sectorTimes)
 
+			fuel := (hasMultiMapValue(info, "Info", "Fuel") ? getMultiMapValue(info, "Info", "Fuel") : false)
+			weather := (hasMultiMapValue(info, "Info", "Weather") ? getMultiMapValue(info, "Info", "Weather") : false)
+			airT := (hasMultiMapValue(info, "Info", "AirTemperature") ? getMultiMapValue(info, "Info", "AirTemperature") : false)
+			trackT := (hasMultiMapValue(info, "Info", "TrackTemperature") ? getMultiMapValue(info, "Info", "TrackTemperature") : false)
+
 			result := true
 		}
 		else {
 			driver := false
 			lapTime := false
 			sectorTimes := false
+			fuel := false
+			weather := false
+			airT := false
+			trackT := false
 
 			result := false
 		}
 
 		if !driver
-			driver := SessionDatabase.getName("Creator")
+			driver := SessionDatabase.getName("Driver")
 
 		if !lapTime
 			lapTime := translate("-")
@@ -1815,12 +1849,9 @@ class TelemetryViewer {
 
 	saveLap(lap := false, prompt := true) {
 		local fileName := false
-		local theDriver := "John Doe (JD)"
-		local theLapTime := "-"
-		local theSectorTimes := ["-"]
 		local simulator, car, track
 		local sessionDB, dirName, fileName, newFileName, file, folder, telemetry, driver, lapTime, sectorTimes
-		local originalFileName
+		local originalFileName, nickName, fuel, weather, airT, trackT
 
 		this.getSessionInformation(&simulator, &car, &track)
 
@@ -1840,13 +1871,21 @@ class TelemetryViewer {
 				dirName := ""
 
 			if isNumber(lap) {
-				if this.getLapInformation(lap, fileName, &driver, &lapTime, &sectorTimes) {
-					theDriver := driver
-					theLapTime := lapTime
-					theSectorTimes := sectorTimes
-				}
+				if this.getLapInformation(lap, fileName, &driver, &lapTime, &sectorTimes
+													   , &fuel, &weather, &airT, &trackT) {
+					if (fuel && weather && airT && trackT) {
+						parseDriverName(driver, , , &nickname)
 
-				fileName := (dirName . "\Lap " . lap . translate(" (") . driver . ((lapTime != "-") ? (" - " . lapTime) : "") . translate(")"))
+						fileName := (dirName . "\" . StrUpper(nickName) . A_Space
+												   . Round(airT) . A_Space . Round(trackT) . A_Space
+												   . weather . A_Space . Round(fuel, 0) . "L" . " - "
+												   . Round(lapTime, 2))
+					}
+					else
+						fileName := (dirName . "\Lap " . lap . translate(" (") . "John Doe (JD)" . translate(")"))
+				}
+				else
+					fileName := (dirName . "\Lap " . lap . translate(" (") . "John Doe (JD)" . translate(")"))
 			}
 			else {
 				SplitPath(lap[1], , , , &newFileName)
@@ -2162,7 +2201,7 @@ class TelemetryViewer {
 
 		newLap(lap) {
 			local file, fileName, analyzer, telemetry, lapTime
-			local simulator, car, track
+			local simulator, car, track, fuel, weather, airT, trackT
 
 			if !inList(this.Laps, lap) {
 				try {
@@ -2175,15 +2214,28 @@ class TelemetryViewer {
 						if !FileExist(fileName . ".info") {
 							info := newMultiMap()
 
-							if this.getLapInformation(lap, fileName, &driver, &lapTime, &sectorTimes) {
+							if this.getLapInformation(lap, fileName, &driver, &lapTime, &sectorTimes
+																   , &fuel, &weather, &airT, &trackT) {
 								setMultiMapValue(info, "Info", "Driver", driver)
 								setMultiMapValue(info, "Info", "LapTime", lapTime)
 
 								if isObject(sectorTimes)
 									setMultiMapValue(info, "Info", "SectorTimes", values2String(",", sectorTimes*))
+
+								if fuel
+									setMultiMapValue(info, "Info", "Fuel", fuel)
+
+								if weather
+									setMultiMapValue(info, "Info", "Weather", weather)
+
+								if airT
+									setMultiMapValue(info, "Info", "AirTemperature", airT)
+
+								if trackT
+									setMultiMapValue(info, "Info", "TrackTemperature", trackT)
 							}
 							else {
-								setMultiMapValue(info, "Info", "Driver", SessionDatabase.getName("Creator"))
+								setMultiMapValue(info, "Info", "Driver", SessionDatabase.getName("Driver"))
 
 								this.getSessionInformation(&simulator, &car, &track)
 

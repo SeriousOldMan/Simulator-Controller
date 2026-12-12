@@ -3284,15 +3284,18 @@ class SessionDatabaseEditor extends ConfigurationItem {
 			info := this.SessionDatabase.readTelemetryInfo(this.SelectedSimulator, this.SelectedCar, this.SelectedTrack, name)
 
 			if !info {
-				origin := translate("User")
+				origin := SessionDatabase.getName("Creator", translate("User"))
 
 				date := translate("-")
 				lapTime := translate("-")
 			}
 			else {
-				origin := getMultiMapValue(info, "Origin", "Driver", this.SessionDatabase.ID)
-				origin := this.SessionDatabase.getDriverName(this.SelectedSimulator, origin)
-				origin := getMultiMapValue(info, "Creator", "Name", origin)
+				if hasMultiMapValue(info, "Creator", "Name")
+					origin := getMultiMapValue(info, "Creator", "Name")
+				else {
+					origin := getMultiMapValue(info, "Origin", "Driver", this.SessionDatabase.ID)
+					origin := this.SessionDatabase.getDriverName(this.SelectedSimulator, origin)
+				}
 
 				date := getMultiMapValue(info, "General", "Date", kUndefined)
 
@@ -3367,13 +3370,17 @@ class SessionDatabaseEditor extends ConfigurationItem {
 			info := this.SessionDatabase.readStrategyInfo(this.SelectedSimulator, this.SelectedCar, this.SelectedTrack, name)
 
 			if !info {
-				origin := translate("User")
+				origin := SessionDatabase.getName("Creator", translate("User"))
 
 				date := translate("-")
 			}
 			else {
-				origin := getMultiMapValue(info, "Origin", "Driver", this.SessionDatabase.ID)
-				origin := this.SessionDatabase.getDriverName(this.SelectedSimulator, origin)
+				if hasMultiMapValue(info, "Creator", "Name")
+					origin := getMultiMapValue(info, "Creator", "Name")
+				else {
+					origin := getMultiMapValue(info, "Origin", "Driver", this.SessionDatabase.ID)
+					origin := this.SessionDatabase.getDriverName(this.SelectedSimulator, origin)
+				}
 
 				date := getMultiMapValue(info, "General", "Date", kUndefined)
 
@@ -3449,13 +3456,17 @@ class SessionDatabaseEditor extends ConfigurationItem {
 				info := this.SessionDatabase.readSetupInfo(this.SelectedSimulator, this.SelectedCar, this.SelectedTrack, setupType, name)
 
 				if !info {
-					origin := translate("User")
+					origin := SessionDatabase.getName("Creator", translate("User"))
 
 					date := translate("-")
 				}
 				else {
-					origin := getMultiMapValue(info, "Origin", "Driver", this.SessionDatabase.ID)
-					origin := this.SessionDatabase.getDriverName(this.SelectedSimulator, origin)
+					if hasMultiMapValue(info, "Creator", "Name")
+						origin := getMultiMapValue(info, "Creator", "Name")
+					else {
+						origin := getMultiMapValue(info, "Origin", "Driver", this.SessionDatabase.ID)
+						origin := this.SessionDatabase.getDriverName(this.SelectedSimulator, origin)
+					}
 
 					date := getMultiMapValue(info, "General", "Date", kUndefined)
 
@@ -7069,7 +7080,7 @@ class SessionDatabaseEditor extends ConfigurationItem {
 
 	uploadSetup(setupType) {
 		local window := this.Window
-		local fileName, file, size, setup, ignore
+		local fileName, file, size, setup, ignore, setupFileName
 
 		window.Opt("+OwnDialogs")
 
@@ -7078,9 +7089,9 @@ class SessionDatabaseEditor extends ConfigurationItem {
 		OnMessage(0x44, translateLoadCancelButtons, 0)
 
 		if ((fileName != "") || (isObject(fileName) && (fileName.Length > 0))) {
-			for ignore, fileName in isObject(fileName) ? fileName : [fileName]
-				if (fileName && (fileName != "")) {
-					file := FileOpen(fileName, "r-wd")
+			for ignore, setupFileName in isObject(fileName) ? fileName : [fileName]
+				if (setupFileName && (setupFileName != "")) {
+					file := FileOpen(setupFileName, "r-wd")
 
 					if file {
 						size := file.Length
@@ -7091,10 +7102,22 @@ class SessionDatabaseEditor extends ConfigurationItem {
 
 						file.Close()
 
-						SplitPath(fileName, &fileName)
+						SplitPath(setupFileName, &setupFileName)
 
-						this.SessionDatabase.writeSetup(this.SelectedSimulator, this.SelectedCar, this.SelectedTrack, setupType, fileName, setup, size
+						this.SessionDatabase.writeSetup(this.SelectedSimulator, this.SelectedCar, this.SelectedTrack, setupType, setupFileName, setup, size
 													  , false, true, this.SessionDatabase.ID)
+
+						info := this.SessionDatabase.readSetupInfo(editor.SelectedSimulator
+																 , editor.SelectedCar
+																 , editor.SelectedTrack
+																 , setupType, setupFileName)
+
+						setMultiMapValue(info, "Creator", "ID", this.SessionDatabase.ID)
+						setMultiMapValue(info, "Creator", "Name", SessionDatabase.getName("Creator"))
+
+						this.SessionDatabase.writeSetupInfo(editor.SelectedSimulator, editor.SelectedCar
+														  , editor.SelectedTrack
+														  , setupType, setupFileName, info)
 					}
 				}
 

@@ -3713,6 +3713,9 @@ class StrategyWorkbench extends ConfigurationItem {
 							sessionDB := SessionDatabase()
 
 							info := sessionDB.readStrategyInfo(simulator, car, track, name . ".strategy")
+							
+							setMultiMapValue(info, "Creator", "ID", SessionDatabase.ID)
+							setMultiMapValue(info, "Creator", "Name", SessionDatabase.getName("Creator"))
 
 							setMultiMapValue(info, "Strategy", "Synchronized", false)
 

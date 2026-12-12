@@ -2021,7 +2021,9 @@ class DrivingCoach extends GridRaceAssistant {
 			}
 
 			if ((bestDBLap == kUndefined) || (bestSessionLapTime < bestDBLapTime)) {
-				parseDriverName(getMultiMapValue(bestInfo, "Info", "Driver"), , , &nickname)
+				parseDriverName(SessionDatabase.getName("Creator"
+													  , getMultiMapValue(bestInfo, "Info", "Driver"))
+							  , , , &nickname)
 
 				SplitPath(bestSessionLap, , &directory, , &fileName)
 

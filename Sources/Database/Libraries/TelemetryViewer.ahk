@@ -1874,7 +1874,7 @@ class TelemetryViewer {
 				if this.getLapInformation(lap, fileName, &driver, &lapTime, &sectorTimes
 													   , &fuel, &weather, &airT, &trackT) {
 					if (fuel && weather && airT && trackT) {
-						parseDriverName(driver, , , &nickname)
+						parseDriverName(SessionDatabase.getName("Creator", driver), , , &nickname)
 
 						fileName := (dirName . "\" . StrUpper(nickName) . A_Space
 												   . Round(airT) . A_Space . Round(trackT) . A_Space

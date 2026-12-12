@@ -81,6 +81,8 @@ The second group lets you decide whether to start the different feedback compone
 
 If you have some additional tasks to run whenever you startup Simulator Controller, for example starting up the software for your VR headset, you can place the required commands in a file named "Startup.bat" or "Startup.cmd", which must be placed in the *Simulator Controller\Programs* folder which is located in your user *Documents* folder.
 
+Lastly, you can use the [startup profiles](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles) to control which Assistants will support you in a session and what functions of Simulator Controller will be activated by default.
+
 ### Customizing Controller Notifications
 
 In the next group, you can decide, how Simulator Controller will notify you about state changes in your simulation rig or in the applications under control of Simulator Controller. Two types of notifications are supported, for Tray Tips (small message windows popping up in lower right corner of your main screen) and for Button Boxes, the visual representation of your controller hardware. Depending on the situation you are in (in simulation game or not), you might want to use different notifications or no notifications at all. You can configure, how long in milliseconds the Tray Tip or the Button Box windows will stay open. For the Button Boxes, a duration of 9999 ms will be interpreted as *forever*, so the window will be kept open all the time. Also, you can decide where the Button Boxes will appear. To do that, choose one of the corners of your main screen in the dropdown list below the notification duration input fields.
@@ -168,7 +170,8 @@ If you want to create a startup profile, click on the button with the small "+" 
 
 > ###### Good to know
 >
-> If you hold down the Control key when clicking on the "Download" button, only the currently selected profile will be exported, otherwise all your profiles will be in the export file.
+> 1. If you hold down the Control key when clicking on the "Download" button, only the currently selected profile will be exported, otherwise all your profiles will be in the export file.
+> 2. You can reorder the startup profiles using the up and down buttons. The order will be helpful, when the startup menu is used (see below).
 
 You can choose whether a profile will start a solo or a team session and you can decide whether you want to run the ["Solo Center"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Solo-Center), ["Team Center"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Team-Center) or ["Team Center Lite"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Team-Center#normal-vs-simple-user-interface) (a simplified version of "Team Center") automatically during startup. Please note, that running the "Team Center" is only useful in a team session.
 

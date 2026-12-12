@@ -1950,9 +1950,11 @@ class TelemetryViewer {
 							if isNumber(lap) {
 								driver := sessionDB.getDriverName(simulator, driver)
 
-								setMultiMapValue(info, "Lap", "Driver", driver)
+								setMultiMapValue(info, "Creator", "ID", SessionDatabase.ID)
 								setMultiMapValue(info, "Creator", "Name"
 													 , SessionDatabase.getName("Creator", driver))
+
+								setMultiMapValue(info, "Lap", "Driver", driver)
 
 								if (lapTime && (lapTime != "-"))
 									setMultiMapValue(info, "Lap", "LapTime", lapTime)
@@ -1961,9 +1963,11 @@ class TelemetryViewer {
 									setMultiMapValue(info, "Lap", "SectorTimes", values2String(",", sectorTimes*))
 							}
 							else {
-								setMultiMapValue(info, "Lap", "Driver", lap[2])
+								setMultiMapValue(info, "Creator", "ID", SessionDatabase.ID)
 								setMultiMapValue(info, "Creator", "Name"
 													 , SessionDatabase.getName("Creator", lap[2]))
+
+								setMultiMapValue(info, "Lap", "Driver", lap[2])
 
 								if (lap[3] && (lap[3] != "-"))
 									setMultiMapValue(info, "Lap", "LapTime", lap[3])

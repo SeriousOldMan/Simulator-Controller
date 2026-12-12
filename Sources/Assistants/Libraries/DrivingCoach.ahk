@@ -2057,8 +2057,10 @@ class DrivingCoach extends GridRaceAssistant {
 
 					addMultiMapValues(info, bestInfo)
 
-					setMultiMapValue(info, "Lap", "Driver", driver)
+					setMultiMapValue(info, "Creator", "ID", SessionDatabase.ID)
 					setMultiMapValue(info, "Creator", "Name", creator)
+
+					setMultiMapValue(info, "Lap", "Driver", driver)
 					setMultiMapValue(info, "Lap", "LapTime", bestSessionLapTime)
 
 					if hasMultiMapValue(bestInfo, "Info", "SectorTimes")

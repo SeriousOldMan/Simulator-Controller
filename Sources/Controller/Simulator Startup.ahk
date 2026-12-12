@@ -2032,7 +2032,7 @@ editProfile(launchPadOrCommand := false, *) {
 }
 
 editStartupProfiles(launchPadOrCommand, arguments*) {
-	local x, y, w, h, width, x0, x1, w1, w2, x2, w4, x4, w3, x3, x4, x5, w5, x6, x7
+	local x, y, w, h, width, x0, x1, w1, w2, x2, w4, x4, w3, x3, x4, x5, w5, x6, x7, x8, x9
 	local checkedRows, checked, settingsTab, first, configuration
 	local profile, plugin, pluginConfiguration, ignore, lastModified
 	local dllFile, connection
@@ -2215,19 +2215,23 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 			profiles.Push(profile)
 		}
 
+		updateProfiles(getMultiMapValue(settings, "Profiles", "Profile", false))
+	}
+
+	updateProfiles(checked := false) {
+		local ignore, profile
+
 		profilesListView.Delete()
 
 		profilesListView.Add("", translate("Standard"), translate("-"))
 
-		checkedProfile := getMultiMapValue(settings, "Profiles", "Profile", false)
-
 		for ignore, profile in profiles {
 			profilesListView.Add("", profile["Name"], translate(profile["Mode"]))
 
-			if (checkedProfile = profile["Name"]) {
+			if (checked = profile["Name"]) {
 				profilesListView.Modify(profilesListView.GetCount(), "Check")
 
-				checkedProfile := (A_Index +  1)
+				checkedProfile := (A_Index + 1)
 			}
 		}
 
@@ -2471,6 +2475,8 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 	selectProfile(listView, line, selected) {
 		if selected
 			chooseProfile(listView, line)
+		else
+			editStartupProfiles("Update State")
 	}
 
 	chooseProfile(listView, line, *) {
@@ -2699,6 +2705,40 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 					return false
 				}
 			}
+		}
+		else if (arguments[1] = "ProfileUp") {
+			if checkedProfile
+				checkedProfile := profiles[checkedProfile - 1]["Name"]
+
+			profile := profiles[selectedProfile - 1]
+
+			profiles[selectedProfile - 1] := profiles[selectedProfile - 2]
+			profiles[selectedProfile - 2] := profile
+
+			selectedProfile -= 1
+
+			updateProfiles(checkedProfile)
+
+			profilesListView.Modify(selectedProfile, "Select Vis")
+
+			editStartupProfiles("Update State")
+		}
+		else if (arguments[1] = "ProfileDown") {
+			if checkedProfile
+				checkedProfile := profiles[checkedProfile - 1]["Name"]
+
+			profile := profiles[selectedProfile - 1]
+
+			profiles[selectedProfile - 1] := profiles[selectedProfile]
+			profiles[selectedProfile] := profile
+
+			selectedProfile += 1
+
+			updateProfiles(checkedProfile)
+
+			profilesListView.Modify(selectedProfile, "Select Vis")
+
+			editStartupProfiles("Update State")
 		}
 		else if (arguments[1] = "ManageSession") {
 			if editStartupProfiles(kEvent, "ProfileSave") {
@@ -3004,6 +3044,16 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 		profilesEditorGui["profilesUploadButton"].Enabled := true
 		profilesEditorGui["profilesDownloadButton"].Enabled := (profilesListView.GetCount() > 1)
 
+		if (profilesListView.GetNext() > 2)
+			profilesEditorGui["upProfileButton"].Enabled := true
+		else
+			profilesEditorGui["upProfileButton"].Enabled := false
+
+		if (profilesListView.GetNext() && ((profilesListView.GetNext() - 1) < profiles.Length))
+			profilesEditorGui["downProfileButton"].Enabled := true
+		else
+			profilesEditorGui["downProfileButton"].Enabled := false
+
 		if (profilesListView.GetNext() > 1) {
 			profilesEditorGui["deleteProfileButton"].Enabled := true
 			profilesEditorGui["copyProfileButton"].Enabled := true
@@ -3174,11 +3224,13 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 		w3 := Round(w4 / 2)
 		x3 := x1 + w3 + 6
 
-		x4 := x3 + 64
+		x4 := x3 + 64 - 52
 
 		x5 := x4 + 6
 		x6 := x5 + 24
 		x7 := x6 + 24
+		x8 := x7 + 28
+		x9 := x8 + 24
 
 		profilesListView := profilesEditorGui.Add("ListView", "x" . x0 . " yp+10 w392 h146 Checked -Multi -LV0x10 AltSubmit NoSort NoSortHdr", collect(["Name", "Mode"], translate))
 		; profilesListView.OnEvent("Click", chooseProfile)
@@ -3197,6 +3249,10 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 		setButtonIcon(profilesEditorGui["copyProfileButton"], kIconsDirectory . "Copy.ico", 1, "L4 T4 R4 B4")
 		profilesEditorGui.Add("Button", "x" . x7 . " yp w23 h23 X:Move Y:Move Center +0x200 vdeleteProfileButton").OnEvent("Click", editStartupProfiles.Bind(kEvent, "ProfileDelete"))
 		setButtonIcon(profilesEditorGui["deleteProfileButton"], kIconsDirectory . "Minus.ico", 1, "L4 T4 R4 B4")
+		profilesEditorGui.Add("Button", "x" . x8 . " yp w23 h23 X:Move Y:Move Center +0x200 vupProfileButton").OnEvent("Click", editStartupProfiles.Bind(kEvent, "ProfileUp"))
+		setButtonIcon(profilesEditorGui["upProfileButton"], kIconsDirectory . "Up Arrow.ico", 1, "L4 T4 R4 B4")
+		profilesEditorGui.Add("Button", "x" . x9 . " yp w23 h23 X:Move Y:Move Center +0x200 vdownProfileButton").OnEvent("Click", editStartupProfiles.Bind(kEvent, "ProfileDown"))
+		setButtonIcon(profilesEditorGui["downProfileButton"], kIconsDirectory . "Down Arrow.ico", 1, "L4 T4 R4 B4")
 
 		profilesEditorGui.Add("Text", "x" . x0 . " yp+30 w120 h23 +0x200", translate("Name"))
 		profilesEditorGui.Add("Edit", "x" . x1 . " yp+1 w" . (392 - (x1 - x0)) . " vprofileNameEdit").OnEvent("Change", editStartupProfiles.Bind("Update State"))

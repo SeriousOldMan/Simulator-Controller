@@ -46,6 +46,7 @@
 #### Changes
 
   - When saving a lap telemetry, that was recorded with the "Solo Canter" or "Team Center", the default name now follows the [naming conventions from the documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#naming-conventions).
+  - Startup profiles can now be reordered.
   
 # Release history
 

@@ -3292,6 +3292,7 @@ class SessionDatabaseEditor extends ConfigurationItem {
 			else {
 				origin := getMultiMapValue(info, "Origin", "Driver", this.SessionDatabase.ID)
 				origin := this.SessionDatabase.getDriverName(this.SelectedSimulator, origin)
+				origin := getMultiMapValue(info, "Creator", "Name", origin)
 
 				date := getMultiMapValue(info, "General", "Date", kUndefined)
 

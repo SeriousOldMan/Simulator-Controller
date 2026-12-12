@@ -1851,7 +1851,7 @@ class TelemetryViewer {
 		local fileName := false
 		local simulator, car, track
 		local sessionDB, dirName, fileName, newFileName, file, folder, telemetry, driver, lapTime, sectorTimes
-		local originalFileName, nickName, fuel, weather, airT, trackT
+		local originalFileName, nickName, fuel, weather, airT, trackT, creator
 
 		this.getSessionInformation(&simulator, &car, &track)
 
@@ -1948,7 +1948,11 @@ class TelemetryViewer {
 							info := sessionDB.readTelemetryInfo(simulator, car, track, fileName)
 
 							if isNumber(lap) {
-								setMultiMapValue(info, "Lap", "Driver", sessionDB.getDriverName(simulator, driver))
+								driver := sessionDB.getDriverName(simulator, driver)
+
+								setMultiMapValue(info, "Lap", "Driver", driver)
+								setMultiMapValue(info, "Creator", "Name"
+													 , SessionDatabase.getName("Creator", driver))
 
 								if (lapTime && (lapTime != "-"))
 									setMultiMapValue(info, "Lap", "LapTime", lapTime)
@@ -1958,6 +1962,8 @@ class TelemetryViewer {
 							}
 							else {
 								setMultiMapValue(info, "Lap", "Driver", lap[2])
+								setMultiMapValue(info, "Creator", "Name"
+													 , SessionDatabase.getName("Creator", lap[2]))
 
 								if (lap[3] && (lap[3] != "-"))
 									setMultiMapValue(info, "Lap", "LapTime", lap[3])

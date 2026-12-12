@@ -1987,6 +1987,7 @@ class DrivingCoach extends GridRaceAssistant {
 		local bestInfo := false
 		local bestDBLapTime := 999999
 		local bestDBLap := kUndefined
+		local creator := false
 		local sessionDB, info, telemetries, ignore, candidate, lapTime
 		local file, size, telemetry, driver, fileName, nickname
 
@@ -2021,9 +2022,10 @@ class DrivingCoach extends GridRaceAssistant {
 			}
 
 			if ((bestDBLap == kUndefined) || (bestSessionLapTime < bestDBLapTime)) {
-				parseDriverName(SessionDatabase.getName("Creator"
-													  , getMultiMapValue(bestInfo, "Info", "Driver"))
-							  , , , &nickname)
+				driver := getMultiMapValue(bestInfo, "Info", "Driver")
+				creator := SessionDatabase.getName("Creator", driver)
+
+				parseDriverName(creator, , , &nickname)
 
 				SplitPath(bestSessionLap, , &directory, , &fileName)
 
@@ -2055,7 +2057,8 @@ class DrivingCoach extends GridRaceAssistant {
 
 					addMultiMapValues(info, bestInfo)
 
-					setMultiMapValue(info, "Lap", "Driver", getMultiMapValue(bestInfo, "Info", "Driver"))
+					setMultiMapValue(info, "Lap", "Driver", driver)
+					setMultiMapValue(info, "Creator", "Name", creator)
 					setMultiMapValue(info, "Lap", "LapTime", bestSessionLapTime)
 
 					if hasMultiMapValue(bestInfo, "Info", "SectorTimes")

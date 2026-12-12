@@ -4970,13 +4970,13 @@ class SoloCenter extends ConfigurationItem {
 			local simulator := this.Simulator
 			local car := this.Car
 			local track := this.Track
-			local info, dirName, directory, fileName, newFileName, session
+			local info, dirName, directory, fileName, newFileName, session, sessionInfo
 
 			saveSession(directory, fileName) {
-				try {
-					local sessionDB := SessionDatabase()
-					local info, dataFile, session, file, size, folder
+				local sessionDB := SessionDatabase()
+				local info, dataFile, session, file, size, folder
 
+				try {
 					SplitPath(fileName, , &folder, , &fileName)
 
 					if FileExist(directory . "Practice.info")
@@ -5019,6 +5019,13 @@ class SoloCenter extends ConfigurationItem {
 													 , !FileExist(directory . "Telemetry\*.telemetry") && sessionDB.getShareDefault("Sessions")
 													 , !FileExist(directory . "Telemetry\*.telemetry") && sessionDB.getSynchronizeDefault("Sessions")
 													 , SessionDatabase.ID)
+
+								sessioInfo := sessionDB.readSessionInfo(simulator, car, track, "Solo", fileName)
+
+								setMultiMapValue(sessioInfo, "Creator", "ID", SessionDatabase.ID)
+								setMultiMapValue(sessioInfo, "Creator", "Name", SessionDatabase.getName("Creator"))
+
+								sessionDB.writeSessionInfo(simulator, car, track, "Solo", fileName, sessioInfo)
 
 								return
 							}

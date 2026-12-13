@@ -1880,36 +1880,9 @@ loadStartupProfiles(target, fileName := false) {
 
 editProfile(launchPadOrCommand := false, *) {
 	local profileGui, settings, errorLogsDropDown, usageStatsDropDown, sessionDataDropDown, x, y
-	local name
+	local roles
 
 	static result := false
-	static scope
-
-	chooseScope(*) {
-		local scopeMenu := Menu()
-		local ignore, name
-
-		updateScope(name, *) {
-			local index := inList(scope, name)
-
-			if index
-				scope.RemoveAt(index)
-			else
-				scope.Push(name)
-		}
-
-		for ignore, name in ["Conversation", "Driver", "Data"] {
-			scopeMenu.Add(translate(name), updateScope.Bind(name))
-
-			if inList(scope, name)
-				scopeMenu.Check(translate(name))
-		}
-
-		scopeMenu.Add()
-		scopeMenu.Add(translate("Cancel"), (*) => true)
-
-		scopeMenu.Show( , , true)
-	}
 
 	if (launchPadOrCommand == kOk)
 		result := kOk
@@ -1935,20 +1908,22 @@ editProfile(launchPadOrCommand := false, *) {
 
 		profileGui.Add("Text", "x8 yp+25 w342 0x10")
 
-		if SessionDatabase.hasProfileRoles() {
-			name := SessionDatabase.getProfileName(&scope)
+		profileGui.Add("GroupBox", "x8 yp+10 w342 h9 Section", translate("Name"))
+		profileGui.Add("Text", "x100 yp+7 w250 0x10")
 
-			scope := collect(scope, (s) => ((s = "Creator") ? "Data" : s))
-		}
-		else {
-			name := SessionDatabase.getUserName()
+		if SessionDatabase.hasProfileRoles()
+			roles := SessionDatabase.getProfileRoles()
+		else
+			roles := Map()
 
-			scope := ["Conversation", "Driver", "Data"]
-		}
+		profileGui.Add("Text", "x16 yp+14 w90 h23 +0x200", translate("Conversation"))
+		profileGui.Add("Edit", "x110 yp w240 vprofileConversationName", roles.Has("Conversation") ? roles["Conversation"] : "")
 
-		profileGui.Add("Text", "x16 yp+10 w73 h23 +0x200", translate("User"))
-		profileGui.Add("Edit", "x110 yp w118 vprofileName", name)
-		profileGui.Add("Button", "x230 yp w115 h23 w120", translate("Use") . translate("...")).OnEvent("Click", chooseScope)
+		profileGui.Add("Text", "x16 yp+24 w90 h23 +0x200", translate("Driver"))
+		profileGui.Add("Edit", "x110 yp w240 vprofileDriverName", roles.Has("Driver") ? roles["Driver"] : "")
+
+		profileGui.Add("Text", "x16 yp+24 w90 h23 +0x200", translate("Data"))
+		profileGui.Add("Edit", "x110 yp w240 vprofileDataName", roles.Has("Creator") ? roles["Creator"] : "")
 
 		profileGui.SetFont("Italic", "Arial")
 
@@ -1957,7 +1932,7 @@ editProfile(launchPadOrCommand := false, *) {
 
 		profileGui.SetFont("Norm", "Arial")
 
-		profileGui.Add("Text", "x16 yp+18 w90 h23 +0x200", translate("Identification Key"))
+		profileGui.Add("Text", "x16 yp+14 w90 h23 +0x200", translate("Identification Key"))
 		profileGui.Add("Edit", "x110 yp w240 h23 -VScroll ReadOnly", StrSplit(FileRead(kUserConfigDirectory . "ID"), "`n", "`r")[1])
 
 		profileGui.Add("Button", "x230 yp+30 w120 h23", translate("Consent...")).OnEvent("Click", (*) {
@@ -1979,7 +1954,7 @@ editProfile(launchPadOrCommand := false, *) {
 
 		profileGui.SetFont("Norm", "Arial")
 
-		profileGui.Add("Text", "x16 yp+18 w326 h65", translate("Please choose, which information will be supplied to the development team for further improvement of Simulator Controller. No personal information is involved."))
+		profileGui.Add("Text", "x16 yp+14 w326 h65", translate("Please choose, which information will be supplied to the development team for further improvement of Simulator Controller. No personal information is involved."))
 
 		profileGui.Add("Text", "x16 yp+70 w90 h23", translate("Error Logs"))
 		errorLogsDropDown := profileGui.Add("DropDownList", "x110 yp-2 w80", collect(["Yes", "No"], translate))
@@ -2017,8 +1992,16 @@ editProfile(launchPadOrCommand := false, *) {
 
 				writeMultiMap(kUserConfigDirectory . "Core Settings.ini", settings)
 
-				SessionDatabase.setProfileName(profileGui["profileName"].Text
-											 , collect(scope, (s) => ((s = "Data") ? "Creator" : s)))
+				roles := Map()
+
+				do(["Conversation", "Driver", "Data"], (type) {
+					local name := Trim(profileGui["profile" . type . "Name"].Text)
+
+					if (name != "")
+						roles[(type = "Data") ? "Creator" : type] := name
+				})
+
+				SessionDatabase.setProfileRoles(roles)
 
 				return true
 			}

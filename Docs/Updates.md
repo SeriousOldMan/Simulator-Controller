@@ -39,7 +39,7 @@ Although the code, that handles all the update tasks, is integrated into *Simula
 
 ## Release 7.4.2
 
-Nothing to do.
+The hypercar "Genesis GMR-001" has been renamed by the developers of *Le Mans Ultimate*. If you have used this car, you may want to move you already recorded data to the new location in the session database. Open the folder [Documents]\Simulator Controller\Database\User\LMU and merge the content of the "Genesis GMR001" folder into the newer "Genesis GMR-001" folder or rename the old one, if the new one isn't there yet.
 
 ## Release 7.4.1
 

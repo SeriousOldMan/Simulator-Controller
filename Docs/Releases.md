@@ -47,7 +47,9 @@
 
   - When saving a lap telemetry, that was recorded with the "Solo Canter" or "Team Center", the default name now follows the [naming conventions from the documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#naming-conventions).
   - [Startup profiles](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles) can now be reordered.
-  
+
+Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-742) if you have used the Genesis GMR-001 already.
+
 # Release history
 
 ## 7.4.0.0

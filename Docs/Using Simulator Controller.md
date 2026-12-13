@@ -30,9 +30,9 @@ In this dialog, which can be accessed by clicking on the small button with the s
 
 ### Changing your name
 
-In the upper section of the profile dialog you can change your name and define where this name will be used. Normally, the driver name which is provided by the simulator API, when you run Simulator Controller for the first time, will be remembered and will be used whenever no other name can be derived, for example, by calling the active simulator.
+In the upper section of the profile dialog you can define different names for the different roles you have when using Simulator Controller. Normally, the driver name which is provided by the simulator API, when you run Simulator Controller for the first time, will be remembered and will be used whenever no other name can be derived, for example, by calling the active simulator, or when you have not specified a name here.
 
-But this default name can be changed and you can specify where this alternative name should be used. Currently, three different areas are supported:
+Currently, three different roles are supported:
 
 1. *Conversation*
 
@@ -40,15 +40,15 @@ But this default name can be changed and you can specify where this alternative 
 
 2. *Driver*
 
-   Some simulators do not provide a name for the current driver in all situations. In this case, the alternative name can be used.
+   Some simulators do not provide a name for the current driver in all situations. In this case, the alternative name can be used. This name is als used, when no simulator is running, for example when you prepare a strategy for the next race.
 
 3. *Data*
 
-   Whenever a data entry is created in the [session database](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database), this entry will be associated with a name as its creator. The alternative name can be used for this purpose as well.
-   
-As said, by default the first name that has been found will be used for all these purposes. If you want to change that, provide an alternative name in the *User* field of the profile dialog and click on the "Use..." button to select where this name should be used.
+   Whenever a data entry is created in the [session database](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database), this entry will be associated with a name as its creator.
 
-![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Profile%20Scope.JPG)
+> ###### Good to know
+>
+> As said, by default the first name that has been retrieved from a simulatot when using Simulator Controller for the first time will be used for all these purposes.
 
 ### Data *privacy* settings
 

@@ -27,7 +27,7 @@
   - The complete collection of car, tyres and track data for *RaceRoom Racing Experience* has been updated by @inthebagbud UK.
   - Updated 137 car definition files for *RaceRoom Racing Experience* for the "Setup Workbench" by @inthebagbud UK.
   - Added 93 car definition files for *RaceRoom Racing Experience* for the "Setup Workbench" by @inthebagbud UK.
-  - The actions input field for controller actions in "Simulator Configuration" now supports an additional pop-up editor for very long actions.
+  - The actions input field for [controller actions in "Simulator Configuration"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-controller) now supports an additional pop-up editor for very long actions.
   - [Internal] Migrated to AHK 2.1-alpha.40.
   - New car models for "Setup Workbench":
     - Le Mans Ultimate

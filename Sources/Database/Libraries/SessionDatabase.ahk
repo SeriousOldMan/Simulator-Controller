@@ -1269,12 +1269,21 @@ class SessionDatabase extends ConfigurationItem {
 
 	static registerCar(simulator, car, name) {
 		local simulatorCode := SessionDatabase.getSimulatorCode(simulator)
-		local carData, carCode, fileName, found
+		local carData, carCode, fileName, found, directory
 
 		carCode := SessionDatabase.getCarCode(simulator, car, &found)
 
 		if (simulator && simulatorCode && (simulatorCode != "0")  && car && carCode) {
-			DirCreate(kDatabaseDirectory . "User\" . simulatorCode . "\" . carCode)
+			directory := (kDatabaseDirectory . "User\" . simulatorCode . "\" . carCode)
+
+			try {
+				DirCreate(directory)
+			}
+			catch Any as exception {
+				logMessage(kLogCritical, translate("Path") . translate(": ") . directory)
+
+				throw exception
+			}
 
 			if !found {
 				carData := SessionDatabase.loadData(SessionDatabase.sCarData, simulatorCode, "Car Data.ini")
@@ -1416,12 +1425,21 @@ class SessionDatabase extends ConfigurationItem {
 	static registerTrack(simulator, car, track, shortName, longName) {
 		local simulatorCode := SessionDatabase.getSimulatorCode(simulator)
 		local carCode := SessionDatabase.getCarCode(simulator, car)
-		local trackData, trackCode, fileName, found
+		local trackData, trackCode, fileName, found, directory
 
 		trackCode := SessionDatabase.getTrackCode(simulator, track, &found)
 
 		if (simulator && simulatorCode && (simulatorCode != "0") && car && carCode && track && trackCode) {
-			DirCreate(kDatabaseDirectory . "User\" . simulatorCode . "\" . carCode . "\" . trackCode)
+			directory := (kDatabaseDirectory . "User\" . simulatorCode . "\" . carCode . "\" . trackCode)
+
+			try {
+				DirCreate(directory)
+			}
+			catch Any as exception {
+				logMessage(kLogCritical, translate("Path") . translate(": ") . directory)
+
+				throw exception
+			}
 
 			; if !found {
 				trackData := SessionDatabase.loadData(SessionDatabase.sTrackData, simulatorCode, "Track Data.ini")

@@ -681,7 +681,7 @@ class SessionDatabase extends ConfigurationItem {
 			else
 				roles := CaseInsenseMap()
 
-		return roles
+		return roles.Clone()
 	}
 
 	getProfileRoles(reload := false) {
@@ -693,8 +693,6 @@ class SessionDatabase extends ConfigurationItem {
 
 		removeMultiMapValues(configuration, "User")
 		removeMultiMapValues(configuration, "Roles")
-
-		setMultiMapValue(configuration, "User", "Name", name)
 
 		do(["Conversation", "Driver", "Creator"], (type) {
 			if roles.Has(type)

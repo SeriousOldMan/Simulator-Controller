@@ -1908,8 +1908,12 @@ editProfile(launchPadOrCommand := false, *) {
 
 		profileGui.Add("Text", "x8 yp+25 w342 0x10")
 
+		profileGui.SetFont("Italic", "Arial")
+
 		profileGui.Add("GroupBox", "x8 yp+10 w342 h9 Section", translate("Name"))
 		profileGui.Add("Text", "x100 yp+7 w250 0x10")
+
+		profileGui.SetFont("Norm", "Arial")
 
 		if SessionDatabase.hasProfileRoles()
 			roles := SessionDatabase.getProfileRoles()

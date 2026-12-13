@@ -3297,6 +3297,13 @@ setButtonIcon(buttonHandle, file, index := 1, options := "", theme := true) {
 	return IL_Add(normal_il, file, index)
 }
 
+setEditInfoText(editHandle, info) {
+	static EM_SETCUEBANNER := (0x1500 + 1)
+
+	return DllCall("User32.dll\SendMessageW", "Ptr", (editHandle is Gui.Control) ? editHandle.Hwnd : editHandle
+											, "Uint", EM_SETCUEBANNER, "Ptr", true, "WStr", info)
+}
+
 openDocumentation(dialog, link, arguments*) {
 	if isInstance(link, Func)
 		link.Call(arguments*)

@@ -1884,12 +1884,6 @@ editProfile(launchPadOrCommand := false, *) {
 
 	static result := false
 
-	setEditCueBanner(edit, cue) {
-		static EM_SETCUEBANNER := (0x1500 + 1)
-
-		return DllCall("User32.dll\SendMessageW", "Ptr", edit.Hwnd, "Uint", EM_SETCUEBANNER, "Ptr", true, "WStr", cue)
-	}
-
 	if (launchPadOrCommand == kOk)
 		result := kOk
 	else if (launchPadOrCommand == kCancel)
@@ -1935,9 +1929,9 @@ editProfile(launchPadOrCommand := false, *) {
 		profileGui.Add("Text", "x16 yp+24 w90 h23 +0x200", translate("Data"))
 		profileGui.Add("Edit", "x110 yp w240 vprofileDataName", roles.Has("Creator") ? roles["Creator"] : "")
 
-		setEditCueBanner(profileGui["profileConversationName"], SessionDatabase.getUserName())
-		setEditCueBanner(profileGui["profileDriverName"], SessionDatabase.getUserName())
-		setEditCueBanner(profileGui["profileDataName"], SessionDatabase.getUserName())
+		setEditInfoText(profileGui["profileConversationName"], SessionDatabase.getUserName())
+		setEditInfoText(profileGui["profileDriverName"], SessionDatabase.getUserName())
+		setEditInfoText(profileGui["profileDataName"], SessionDatabase.getUserName())
 
 		profileGui.SetFont("Italic", "Arial")
 

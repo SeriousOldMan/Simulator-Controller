@@ -1935,7 +1935,7 @@ editProfile(launchPadOrCommand := false, *) {
 
 		profileGui.Add("Text", "x8 yp+25 w342 0x10")
 
-		if SessionDatabase.hasProfileName() {
+		if SessionDatabase.hasProfileRoles() {
 			name := SessionDatabase.getProfileName(&scope)
 
 			scope := collect(scope, (s) => ((s = "Creator") ? "Data" : s))

@@ -56,7 +56,7 @@ getFileNames(filePattern, directories*) {
 }
 
 normalizeFileName(fileName) {
-	return RegExReplace(fileName, "[/\\:\*?<>|]", "")
+	return RegExReplace(fileName, "[<>:`"/\\|?*\x00-\x1F]+|[ .]+$", "")
 }
 
 normalizeFilePath(filePath) {

@@ -295,6 +295,10 @@ hasMultiMapValue(multiMap, section, key) {
 	return (multiMap.Has(section) && multiMap[section].Has(StrLower(key)))
 }
 
+hasMultiMapValues(multiMap, section) {
+	return multiMap.Has(section)
+}
+
 getMultiMapValue(multiMap, section, key, default := false) {
 	local values
 

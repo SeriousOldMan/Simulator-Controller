@@ -635,14 +635,10 @@ class SessionDatabase extends ConfigurationItem {
 	}
 
 	static getName(type, defaultForname := false, defaultSurname := "", defaultNickname := "") {
-		local name, scope
+		local roles := this.getProfileRoles()
 
-		name := this.getProfileName(&scope)
-
-		if (type = "Profile")
-			return name
-		else if inList(scope, type)
-			return name
+		if roles.Has(type)
+			return roles[type]
 		else if defaultForname
 			return driverName(defaultForname, defaultSurname, defaultNickname
 							, (defaultSurname != ""), (defaultNickname != ""))
@@ -654,64 +650,64 @@ class SessionDatabase extends ConfigurationItem {
 		return SessionDatabase.getName(type, defaultForname, defaultSurname, defaultNickname)
 	}
 
-	static hasProfileName() {
+	static hasProfileRoles() {
 		return FileExist(kUserConfigDirectory . "PROFILE")
 	}
 
-	hasProfileName() {
-		return SessionDatabase.hasProfileName()
+	hasProfileRoles() {
+		return SessionDatabase.hasProfileRoles()
 	}
 
-	static getProfileName(&types?) {
+	static getProfileRoles(reload := false) {
 		local configuration
 
-		static name := false
-		static scope := ["Conversation", "Driver", "Creator"]
+		static roles := false
 
-		if !isSet(types)
-			types := false
-
-		if (!name || (types = "Reload"))
+		if (!roles || reload)
 			if FileExist(kUserConfigDirectory . "PROFILE") {
 				configuration := readMultiMap(kUserConfigDirectory . "PROFILE")
 
-				name := getMultiMapValue(configuration, "User", "Name")
-				scope := []
+				if hasMultiMapValues(configuration, "Roles")
+					roles := toMap(getMultiMapValues(configuration, "Roles"), CaseInsenseMap)
+				else {
+					roles := CaseInsenseMap()
 
-				do(["Conversation", "Driver", "Creator"], (type) {
-					if getMultiMapValue(configuration, "User", type, false)
-						scope.Push(type)
-				})
+					do(["Conversation", "Driver", "Creator"], (type) {
+						if getMultiMapValue(configuration, "User", type, false)
+							roles[type] := getMultiMapValue(configuration, "User", "Name", this.getUserName())
+					})
+				}
 			}
-			else {
-				name := this.getUserName()
-				scope := ["Conversation", "Driver", "Creator"]
-			}
+			else
+				roles := CaseInsenseMap()
 
-		types := scope
-
-		return name
+		return roles
 	}
 
-	getProfileName(&types?) {
-		return SessionDatabase.getProfileName(&types)
+	getProfileRoles(reload := false) {
+		return SessionDatabase.getProfileRoles(reload)
 	}
 
-	static setProfileName(name, types) {
+	static setProfileRoles(roles) {
 		local configuration := readMultiMap(kUserConfigDirectory . "PROFILE")
+
+		removeMultiMapValues(configuration, "User")
+		removeMultiMapValues(configuration, "Roles")
 
 		setMultiMapValue(configuration, "User", "Name", name)
 
-		do(["Conversation", "Driver", "Creator"], (type) => removeMultiMapValue(configuration, "User", type))
-		do(types, (type) => setMultiMapValue(configuration, "User", type, true))
+		do(["Conversation", "Driver", "Creator"], (type) {
+			if roles.Has(type)
+				setMultiMapValue(configuration, "Roles", type, roles[type])
+		})
 
 		writeMultiMap(kUserConfigDirectory . "PROFILE", configuration)
 
-		this.getProfileName(&type := "Reload")
+		this.getProfileRoles(true)
 	}
 
-	setProfileName(name, types) {
-		return SessionDatabase.setProfileName(name, types)
+	setProfileRoles(roles) {
+		return SessionDatabase.setProfileRoles(roles)
 	}
 
 	static getUserName() {
@@ -1734,7 +1730,7 @@ class SessionDatabase extends ConfigurationItem {
 			fileName := (kDatabaseDirectory . "User\" . simulatorCode . "\Notes.txt")
 
 		try {
-			return FileExist(fileName) ? FileRead(fileName) : ""
+			return (FileExist(fileName) ? FileRead(fileName) : "")
 		}
 		catch Any as exception {
 			return ""
@@ -1750,12 +1746,12 @@ class SessionDatabase extends ConfigurationItem {
 
 		if (car && (car != true)) {
 			if (track && (track != true))
-				directory := kDatabaseDirectory . "User\" . simulatorCode . "\" . car . "\" . track
+				directory := (kDatabaseDirectory . "User\" . simulatorCode . "\" . car . "\" . this.getTrackCode(simulator, track))
 			else
-				directory := kDatabaseDirectory . "User\" . simulatorCode . "\" . car
+				directory := (kDatabaseDirectory . "User\" . simulatorCode . "\" . car)
 		}
 		else
-			directory := kDatabaseDirectory . "User\" . simulatorCode
+			directory := (kDatabaseDirectory . "User\" . simulatorCode)
 
 		DirCreate(directory)
 

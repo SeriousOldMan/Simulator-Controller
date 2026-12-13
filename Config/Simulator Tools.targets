@@ -40,6 +40,7 @@ Temp Folder=%TempDirectory%
 Simulator Settings.ini=%kUserConfigDirectory%Simulator Settings.ini
 Tools Settings.ini=%kUserConfigDirectory%Simulator Tools.ini
 *.bak Files=%kHomeDirectory%, *.ahk.bak, R
+
 [Copy]
 Data Provider.1=%kBinariesDirectory%Providers\ACC SHM Provider.exe <- %kSourcesDirectory%Special\ACC SHM Provider\Release\ACC SHM Provider.exe
 Data Provider.2=%kBinariesDirectory%Providers\R3E SHM Provider.exe <- %kSourcesDirectory%Special\R3E SHM Provider\Release\R3E SHM Provider.exe
@@ -217,6 +218,7 @@ RF2 Plugin.1=%kHomeDirectory%Utilities\Plugins\rFactor2SharedMemoryMapPlugin64.d
 HTML Viewer.1=%kHomeDirectory%Utilities\3rd Party\WebView2\WebView2Loader.dll <- %kSourcesDirectory%Special\WebView2\WebView2\bin\Release\\net8.0\runtimes\win-x64\\native\WebView2Loader.dll
 HTML Viewer.2=%kBinariesDirectory%Microsoft\WebView2Loader.dll <- %kHomeDirectory%Utilities\3rd Party\WebView2\WebView2Loader.dll
 Tools.1=%kBinariesDirectory%Tools\Compression.exe <- %kSourcesDirectory%Special\Compression\Compression\bin\Release\Compression.exe
+
 [Build]
 Special Applications && DLLs=Special
 Simulator Startup=%kBinariesDirectory%Simulator Startup.exe <- %kSourcesDirectory%Controller\Simulator Startup.ahk; %kFrameworkDirectory%, %kExtensionsDirectory%, %kSourcesDirectory%Configuration\Libraries\SettingsEditor.ahk, %kHomeDirectory%VERSION

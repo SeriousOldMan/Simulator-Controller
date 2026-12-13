@@ -1929,6 +1929,10 @@ editProfile(launchPadOrCommand := false, *) {
 		profileGui.Add("Text", "x16 yp+24 w90 h23 +0x200", translate("Data"))
 		profileGui.Add("Edit", "x110 yp w240 vprofileDataName", roles.Has("Creator") ? roles["Creator"] : "")
 
+		setEditInfoText(profileGui["profileConversationName"], SessionDatabase.getUserName())
+		setEditInfoText(profileGui["profileDriverName"], SessionDatabase.getUserName())
+		setEditInfoText(profileGui["profileDataName"], SessionDatabase.getUserName())
+
 		profileGui.SetFont("Italic", "Arial")
 
 		profileGui.Add("GroupBox", "x8 yp+30 w342 h9 Section", translate("Database"))

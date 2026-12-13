@@ -41,10 +41,11 @@
 
 #### Fixes
 
-  - None this time...
+  - Fixed the meta data for the Genesis GMR-001 in *Le Mans Ultimate*, which was formerly named "GMR001" by the simulator.
 
 #### Changes
 
+  - You can now define three different names for the *Conversation*, *Driver* and *Data* roles in the [user profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#changing-your-name).
   - When saving a lap telemetry, that was recorded with the "Solo Canter" or "Team Center", the default name now follows the [naming conventions from the documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#naming-conventions).
   - [Startup profiles](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles) can now be reordered.
   

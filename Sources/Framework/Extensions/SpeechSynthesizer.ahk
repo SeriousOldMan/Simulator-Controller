@@ -182,9 +182,10 @@ class SpeechSynthesizer {
 			local body := SpeechSynthesizer.YandexProvider.Body(text, voice, role, speed, pitch, sampleRate)
 			local response, frame
 
-			response := SpeechSynthesizer.YandexProvider.POST(body, apiKey, serverURL)
-
-			if ((status = 400) && (role != "")) {
+			try {
+				response := SpeechSynthesizer.YandexProvider.POST(body, apiKey, serverURL)
+			}
+			catch Any {
 				body := SpeechSynthesizer.YandexProvider.Body(text, voice, "", speed, pitch, sampleRate)
 
 				response := SpeechSynthesizer.YandexProvider.POST(body, apiKey, serverURL)
@@ -212,14 +213,14 @@ class SpeechSynthesizer {
 			return body
 		}
 
-		static POST(request, apiKey, serverURL, &status) {
+		static POST(request, apiKey, serverURL) {
 			local result := WinHttpRequest().POST(serverURL, JSON.print(request)
-												, Map("Authorization", "Api-Key " . this.iAPIKey
+												, Map("Authorization", "Api-Key " . apiKey
 													, "Content-Type", "application/json")
 												, {Encoding: "UTF-8"})
 
 			if ((result.Status < 200) || (result.Status >= 300))
-				throw ("Yandex SpeechKit v3 returned HTTP " . status . " in SpeechSynthesizer.YandexProvider.POST...")
+				throw ("Yandex SpeechKit v3 returned HTTP " . result.Status . " in SpeechSynthesizer.YandexProvider.POST...")
 
 			return result.Text
 		}
@@ -597,7 +598,7 @@ class SpeechSynthesizer {
 							this.iServerURL := SubStr(this.iServerURL, 1, StrLen(this.iServerURL) - 1)
 
 					if InStr(this.iServerURL, "tts/v3/utteranceSynthesis")
-						this.iYandexMode = "V3"
+						this.iYandexMode := "V3"
 				}
 				else
 					this.iAPIKey := string2Values("|", synthesizer, 2)[2]
@@ -1141,7 +1142,7 @@ class SpeechSynthesizer {
 
 	speakToFile(fileName, text) {
 		local oldStream, stream, ssml, name, model, voice, request, result, header, file, id
-		local tempFileName, options, buf, preset, pcm
+		local tempFileName, options, buf, preset, pcm, serverURL
 
 		if (this.Synthesizer = "Windows") {
 			oldStream := this.iSpeechSynthesizer.AudioOutputStream
@@ -1335,7 +1336,12 @@ class SpeechSynthesizer {
 							  . "&voice=" . this.Voice . "&speed=" . Min(3, Max(0.1, 1 + (0.05 * this.iRate)))
 							  . "&text=" . WinHTTPRequest._EncodeDecode(text, true, true))
 
-					result := WinHttpRequest().POST(this.iServerURL . "/speech/v1/tts:synthesize" . options
+					if InStr(this.iServerURL, "speech/v1/tts:synthesize")
+						serverURL := this.iServerURL
+					else
+						serverURL := (this.iServerURL . "/speech/v1/tts:synthesize")
+
+					result := WinHttpRequest().POST(serverURL . options
 												  , , Map("Authorization", ("Api-Key " . this.iAPIKey))
 												  , {Raw: true})
 

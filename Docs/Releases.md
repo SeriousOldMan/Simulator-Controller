@@ -45,9 +45,10 @@
 
 #### Changes
 
-  - You can now define three different names for the *Conversation*, *Driver* and *Data* roles in the [user profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#changing-your-name).
-  - When saving a lap telemetry, that was recorded with the "Solo Canter" or "Team Center", the default name now follows the [naming conventions from the documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#naming-conventions).
+  - You can now define different names for the *Conversation*, *Driver* and *Data* roles in the [user profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#changing-your-name).
+  - When saving a lap telemetry, that was recorded with the "Solo Canter" or "Team Center", the suggested name now follows the [naming conventions from the documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#naming-conventions).
   - [Startup profiles](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles) can now be reordered.
+  - Support has been added for the Yandex V2 speech synthesis API. See the [updated documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#yandex) for more information.
 
 Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-742) if you have used the Genesis GMR-001 already.
 

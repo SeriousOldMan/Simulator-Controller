@@ -454,13 +454,20 @@ Yandex, a Russian search engine and cloud service provider, can be used for spee
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Configuration%20Tab%207%20Yandex.JPG)
 
-For speech synthesis, you must supply an API key and choose a voice (do not change the *Server URL*). To create an API key, you have to register an account on [Yandex AI Studio](https://aistudio.yandex.ru/). It is important to create a so called *service* account, otherwise the API key cannot be used for Simulator Controller. The list of [available voices](https://aistudio.yandex.ru/docs/en/speechkit/tts/voices) is available in the Yandex documentation. Only *V1* voices can be used and be sure to select a voice which matces the chosen language for best results.
+For speech synthesis, you must supply an API key and choose a voice (normally do not change the *Server URL*, but see below). To create an API key, you have to register an account on [Yandex AI Studio](https://aistudio.yandex.ru/). It is important to create a so called *service* account, otherwise the API key cannot be used for Simulator Controller. The list of [available voices](https://aistudio.yandex.ru/docs/en/speechkit/tts/voices) is available in the Yandex documentation. Please note, that the usable voices depend on the chosen service (see below).
 
 For recognition, do not change any of the default values for the *Service URL* as well and also not the *Model*, only supply the API key. A *service* account is also required here.
 
+> ###### Good to know
+>
+> Yandex offers two different speech synthesis services. They can be chosen by modifying the *Server URL*:
+>
+> - The basic and cheap Version 1, which is the default, is used when the *Server URL* is simply "https://tts.api.cloud.yandex.net" or "https://tts.api.cloud.yandex.net/speech/v1/tts:synthesize".
+> - Version 2, which provides much better speech quality, is used when the *Server URL* is set to "https://tts.api.cloud.yandex.net/tts/v3/utteranceSynthesis".
+
 > ###### Important
 >
-> *SoX* needs to be installed for the Yandex voice recognition to work and only audio input shorter than 30 seconds may be processed reliably.
+> *SoX* needs to be installed for the Yandex voice recognition to work and only audio input shorter than 30 seconds may be processed reliably for V1.
 
 ###### Piper
 

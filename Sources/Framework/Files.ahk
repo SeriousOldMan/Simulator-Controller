@@ -199,7 +199,7 @@ createDirectory(directory) {
 		DirCreate(directory)
 	}
 	catch Any as exception {
-		logMessage(kLogCritical, translate("Path") . translate(": ") . directory)
+		logMessage(kLogCritical, translate("Error") . translate(" - ") . translate("Path") . translate(": ") . directory)
 
 		throw exception
 	}

@@ -1276,14 +1276,7 @@ class SessionDatabase extends ConfigurationItem {
 		if (simulator && simulatorCode && (simulatorCode != "0")  && car && carCode) {
 			directory := (kDatabaseDirectory . "User\" . simulatorCode . "\" . carCode)
 
-			try {
-				DirCreate(directory)
-			}
-			catch Any as exception {
-				logMessage(kLogCritical, translate("Path") . translate(": ") . directory)
-
-				throw exception
-			}
+			DirCreate(directory)
 
 			if !found {
 				carData := SessionDatabase.loadData(SessionDatabase.sCarData, simulatorCode, "Car Data.ini")
@@ -1432,14 +1425,7 @@ class SessionDatabase extends ConfigurationItem {
 		if (simulator && simulatorCode && (simulatorCode != "0") && car && carCode && track && trackCode) {
 			directory := (kDatabaseDirectory . "User\" . simulatorCode . "\" . carCode . "\" . trackCode)
 
-			try {
-				DirCreate(directory)
-			}
-			catch Any as exception {
-				logMessage(kLogCritical, translate("Path") . translate(": ") . directory)
-
-				throw exception
-			}
+			DirCreate(directory)
 
 			; if !found {
 				trackData := SessionDatabase.loadData(SessionDatabase.sTrackData, simulatorCode, "Track Data.ini")

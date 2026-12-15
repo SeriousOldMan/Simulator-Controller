@@ -194,6 +194,17 @@ deleteDirectory(directoryName, includeDirectory := true, recurse := true) {
 	}
 }
 
+createDirectory(directory) {
+	try {
+		DirCreate(directory)
+	}
+	catch Any as exception {
+		logMessage(kLogCritical, translate("Path") . translate(": ") . directory)
+
+		throw exception
+	}
+}
+
 compress(directory, archive, method := kUndefined) {
 	local curWorkingDir
 

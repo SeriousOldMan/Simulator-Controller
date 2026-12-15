@@ -42,6 +42,7 @@
 #### Fixes
 
   - Fixed the meta data for the Genesis GMR-001 in *Le Mans Ultimate*, which was formerly named "GMR001" by the simulator. If you already have driven this car and collected some data, take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-742).
+  - Fixed the startup sequence in "Simulator Startup", when no units had been defined so far.
 
 #### Changes
 

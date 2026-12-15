@@ -1782,7 +1782,14 @@ loadStartupProfiles(target, fileName := false) {
 		profile := CaseInsenseMap("Name", name
 								, "Mode", hasTeamServer ? getMultiMapValue(settings, "Profiles", name . ".Mode", "Solo") : false
 								, "Tools", values2String(",", tools*)
+								, "Units", getMultiMapValue(settings, "Profiles", name . ".Units", false)
 								, "Simulator", getMultiMapValue(settings, "Profiles", name . ".Simulator", false))
+
+		if !profile["Mode"]
+			profile["Mode"] := "Solo"
+
+		if !profile["Units"]
+			profile["Units"] := allUnits()[1]
 
 		for ignore, assistant in kRaceAssistants
 			profile[assistant] := getMultiMapValue(settings, "Profiles", name . "." . assistant, "Default")

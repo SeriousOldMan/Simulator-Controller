@@ -215,7 +215,7 @@ writeMultiMap(multiMapFile, multiMap, symbolic := true) {
 	multiMapFile := getFileName(multiMapFile, kUserConfigDirectory)
 
 	SplitPath(multiMapFile, , &directory)
-	DirCreate(directory)
+	createDirectory(directory)
 
 	tries := 10
 

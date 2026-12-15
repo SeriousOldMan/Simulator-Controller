@@ -90,7 +90,7 @@ brakeCoachingTest() {
 							 , Car: "Porsche 963", Track: "Autodromo Enzo e Dino Ferrari"
 							 , TrackLength: 4887, TrackType: "Circuit"})
 
-	DirCreate(kTempDirectory . "Driving Coach\Telemetry")
+	createDirectory(kTempDirectory . "Driving Coach\Telemetry")
 
 	coach.iTelemetryAnalyzer := TelemetryAnalyzer(coach.Simulator, coach.Track)
 	coach.iTelemetryCollector := TelemetryCollector("Internal", kTempDirectory . "Driving Coach\Telemetry"

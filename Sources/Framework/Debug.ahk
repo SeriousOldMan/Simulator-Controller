@@ -205,7 +205,7 @@ logMessage(logLevel, message, monitor := true, error := false, header := true) {
 		fileName := kLogsDirectory . script . ".log"
 		logLine := "[" level . " - " . logTime . "]: " . message . "`n"
 
-		DirCreate(kLogsDirectory)
+		createDirectory(kLogsDirectory)
 
 		tries := 5
 
@@ -240,7 +240,7 @@ logMessage(logLevel, message, monitor := true, error := false, header := true) {
 		}
 
 		if (gDiagnosticsCritical && (error || (logLevel = kLogCritical))) {
-			DirCreate(kUserHomeDirectory . "Diagnostics")
+			createDirectory(kUserHomeDirectory . "Diagnostics")
 
 			tries := 5
 

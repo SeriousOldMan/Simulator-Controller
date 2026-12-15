@@ -1699,7 +1699,7 @@ class TelemetryViewer {
 			local telemetry := false
 			local name, directory, dataFile, file, size, lap, tDriver
 
-			DirCreate(this.TelemetryDirectory . "Imported")
+			createDirectory(this.TelemetryDirectory . "Imported")
 
 			if info {
 				info := readMultiMap(info)
@@ -1865,7 +1865,7 @@ class TelemetryViewer {
 				dirName := (SessionDatabase.DatabasePath . "User\" . SessionDatabase.getSimulatorCode(simulator)
 						  . "\" . car . "\" . track . "\Lap Telemetries")
 
-				DirCreate(dirName)
+				createDirectory(dirName)
 			}
 			else
 				dirName := ""
@@ -1982,7 +1982,7 @@ class TelemetryViewer {
 						}
 					}
 
-					DirCreate(folder)
+					createDirectory(folder)
 
 					if isNumber(lap)
 						FileCopy(this.TelemetryDirectory . "Lap " . lap . ".telemetry"
@@ -4251,7 +4251,7 @@ class TrackMap {
 
 		deleteDirectory(directory)
 
-		DirCreate(directory)
+		createDirectory(directory)
 
 		image := this.Window.Theme.RecolorizeImage(trackImage)
 

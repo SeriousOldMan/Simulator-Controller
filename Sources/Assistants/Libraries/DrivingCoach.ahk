@@ -374,7 +374,7 @@ class DrivingCoach extends GridRaceAssistant {
 									  , BrakeCoaching: false, RaceMotivation: false})
 
 		try {
-			DirCreate(this.Options["Driving Coach.Archive"])
+			createDirectory(this.Options["Driving Coach.Archive"])
 		}
 		catch Any as exception {
 			logError(exception)
@@ -398,7 +398,7 @@ class DrivingCoach extends GridRaceAssistant {
 			local ignore, phrase, count
 
 			saveWAVFiles(position, files) {
-				DirCreate(kTempDirectory . "Driving Coach\Line\" . position)
+				createDirectory(kTempDirectory . "Driving Coach\Line\" . position)
 
 				do(files, (file) {
 					local fileName
@@ -1250,11 +1250,11 @@ class DrivingCoach extends GridRaceAssistant {
 							if !FileExist(kTempDirectory . "Driving Coach\Conversations")
 								conversationNr := 1
 
-							DirCreate(kTempDirectory . "Driving Coach\Conversations")
+							createDirectory(kTempDirectory . "Driving Coach\Conversations")
 
 							folder := (kTempDirectory . "Driving Coach\Conversations\" . Format("{:03}", conversationNr) . "\")
 
-							DirCreate(folder)
+							createDirectory(folder)
 
 							telemetry := this.getTelemetry(&reference := true)
 
@@ -2347,15 +2347,15 @@ class DrivingCoach extends GridRaceAssistant {
 			logMessage(kLogDebug, "Telemetry coaching: " . this.Simulator . " " . this.Track . " (" . this.TrackLength . ")")
 
 		if (!this.TelemetryCollector && this.Simulator && this.Track && ((this.TrackLength > 0) || isDebug())) {
-			DirCreate(kTempDirectory . "Driving Coach")
+			createDirectory(kTempDirectory . "Driving Coach")
 
 			deleteDirectory(kTempDirectory . "Driving Coach\Conversations")
 
 			if !isDebug()
 				deleteDirectory(kTempDirectory . "Driving Coach\Telemetry")
 
-			DirCreate(kTempDirectory . "Driving Coach\Telemetry")
-			DirCreate(kTempDirectory . "Driving Coach\Conversations")
+			createDirectory(kTempDirectory . "Driving Coach\Telemetry")
+			createDirectory(kTempDirectory . "Driving Coach\Conversations")
 
 			provider := getMultiMapValue(this.Settings, "Assistant.Coach", "Telemetry.Provider", "Internal")
 

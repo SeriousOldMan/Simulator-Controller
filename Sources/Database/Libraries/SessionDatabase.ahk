@@ -547,7 +547,7 @@ class SessionDatabase extends ConfigurationItem {
 					}
 				}
 
-				DirCreate(prefix . car . "\" . track)
+				createDirectory(prefix . car . "\" . track)
 			}
 		}
 	}
@@ -1276,7 +1276,7 @@ class SessionDatabase extends ConfigurationItem {
 		if (simulator && simulatorCode && (simulatorCode != "0")  && car && carCode) {
 			directory := (kDatabaseDirectory . "User\" . simulatorCode . "\" . carCode)
 
-			DirCreate(directory)
+			createDirectory(directory)
 
 			if !found {
 				carData := SessionDatabase.loadData(SessionDatabase.sCarData, simulatorCode, "Car Data.ini")
@@ -1425,7 +1425,7 @@ class SessionDatabase extends ConfigurationItem {
 		if (simulator && simulatorCode && (simulatorCode != "0") && car && carCode && track && trackCode) {
 			directory := (kDatabaseDirectory . "User\" . simulatorCode . "\" . carCode . "\" . trackCode)
 
-			DirCreate(directory)
+			createDirectory(directory)
 
 			; if !found {
 				trackData := SessionDatabase.loadData(SessionDatabase.sTrackData, simulatorCode, "Track Data.ini")
@@ -1755,7 +1755,7 @@ class SessionDatabase extends ConfigurationItem {
 		else
 			directory := (kDatabaseDirectory . "User\" . simulatorCode)
 
-		DirCreate(directory)
+		createDirectory(directory)
 
 		deleteFile(directory . "\Notes.txt")
 
@@ -2411,7 +2411,7 @@ class SessionDatabase extends ConfigurationItem {
 
 		fileName := normalizeDirectoryPath(this.getTelemetryDirectory(simulator, car, track, "User"))
 
-		DirCreate(fileName)
+		createDirectory(fileName)
 
 		fileName := (fileName . "\" . name)
 
@@ -2640,7 +2640,7 @@ class SessionDatabase extends ConfigurationItem {
 
 		fileName := this.getSessionDirectory(simulator, car, track, type)
 
-		DirCreate(fileName)
+		createDirectory(fileName)
 
 		fileName := (fileName . "\" . name)
 
@@ -2912,7 +2912,7 @@ class SessionDatabase extends ConfigurationItem {
 
 		fileName := kDatabaseDirectory . "User\" . simulatorCode . "\" . car . "\" . track . "\Car Setups\" . type
 
-		DirCreate(fileName)
+		createDirectory(fileName)
 
 		fileName := (fileName . "\" . name)
 
@@ -3142,7 +3142,7 @@ class SessionDatabase extends ConfigurationItem {
 
 		fileName := normalizeDirectoryPath(this.getStrategyDirectory(simulator, car, track, "User"))
 
-		DirCreate(fileName)
+		createDirectory(fileName)
 
 		fileName := (fileName . "\" . name)
 
@@ -4113,7 +4113,7 @@ synchronizeStrategies(groups, sessionDB, connector, simulators, timestamp, lastS
 
 						directory := kDatabaseDirectory . "User\" . simulator . "\" . car . "\" . track . "\Race Strategies\"
 
-						DirCreate(directory)
+						createDirectory(directory)
 
 						name := getMultiMapValue(info, "Strategy", "Name")
 

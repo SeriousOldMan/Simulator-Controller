@@ -96,7 +96,7 @@ uploadSessionDatabase(id, uploadPressures, uploadWears, uploadSetups, uploadStra
 
 		deleteDirectory(kTempDirectory . "Shared Database")
 
-		DirCreate(kTempDirectory . "Shared Database\Community")
+		createDirectory(kTempDirectory . "Shared Database\Community")
 
 		loop Files, sessionDBPath . "User\*.*", "D" {
 			simulator := A_LoopFileName
@@ -104,7 +104,7 @@ uploadSessionDatabase(id, uploadPressures, uploadWears, uploadSetups, uploadStra
 			if ((simulator = "1") || (simulator = "0") || (simulator = "Unknown"))
 				deleteDirectory(sessionDBPath . "User\" . simulator)
 			else {
-				DirCreate(kTempDirectory . "Shared Database\Community\" simulator)
+				createDirectory(kTempDirectory . "Shared Database\Community\" simulator)
 
 				loop Files, sessionDBPath . "User\" . simulator . "\*.*", "D" {
 					car := A_LoopFileName
@@ -112,7 +112,7 @@ uploadSessionDatabase(id, uploadPressures, uploadWears, uploadSetups, uploadStra
 					if ((car = "1") || (car = "0") || (car = "Unknown"))
 						deleteDirectory(sessionDBPath . "User\" . simulator . "\" . car)
 					else {
-						DirCreate(kTempDirectory . "Shared Database\Community\" . simulator . "\" . car)
+						createDirectory(kTempDirectory . "Shared Database\Community\" . simulator . "\" . car)
 
 						loop Files, sessionDBPath . "User\" . simulator . "\" . car . "\*.*", "D" {
 							track := A_LoopFileName
@@ -122,7 +122,7 @@ uploadSessionDatabase(id, uploadPressures, uploadWears, uploadSetups, uploadStra
 							if ((track = "1") || (track = "0") || (track = "Unknown"))
 								deleteDirectory(sessionDBPath . "User\" . simulator . "\" . car . "\" . track)
 							else {
-								DirCreate(kTempDirectory . "Shared Database\Community\" . simulator . "\" . car . "\" . track)
+								createDirectory(kTempDirectory . "Shared Database\Community\" . simulator . "\" . car . "\" . track)
 
 								if uploadPressures {
 									directory := (sessionDBPath . "User\" . simulator . "\" . car . "\" . track . "\")
@@ -456,7 +456,7 @@ downloadSessionDatabase(id, downloadPressures, downloadWears, downloadSetups, do
 					updateState()
 
 					try {
-						DirCreate(kTempDirectory . "Shared Database\" . type)
+						createDirectory(kTempDirectory . "Shared Database\" . type)
 
 						expand(kTempDirectory . fileName, kTempDirectory . "Shared Database\" . type)
 

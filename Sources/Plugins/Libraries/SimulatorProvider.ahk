@@ -793,7 +793,7 @@ callSimulator(simulator, options := "", protocol?) {
 				if !FileExist(protocol.File)
 					throw "File `"" . protocol.File . "`" not found in callSimulator..."
 
-				DirCreate(kTempDirectory . simulator . " Data")
+				createDirectory(kTempDirectory . simulator . " Data")
 
 				dataFile := temporaryFileName(simulator . " Data\Provider", "data")
 
@@ -821,7 +821,7 @@ callSimulator(simulator, options := "", protocol?) {
 				if (dataIndex = 0) {
 					deleteDirectory(kTempDirectory . "Data")
 
-					DirCreate(kTempDirectory . "Data")
+					createDirectory(kTempDirectory . "Data")
 				}
 
 				loop

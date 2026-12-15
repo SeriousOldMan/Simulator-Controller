@@ -185,7 +185,7 @@ downloadSimulatorController() {
 
 					deleteDirectory(kTempDirectory . "SC-Install")
 
-					DirCreate(kTempDirectory . "SC-Install")
+					createDirectory(kTempDirectory . "SC-Install")
 
 					expand(kTempDirectory . "InstallPackage.zip", kTempDirectory . "SC-Install")
 

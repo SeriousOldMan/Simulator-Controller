@@ -137,7 +137,7 @@ requireSoundPlayer(player) {
 		else
 			loop
 				try {
-					DirCreate(normalizeDirectoryPath(kProgramsDirectory))
+					createDirectory(normalizeDirectoryPath(kProgramsDirectory))
 
 					FileCopy(kSox, path, true)
 

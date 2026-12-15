@@ -284,7 +284,7 @@ class FilesPreset extends NamedPreset {
 
 		for ignore, file in this.Files
 			try {
-				DirCreate(directory)
+				createDirectory(directory)
 
 				FileCopy(file, directory, 1)
 			}
@@ -338,7 +338,7 @@ class PitstopImages extends NamedPreset {
 
 		SplitPath(directory, , , , &name)
 
-		DirCreate(kUserHomeDirectory . "Screen Images\" . name)
+		createDirectory(kUserHomeDirectory . "Screen Images\" . name)
 
 		try {
 			FileCopy(directory . "\*.*", kUserHomeDirectory . "Screen Images\" . name, 1)
@@ -580,7 +580,7 @@ class ProgramPreset extends NamedPreset {
 
 						deleteDirectory(kProgramsDirectory . this.Program)
 
-						DirCreate(kProgramsDirectory . this.Program)
+						createDirectory(kProgramsDirectory . this.Program)
 
 						showProgress({color: "Green", message: translate("Extracting...")})
 
@@ -984,7 +984,7 @@ class AssettoCorsaCarMetas extends DownloadablePreset {
 
 						deleteDirectory(A_Temp . "\Simulator Controller DLC")
 
-						DirCreate(A_Temp . "\Simulator Controller DLC")
+						createDirectory(A_Temp . "\Simulator Controller DLC")
 
 						showProgress({color: "Green", message: translate("Extracting...")})
 
@@ -1073,8 +1073,8 @@ class AssettoCorsaCarMetas extends DownloadablePreset {
 
 		writeMultiMap(kUserHomeDirectory . "Simulator Data\AC\Tyre Data.ini", tyreData)
 
-		DirCreate(kUserHomeDirectory . "Garage\Definitions\Cars")
-		DirCreate(kUserHomeDirectory . "Garage\Rules\Cars")
+		createDirectory(kUserHomeDirectory . "Garage\Definitions\Cars")
+		createDirectory(kUserHomeDirectory . "Garage\Rules\Cars")
 
 		FileCopy(A_Temp . "\Simulator Controller DLC\" . getMultiMapValue(this.Definition, car, "Definition")
 			   , kUserHomeDirectory . "Garage\Definitions\Cars", 1)
@@ -1187,7 +1187,7 @@ class SplashMedia extends DownloadablePreset {
 
 					deleteDirectory(A_Temp . "\Simulator Controller DLC")
 
-					DirCreate(A_Temp . "\Simulator Controller DLC")
+					createDirectory(A_Temp . "\Simulator Controller DLC")
 
 					showProgress({color: "Green", message: translate("Extracting...")})
 

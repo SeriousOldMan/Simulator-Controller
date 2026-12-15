@@ -1134,7 +1134,7 @@ class SetupWorkbench extends ConfigurationItem {
 		if (!logbookFolder || (logbookFolder = ""))
 			logbookFolder := (kTempDirectory . "Setup Workbench\Logbook")
 
-		DirCreate(logbookFolder)
+		createDirectory(logbookFolder)
 
 		this.iLogbookDirectory := (normalizeDirectoryPath(logbookFolder) . "\")
 
@@ -2691,11 +2691,11 @@ class SetupWorkbench extends ConfigurationItem {
 			activateWindow(this.TelemetryViewer.Window)
 		else {
 			if ((lastActiveSimulator != this.SelectedSimulator[false]) || (lastActiveTrack != this.SelectedTrack[false])) {
-				DirCreate(kTempDirectory . "Setup Workbench")
+				createDirectory(kTempDirectory . "Setup Workbench")
 
 				deleteDirectory(kTempDirectory . "Setup Workbench\Telemetry")
 
-				DirCreate(kTempDirectory . "Setup Workbench\Telemetry")
+				createDirectory(kTempDirectory . "Setup Workbench\Telemetry")
 			}
 
 			this.iTelemetryViewer := TelemetryViewer(this, kTempDirectory . "Setup Workbench\Telemetry", true, true, true)

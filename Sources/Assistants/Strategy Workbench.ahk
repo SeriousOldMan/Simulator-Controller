@@ -3229,7 +3229,7 @@ class StrategyWorkbench extends ConfigurationItem {
 
 						dirName := directory . "User\" . simulatorCode . "\" . car . "\" . track . "\Race Settings"
 
-						DirCreate(dirName)
+						createDirectory(dirName)
 
 						this.Window.Opt("+OwnDialogs")
 
@@ -3570,7 +3570,7 @@ class StrategyWorkbench extends ConfigurationItem {
 
 			dirName := directory . "User\" . simulatorCode . "\" . car . "\" . track . "\Race Strategies"
 
-			DirCreate(dirName)
+			createDirectory(dirName)
 		}
 		else
 			dirName := ""

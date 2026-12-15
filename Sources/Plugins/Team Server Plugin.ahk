@@ -1493,7 +1493,7 @@ class TeamServerPlugin extends ControllerPlugin {
 			this.iTelemetryDirectory := normalizeDirectoryPath(directory)
 
 		if (this.TelemetryDirectory && !this.TelemetryCollector && (this.TrackLength > 0)) {
-			DirCreate(this.TelemetryDirectory)
+			createDirectory(this.TelemetryDirectory)
 
 			this.iTelemetryCollector := TelemetryCollector(provider, this.TelemetryDirectory, this.Simulator, this.Track, this.TrackLength)
 

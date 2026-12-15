@@ -726,7 +726,7 @@ loadNews(urls) {
 				try {
 					deleteDirectory(kTempDirectory . "News")
 
-					DirCreate(kTempDirectory . "News")
+					createDirectory(kTempDirectory . "News")
 
 					expand(kTempDirectory . "News.zip", kTempDirectory . "News", method)
 

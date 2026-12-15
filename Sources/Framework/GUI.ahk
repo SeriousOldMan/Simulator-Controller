@@ -3511,7 +3511,7 @@ modifiedImage(fileName, postFix, modifier, cache := "Images") {
 	if create {
 		deleteFile(modifiedFileName)
 
-		DirCreate(kTempDirectory . cache)
+		createDirectory(kTempDirectory . cache)
 
 		token := Gdip_Startup()
 

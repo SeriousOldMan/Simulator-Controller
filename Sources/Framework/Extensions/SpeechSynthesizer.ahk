@@ -420,7 +420,7 @@ class SpeechSynthesizer {
 
 		dirName := ("PhraseCache." . StrSplit(A_ScriptName, ".")[1] . "." . kVersion)
 
-		DirCreate(kTempDirectory . dirName)
+		createDirectory(kTempDirectory . dirName)
 
 		this.iCacheDirectory := (kTempDirectory . dirName . "\")
 

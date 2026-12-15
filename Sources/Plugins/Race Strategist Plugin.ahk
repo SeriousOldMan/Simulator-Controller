@@ -556,7 +556,7 @@ class RaceStrategistPlugin extends RaceAssistantPlugin {
 		else {
 			pid := ProcessExist("Solo Center.exe")
 
-			DirCreate(kTempDirectory . "Race Report")
+			createDirectory(kTempDirectory . "Race Report")
 
 			FileCopy(fileName, kTempDirectory . "Race Report\Lap." . lapNumber, 1)
 
@@ -590,7 +590,7 @@ class RaceStrategistPlugin extends RaceAssistantPlugin {
 
 			deleteDirectory(kTempDirectory . "Race Report")
 
-			DirCreate(kTempDirectory . "Race Report")
+			createDirectory(kTempDirectory . "Race Report")
 
 			if pid {
 				FileCopy(fileName, kTempDirectory . "Race Report\Race.data")
@@ -652,7 +652,7 @@ class RaceStrategistPlugin extends RaceAssistantPlugin {
 			if (teamServer && session) {
 				deleteDirectory(kTempDirectory . "Race Report")
 
-				DirCreate(kTempDirectory . "Race Report")
+				createDirectory(kTempDirectory . "Race Report")
 
 				try {
 					raceInfo := teamServer.getLapValue(1, this.Plugin . " Race Info", session, 1)
@@ -743,7 +743,7 @@ class RaceStrategistPlugin extends RaceAssistantPlugin {
 						if FileExist(kTempDirectory . "Race Report\Output")
 							deleteDirectory(kTempDirectory . "Race Report\Output")
 
-						DirCreate(kTempDirectory . "Race Report\Output")
+						createDirectory(kTempDirectory . "Race Report\Output")
 					}
 					catch Any as exception {
 						logError(exception)

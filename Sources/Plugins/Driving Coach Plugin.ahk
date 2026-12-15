@@ -230,7 +230,7 @@ class DrivingCoachPlugin extends RaceAssistantPlugin {
 				this.createRaceAssistantAction(controller, "RaceMotivation", coaching)
 		}
 
-		DirCreate(kTempDirectory . "Driving Coach")
+		createDirectory(kTempDirectory . "Driving Coach")
 
 		deleteFile(kTempDirectory . "Driving Coach\Coaching.state")
 

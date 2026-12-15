@@ -1541,7 +1541,7 @@ class SessionDatabaseEditor extends ConfigurationItem {
 						try {
 							folder := temporaryFileName("Data", "export")
 
-							DirCreate(folder)
+							createDirectory(folder)
 
 							FileCopy(fileName, fileName . ".zip", 1)
 
@@ -1617,7 +1617,7 @@ class SessionDatabaseEditor extends ConfigurationItem {
 						try {
 							folder := temporaryFileName("Settings", "export")
 
-							DirCreate(folder)
+							createDirectory(folder)
 
 							FileCopy(fileName, fileName . ".zip", 1)
 
@@ -3531,7 +3531,7 @@ class SessionDatabaseEditor extends ConfigurationItem {
 		local count := 0
 		local overall, simulator, ignore, car, track, mode, weather, section, key, value
 
-		DirCreate(directory)
+		createDirectory(directory)
 
 		progressWindow.Opt("+Owner" . window.Hwnd)
 		window.Block()
@@ -4629,7 +4629,7 @@ class SessionDatabaseEditor extends ConfigurationItem {
 
 		deleteDirectory(directory)
 
-		DirCreate(directory)
+		createDirectory(directory)
 
 		this.iTrackMap := trackMap
 		this.iTrackImage := this.Window.Theme.RecolorizeImage(trackImage)
@@ -4859,7 +4859,7 @@ class SessionDatabaseEditor extends ConfigurationItem {
 		local trackAutomations, info, id, name, schema, fields
 		local ext, folder
 
-		DirCreate(directory)
+		createDirectory(directory)
 
 		progressWindow.Opt("+Owner" . window.Hwnd)
 		window.Block()
@@ -4947,7 +4947,7 @@ class SessionDatabaseEditor extends ConfigurationItem {
 						code := this.SessionDatabase.getSimulatorCode(simulator)
 
 						for type, ext in Map("Team Sessions", "team", "Solo Sessions", "solo") {
-							DirCreate(targetDirectory . type)
+							createDirectory(targetDirectory . type)
 
 							loop Files, kDatabaseDirectory . "User\" . code . "\" . car . "\" . track . "\" . type . "\*." . ext, "F"
 								if (getMultiMapValue(readMultiMap(A_LoopFileFullPath), "Creator", "ID") = driver) {
@@ -4965,7 +4965,7 @@ class SessionDatabaseEditor extends ConfigurationItem {
 					case translate("Telemetries"):
 						code := this.SessionDatabase.getSimulatorCode(simulator)
 
-						DirCreate(targetDirectory . "Lap Telemetries")
+						createDirectory(targetDirectory . "Lap Telemetries")
 
 						loop Files, kDatabaseDirectory . "User\" . code . "\" . car . "\" . track . "\Lap Telemetries\*.*", "F"
 							try {
@@ -4977,7 +4977,7 @@ class SessionDatabaseEditor extends ConfigurationItem {
 					case translate("Strategies"):
 						code := this.SessionDatabase.getSimulatorCode(simulator)
 
-						DirCreate(targetDirectory . "Race Strategies")
+						createDirectory(targetDirectory . "Race Strategies")
 
 						loop Files, kDatabaseDirectory . "User\" . code . "\" . car . "\" . track . "\Race Strategies\*.*", "F"
 							try {
@@ -4991,7 +4991,7 @@ class SessionDatabaseEditor extends ConfigurationItem {
 
 						for ignore, type in kSetupTypes
 							loop Files, kDatabaseDirectory . "User\" . code . "\" . car . "\" . track . "\Car Setups\" . type . "\*.*", "F" {
-								DirCreate(targetDirectory . "Car Setups\" . type)
+								createDirectory(targetDirectory . "Car Setups\" . type)
 
 								try {
 									FileCopy(A_LoopFileFullPath, targetDirectory . "Car Setups\" . type . "\" . A_LoopFileName)
@@ -5003,7 +5003,7 @@ class SessionDatabaseEditor extends ConfigurationItem {
 					case translate("Tracks"):
 						code := this.SessionDatabase.getSimulatorCode(simulator)
 
-						DirCreate(directory . "\.Tracks")
+						createDirectory(directory . "\.Tracks")
 
 						loop Files, kDatabaseDirectory . "User\Tracks\" . code . "\*.*", "F" {
 							SplitPath(A_LoopFileName, , , , &candidate)
@@ -5108,7 +5108,7 @@ class SessionDatabaseEditor extends ConfigurationItem {
 						if selection.Has("-." . track . ".Tracks") {
 							targetDirectory := (kDatabaseDirectory . "User\Tracks\" . code)
 
-							DirCreate(targetDirectory)
+							createDirectory(targetDirectory)
 
 							try {
 								FileCopy(directory . "\.Tracks\" . track . ".*", targetDirectory, 1)
@@ -5216,7 +5216,7 @@ class SessionDatabaseEditor extends ConfigurationItem {
 
 									targetDirectory := (kDatabaseDirectory . "User\" . code . "\" . car . "\" . track . "\" . type)
 
-									DirCreate(targetDirectory)
+									createDirectory(targetDirectory)
 
 									loop Files, sourceDirectory . "\" . type . "\*." . ext, "F"
 										for ignore, driver in drivers
@@ -5259,7 +5259,7 @@ class SessionDatabaseEditor extends ConfigurationItem {
 
 								targetDirectory := (kDatabaseDirectory . "User\" . code . "\" . car . "\" . track . "\Lap Telemetries")
 
-								DirCreate(targetDirectory)
+								createDirectory(targetDirectory)
 
 								loop Files, sourceDirectory . "\Lap Telemetries\*.telemetry", "F" {
 									fileName := A_LoopFileName
@@ -5293,7 +5293,7 @@ class SessionDatabaseEditor extends ConfigurationItem {
 
 								targetDirectory := (kDatabaseDirectory . "User\" . code . "\" . car . "\" . track . "\Race Strategies")
 
-								DirCreate(targetDirectory)
+								createDirectory(targetDirectory)
 
 								loop Files, sourceDirectory . "\Race Strategies\*.strategy", "F" {
 									fileName := A_LoopFileName
@@ -5328,7 +5328,7 @@ class SessionDatabaseEditor extends ConfigurationItem {
 								for ignore, type in kSetupTypes {
 									targetDirectory := (kDatabaseDirectory . "User\" . code . "\" . car . "\" . track . "\Car Setups\" . type)
 
-									DirCreate(targetDirectory)
+									createDirectory(targetDirectory)
 
 									loop Files, sourceDirectory . "\Car Setups\" . type . "\*.*", "F" {
 										SplitPath(A_LoopFileName, , , &extension)
@@ -6662,11 +6662,11 @@ class SessionDatabaseEditor extends ConfigurationItem {
 		this.updateState()
 
 		if open {
-			DirCreate(kTempDirectory . "Telemetry")
+			createDirectory(kTempDirectory . "Telemetry")
 
 			deleteDirectory(kTempDirectory . "Telemetry", false, false)
 
-			DirCreate(kTempDirectory . "Telemetry\Import")
+			createDirectory(kTempDirectory . "Telemetry\Import")
 
 			telemetryData := this.SessionDatabase.readTelemetry(this.SelectedSimulator, this.SelectedCar, this.SelectedTrack, name, &size)
 
@@ -6831,7 +6831,7 @@ class SessionDatabaseEditor extends ConfigurationItem {
 
 			deleteDirectory(directory)
 
-			DirCreate(directory)
+			createDirectory(directory)
 
 			SplitPath(fileName, &name)
 
@@ -7210,7 +7210,7 @@ copyDirectory(source, destination, progressStep, &count) {
 	local files := []
 	local ignore, fileName, file, subDirectory
 
-	DirCreate(destination)
+	createDirectory(destination)
 
 	loop Files, source . "\*.*", "DF"
 		files.Push(A_LoopFilePath)
@@ -8904,7 +8904,7 @@ editSettings(editorOrCommand, arguments*) {
 					else if (normalizeDirectoryPath(databaseLocationEdit.Text) != normalizeDirectoryPath(kDatabaseDirectory)) {
 						if !FileExist(databaseLocationEdit.Text)
 							try {
-								DirCreate(databaseLocationEdit.Text)
+								createDirectory(databaseLocationEdit.Text)
 							}
 							catch Any as exception {
 								withBlockedWindows(MsgDlg, translate("You must enter a valid directory."), translate("Error"), 262160)
@@ -9181,7 +9181,7 @@ startupSessionDatabase() {
 			else {
 				folder := temporaryFileName("Export", "export")
 
-				DirCreate(folder)
+				createDirectory(folder)
 
 				SplitPath(import, &fileName)
 				FileCopy(import, kTempDirectory . fileName . ".zip", 1)

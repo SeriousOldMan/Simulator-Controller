@@ -1032,7 +1032,7 @@ class RaceAssistantPlugin extends ControllerPlugin {
 
 			deleteDirectory(kTempDirectory . "Race Assistant")
 
-			DirCreate(kTempDirectory . "Race Assistant")
+			createDirectory(kTempDirectory . "Race Assistant")
 
 			if register
 				controller.registerPlugin(name, this)
@@ -2401,7 +2401,7 @@ class RaceAssistantPlugin extends ControllerPlugin {
 			code := this.Simulator.Code
 			assistant := this.Plugin
 
-			DirCreate(kTempDirectory . code . " Data")
+			createDirectory(kTempDirectory . code . " Data")
 
 			loop Files, kTempDirectory . code . " Data\" . assistant . "*.*"
 				deleteFile(A_LoopFilePath)

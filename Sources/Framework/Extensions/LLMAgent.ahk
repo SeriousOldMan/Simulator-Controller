@@ -173,7 +173,7 @@ class AgentBooster extends LLMBooster {
 
 		transcripts := normalizeDirectoryPath(transcripts)
 
-		DirCreate(transcripts)
+		createDirectory(transcripts)
 
 		this.iManager := manager
 
@@ -229,7 +229,7 @@ class AgentBooster extends LLMBooster {
 
 			SplitPath(this.Transcript, , &directory)
 
-			DirCreate(directory)
+			createDirectory(directory)
 
 			FileAppend(translate("-- ") . translate(source) . translate(" --------") . "`n`n" . input . "`n`n" . translate("-- ") . translate(action) . translate(" ---------") . "`n`n" . output . "`n`n", this.Transcript, "UTF-16")
 		}, 0, kLowPriority)
@@ -241,7 +241,7 @@ class AgentBooster extends LLMBooster {
 
 			SplitPath(this.Transcript, , &directory)
 
-			DirCreate(directory)
+			createDirectory(directory)
 
 			FileAppend(translate("-- ") . translate("Explanation") . translate(" --------") . "`n`n" . explanation . "`n`n", this.Transcript, "UTF-16")
 		}, 0, kLowPriority)

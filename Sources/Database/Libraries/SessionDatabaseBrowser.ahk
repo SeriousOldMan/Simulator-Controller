@@ -105,7 +105,7 @@ browseLapTelemetries(ownerOrCommand := false, arguments*) {
 
 			deleteDirectory(directory)
 
-			DirCreate(directory)
+			createDirectory(directory)
 
 			SplitPath(fileName, &name)
 

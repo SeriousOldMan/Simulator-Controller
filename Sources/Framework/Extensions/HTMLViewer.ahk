@@ -2382,7 +2382,7 @@ initializeHTMLViewer() {
 
 	deleteDirectory(kTempDirectory . "HTML\" . StrSplit(A_ScriptName, ".")[1])
 
-	DirCreate(kTempDirectory . "HTML\" . StrSplit(A_ScriptName, ".")[1])
+	createDirectory(kTempDirectory . "HTML\" . StrSplit(A_ScriptName, ".")[1])
 
 	Window.DefineCustomControl("WebView2Viewer", createWebView2Viewer)
 	Window.DefineCustomControl("IE11Viewer", createIEViewer)

@@ -34,21 +34,19 @@ Here is a short video which shows how to configure Simulator Controller for the 
 
 #### Latest release build
 
-[7.4.1.0-release](https://cutt.ly/XyJtbNDh) (Changes: Fixed some track naes for LMU, Driving Coach reference lap is shown in "System Monitor", Driving Coach reference lap is available in "Session State.json", Driving Coach reference lap is available in SimHub plugin, Weather forecast for rF2, Fixed lap history cleanup, Fixed state transfer in team races, Updated Russian grammars, Added LMU car & tracks, New car models for "Setup Workbench".)
+[7.4.2.0-release]() (Changes: Telemetry default file name according to conventions, Support for startup profile reordering, Fixed Genesis GMR-001, Support for the Yandex V3 speech synthesis, Fixed profile startup with missing units.)
 
-Please read the [Release Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Release-Notes#7410) and - sometimes even more important - the release specific [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-741) of this version and all the versions you might have skipped, before installing and using this version.
+Please read the [Release Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Release-Notes#7420) and - sometimes even more important - the release specific [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-742) of this version and all the versions you might have skipped, before installing and using this version.
 
 ##### Earlier release builds
 
-[7.4.0.0-release](https://cutt.ly/VyGoI7B3) (Changes: New ideal line coaching mode, Fixed some commands in Russian grammars, Fixed some errors in Japanese grammars, Fixed some errors in Polish grammars, Added "Internal" compression tool, Fixed race condition in "Session Database" selections, Fixed GIF viewer exceptions, Added actions to Driving Coach.)
+[7.4.1.0-release](https://cutt.ly/XyJtbNDh) (Changes: Fixed some track naes for LMU, Driving Coach reference lap is shown in "System Monitor", Driving Coach reference lap is available in "Session State.json", Driving Coach reference lap is available in SimHub plugin, Weather forecast for rF2, Fixed lap history cleanup, Fixed state transfer in team races, Updated Russian grammars, Added LMU car & tracks, New car models for "Setup Workbench".)
 
-[7.3.6.0-release](https://cutt.ly/AyDBabwe) (Changes: More Russian grammar correction, Improved data-driven tyre wear prediction, Fixed logbook resizing for recommendations, Phrase editor for Booster event phrases, Fixed session restart in Team Center, Fixed WelcomeBack message in team sessions, Special logging for team sessions, Fixed external literal in Rule Engine, Fixed Japanese Spotter phrases, Fixed default units in profile creation.)
+[7.4.0.0-release](https://cutt.ly/VyGoI7B3) (Changes: New ideal line coaching mode, Fixed some commands in Russian grammars, Fixed some errors in Japanese grammars, Fixed some errors in Polish grammars, Added "Internal" compression tool, Fixed race condition in "Session Database" selections, Fixed GIF viewer exceptions, Added actions to Driving Coach.)
 
 #### Current development build
 
-[7.4.2.0-beta](https://fileshare.impresion3d.pro/filebrowser/api/public/dl/lpn399Xd?inline=true) (Test build for 7.4.2. Changes: Telemetry default file name according to conventions, Support for startup profile reordering, Fixed Genesis GMR-001, Support for the Yandex V3 speech synthesis, Fixed profile startup with missing units.)
-
-Please read the [Release Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Release-Notes#7420) and - sometimes even more important - the release specific [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-742) of this version and all the versions you might have skipped, before installing and using this version.
+None for the moment...
 
 ### Documentation
 

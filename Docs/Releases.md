@@ -19,6 +19,14 @@
 
 Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-742) if you have used the Genesis GMR-001 already.
 
+> ###### Important
+>
+> Since the last Windows patch day, several user see the following error in the logs:
+>
+> *Unexpected exception encountered in #1 at line 14695: (123) The filename, directory name, or volume label syntax is incorrect.*
+>
+> The problem seems to heal itself by a restart, but will come back randomly. The release of today contains special logging which will give me more information about the cause of this problem. Therefore, if you encounter this problem, let me know and send me a ZIP of the log files.
+
 # Upcoming release
 
 Not yet planned...

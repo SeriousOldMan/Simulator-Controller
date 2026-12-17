@@ -46,7 +46,7 @@ These actions are mainly used to trigger an action in a track automation, but th
 | trigger | hotkey(s), [Optional] method | System | Triggers one or more hotkeys. This can be used to send keyboard commands to your simulator, for example. Each keyboard command is a [keyboard command hotkey](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#hotkeys). Use the vertical bar to separate between the individual commands, if there are more than one command. The optional argument for method specifies the communication method to send the keyboard commands. These are named "Event", Input", "Play", "Raw" and "Default". For whatever reason, there is not the one method, which works for every Windows installation. For me, "Event" works best and is therefore the standard, if you don't supply the argument. |
 | mouse | button, x, y, [Optional] count, [Optional] window | System | Clicks the specified mouse button (one of "Left", "Right" or "Middle") at the given location. You can supply the number of clicks using *count* and you can supply a target window using the optional parameter *window*. Coordinates are relative to the upper left corner of the *window*, if supplied, otherwise relative to the uper left corner of the screen. |
 
-### Track automation handling
+### Track automation
 
 A couple functions which let you enable or disable track automation and select a specific track automation. You can write a rule, for example, using the *Reasoning* booster, which automatically chooses between different track automations depending on the current track grip or weather conditions.
 
@@ -58,7 +58,7 @@ A couple functions which let you enable or disable track automation and select a
 
 ### Assistant interface
 
-These functions allow you two simulate voice input for a given Assistant and you can interact with the AI by triggering events and activating actions. Using this, it is possible to implement almost any custom behavior or create custom events, that are triggered by a push of a button. 
+These functions allow you two simulate voice input for a given Assistant and you can interact with the AI by triggering events and activating actions. Using this, it is possible to implement almost any custom behavior or create custom events, that are triggered by a push of a button.
 
 | Function | Parameter(s) | Plugin | Description |
 | ------ | ------ | ------ | ------ |
@@ -67,7 +67,7 @@ These functions allow you two simulate voice input for a given Assistant and you
 | raiseEvent | assistant, event, [Optional] arguments... | Driving Coach, Race Engineer, Race Strategist, Race Spotter | Raises *event* in the *Reasoning* booster of the given *assistant*. Any number of arguments can be supplied as defined for the given *event*. See the documentation on [Customizing Assistants](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants) for more information. |
 | triggerAction | assistant, action, [Optional] arguments... | Driving Coach, Race Engineer, Race Strategist, Race Spotter | Triggers *action* in the *Reasoning* booster of the given *assistant*. Any number of arguments can be supplied as defined for the given *action*. See the documentation on [Customizing Assistants](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants) for more information. |
 
-### Custom *Push-to-Talk* implementation
+### Custom *Push-to-Talk*
 
 These functions can be used to implement custom *Push-to-Talk* behavior or work around a problem, when steering wheel buttons are not recognized properly. Use them as functions for controller actions. It is important, that the *Push-to-Talk* method is set to "Custom", otherwise calls to these functions will be ignored.
 
@@ -78,7 +78,7 @@ These functions can be used to implement custom *Push-to-Talk* behavior or work 
 | startListen | - | Voice Control | Activates the listen mode of the currently targeted dialog partner. Simuilar to using the [Push-To-Talk](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#voice-commands) button. Only usable, if you have chosen the *Push-To-Talk* mode "Custom" in the configuration. |
 | stopListen | - | Voice Control | Stops the listen mode and tries to understand the spoken command (both activation and normal). Simuilar to using the [Push-To-Talk](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#voice-commands) button. Only usable, if you have chosen the *Push-To-Talk* mode "Custom" in the configuration. |
 
-### Custom hardware controller actions
+### Controller events
 
 Using these functions, it is possible to achieve the same effect, as if a specific control on a Button Box, Stream Deck or steering wheel has been activated.
 
@@ -90,7 +90,7 @@ Using these functions, it is possible to achieve the same effect, as if a specif
 | callCustom | number | Builtin | Calls the custom controller action with the given number. |
 | setMode | plugin, mode | Builtin | Switches the currently active mode for the hardware controller. See the [plugin reference](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes) for an in depth explanation of all available modes. Instead of supplying the name of a plugin and mode, you can omit the second argument and supply "Increase" or "Deacrease" for the first parameter. In this case the controller will activate the next mode like in a carousel. |
 
-### Pitstop MFD handling
+### Pitstop control
 
 You can change the settings in the Pitstop MFD of most simulators using these functions. This is an alternative to using the pre-defined actions of the corresponding plugin, which can be used to create a simple speech interface for the most important settings.
 
@@ -110,9 +110,9 @@ You can change the settings in the Pitstop MFD of most simulators using these fu
 | planDriverSwap | - | Race Engineer | This is a special form of *planPitstop*, which is only available in team races. Jona is asked to plan the next pitstop for the next driver according to the stint plan of the session. |
 | preparePitstop | - | Race Engineer | *preparePitstop* triggers Jona, the AI Race Engineer, to prepare a previously planned pitstop. |
 
-### Controlling coaching by the Driving Coach
+### Coaching control
 
-These functions let you start and top coaching by the Driving Coach and let you choose between the different coaching modes.
+These functions let you start and stop coaching by the Driving Coach and let you choose between the different coaching modes.
 
 | Function | Parameter(s) | Plugin | Description |
 | ------ | ------ | ------ | ------ |
@@ -124,7 +124,7 @@ These functions let you start and top coaching by the Driving Coach and let you 
 | startRaceMotivation | confirm | Driving Coach | Instructs the Driving Coach to come up from time to time and call you to focus or push again, if your last laps have been not that good. This is most useful during a race, of course. If *confirm* is supplied and *false*, no confirmation is given by the Driving Coach. |
 | finishCoaching | - | Driving Coach | Stops the Driving Coach to any instructions while you are driving. |
 
-### Feature activation and general control functions
+### Feature and Function control
 
 1. Enabling or disabling installed functions and features.
 
@@ -166,7 +166,7 @@ These functions let you start and top coaching by the Driving Coach and let you 
 | openSoloCenter | - | Race Engineer, Race Strategist | Opens the "Team Center" tool, with which you can optimize your practice sessions and collect the most relevant data. |
 | openTeamCenter | - | Race Engineer, Race Strategist, Team Server | Opens the "Team Center" tool, with which you can analyze the telemetry data of a running team session, plan and control pitstops and change race strategy on the fly. |
 
-### Runtime and host language interface
+### Runtime interface
 
 These functions are not meant to be used by the general user.
 

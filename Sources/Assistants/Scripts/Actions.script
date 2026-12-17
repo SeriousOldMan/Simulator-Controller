@@ -1,0 +1,103 @@
+-------------------------------------------------------------------------------
+---   Modular Simulator Controller System - Action Functions Script         ---
+---                                                                         ---
+---   Author:     Oliver Juwig (TheBigO)                                    ---
+---   License:    (2026) Creative Commons - BY-NC-SA                        ---
+-------------------------------------------------------------------------------
+
+-------------------------------------------------------------------------------
+---                           Public Modules Section                        ---
+-------------------------------------------------------------------------------
+
+Actions = {}
+
+
+-------------------------------------------------------------------------------
+---                          Public Functions Section                       ---
+-------------------------------------------------------------------------------
+
+--- Trigger
+Actions.speak = extern("speak")
+Actions.play = extern("play")
+Actions.execute = extern("execute")
+function Actions.trigger(hotkey, ...)
+	local arguments = table.pack(...)
+	
+	return extern("trigger")(trigger, table.unpack(arguments))
+end
+function Actions.mouse(button, x, y, ...)
+	local arguments = table.pack(...)
+	
+	return extern("mouse")(button, x, y, table.unpack(arguments))
+end
+
+--- Track automation
+Actions.enableTrackAutomation = extern("enableTrackAutomation")
+Actions.disableTrackAutomation = extern("disableTrackAutomation")
+Actions.selectTrackAutomation = extern("selectTrackAutomation")
+
+--- Assistant interface
+function Actions.ask(raceAssistant, question, ...)
+	local arguments = table.pack(...)
+	
+	return extern("ask")(raceAssistant, question, table.unpack(arguments))
+end
+function Actions.command(raceAssistant, grammar, ...)
+	local arguments = table.pack(...)
+	
+	return extern("command")(raceAssistant, grammar, table.unpack(arguments))
+end
+function Actions.raiseEvent(raceAssistant, event, ...)
+	local arguments = table.pack(...)
+	
+	return extern("raiseEvent")(raceAssistant, event, table.unpack(arguments))
+end
+function Actions.triggerAction(raceAssistant, action, ...)
+	local arguments = table.pack(...)
+	
+	return extern("triggerAction")(raceAssistant, action, table.unpack(arguments))
+end
+
+--- Custom Push-To-Talk implementation
+Actions.targetListener = extern("targetListener")
+Actions.startActivation = extern("startActivation")
+Actions.startListen = extern("startListen")
+Actions.stopListen = extern("stopListen")
+
+--- Custom hardware controller actions
+Actions.pushButton = extern("pushButton")
+Actions.rotateDial = extern("rotateDial")
+Actions.switchToggle = extern("switchToggle")
+Actions.callCustom = extern("callCustom")
+Actions.setMode = extern("setMode")
+
+--- Pitstop MFD handling
+Actions.openPitstopMFD = extern("openPitstopMFD")
+Actions.closePitstopMFD = extern("closePitstopMFD")
+Actions.changePitstopOption = extern("changePitstopOption")
+Actions.changePitstopStrategy = extern("changePitstopStrategy")
+Actions.changePitstopDriver = extern("changePitstopDriver")
+Actions.changePitstopTyreSet = extern("changePitstopTyreSet")
+Actions.changePitstopTyreCompound = extern("changePitstopTyreCompound")
+function Actions.changePitstopTyrePressure(tyre, direction, ...)
+	local arguments = table.pack(...)
+	
+	return extern("changePitstopTyrePressure")(tyre, direction, table.unpack(arguments))
+end
+function Actions.changePitstopBrakePadType(brake, selection, ...)
+	local arguments = table.pack(...)
+	
+	return extern("changePitstopBrakePadType")(brake, selection, table.unpack(arguments))
+end
+Actions.planPitstop = extern("planPitstop")
+Actions.planDriverSwap = extern("planDriverSwap")
+Actions.preparePitstop = extern("preparePitstop")
+
+--- Controlling coaching by the Driving Coach
+Actions.startTelemetryCoaching = extern("startTelemetryCoaching")
+Actions.finishTelemetryCoaching = extern("finishTelemetryCoaching")
+Actions.startTrackCoaching = extern("startTrackCoaching")
+Actions.startLineCoaching = extern("startLineCoaching")
+Actions.startBrakeCoaching = extern("startBrakeCoaching")
+Actions.startRaceMotivation = extern("startRaceMotivation")
+Actions.finishCoaching = extern("finishCoaching")

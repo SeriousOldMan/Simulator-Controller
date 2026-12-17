@@ -343,22 +343,60 @@ class FunctionsList extends ConfigurationItemList {
 		window.Add("Edit", "x124 y484 w136 h21 Y:Move W:Grow(0.5) VfunctionOnActionEdit")
 		window.Add("Button", "x261 yp-1 w23 h23 X:Move(0.5) Y:Move Center +0x200 vonActionEditButton")
 		window["onActionEditButton"].OnEvent("Click", (*) {
-			local newAction := editAction(editor, window["functionOnActionEdit"].Value)
+			local editMenu := Menu()
 
-			if (newAction != false)
-				window["functionOnActionEdit"].Value := newAction
+			editMenu.Add(translate("New..."), (*) {
+				local newAction := newScript(editor)
 
+				if (newAction != false)
+					window["functionOnActionEdit"].Value := newAction
+			})
+
+			editMenu.Add()
+
+			editMenu.Add(translate("Edit..."), (*) {
+				local newAction := isScript(window["functionOnActionEdit"].Value) ? editScript(editor, window["functionOnActionEdit"].Value)
+																				  : editAction(editor, window["functionOnActionEdit"].Value)
+
+				if (newAction != false)
+					window["functionOnActionEdit"].Value := newAction
+			})
+
+			editMenu.Add()
+
+			editMenu.Add(translate("Cancel"), (*) => true)
+
+			editMenu.Show( , , true)
 		})
 		setButtonIcon(window["onActionEditButton"], kIconsDirectory . "Pencil.ico", 1, "L4 T4 R4 B4")
 
 		window.Add("Edit", "x303 y484 w136 h21 Y:Move X:Move(0.5) W:Grow(0.5) VfunctionOffActionEdit")
 		window.Add("Button", "x440 yp-1 w23 h23 X:Move Y:Move Center +0x200 voffActionEditButton")
 		window["offActionEditButton"].OnEvent("Click", (*) {
-			local newAction := editAction(editor, window["functionOffActionEdit"].Value)
+			local editMenu := Menu()
 
-			if (newAction != false)
-				window["functionOffActionEdit"].Value := newAction
+			editMenu.Add(translate("New..."), (*) {
+				local newAction := newScript(editor)
 
+				if (newAction != false)
+					window["functionOffActionEdit"].Value := newAction
+			})
+
+			editMenu.Add()
+
+			editMenu.Add(translate("Edit..."), (*) {
+				local newAction := isScript(window["functionOffActionEdit"].Value) ? editScript(editor, window["functionOffActionEdit"].Value)
+																				   : editAction(editor, window["functionOffActionEdit"].Value)
+
+				if (newAction != false)
+					window["functionOffActionEdit"].Value := newAction
+			})
+
+			editMenu.Add()
+
+			editMenu.Add(translate("Cancel"), (*) => true)
+
+			editMenu.Show( , , true)
 		})
 		setButtonIcon(window["offActionEditButton"], kIconsDirectory . "Pencil.ico", 1, "L4 T4 R4 B4")
 
@@ -609,6 +647,187 @@ class FunctionsList extends ConfigurationItemList {
 ;;;-------------------------------------------------------------------------;;;
 ;;;                   Private Function Declaration Section                  ;;;
 ;;;-------------------------------------------------------------------------;;;
+
+isScript(action) {
+	return ((InStr(action, "execute(") == 1) && (InStr(action, ".lua") || InStr(action, ".script")))
+}
+
+newScript(editor) {
+	local translateNewCancelButtons := translateMsgDlgButtons.Bind(["New", "Cancel"])
+	local fileName, script
+
+	editor.Window.Opt("+OwnDialogs")
+
+	OnMessage(0x44, translateNewCancelButtons)
+	fileName := withBlockedWindows(FileSelect, "S8", kUserHomeDirectory . "Scripts\New.script", translate("New script..."), translate("Script") . " (*.script)")
+	OnMessage(0x44, translateNewCancelButtons, 0)
+
+	if (fileName && (fileName != "")) {
+		if !InStr(fileName, ".script")
+			fileName .= ".script"
+
+		script := editActionScript(editor)
+
+		if script {
+			FileAppend(script, fileName)
+
+			return ("execute(`"" . fileName . "`")")
+		}
+		else
+			return false
+	}
+	else
+		return false
+}
+
+editScript(editor, action) {
+	local path := StrReplace(Trim(action), "execute(", "")
+	local script
+
+	path := SubStr(path, 1, StrLen(path) - 1)
+
+	script := editActionScript(editor, FileRead(path))
+
+	if script {
+		deleteFile(path)
+
+		FileAppend(script, path)
+
+		return action
+	}
+	else
+		return false
+}
+
+editActionScript(editorOrCommand, originalScript := "", *) {
+	local valid, errorMessage, messages, fileName, new
+
+	static editor, scriptGui, scriptEditor, result
+
+	if (editorOrCommand == kOk)
+		result := kOk
+	else if (editorOrCommand == kCancel)
+		result := kCancel
+	else {
+		editor := editorOrCommand
+		result := false
+
+		if (Trim(originalScript) = "") {
+			originalScript := "-- Insert your script here...`n--`n"
+			originalScript .= ("-- For an overview of the available modules see here:`n--`n-- https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules`n`n")
+
+			new := true
+		}
+		else
+			new := false
+
+		scriptGui := Window({Descriptor: "Simulator Configuration.Script", Resizeable: true, Options: "0x400000"}
+						  , translate("Script"))
+
+		scriptEditor := scriptGui.Add("CodeEditor", "x8 w462 h200 DefaultOpt SystemTheme Border Disabled W:Grow H:Grow")
+
+		scriptEditor.CaseSense := true
+
+		scriptEditor.SetKeywords("_VERSION assert collectgarbage dofile error gcinfo loadfile loadstring print rawget rawset require tonumber tostring type unpack"
+							   , "_ALERT _ERRORMESSAGE _INPUT _PROMPT _OUTPUT _STDERR _STDIN _STDOUT call dostring foreach foreachi getn globals newtype sort tinsert tremove"
+							   , "and break do else elseif end false for function if in local nil not or repeat return then true until while"
+							   , "abs acos asin atan atan2 ceil cos deg exp floor format frexp gsub ldexp log log10 max min mod rad random randomseed sin sqrt strbyte strchar strfind strlen strlower strrep strsub strupper tan"
+							   , "openfile closefile readfrom writeto appendto remove rename flush seek tmpfile tmpname read write clock date difftime execute exit getenv setlocale time"
+							   , "_G getfenv getmetatable ipairs loadlib next pairs pcall rawequal setfenv setmetatable xpcall string table math coroutine io os debug load module select"
+							   , "string.byte string.char string.dump string.find string.len string.lower string.rep string.sub string.upper string.format string.gfind string.gsub table.concat table.foreach table.foreachi table.getn table.sort table.insert table.remove table.setn math.abs math.acos math.asin math.atan math.atan2 math.ceil math.cos math.deg math.exp math.floor math.frexp math.ldexp math.log math.log10 math.max math.min math.mod math.pi math.pow math.rad math.random math.randomseed math.sin math.sqrt math.tan string.gmatch string.match string.reverse table.maxn math.cosh math.fmod math.modf math.sinh math.tanh math.huge")
+
+		scriptEditor.Brace.Chars := "()[]{}"
+		scriptEditor.SyntaxEscapeChar := ""
+		scriptEditor.SyntaxCommentLine := "--"
+
+		scriptEditor.Tab.Width := 4
+
+		scriptEditor.Loading := true
+
+		try {
+			scriptEditor.Content[true] := originalScript
+			scriptEditor.Editable := true
+			scriptEditor.Enabled := true
+		}
+		finally {
+			scriptEditor.Loading := false
+		}
+
+		scriptGui.Add("Button", "x160 yp+210 w80 h23 Default Y:Move X:Move(0.5)", translate("Ok")).OnEvent("Click", editActionScript.Bind(kOk))
+		scriptGui.Add("Button", "x246 yp w80 h23 Y:Move X:Move(0.5)", translate("&Cancel")).OnEvent("Click", editActionScript.Bind(kCancel))
+
+		scriptGui.Opt("+Owner" . editorOrCommand.Window.Hwnd)
+
+		scriptGui.Show("AutoSize Center")
+
+		if getWindowPosition("Simulator Configuration.Script", &x, &y)
+			scriptGui.Show("x" . x . " y" . y)
+		else
+			scriptGui.Show("AutoSize Center")
+
+		if getWindowSize("Simulator Configuration.Script", &w, &h)
+			scriptGui.Resize("Initialize", w, h)
+
+		SendInput(new ? "{Right}" : "{Left}")
+
+		editorOrCommand.Window.Block()
+
+		try {
+			loop {
+				while !result
+					Sleep(100)
+
+				try {
+					if (result == kCancel)
+						return false
+					else if (result == kOk) {
+						fileName := temporaryFilename("Script", "script")
+						valid := true
+
+						try {
+							FileAppend(scriptEditor.Content[true], fileName)
+
+							if !scriptCheck(fileName, &messages){
+								errorMessage .= ("`n" . values2String("`n", collect(messages, (m) => (translate("Error: ") . m))*))
+
+								valid := false
+							}
+						}
+						catch Any as exception {
+							errorMessage .= ("`n" . translate("Error: ") . (isObject(exception) ? exception.Message : exception))
+
+							valid := false
+						}
+						finally {
+							deleteFile(fileName)
+						}
+
+						if valid
+							return scriptEditor.Content[true]
+						else {
+							if (StrLen(errorMessage) > 0)
+								errorMessage := ("`n" . errorMessage)
+
+							withBlockedWindows(MsgDlg, translate("Invalid values detected - please correct...") . errorMessage, translate("Error"), 262160)
+
+							result := false
+
+							continue
+						}
+					}
+				}
+			}
+		}
+		finally {
+			scriptEditor.Destroy()
+
+			scriptGui.Destroy()
+
+			editorOrCommand.Window.Unblock()
+			editorOrCommand.Window.Show("NoActivate")
+		}
+	}
+}
 
 editAction(editorOrCommand, arguments*) {
 	global kOk, kCancel

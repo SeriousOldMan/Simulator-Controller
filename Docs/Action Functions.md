@@ -13,26 +13,26 @@ As said, you can call these action functions in various parts of Simulator Contr
 3. You can call them in a [script written in Lua](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules) in the "Strategy Workbench", "Setup Workbench" or using the [*Conversation* or *Reasoning* booster](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants).
 4. You can also trigger them as a resulting action in [rule](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine) used in the "Strategy Workbench" or in a [*Conversation* or *Reasoning* booster](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants).
 
-[Expert] Please note, that all these functions are supplied by one of the installed plugins. So, if you do not have the corresponding plugin enabled, the function may not work properly.
-
-##### Important
-
-Many functions below are taking arguments. The follow rules apply:
-
-1. The characters ",", ";" and "|" are reserved and may not be used inside an argument.
-2. Arguments may be surrounded by double quotes. This is optional. The following two calls are identical:
-
-		foo("Bar")
-		foo(Bar)
-
-   But these quotes have a meaning and are preserved:
-   
-		execute("D:\My Scripts\BB Handler.script" 1 49.7)
-3. Single quotes "'" may also be used and are always preserved:
-
-		foo('"Bar" "Baz"')
-		
-   But this is more a theoratical case and of not much use.
+> ###### Important
+>
+> 1. All these functions are supplied by one of the installed plugins. So, if you do not have the corresponding plugin enabled, the function may not work properly.
+> 2. Many functions below are taking arguments. The follow rules apply:
+>
+>    - The characters ",", ";" and "|" are reserved and may not be used inside an argument.
+>    - Arguments may be surrounded by double quotes. This is optional. The following two calls are identical:
+>
+>			foo("Bar")
+>			foo(Bar)
+>
+>      But these quotes have a meaning and are preserved:
+>
+>			execute("D:\My Scripts\BB Handler.script" 1 49.7)
+>
+>		Single quotes "'" may also be used and are always preserved:
+>
+>			foo('"Bar" "Baz"')
+>
+>      But this is more a theoratical case and of not much use.
 
 ### Trigger actions
 
@@ -42,7 +42,7 @@ These actions are mainly used to trigger an action in a track automation, but th
 | ------ | ------ | ------ | ------ |
 | speak | message | System | Speaks the supplied *message* using the [default voice synthesizer configuration](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-voice-control). |
 | play | fileName | System | *fileName* must a supported sound file, which is then played. |
-| execute | command | System | Execute any command, which can be an executable or a script with an extension accepted by the system. The *command* string can name additional arguments for parameters accepted by the command, and you can use global variables enclosed in percent signs, like %ComSpec%. Use double or single quotes to handle spaces in a part of the command string.<br><br>Example: execute('D:\Programme\Nircmd.exe' changeappvolume ACC.exe -0.1) - reduces the sound volume of *Assetto Corsa Compeitizione* by 10 percent.<br><br>A special case are *Lua* scripts, as identified by the ".script" or ".lua" extension. In this case the *Lua* script is executed in the "Simulator Controller" process and any arguments that have been passed to the script are available in the global array *Arguments*. The script also has access to the simulator state and API data using the [*Simulator* module](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-simulator). It can also communicate with the Assistants using the [corresponding module](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-assistants). Lastly, it can reference and call any global object or function using the "extern" function. |
+| execute | command | System | Execute any command, which can be an executable or a script with an extension accepted by the system. The *command* string can name additional arguments for parameters accepted by the command, and you can use global variables enclosed in percent signs, like %ComSpec%. Use double or single quotes to handle spaces in a part of the command string.<br><br>Example: execute('D:\Programme\Nircmd.exe' changeappvolume ACC.exe -0.1) - reduces the sound volume of *Assetto Corsa Compeitizione* by 10 percent.<br><br>A special case are *Lua* scripts, as identified by the ".script" or ".lua" extension. In this case the *Lua* script is executed in the "Simulator Controller" process and any arguments that have been passed to the script are available in the global array *Arguments* while the script is executing. The script also has access to the simulator state and API data using the [*Simulator* module](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-simulator). It can also communicate with the Assistants using the [corresponding module](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-assistants).<br>Lastly, the script can reference and call any global object or function using the "extern" function, which is predefined in the script. This, of course, can be used to call any of the action functions described in this reference. |
 | trigger | hotkey(s), [Optional] method | System | Triggers one or more hotkeys. This can be used to send keyboard commands to your simulator, for example. Each keyboard command is a [keyboard command hotkey](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#hotkeys). Use the vertical bar to separate between the individual commands, if there are more than one command. The optional argument for method specifies the communication method to send the keyboard commands. These are named "Event", Input", "Play", "Raw" and "Default". For whatever reason, there is not the one method, which works for every Windows installation. For me, "Event" works best and is therefore the standard, if you don't supply the argument. |
 | mouse | button, x, y, [Optional] count, [Optional] window | System | Clicks the specified mouse button (one of "Left", "Right" or "Middle") at the given location. You can supply the number of clicks using *count* and you can supply a target window using the optional parameter *window*. Coordinates are relative to the upper left corner of the *window*, if supplied, otherwise relative to the uper left corner of the screen. |
 
@@ -116,12 +116,12 @@ These functions let you start and top coaching by the Driving Coach and let you 
 
 | Function | Parameter(s) | Plugin | Description |
 | ------ | ------ | ------ | ------ |
-| startTelemetryCoaching | confirm, auto | Driving Coach | Initiates telemetry data collection by the Driving Coach. After a few laps the Coach will be ready to discuss your performance with you. If *confirm* is supplied and *false*, no confirmation is given by the Driving Coach. If *auto* is supplied and is "Track", the Driving Coach will start to give corner by corner instructions, once telemetry is available. If "Brake" is supplied, the Coach will give braking instructions, if "Line" is supplied, you will be given instructions for the ideal line and lastly, if "Motivation" is supplied, the Coach will praise our performance while racing or will tell you where you are losing time.<br><br>For the expert: If *auto* is simply *true*, no coaching mode will be started automatically, but the confirmation by the Coach will say, that coaching will start soon. This is useful, when you have defined a custom coaching mode using scripting. |
-| finishTelemetryCoaching | confirm | Driving Coach | Stops the telemetry based coaching mode of the Driving Coach. |
-| startTrackCoaching | confirm | Driving Coach | Instructs the Driving Coach to give corner by corner instructions while you are driving. If *confirm* is supplied and *false*, no confirmation is given by the Driving Coach. |
-| startLineCoaching | confirm | Driving Coach | Instructs the Driving Coach to help you to find the ideal line and to tell you how to position the car on the track. If *confirm* is supplied and *false*, no confirmation is given by the Driving Coach. |
-| startBrakeCoaching | confirm | Driving Coach | Instructs the Driving Coach to give hints while you are driving where and how to brake. If *confirm* is supplied and *false*, no confirmation is given by the Driving Coach. |
-| startRaceMotivation | confirm | Driving Coach | Instructs the Driving Coach to come up from time to time and call you to focus or push again, if your last laps have been not that good. This is most useful during a race, of course. If *confirm* is supplied and *false*, no confirmation is given by the Driving Coach. |
+| startTelemetryCoaching | [Optional] confirm, [Optional] auto | Driving Coach | Initiates telemetry data collection by the Driving Coach. After a few laps the Coach will be ready to discuss your performance with you. If *confirm* is supplied and *false*, no confirmation is given by the Driving Coach. If *auto* is supplied and is "Track", the Driving Coach will start to give corner by corner instructions, once telemetry is available. If "Brake" is supplied, the Coach will give braking instructions, if "Line" is supplied, you will be given instructions for the ideal line and lastly, if "Motivation" is supplied, the Coach will praise our performance while racing or will tell you where you are losing time.<br><br>For the expert: If *auto* is simply *true*, no coaching mode will be started automatically, but the confirmation by the Coach will say, that coaching will start soon. This is useful, when you have defined a custom coaching mode using scripting. |
+| finishTelemetryCoaching | [Optional] confirm | Driving Coach | Stops the telemetry based coaching mode of the Driving Coach. |
+| startTrackCoaching | [Optional] confirm | Driving Coach | Instructs the Driving Coach to give corner by corner instructions while you are driving. If *confirm* is supplied and *false*, no confirmation is given by the Driving Coach. |
+| startLineCoaching | [Optional] confirm | Driving Coach | Instructs the Driving Coach to help you to find the ideal line and to tell you how to position the car on the track. If *confirm* is supplied and *false*, no confirmation is given by the Driving Coach. |
+| startBrakeCoaching | [Optional] confirm | Driving Coach | Instructs the Driving Coach to give hints while you are driving where and how to brake. If *confirm* is supplied and *false*, no confirmation is given by the Driving Coach. |
+| startRaceMotivation | [Optional] confirm | Driving Coach | Instructs the Driving Coach to come up from time to time and call you to focus or push again, if your last laps have been not that good. This is most useful during a race, of course. If *confirm* is supplied and *false*, no confirmation is given by the Driving Coach. |
 | finishCoaching | - | Driving Coach | Stops the Driving Coach to any instructions while you are driving. |
 
 ### Feature activation and general control functions

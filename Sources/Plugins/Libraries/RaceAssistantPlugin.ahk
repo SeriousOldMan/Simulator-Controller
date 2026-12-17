@@ -210,6 +210,10 @@ class RaceAssistantPlugin extends ControllerPlugin {
 		restoreSessionState(arguments*) {
 			this.callRemote("restoreSessionState", arguments*)
 		}
+
+		setFact(arguments*) {
+			this.callRemote("setFact", arguments*)
+		}
 	}
 
 	class RaceAssistantAction extends ControllerAction {

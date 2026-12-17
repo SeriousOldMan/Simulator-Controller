@@ -2648,6 +2648,13 @@ class RaceAssistant extends ConfigurationItem {
 		this.updateSettings(settings)
 	}
 
+	setFact(fact, value) {
+		local knowledgeBase := this.KnowledgeBase
+
+		if knowledgeBase
+			knowledgeBase.setFact(fact, value)
+	}
+
 	prepareData(lapNumber, data) {
 		if !this.KnowledgeBase
 			this.startSession(this.Settings, data)

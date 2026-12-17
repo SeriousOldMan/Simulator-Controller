@@ -101,23 +101,24 @@ The "Assistants" module which can be used in scripts started from the controller
 
 Two topics are defined, which allow an interaction with a rnning Assistant.
 
-#### Interaction
+#### Assistant
 
-The topic "Interaction" allows a general interaction with an Assistant by simulating a voice command.
+The topic "Assistant" allows a general interaction with an Assistant by simulating voice command or triggering events and actions in the *Reasoning* booster..
 
 | Function      | Arguments                                  | Description |
 |---------------|--------------------------------------------|-------------|
 | Ask           | assistant, question, [Optional] command    | This function will send the given *question* to the specified *assistant* as if it has been given by voice. If the optional argument *command* is supplied and *true*, full command processing is carried out, otherwise the *question* is passed directly to the *Conversation* booster. This function will have no effect, if the Assistant is not configured for listening. |
 | Command       | assistant, grammar, [Optional] command     | This function will trigger the command with the name *grammar* for the specified *assistant* as if it has been given by voice. This function will have no effect, if the Assistant is not configured for listening.<br><br>If the definition for the *grammar* requires variable parts in the command text, for example a number of liters for refueling, a full command text, that matches the defined grammar, must be supplied with *command*. Otherwise, it is optional. Example (for Race Engineer):<br><br>command("Race Engineer", "PitstopAdjustPressureUp", "Can we increase front left by 0.4?")<br><br>The names of the different command grammars can be found by looking into grammar files of the corresponding Assistant, which can be found in the *Resources\Grammars* folder which is located in the installation folder of Simulator Controller. |
+| RaiseEvent    | assistant, event, [Optional] arguments...  | Raises *event* in the *Reasoning* booster of the given *assistant*. Any number of arguments can be supplied as defined for the given *event*. See the documentation on [Customizing Assistants](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants) for more information. |
+| TriggerAction | assistant, action, [Optional] arguments... | Triggers *action* in the *Reasoning* booster of the given *assistant*. Any number of arguments can be supplied as defined for the given *action*. See the documentation on [Customizing Assistants](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants) for more information. |
 
-#### Reasoning
+#### Rules
 
-The topic "Reasoning" serves as an interface to the *Reasoning* booster and defines the following functions:
+The topic "Rules" allow you to interact with the knowledge base of a given Race Assistant:
 
 | Function      | Arguments                                  | Description |
 |---------------|--------------------------------------------|-------------|
-| RaiseEvent    | assistant, event, [Optional] arguments...  | Raises *event* in the *Reasoning* booster of the given *assistant*. Any number of arguments can be supplied as defined for the given *event*. See the documentation on [Customizing Assistants](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants) for more information. |
-| TriggerAction | assistant, action, [Optional] arguments... | Triggers *action* in the *Reasoning* booster of the given *assistant*. Any number of arguments can be supplied as defined for the given *action*. See the documentation on [Customizing Assistants](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants) for more information. |
+| SetValue      | assistant, fact, value  | Changes the *value* for the given *fact* in the knowledge base of the specified *assistant*. |
 
 ## Examples
 

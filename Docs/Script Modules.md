@@ -95,7 +95,7 @@ This topic gives you access to the current standings including information about
 
 ## Module *Assistants*
 
-The "Assistants" module which can be used in scripts started from the controller action function [*execute*](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions#trigger-actions) or started as action in the currently active [track automation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Spotter#track-automation).
+The "Assistants" module can be used in scripts which have been started from the controller action function [*execute*](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions#trigger-actions) or started as action in the currently active [track automation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Spotter#track-automation).
 
 ### Topics
 
@@ -103,7 +103,7 @@ Two topics are defined, which allow an interaction with a rnning Assistant.
 
 #### Assistant
 
-The topic "Assistant" allows a general interaction with an Assistant by simulating voice command or triggering events and actions in the *Reasoning* booster..
+The topic "Assistant" allows a general interaction with an Assistant by simulating voice command or triggering events and actions in the *Reasoning* booster.
 
 | Function      | Arguments                                  | Description |
 |---------------|--------------------------------------------|-------------|
@@ -120,9 +120,21 @@ The topic "Rules" allow you to interact with the knowledge base of a given Race 
 |---------------|--------------------------------------------|-------------|
 | SetValue      | assistant, fact, value  | Changes the *value* for the given *fact* in the knowledge base of the specified *assistant*. |
 
+## Module *Actions*
+
+The "Actions" module can be used in scripts which have been started from the controller action function [*execute*](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions#trigger-actions) or started as action in the currently active [track automation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Spotter#track-automation).
+
+### Topics
+
+Only one topic is defined, which contains all [controller action functions](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions).
+
+#### Actions
+
+The topic "Actions" contains all public functions which typically are used as actions for controller functions like a button on a Stream Deck. The functions are defined exactly as in the [reference documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions). Example: *Actions.trigger("!w")*
+
 ## Examples
 
-Following you will find several examples which demonstrate the usage of the "Session" module.
+Following you will find several examples which demonstrate the use of some of the modules described above.
 
 ### Controlling the fuel ratio in *Le Mans Ultimate*
 

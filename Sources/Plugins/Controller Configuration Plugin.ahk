@@ -655,7 +655,7 @@ isScript(action) {
 
 newScript(editor) {
 	local translateNewCancelButtons := translateMsgDlgButtons.Bind(["New", "Cancel"])
-	local fileName, newFileName, script
+	local fileName, script
 
 	editor.Window.Opt("+OwnDialogs")
 
@@ -664,19 +664,15 @@ newScript(editor) {
 	OnMessage(0x44, translateNewCancelButtons, 0)
 
 	if (fileName && (fileName != "")) {
-		fileName := StrReplace(fileName, ".script", "")
+		if !InStr(fileName, ".script")
+			fileName .= ".script"
 
-		newFileName := (fileName . ".script")
-
-		while FileExist(newFileName)
-			newFileName := (fileName . " (" . (A_Index + 1) . ")" . ".script")
-
-		script := editActionScript(editor)
+		script := editActionScript(editor, FileExist(fileName) ? FileRead(fileName) : false)
 
 		if script {
-			FileAppend(script, newFileName)
+			FileAppend(script, fileName)
 
-			return ("execute(`"" . newFileName . "`")")
+			return ("execute(`"" . fileName . "`")")
 		}
 		else
 			return false
@@ -749,7 +745,7 @@ editScript(editor, action) {
 		return false
 }
 
-editActionScript(editorOrCommand, originalScript := "", *) {
+editActionScript(editorOrCommand, originalScript := false, *) {
 	local valid, errorMessage, messages, fileName, new
 
 	static editor, scriptGui, scriptEditor, result
@@ -762,7 +758,7 @@ editActionScript(editorOrCommand, originalScript := "", *) {
 		editor := editorOrCommand
 		result := false
 
-		if (Trim(originalScript) = "") {
+		if (!originalScript || (Trim(originalScript) = "")) {
 			originalScript := "-- Insert your script here...`n--`n"
 			originalScript .= ("-- For an overview of the available modules see here:`n--`n-- https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules`n`n")
 

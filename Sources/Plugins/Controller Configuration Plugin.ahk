@@ -649,12 +649,13 @@ class FunctionsList extends ConfigurationItemList {
 ;;;-------------------------------------------------------------------------;;;
 
 isScript(action) {
-	return ((InStr(action, "execute(") == 1) && (InStr(action, ".lua") || InStr(action, ".script")))
+	return ((InStr(action, "execute(") == 1) && (InStr(action, ".lua") || InStr(action, ".script"))
+											 && !InStr(action, ";") && !InStr(action, "|"))
 }
 
 newScript(editor) {
 	local translateNewCancelButtons := translateMsgDlgButtons.Bind(["New", "Cancel"])
-	local fileName, script
+	local fileName, newFileName, script
 
 	editor.Window.Opt("+OwnDialogs")
 
@@ -663,15 +664,19 @@ newScript(editor) {
 	OnMessage(0x44, translateNewCancelButtons, 0)
 
 	if (fileName && (fileName != "")) {
-		if !InStr(fileName, ".script")
-			fileName .= ".script"
+		fileName := StrReplace(fileName, ".script", "")
+
+		newFileName := (fileName . ".script")
+
+		while FileExist(newFileName)
+			newFileName := (fileName . " (" . (A_Index + 1) . ")" . ".script")
 
 		script := editActionScript(editor)
 
 		if script {
-			FileAppend(script, fileName)
+			FileAppend(script, newFileName)
 
-			return ("execute(`"" . fileName . "`")")
+			return ("execute(`"" . newFileName . "`")")
 		}
 		else
 			return false
@@ -681,17 +686,62 @@ newScript(editor) {
 }
 
 editScript(editor, action) {
-	local path := StrReplace(Trim(action), "execute(", "")
-	local script
+	local command, script
 
-	path := SubStr(path, 1, StrLen(path) - 1)
+	parseCommand(command) {
+		local parts := []
+		local delimiter := false
+		local next := 1
+		local part := ""
 
-	script := editActionScript(editor, FileRead(path))
+		command := Trim(command)
+
+		while (next <= StrLen(command)) {
+			char := SubStr(command, next, 1)
+
+			if (delimiter && (char = delimiter)) {
+				parts.Push(part)
+				part := ""
+
+				command := LTrim(SubStr(command, ++next))
+
+				delimiter := false
+				next := 1
+			}
+			else if (!delimiter && (StrLen(part) = 0) && ((char = "`"") || (char = "'"))) {
+				delimiter := char
+				next += 1
+			}
+			else if (!delimiter && ((char = A_Space) || (char = "`t"))) {
+				parts.Push(part)
+				part := ""
+
+				command := LTrim(SubStr(command, next))
+
+				next := 1
+			}
+			else {
+				part .= char
+				next += 1
+			}
+		}
+
+		if (StrLen(part) > 0)
+			parts.Push(part)
+
+		return parts
+	}
+
+	command := StrReplace(Trim(action), "execute(", "")
+	command := SubStr(command, 1, StrLen(command) - 1)
+	command := parseCommand(command)[1]
+
+	script := editActionScript(editor, FileRead(command))
 
 	if script {
-		deleteFile(path)
+		deleteFile(command)
 
-		FileAppend(script, path)
+		FileAppend(script, command)
 
 		return action
 	}

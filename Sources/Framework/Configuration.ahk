@@ -423,6 +423,7 @@ class Function extends ConfigurationItem {
 	Actions[trigger := false, asText := false] {
 		Get {
 			local ignore, action, arguments, index, argument, result, actions, callables
+			local firstChar, lastChar
 
 			callActions(actions, *) {
 				local ignore, action
@@ -447,6 +448,17 @@ class Function extends ConfigurationItem {
 									arguments[index] := kTrue
 								else if (argument == false)
 									arguments[index] := kFalse
+								else if !isNumber(argument) {
+									argument := Trim(argument)
+
+									if (argument != "") {
+										firstChar := SubStr(argument, 1, 1)
+										lastChar := SubStr(argument, StrLen(argument), 1)
+
+										if (((firstChar != "`"") && (firstChar != "'")) || ((lastChar != "`"") && (lastChar != "'")))
+											arguments[index] := ("`"" . argument . "`"")
+									}
+								}
 						}
 
 						if action

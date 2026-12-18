@@ -647,7 +647,7 @@ newScript(editor) {
 
 		newScript := !FileExist(fileName)
 
-		script := editActionScript(editor,  newScript : false : FileRead(fileName))
+		script := editActionScript(editor,  newScript ? false : FileRead(fileName))
 
 		if script {
 			if !newScript
@@ -655,7 +655,7 @@ newScript(editor) {
 
 			FileAppend(script, fileName)
 
-			return ("execute(`"" . fileName . "`")")
+			return ("execute('" . fileName . "')")
 		}
 		else
 			return false

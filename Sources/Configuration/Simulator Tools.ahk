@@ -140,7 +140,7 @@ installOptions(options, *) {
 			}
 			else if !FileExist(directory) {
 				try {
-					DirCreate(directory)
+					createDirectory(directory)
 				}
 				catch Any as exception {
 					withBlockedWindows(MsgDlg, translate("You must enter a valid directory."), translate("Error"), 262160)
@@ -171,7 +171,7 @@ installOptions(options, *) {
 		if !update
 			if !FileExist(directory) {
 				try {
-					DirCreate(directory)
+					createDirectory(directory)
 				}
 				catch Any as exception {
 					withBlockedWindows(MsgDlg, translate("You must enter a valid directory."), translate("Error"), 262160)
@@ -439,7 +439,7 @@ checkInstallation() {
 									else
 										destination := path
 
-									DirCreate(destination)
+									createDirectory(destination)
 
 									expand(kTempDirectory . "ComponentPackage.zip", destination)
 
@@ -882,8 +882,8 @@ checkInstallation() {
 				deleteDirectory(kLogsDirectory)
 				deleteDirectory(kTempDirectory)
 
-				DirCreate(kLogsDirectory)
-				DirCreate(kTempDirectory)
+				createDirectory(kLogsDirectory)
+				createDirectory(kTempDirectory)
 
 				Sleep(1000)
 
@@ -1001,7 +1001,7 @@ copyDirectory(source, destination, progressStep, &count) {
 	local files := []
 	local ignore, fileName, file, subDirectory
 
-	DirCreate(destination)
+	createDirectory(destination)
 
 	loop Files, source . "\*.*", "DF"
 		files.Push(A_LoopFilePath)
@@ -1113,7 +1113,7 @@ createShortcuts(location, installLocation) {
 	local ignore, name
 
 	if (location = A_StartMenu) {
-		DirCreate(location "\Simulator Controller")
+		createDirectory(location "\Simulator Controller")
 
 		location := (location . "\Simulator Controller")
 
@@ -2003,7 +2003,7 @@ updateConfigurationForV681() {
 
 	cars := collect(cars, (c) => string2Values(";", c)[1])
 
-	DirCreate(kDatabaseDirectory . "Archive\LMU")
+	createDirectory(kDatabaseDirectory . "Archive\LMU")
 
 	loop Files, kDatabaseDirectory . "User\LMU\*.*", "D"
 		if !inList(cars, A_LoopFileName)
@@ -2278,7 +2278,7 @@ updateConfigurationForV593() {
 
 	loop Files, kUserHomeDirectory . "Garage\Definitions\*.ini", "F"
 		try {
-			DirCreate(kUserHomeDirectory . "Garage\Definitions\Backup")
+			createDirectory(kUserHomeDirectory . "Garage\Definitions\Backup")
 
 			FileMove(A_LoopFileFullPath, kUserHomeDirectory . "Garage\Definitions\Backup")
 		}
@@ -2737,7 +2737,7 @@ updateConfigurationForV500() {
 		local files := []
 		local ignore, fileName, file, subDirectory
 
-		DirCreate(destination)
+		createDirectory(destination)
 
 		loop Files, source . "\*.*", "DF"
 			files.Push(A_LoopFilePath)
@@ -2885,7 +2885,7 @@ updateConfigurationForV451() {
 					car := sessionDB.getCarCode(simulator, getMultiMapValue(raceData, "Session", "Car"))
 					track := sessionDB.getTrackCode(simulator, getMultiMapValue(raceData, "Session", "Track"))
 
-					DirCreate(directory . "\" . simulator . "\" . car . "\" . track)
+					createDirectory(directory . "\" . simulator . "\" . car . "\" . track)
 
 					DirMove(A_LoopFilePath, directory . "\" . simulator . "\" . car . "\" . track . "\" . A_LoopFileName)
 				}
@@ -3068,7 +3068,7 @@ updateConfigurationForV424() {
 
 					targetDirectory := (kDatabaseDirectory . "User\RF2\" . car . "\" . track . "\Race Strategies")
 
-					DirCreate(targetDirectory)
+					createDirectory(targetDirectory)
 
 					loop Files, sourceDirectory . "Race Strategies\*.*", "F" {
 						fileName := A_LoopFileName
@@ -3734,7 +3734,7 @@ runCopyTargets(&buildProgress) {
 		targetDestination := target[3]
 
 		if InStr(targetSource, "*") {
-			DirCreate(targetDestination)
+			createDirectory(targetDestination)
 
 			loop Files, targetSource {
 				targetFile := (targetDestination . A_LoopFileName)
@@ -3842,7 +3842,7 @@ runCopyTargets(&buildProgress) {
 				else {
 					SplitPath(targetDestination, , &targetDirectory)
 
-					DirCreate(targetDirectory)
+					createDirectory(targetDirectory)
 
 					try {
 						FileCopy(targetSource, targetDestination, 1)
@@ -3993,7 +3993,7 @@ runBuildTargets(&buildProgress) {
 					FileAppend(content, compiledFile, "RAW")
 				}
 
-				DirCreate(targetDirectory)
+				createDirectory(targetDirectory)
 
 				loop 2
 					try {

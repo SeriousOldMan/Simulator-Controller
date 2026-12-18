@@ -1304,7 +1304,7 @@ editRaceSettings(&settingsOrCommand, arguments*) {
 
 			dirName := (directory . "User\" . simulatorCode . "\" . gCar . "\" . gTrack . "\Race Settings")
 
-			DirCreate(dirName)
+			createDirectory(dirName)
 		}
 		else
 			dirName := kRaceSettingsFile
@@ -1926,7 +1926,7 @@ editRaceSettings(&settingsOrCommand, arguments*) {
 
 				dirName := (directory . "User\" . simulatorCode . "\" . gCar . "\" . gTrack . "\Race Settings")
 
-				DirCreate(dirName)
+				createDirectory(dirName)
 
 				fileName := (dirName . "\Race.settings")
 			}

@@ -30,9 +30,9 @@ In this dialog, which can be accessed by clicking on the small button with the s
 
 ### Changing your name
 
-In the upper section of the profile dialog you can change your name and define where this name will be used. Normally, the driver name which is provided by the simulator API, when you run Simulator Controller for the first time, will be remembered and will be used whenever no other name can be derived, for example, by calling the active simulator.
+In the upper section of the profile dialog you can define different names for the different roles you have when using Simulator Controller. Normally, the driver name which is provided by the simulator API, when you run Simulator Controller for the first time, will be remembered and will be used whenever no other name can be derived, for example, by calling the active simulator, or when you have not specified a name here.
 
-But this default name can be changed and you can specify where this alternative name should be used. Currently, three different areas are supported:
+Currently, three different roles are supported:
 
 1. *Conversation*
 
@@ -40,15 +40,15 @@ But this default name can be changed and you can specify where this alternative 
 
 2. *Driver*
 
-   Some simulators do not provide a name for the current driver in all situations. In this case, the alternative name can be used.
+   Some simulators do not provide a name for the current driver in all situations. In this case, the alternative name can be used. This name is als used, when no simulator is running, for example when you prepare a strategy for the next race.
 
 3. *Data*
 
-   Whenever a data entry is created in the [session database](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database), this entry will be associated with a name as its creator. The alternative name can be used for this purpose as well.
-   
-As said, by default the first name that has been found will be used for all these purposes. If you want to change that, provide an alternative name in the *User* field of the profile dialog and click on the "Use..." button to select where this name should be used.
+   Whenever a data entry is created in the [session database](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database), this entry will be associated with a name as its creator.
 
-![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Profile%20Scope.JPG)
+> ###### Good to know
+>
+> As said, by default the first name that has been retrieved from a simulatot when using Simulator Controller for the first time will be used for all these purposes.
 
 ### Data *privacy* settings
 
@@ -80,6 +80,8 @@ In the first group, you can decide which of the core applications configured in 
 The second group lets you decide whether to start the different feedback components of your simulation rig. In the configuration, that is part of the standard distribution of Simulator Controller, feedback is handled by the ["Tactile Feedback"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-tactile-feedback) and ["Motion Feedback"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-motion-feedback) plugins, which on their side will use the [SimHub](https://www.simhubdash.com/) and [SimFeedback](https://www.opensfx.com/) applications to implement their functionalities. These two applications may be started in advance during the startup process, but they also can be started later from your hardware controller. Me, myself and I, for example, almost always start *SimHub* in advance, since I will always use vibration effects to get a better understanding about what my tyres are doing, but I will start motion feedback later depending on the track and the kind of driving, I am in (training, racing, having fun with friends, and so on).
 
 If you have some additional tasks to run whenever you startup Simulator Controller, for example starting up the software for your VR headset, you can place the required commands in a file named "Startup.bat" or "Startup.cmd", which must be placed in the *Simulator Controller\Programs* folder which is located in your user *Documents* folder.
+
+Lastly, you can use the [startup profiles](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles) to control which Assistants will support you in a session and what functions of Simulator Controller will be activated by default.
 
 ### Customizing Controller Notifications
 
@@ -168,7 +170,8 @@ If you want to create a startup profile, click on the button with the small "+" 
 
 > ###### Good to know
 >
-> If you hold down the Control key when clicking on the "Download" button, only the currently selected profile will be exported, otherwise all your profiles will be in the export file.
+> 1. If you hold down the Control key when clicking on the "Download" button, only the currently selected profile will be exported, otherwise all your profiles will be in the export file.
+> 2. You can reorder the startup profiles using the up and down buttons. The order will be helpful, when the startup menu is used (see below).
 
 You can choose whether a profile will start a solo or a team session and you can decide whether you want to run the ["Solo Center"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Solo-Center), ["Team Center"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Team-Center) or ["Team Center Lite"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Team-Center#normal-vs-simple-user-interface) (a simplified version of "Team Center") automatically during startup. Please note, that running the "Team Center" is only useful in a team session.
 

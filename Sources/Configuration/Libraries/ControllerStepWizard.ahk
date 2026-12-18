@@ -303,6 +303,8 @@ class ControllerStepWizard extends StepWizard {
 
 		this.loadFunctions(readMultiMap(kUserHomeDirectory . "Setup\Button Box Configuration.ini")
 						 , readMultiMap(kUserHomeDirectory . "Setup\Stream Deck Configuration.ini"), true)
+
+		WinRedraw(this.Window)
 	}
 
 	hidePage(page) {

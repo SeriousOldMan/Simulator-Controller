@@ -1027,7 +1027,7 @@ class RaceStrategist extends GridRaceAssistant {
 
 		deleteDirectory(kTempDirectory . "Race Strategist")
 
-		DirCreate(kTempDirectory . "Race Strategist")
+		createDirectory(kTempDirectory . "Race Strategist")
 
 		settings := readMultiMap(getFileName("Core Settings.ini", kUserConfigDirectory, kConfigDirectory))
 
@@ -2043,7 +2043,7 @@ class RaceStrategist extends GridRaceAssistant {
 					this.updateSessionValues({OriginalStrategy: theStrategy, Strategy: theStrategy})
 
 					if this.Debug[kStrategyProtocol] {
-						DirCreate(kTempDirectory . "Race Strategist\Strategy")
+						createDirectory(kTempDirectory . "Race Strategist\Strategy")
 
 						FileCopy(kUserConfigDirectory . "Race.strategy"
 							   , kTempDirectory . "Race Strategist\Strategy\Original " . this.iDebugStrategyCounter[1]++ . ".strategy", 1)
@@ -3159,7 +3159,7 @@ class RaceStrategist extends GridRaceAssistant {
 
 					if (isDebug() || this.Debug[kStrategyProtocol])
 						try {
-							DirCreate(kTempDirectory . "Race Strategist\Strategy")
+							createDirectory(kTempDirectory . "Race Strategist\Strategy")
 
 							FileCopy(fileName, kTempDirectory . "Race Strategist.strategy", 1)
 						}
@@ -3178,7 +3178,7 @@ class RaceStrategist extends GridRaceAssistant {
 				}
 
 				if this.Debug[kStrategyProtocol] {
-					DirCreate(kTempDirectory . "Race Strategist\Strategy")
+					createDirectory(kTempDirectory . "Race Strategist\Strategy")
 
 					FileCopy(kTempDirectory . "Race Strategist.strategy"
 						   , kTempDirectory . (original ? ("Race Strategist\Strategy\Original " . this.iDebugStrategyCounter[1]++ . ".strategy")
@@ -4505,7 +4505,7 @@ class RaceStrategist extends GridRaceAssistant {
 				messageSend(kFileMessage, "Race Engineer", this.TeamSession ? "planDriverSwap" : "planPitstop:Now", engineerPID)
 
 		if this.Debug[kStrategyProtocol] {
-			DirCreate(kTempDirectory . "Race Strategist\Strategy")
+			createDirectory(kTempDirectory . "Race Strategist\Strategy")
 
 			FileAppend("Lap: " . (plannedLap ? plannedLap : "?") . "`n"
 					 . "Refuel: " . ((refuel != kUndefined) ? StrReplace(refuel, "!", "") : "?") . "`n"
@@ -4801,7 +4801,7 @@ class RaceStrategist extends GridRaceAssistant {
 
 				if (plannedLap && (plannedLap != kUndefined)) {
 					if this.Debug[kStrategyProtocol] {
-						DirCreate(kTempDirectory . "Race Strategist\Strategy")
+						createDirectory(kTempDirectory . "Race Strategist\Strategy")
 
 						FileAppend("Original Lap: " . plannedPitstopLap . "`nNew lap: " . plannedLap
 								 , kTempDirectory . "Race Strategist\Strategy\Pitstop " . this.iDebugStrategyCounter[3] . ".recommendation")

@@ -324,7 +324,7 @@ class MessageManager extends PeriodicTask {
 		local file := false
 
 		try {
-			DirCreate(kTempDirectory . "Messages")
+			createDirectory(kTempDirectory . "Messages")
 
 			file := FileOpen(fileName, "a-rwd")
 
@@ -622,7 +622,7 @@ startMessageManager(*) {
 	if path
 		kTempDirectory := (normalizeDirectoryPath(path) . "\")
 
-	DirCreate(kTempDirectory . "Messages")
+	createDirectory(kTempDirectory . "Messages")
 
 	OnMessage(0x4a, receiveWindowMessage)
 

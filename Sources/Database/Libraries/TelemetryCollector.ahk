@@ -465,7 +465,7 @@ class TelemetryCollector {
 						if !FileExist(exePath)
 							throw "File not found..."
 
-						DirCreate(normalizeDirectoryPath(this.TelemetryDirectory))
+						createDirectory(normalizeDirectoryPath(this.TelemetryDirectory))
 
 						deleteFile(this.TelemetryDirectory . "Track.spline")
 

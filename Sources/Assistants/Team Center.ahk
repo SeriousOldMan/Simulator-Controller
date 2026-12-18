@@ -3013,7 +3013,7 @@ class TeamCenter extends ConfigurationItem {
 		if this.TelemetryViewer
 			activateWindow(this.TelemetryViewer.Window)
 		else if !this.SessionLoaded {
-			DirCreate(this.SessionDirectory . "Telemetry")
+			createDirectory(this.SessionDirectory . "Telemetry")
 
 			this.iTelemetryViewer := TelemetryViewer(this, this.SessionDirectory . "Telemetry", true, false)
 
@@ -3816,7 +3816,7 @@ class TeamCenter extends ConfigurationItem {
 		directory := temporaryFileName("Setups", "data")
 
 		try {
-			DirCreate(directory)
+			createDirectory(directory)
 
 			try {
 				FileCopy(fileName, directory . "\Setups.Data.CSV")
@@ -5475,7 +5475,7 @@ class TeamCenter extends ConfigurationItem {
 				dirName := (SessionDatabase.DatabasePath . "User\" . SessionDatabase.getSimulatorCode(simulator)
 						  . "\" . car . "\" . track . "\Race Strategies")
 
-				DirCreate(dirName)
+				createDirectory(dirName)
 			}
 			else
 				dirName := ""
@@ -6771,16 +6771,16 @@ class TeamCenter extends ConfigurationItem {
 
 			deleteDirectory(directory)
 
-			DirCreate(directory)
+			createDirectory(directory)
 
 			reportDirectory := (directory . "Race Report")
 
-			DirCreate(reportDirectory)
+			createDirectory(reportDirectory)
 
 			this.ReportViewer.setReport(reportDirectory)
 
 			if this.CollectTelemetry
-				DirCreate(directory . "Telemetry")
+				createDirectory(directory . "Telemetry")
 		}
 
 		pitstopSettings(kClose)
@@ -7659,7 +7659,7 @@ class TeamCenter extends ConfigurationItem {
 
 		directory := this.SessionDirectory . "Race Report"
 
-		DirCreate(directory)
+		createDirectory(directory)
 
 		directory .= "\"
 
@@ -7857,7 +7857,7 @@ class TeamCenter extends ConfigurationItem {
 							telemetry := this.Connector.GetLapValue(lap.Identifier, "Lap Telemetry")
 
 							if (telemetry && (telemetry != "")) {
-								DirCreate(this.SessionDirectory . "Telemetry")
+								createDirectory(this.SessionDirectory . "Telemetry")
 
 								FileAppend(telemetry, fileName)
 							}
@@ -9958,7 +9958,7 @@ class TeamCenter extends ConfigurationItem {
 			local car := this.Car
 			local track := this.Track
 			local sessionDB, info, directory, dirName, translator, folder, file, size, dataFile
-			local session, configuration, fileName, newFileName
+			local session, sessionInfo, configuration, fileName, newFileName
 
 			this.showMessage(translate("Saving session"))
 
@@ -10008,7 +10008,7 @@ class TeamCenter extends ConfigurationItem {
 					dirName := (SessionDatabase.DatabasePath . "User\" . SessionDatabase.getSimulatorCode(simulator)
 							  . "\" . car . "\" . track . "\Team Sessions")
 
-					DirCreate(dirName)
+					createDirectory(dirName)
 				}
 				else
 					dirName := ""
@@ -10069,6 +10069,13 @@ class TeamCenter extends ConfigurationItem {
 																 , !this.HasTelemetry && sessionDB.getSynchronizeDefault("Sessions")
 																 , SessionDatabase.ID)
 
+											sessioInfo := sessionDB.readSessionInfo(simulator, car, track, "Team", fileName)
+
+											setMultiMapValue(sessioInfo, "Creator", "ID", SessionDatabase.ID)
+											setMultiMapValue(sessioInfo, "Creator", "Name", SessionDatabase.getName("Creator"))
+
+											sessionDB.writeSessionInfo(simulator, car, track, "Team", fileName, sessioInfo)
+
 											return
 										}
 									}
@@ -10077,7 +10084,7 @@ class TeamCenter extends ConfigurationItem {
 									}
 								}
 
-								DirCreate(folder)
+								createDirectory(folder)
 								deleteFile(folder . "\" . fileName . ".data")
 
 								dataFile := temporaryFileName("Race", "zip")
@@ -10582,7 +10589,7 @@ class TeamCenter extends ConfigurationItem {
 						dirName := (SessionDatabase.DatabasePath . "User\" . SessionDatabase.getSimulatorCode(simulator)
 								  . "\" . car . "\" . track . "\Team Sessions")
 
-						DirCreate(dirName)
+						createDirectory(dirName)
 					}
 					else
 						dirName := (SessionDatabase.DatabasePath . "User\")
@@ -10607,7 +10614,7 @@ class TeamCenter extends ConfigurationItem {
 							else
 								folder := (kTempDirectory . "Sessions\" . fileName)
 
-							DirCreate(folder)
+							createDirectory(folder)
 
 							if (simulator && car && track
 							 && (normalizeDirectoryPath(directory) = normalizeDirectoryPath(sessionDB.getSessionDirectory(simulator, car, track, "Team")))) {

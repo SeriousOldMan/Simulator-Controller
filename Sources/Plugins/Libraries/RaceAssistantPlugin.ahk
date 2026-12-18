@@ -1036,7 +1036,7 @@ class RaceAssistantPlugin extends ControllerPlugin {
 
 			deleteDirectory(kTempDirectory . "Race Assistant")
 
-			DirCreate(kTempDirectory . "Race Assistant")
+			createDirectory(kTempDirectory . "Race Assistant")
 
 			if register
 				controller.registerPlugin(name, this)
@@ -2405,7 +2405,7 @@ class RaceAssistantPlugin extends ControllerPlugin {
 			code := this.Simulator.Code
 			assistant := this.Plugin
 
-			DirCreate(kTempDirectory . code . " Data")
+			createDirectory(kTempDirectory . code . " Data")
 
 			loop Files, kTempDirectory . code . " Data\" . assistant . "*.*"
 				deleteFile(A_LoopFilePath)
@@ -2712,21 +2712,21 @@ class RaceAssistantPlugin extends ControllerPlugin {
 
 		this.Simulator.saveSessionState(&settings, &state)
 
-		if RaceAssistantPlugin.LogTeamSession {
-			logMessage(kLogWarn, "Saving session state for " . this.Plugin
-							   . (" [" . (teamServer ? kTrue : kFalse) . ", "
-							    . (this.TeamSessionActive ? kTrue : kFalse) . "]"))
-
-			if (!settings || (settings.Count = 0))
-				logMessage(kLogCritical, "Session settings are empty for " . this.Plugin)
-
-			if (!state || (state.Count = 0))
-				logMessage(kLogCritical, "Session state is empty for " . this.Plugin)
-			else
-				logMessage(kLogWarn, "Lap (State): " . getMultiMapValue(state, "Session State", "Lap", false))
-		}
-
 		if (teamServer && this.TeamSessionActive) {
+			if RaceAssistantPlugin.LogTeamSession {
+				logMessage(kLogWarn, "Saving session state for " . this.Plugin
+								   . (" [" . (teamServer ? kTrue : kFalse) . ", "
+									. (this.TeamSessionActive ? kTrue : kFalse) . "]"))
+
+				if (!settings || (settings.Count = 0))
+					logMessage(kLogCritical, "Session settings are empty for " . this.Plugin)
+
+				if (!state || (state.Count = 0))
+					logMessage(kLogCritical, "Session state is empty for " . this.Plugin)
+				else
+					logMessage(kLogWarn, "Lap (State): " . getMultiMapValue(state, "Session State", "Lap", false))
+			}
+
 			if settings
 				teamServer.setSessionValue(this.Plugin . " Settings", printMultiMap(settings))
 
@@ -2736,13 +2736,14 @@ class RaceAssistantPlugin extends ControllerPlugin {
 	}
 
 	restoreSessionState(data) {
-		if RaceAssistantPlugin.LogTeamSession
-			logMessage(kLogWarn, "Restoring session state for " . this.Plugin
-							   . (" [" . (this.TeamServer ? kTrue : kFalse) . ", "
-							    . (this.TeamSessionActive ? kTrue : kFalse) . "]"))
+		if (this.RaceAssistant && this.TeamServer && this.TeamSessionActive) {
+			if RaceAssistantPlugin.LogTeamSession
+				logMessage(kLogWarn, "Restoring session state for " . this.Plugin
+								   . (" [" . (this.TeamServer ? kTrue : kFalse) . ", "
+									. (this.TeamSessionActive ? kTrue : kFalse) . "]"))
 
-		if (this.RaceAssistant && this.TeamServer && this.TeamSessionActive)
 			RaceAssistantPlugin.RestoreSessionStateTask(this, data).start()
+		}
 	}
 
 	customAction(type, function, arguments*) {

@@ -2001,7 +2001,7 @@ class SoloCenter extends ConfigurationItem {
 			if !this.SessionMode
 				deleteDirectory(this.SessionDirectory . "Telemetry")
 
-			DirCreate(this.SessionDirectory . "Telemetry")
+			createDirectory(this.SessionDirectory . "Telemetry")
 
 			this.iTelemetryViewer := TelemetryViewer(this, this.SessionDirectory . "Telemetry", true, true)
 
@@ -2975,12 +2975,12 @@ class SoloCenter extends ConfigurationItem {
 
 			deleteDirectory(directory)
 
-			DirCreate(directory)
-			DirCreate(directory . "Telemetry")
+			createDirectory(directory)
+			createDirectory(directory . "Telemetry")
 
 			reportDirectory := (directory . "Race Report")
 
-			DirCreate(reportDirectory)
+			createDirectory(reportDirectory)
 
 			this.ReportViewer.setReport(reportDirectory)
 		}
@@ -4970,13 +4970,13 @@ class SoloCenter extends ConfigurationItem {
 			local simulator := this.Simulator
 			local car := this.Car
 			local track := this.Track
-			local info, dirName, directory, fileName, newFileName, session
+			local info, dirName, directory, fileName, newFileName, session, sessionInfo
 
 			saveSession(directory, fileName) {
-				try {
-					local sessionDB := SessionDatabase()
-					local info, dataFile, session, file, size, folder
+				local sessionDB := SessionDatabase()
+				local info, dataFile, session, file, size, folder
 
+				try {
 					SplitPath(fileName, , &folder, , &fileName)
 
 					if FileExist(directory . "Practice.info")
@@ -5020,6 +5020,13 @@ class SoloCenter extends ConfigurationItem {
 													 , !FileExist(directory . "Telemetry\*.telemetry") && sessionDB.getSynchronizeDefault("Sessions")
 													 , SessionDatabase.ID)
 
+								sessioInfo := sessionDB.readSessionInfo(simulator, car, track, "Solo", fileName)
+
+								setMultiMapValue(sessioInfo, "Creator", "ID", SessionDatabase.ID)
+								setMultiMapValue(sessioInfo, "Creator", "Name", SessionDatabase.getName("Creator"))
+
+								sessionDB.writeSessionInfo(simulator, car, track, "Solo", fileName, sessioInfo)
+
 								return
 							}
 						}
@@ -5028,7 +5035,7 @@ class SoloCenter extends ConfigurationItem {
 						}
 					}
 
-					DirCreate(folder)
+					createDirectory(folder)
 					deleteFile(folder . "\" . fileName . ".data")
 
 					dataFile := temporaryFileName("Solo", "zip")
@@ -5082,7 +5089,7 @@ class SoloCenter extends ConfigurationItem {
 					dirName := (SessionDatabase.DatabasePath . "User\" . SessionDatabase.getSimulatorCode(simulator)
 							  . "\" . car . "\" . track . "\Solo Sessions")
 
-					DirCreate(dirName)
+					createDirectory(dirName)
 				}
 				else
 					dirName := ""
@@ -5471,7 +5478,7 @@ class SoloCenter extends ConfigurationItem {
 					if (simulator && car && track) {
 						dirName := normalizeDirectoryPath(sessionDB.getSessionDirectory(simulator, car, track, "Solo"))
 
-						DirCreate(dirName)
+						createDirectory(dirName)
 					}
 					else
 						dirName := ""
@@ -5496,7 +5503,7 @@ class SoloCenter extends ConfigurationItem {
 							else
 								folder := (kTempDirectory . "Sessions\" . fileName)
 
-							DirCreate(folder)
+							createDirectory(folder)
 
 							if (normalizeDirectoryPath(directory) = normalizeDirectoryPath(sessionDB.getSessionDirectory(simulator, car, track, "Solo"))) {
 								dataFile := temporaryFileName("Session", "zip")
@@ -8296,7 +8303,7 @@ class SoloCenter extends ConfigurationItem {
 		updateReportDataAsync() {
 			try {
 				if (this.SessionActive && (this.LastLap.Nr = lapNumber)) {
-					DirCreate(this.SessionDirectory . "Race Report")
+					createDirectory(this.SessionDirectory . "Race Report")
 
 					FileCopy(fileName, this.SessionDirectory . "Race Report\Race.data", 1)
 

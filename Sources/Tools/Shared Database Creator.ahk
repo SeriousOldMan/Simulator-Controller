@@ -263,7 +263,7 @@ class DatabaseCreator {
 		if this.IncludeTelemetries {
 			updateProgress("Telemetries: " . simulator . " / " . car . " / " . track . "...")
 
-			DirCreate(directory . "Community\" . simulator . "\" . car . "\" . track . "\Lap Telemetries")
+			createDirectory(directory . "Community\" . simulator . "\" . car . "\" . track . "\Lap Telemetries")
 
 			if FileExist(telemetryFile) {
 				FileCopy(telemetryFile, directory . "Community\" . simulator . "\" . car . "\" . track . "\Lap Telemetries", 1)
@@ -302,7 +302,7 @@ class DatabaseCreator {
 		if this.IncludeStrategies {
 			updateProgress("Strategies: " . simulator . " / " . car . " / " . track . "...")
 
-			DirCreate(directory . "Community\" . simulator . "\" . car . "\" . track . "\Race Strategies")
+			createDirectory(directory . "Community\" . simulator . "\" . car . "\" . track . "\Race Strategies")
 
 			if FileExist(strategyFile) {
 				FileCopy(strategyFile, directory . "Community\" . simulator . "\" . car . "\" . track . "\Race Strategies", 1)
@@ -332,7 +332,7 @@ class DatabaseCreator {
 		if this.IncludeSetups {
 			updateProgress("Setups: " . simulator . " / " . car . " / " . track . "...")
 
-			DirCreate(directory . "Community\" . simulator . "\" . car . "\" . track . "\Car Setups\" . type)
+			createDirectory(directory . "Community\" . simulator . "\" . car . "\" . track . "\Car Setups\" . type)
 
 			if FileExist(setupFile) {
 				FileCopy(setupFile, directory . "Community\" . simulator . "\" . car . "\" . track . "\Car Setups\" . type, 1)
@@ -633,8 +633,8 @@ createSharedDatabases() {
 
 	deleteDirectory(databaseDirectory)
 
-	DirCreate(databaseDirectory . "\Input")
-	DirCreate(databaseDirectory . "\Output")
+	createDirectory(databaseDirectory . "\Input")
+	createDirectory(databaseDirectory . "\Output")
 
 	showProgress({progress: (vProgressCount := vProgressCount + 2), title: "Downloading Community Content", message: "..."})
 

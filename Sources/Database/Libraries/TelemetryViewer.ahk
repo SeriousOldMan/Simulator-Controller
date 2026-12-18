@@ -1699,7 +1699,7 @@ class TelemetryViewer {
 			local telemetry := false
 			local name, directory, dataFile, file, size, lap, tDriver
 
-			DirCreate(this.TelemetryDirectory . "Imported")
+			createDirectory(this.TelemetryDirectory . "Imported")
 
 			if info {
 				info := readMultiMap(info)
@@ -1851,7 +1851,7 @@ class TelemetryViewer {
 		local fileName := false
 		local simulator, car, track
 		local sessionDB, dirName, fileName, newFileName, file, folder, telemetry, driver, lapTime, sectorTimes
-		local originalFileName, nickName, fuel, weather, airT, trackT
+		local originalFileName, nickName, fuel, weather, airT, trackT, creator
 
 		this.getSessionInformation(&simulator, &car, &track)
 
@@ -1865,7 +1865,7 @@ class TelemetryViewer {
 				dirName := (SessionDatabase.DatabasePath . "User\" . SessionDatabase.getSimulatorCode(simulator)
 						  . "\" . car . "\" . track . "\Lap Telemetries")
 
-				DirCreate(dirName)
+				createDirectory(dirName)
 			}
 			else
 				dirName := ""
@@ -1874,7 +1874,7 @@ class TelemetryViewer {
 				if this.getLapInformation(lap, fileName, &driver, &lapTime, &sectorTimes
 													   , &fuel, &weather, &airT, &trackT) {
 					if (fuel && weather && airT && trackT) {
-						parseDriverName(driver, , , &nickname)
+						parseDriverName(SessionDatabase.getName("Creator", driver), , , &nickname)
 
 						fileName := (dirName . "\" . StrUpper(nickName) . A_Space
 												   . Round(airT) . A_Space . Round(trackT) . A_Space
@@ -1948,7 +1948,13 @@ class TelemetryViewer {
 							info := sessionDB.readTelemetryInfo(simulator, car, track, fileName)
 
 							if isNumber(lap) {
-								setMultiMapValue(info, "Lap", "Driver", sessionDB.getDriverName(simulator, driver))
+								driver := sessionDB.getDriverName(simulator, driver)
+
+								setMultiMapValue(info, "Creator", "ID", SessionDatabase.ID)
+								setMultiMapValue(info, "Creator", "Name"
+													 , SessionDatabase.getName("Creator", driver))
+
+								setMultiMapValue(info, "Lap", "Driver", driver)
 
 								if (lapTime && (lapTime != "-"))
 									setMultiMapValue(info, "Lap", "LapTime", lapTime)
@@ -1957,6 +1963,10 @@ class TelemetryViewer {
 									setMultiMapValue(info, "Lap", "SectorTimes", values2String(",", sectorTimes*))
 							}
 							else {
+								setMultiMapValue(info, "Creator", "ID", SessionDatabase.ID)
+								setMultiMapValue(info, "Creator", "Name"
+													 , SessionDatabase.getName("Creator", lap[2]))
+
 								setMultiMapValue(info, "Lap", "Driver", lap[2])
 
 								if (lap[3] && (lap[3] != "-"))
@@ -1972,7 +1982,7 @@ class TelemetryViewer {
 						}
 					}
 
-					DirCreate(folder)
+					createDirectory(folder)
 
 					if isNumber(lap)
 						FileCopy(this.TelemetryDirectory . "Lap " . lap . ".telemetry"
@@ -4241,7 +4251,7 @@ class TrackMap {
 
 		deleteDirectory(directory)
 
-		DirCreate(directory)
+		createDirectory(directory)
 
 		image := this.Window.Theme.RecolorizeImage(trackImage)
 

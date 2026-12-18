@@ -1235,7 +1235,7 @@ class AssistantBoosterEditor extends ConfiguratorPanel {
 				deleteFile(fileName)
 
 				if (filter != "") {
-					DirCreate(kUserHomeDirectory . "Scripts\Booster")
+					createDirectory(kUserHomeDirectory . "Scripts\Booster")
 
 					FileAppend(filter, fileName, "UTF-8")
 				}
@@ -2056,7 +2056,7 @@ class CallbacksEditor {
 
 			deleteDirectory(directory)
 
-			DirCreate(directory)
+			createDirectory(directory)
 
 			try {
 				SplitPath(fileName, , , , &name)
@@ -2200,7 +2200,7 @@ class CallbacksEditor {
 				withTask(ProgressTask(translate("Export")), () {
 					deleteDirectory(directory)
 
-					DirCreate(directory)
+					createDirectory(directory)
 
 					setMultiMapValue(definition, "General", "Type", this.Type)
 					setMultiMapValue(definition, "Origin", "Creator", SessionDatabase.ID)

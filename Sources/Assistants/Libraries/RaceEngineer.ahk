@@ -508,7 +508,7 @@ class RaceEngineer extends RaceAssistant {
 
 		deleteDirectory(kTempDirectory . "Race Engineer")
 
-		DirCreate(kTempDirectory . "Race Engineer")
+		createDirectory(kTempDirectory . "Race Engineer")
 	}
 
 	updateConfigurationValues(values) {

@@ -915,9 +915,9 @@ editAction(editorOrCommand, arguments*) {
 				return false
 			else if (result == kOk)
 				if InStr(actionGui["actionEdit"].Value, "|")
-					return StrReplace(actionGui["actionEdit"].Value, "`n", "; ")
+					return Trim(StrReplace(actionGui["actionEdit"].Value, "`n", "; "))
 				else
-					return StrReplace(actionGui["actionEdit"].Value, "`n", " | ")
+					return Trim(StrReplace(actionGui["actionEdit"].Value, "`n", " | "))
 		}
 		finally {
 			actionGui.Destroy()

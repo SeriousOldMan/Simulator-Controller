@@ -3409,7 +3409,7 @@ class RaceAssistant extends ConfigurationItem {
 
 					FileAppend(JSON.print(info, "  "), kTempDirectory . this.AssistantType . "\Sessions\" . startTime . "\Session.json")
 
-					DirCreate(kUserHomeDirectory . "Diagnostics\Sessions\" . startTime)
+					createDirectory(kUserHomeDirectory . "Diagnostics\Sessions\" . startTime)
 
 					FileCopy(kTempDirectory . this.AssistantType . "\Sessions\" . startTime . "\*.*", kUserHomeDirectory . "Diagnostics\Sessions\" . startTime, 1)
 
@@ -3425,7 +3425,7 @@ class RaceAssistant extends ConfigurationItem {
 				if !startTime
 					return
 
-				DirCreate(kTempDirectory . this.AssistantType . "\Sessions\" . startTime)
+				createDirectory(kTempDirectory . this.AssistantType . "\Sessions\" . startTime)
 			}
 
 			if FileExist(kTempDirectory . this.AssistantType . "\Sessions\" . startTime) {

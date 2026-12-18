@@ -7,7 +7,7 @@
 ;;;   http://msdn.microsoft.com/en-us/library/ms717077(v=vs.85).aspx        ;;;
 ;;;   for more information about the technical details.                     ;;;
 ;;;                                                                         ;;;
-;;;   Author:     Oliver Juwig (TheBigO)                                    ;;;
+;;;   Author:     Oliver Juwig (TheBigO), Samat Gimadeev                    ;;;
 ;;;   License:    (2026) Creative Commons - BY-NC-SA                        ;;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
@@ -91,6 +91,8 @@ class SpeechSynthesizer {
 
 	iGoogleMode := "HTTP"
 
+	iYandexMode := "V1"
+
 	class WAVHeader {
 		riff		: UInt32
 		fLength		: Int32
@@ -143,6 +145,162 @@ class SpeechSynthesizer {
 			this.dLength := length
 
 			this.fLength := (ObjGetDataSize(this) + length - 8)
+		}
+	}
+
+	class YandexProvider {
+		static Tone(text) {
+			text := StrLower(text)
+
+			if RegExMatch(text, "i)(чёрт|черт|блин|позор|дисквалифик|катастроф|провал|безобраз|твою мать)")
+				return "Angry"
+
+			if RegExMatch(text, "i)(флаг убран|зеленый флаг|зелёный флаг|не критичн|не проблема|все в порядке|всё в порядке|никак не влия)")
+				return "Warm"
+
+			if RegExMatch(text, "i)(внимание|авари|флаг|осторожн|сбрось|пропусти|опасн|соберись|держись|тормози|быстрей|быстро|жми|конча|медленн(?:ая|ой|ую|ые|ых|ый)|поврежден|беда|теряет давление|удар)")
+				return "Urgent"
+
+			if RegExMatch(text, "i)(молодец|отличн|красава|умница|зверь|поздравля|гордиться|так держать|продолжай|(?<![а-яё])мощно(?![а-яё]))")
+				return "Warm"
+
+			return "Neutral"
+		}
+
+		static Preset(tone) {
+			if (tone = "Angry")
+				return Map("Role", "evil", "Speed", 1.10, "Pitch", 30)
+			else if (tone = "Urgent")
+				return Map("Role", "strict", "Speed", 1.15, "Pitch", 20)
+			else if (tone = "Warm")
+				return Map("Role", "good", "Speed", 1.05, "Pitch", 15)
+			else
+				return Map("Role", "", "Speed", 1.0, "Pitch", 0)
+		}
+
+		static Synthesize(text, voice, apiKey, serverURL, sampleRate := 16000, speed := 1.0, pitch := 0, role := "") {
+			local body := SpeechSynthesizer.YandexProvider.Body(text, voice, role, speed, pitch, sampleRate)
+			local response, frame
+
+			try {
+				response := SpeechSynthesizer.YandexProvider.POST(body, apiKey, serverURL)
+			}
+			catch Any {
+				body := SpeechSynthesizer.YandexProvider.Body(text, voice, "", speed, pitch, sampleRate)
+
+				response := SpeechSynthesizer.YandexProvider.POST(body, apiKey, serverURL)
+			}
+
+			return SpeechSynthesizer.YandexProvider.Decode(response)
+		}
+
+		static Body(text, voice, role, speed, pitch, sampleRate) {
+			local body := Map("text", SpeechSynthesizer.YandexProvider.Escape(text)
+							, "outputAudioSpec", Map("rawAudio", Map("audioEncoding", "LINEAR16_PCM"
+																	,"sampleRateHertz", sampleRate)))
+			local hints := [Map("voice", SpeechSynthesizer.YandexProvider.Escape(voice))]
+
+			if (role != "")
+				hints.Push(Map("role", SpeechSynthesizer.YandexProvider.Escape(role)))
+
+			hints.Push(Map("speed", Round(Min(3, Max(0.1, speed)), 2)))
+
+			if (pitch != 0)
+				hints.Push(Map("pitchShift", Round(Min(1000, Max(-1000, pitch)))))
+
+			body["hints"] := hints
+
+			return body
+		}
+
+		static POST(request, apiKey, serverURL) {
+			local result := WinHttpRequest().POST(serverURL, JSON.print(request)
+												, Map("Authorization", "Api-Key " . apiKey
+													, "Content-Type", "application/json")
+												, {Encoding: "UTF-8"})
+
+			if ((result.Status < 200) || (result.Status >= 300))
+				throw ("Yandex SpeechKit v3 returned HTTP " . result.Status . " in SpeechSynthesizer.YandexProvider.POST...")
+
+			return result.Text
+		}
+
+		static Decode(response) {
+			local pcm := Buffer(0)
+			local position := 1
+			local chunk, match, decoded, combined
+
+
+			while RegExMatch(response, '"data"\s*:\s*"([^"]*)"', &match, position) {
+				decoded := SpeechSynthesizer.YandexProvider.Base64Decode(match[1])
+
+				combined := Buffer(pcm.Size + decoded.Size)
+
+				if (pcm.Size > 0)
+					DllCall("RtlMoveMemory", "Ptr", combined.Ptr, "Ptr", pcm.Ptr, "UPtr", pcm.Size)
+
+				DllCall("RtlMoveMemory", "Ptr", combined.Ptr + pcm.Size, "Ptr", decoded.Ptr, "UPtr", decoded.Size)
+
+				pcm := combined
+				position := match.Pos + match.Len
+			}
+
+			return pcm
+		}
+
+		static WriteWAV(fileName, pcm, sampleRate) {
+			local file := FileOpen(fileName, "w")
+			local dataSize := pcm.Size
+
+
+			file.Write("RIFF")
+			file.WriteUInt(36 + dataSize)
+			file.Write("WAVEfmt ")
+			file.WriteUInt(16)
+			file.WriteUShort(1)
+			file.WriteUShort(1)
+			file.WriteUInt(sampleRate)
+			file.WriteUInt(sampleRate * 2)
+			file.WriteUShort(2)
+			file.WriteUShort(16)
+			file.Write("data")
+			file.WriteUInt(dataSize)
+
+			if (dataSize > 0)
+				file.RawWrite(pcm, dataSize)
+
+			file.Close()
+		}
+
+		static Base64Decode(text) {
+			local length := 0
+			local size, bytes
+
+			static CRYPT_STRING_BASE64 := 0x1
+
+			if !DllCall("crypt32\CryptStringToBinary", "Str", text, "UInt", 0, "UInt", CRYPT_STRING_BASE64
+													 , "Ptr", 0, "UIntP", &length, "Ptr", 0, "Ptr", 0)
+				throw "Decoding failed in SpeechSynthesizer.YandexProvider.Base64Decode..."
+
+			size := length
+			bytes := Buffer(size)
+			length := size
+
+			if !DllCall("crypt32\CryptStringToBinary", "Str", text, "UInt", 0, "UInt", CRYPT_STRING_BASE64
+													 , "Ptr", bytes, "UIntP", &length, "Ptr", 0, "Ptr", 0)
+				throw "Decoding failed in SpeechSynthesizer.YandexProvider.Base64Decode..."
+
+			return bytes
+		}
+
+		static Escape(text) {
+			text := StrReplace(text, "\", "\\")
+			text := StrReplace(text, '"', '\"')
+			text := StrReplace(text, "`n", "\n")
+			text := StrReplace(text, "`r", "\r")
+			text := StrReplace(text, "`t", "\t")
+
+			return text
 		}
 	}
 
@@ -262,7 +420,7 @@ class SpeechSynthesizer {
 
 		dirName := ("PhraseCache." . StrSplit(A_ScriptName, ".")[1] . "." . kVersion)
 
-		DirCreate(kTempDirectory . dirName)
+		createDirectory(kTempDirectory . dirName)
 
 		this.iCacheDirectory := (kTempDirectory . dirName . "\")
 
@@ -438,6 +596,9 @@ class SpeechSynthesizer {
 					if (this.iServerURL != "")
 						while (SubStr(this.iServerURL, StrLen(this.iServerURL), 1) = "/")
 							this.iServerURL := SubStr(this.iServerURL, 1, StrLen(this.iServerURL) - 1)
+
+					if InStr(this.iServerURL, "tts/v3/utteranceSynthesis")
+						this.iYandexMode := "V3"
 				}
 				else
 					this.iAPIKey := string2Values("|", synthesizer, 2)[2]
@@ -981,7 +1142,7 @@ class SpeechSynthesizer {
 
 	speakToFile(fileName, text) {
 		local oldStream, stream, ssml, name, model, voice, request, result, header, file, id
-		local tempFileName, options, buf
+		local tempFileName, options, buf, preset, pcm, serverURL
 
 		if (this.Synthesizer = "Windows") {
 			oldStream := this.iSpeechSynthesizer.AudioOutputStream
@@ -1161,30 +1322,46 @@ class SpeechSynthesizer {
 		}
 		else if (this.Synthesizer = "Yandex") {
 			try {
-				options := ("?sampleRateHertz=" . SpeechSynthesizer.sYandexSampleFrequency . "&format=mp3"
-						  . "&voice=" . this.Voice . "&speed=" . Min(3, Max(0.1, 1 + (0.05 * this.iRate)))
-						  . "&text=" . WinHTTPRequest._EncodeDecode(text, true, true))
+				if (this.iYandexMode = "V3") {
+					preset := SpeechSynthesizer.YandexProvider.Preset(SpeechSynthesizer.YandexProvider.Tone(text))
+					pcm := SpeechSynthesizer.YandexProvider.Synthesize(text, this.Voice, this.iAPIKey, this.iServerURL
+																	 , SpeechSynthesizer.sYandexSampleFrequency
+																	 , Min(3, Max(0.1, 1 + (0.05 * this.iRate))) * preset["Speed"]
+																	 , preset["Pitch"], preset["Role"])
 
-				result := WinHttpRequest().POST(this.iServerURL . "/speech/v1/tts:synthesize" . options
-											  , , Map("Authorization", ("Api-Key " . this.iAPIKey))
-											  , {Raw: true})
-
-				if ((result.Status >= 200) && (result.Status < 300)) {
-					tempFileName := temporaryFileName("Audio", "mp3")
-
-					file := FileOpen(tempFileName, "w")
-
-					file.RawWrite(result.Raw)
-
-					file.Close()
-
-					RunWait("`"" . kBinariesDirectory . "Audio Capture\ffmpeg.exe`" -i `"" . tempFileName . "`" -acodec pcm_s16le -ac 1 -ar 16000 `"" . fileName . "`"", , "Hide")
-
-					if !isDebug()
-						deleteFile(tempFileName)
+					SpeechSynthesizer.YandexProvider.WriteWAV(fileName, pcm, SpeechSynthesizer.sYandexSampleFrequency)
 				}
-				else
-					throw "Error during speech synthesis..."
+				else {
+					options := ("?sampleRateHertz=" . SpeechSynthesizer.sYandexSampleFrequency . "&format=mp3"
+							  . "&voice=" . this.Voice . "&speed=" . Min(3, Max(0.1, 1 + (0.05 * this.iRate)))
+							  . "&text=" . WinHTTPRequest._EncodeDecode(text, true, true))
+
+					if InStr(this.iServerURL, "speech/v1/tts:synthesize")
+						serverURL := this.iServerURL
+					else
+						serverURL := (this.iServerURL . "/speech/v1/tts:synthesize")
+
+					result := WinHttpRequest().POST(serverURL . options
+												  , , Map("Authorization", ("Api-Key " . this.iAPIKey))
+												  , {Raw: true})
+
+					if ((result.Status >= 200) && (result.Status < 300)) {
+						tempFileName := temporaryFileName("Audio", "mp3")
+
+						file := FileOpen(tempFileName, "w")
+
+						file.RawWrite(result.Raw)
+
+						file.Close()
+
+						RunWait("`"" . kBinariesDirectory . "Audio Capture\ffmpeg.exe`" -i `"" . tempFileName . "`" -acodec pcm_s16le -ac 1 -ar 16000 `"" . fileName . "`"", , "Hide")
+
+						if !isDebug()
+							deleteFile(tempFileName)
+					}
+					else
+						throw "Error during speech synthesis..."
+				}
 			}
 			catch Any as exception {
 				logError(exception, true)

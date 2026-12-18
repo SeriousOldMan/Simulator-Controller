@@ -3247,7 +3247,7 @@ initializeSimulatorSetup() {
 	A_IconTip := "Simulator Setup"
 
 	try {
-		DirCreate(kUserHomeDirectory . "Setup")
+		createDirectory(kUserHomeDirectory . "Setup")
 
 		wizard := SetupWizard(kSimulatorConfiguration)
 
@@ -3406,8 +3406,8 @@ installMSI(command) {
 installZIP(path, application) {
 	deleteDirectory(A_Temp . "\Simulator Controller\Temp")
 
-	DirCreate(A_Temp . "\Simulator Controller\Temp")
-	DirCreate(normalizeDirectoryPath(kProgramsDirectory))
+	createDirectory(A_Temp . "\Simulator Controller\Temp")
+	createDirectory(normalizeDirectoryPath(kProgramsDirectory))
 
 	expand(kHomeDirectory . path, A_Temp . "\Simulator Controller\Temp")
 

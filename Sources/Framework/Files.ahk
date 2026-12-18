@@ -56,7 +56,7 @@ getFileNames(filePattern, directories*) {
 }
 
 normalizeFileName(fileName) {
-	return RegExReplace(fileName, "[/\\:\*?<>|]", "")
+	return RegExReplace(fileName, "[<>:`"/\\|?*\x00-\x1F]+|[ .]+$", "")
 }
 
 normalizeFilePath(filePath) {
@@ -191,6 +191,17 @@ deleteDirectory(directoryName, includeDirectory := true, recurse := true) {
 		}
 
 		return result
+	}
+}
+
+createDirectory(directory) {
+	try {
+		DirCreate(directory)
+	}
+	catch Any as exception {
+		logMessage(kLogCritical, translate("Error") . translate(" - ") . translate("Path") . translate(": ") . directory)
+
+		throw exception
 	}
 }
 

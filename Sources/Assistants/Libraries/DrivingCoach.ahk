@@ -374,7 +374,7 @@ class DrivingCoach extends GridRaceAssistant {
 									  , BrakeCoaching: false, RaceMotivation: false})
 
 		try {
-			DirCreate(this.Options["Driving Coach.Archive"])
+			createDirectory(this.Options["Driving Coach.Archive"])
 		}
 		catch Any as exception {
 			logError(exception)
@@ -398,7 +398,7 @@ class DrivingCoach extends GridRaceAssistant {
 			local ignore, phrase, count
 
 			saveWAVFiles(position, files) {
-				DirCreate(kTempDirectory . "Driving Coach\Line\" . position)
+				createDirectory(kTempDirectory . "Driving Coach\Line\" . position)
 
 				do(files, (file) {
 					local fileName
@@ -1250,11 +1250,11 @@ class DrivingCoach extends GridRaceAssistant {
 							if !FileExist(kTempDirectory . "Driving Coach\Conversations")
 								conversationNr := 1
 
-							DirCreate(kTempDirectory . "Driving Coach\Conversations")
+							createDirectory(kTempDirectory . "Driving Coach\Conversations")
 
 							folder := (kTempDirectory . "Driving Coach\Conversations\" . Format("{:03}", conversationNr) . "\")
 
-							DirCreate(folder)
+							createDirectory(folder)
 
 							telemetry := this.getTelemetry(&reference := true)
 
@@ -1987,6 +1987,7 @@ class DrivingCoach extends GridRaceAssistant {
 		local bestInfo := false
 		local bestDBLapTime := 999999
 		local bestDBLap := kUndefined
+		local creator := false
 		local sessionDB, info, telemetries, ignore, candidate, lapTime
 		local file, size, telemetry, driver, fileName, nickname
 
@@ -2021,7 +2022,10 @@ class DrivingCoach extends GridRaceAssistant {
 			}
 
 			if ((bestDBLap == kUndefined) || (bestSessionLapTime < bestDBLapTime)) {
-				parseDriverName(getMultiMapValue(bestInfo, "Info", "Driver"), , , &nickname)
+				driver := getMultiMapValue(bestInfo, "Info", "Driver")
+				creator := SessionDatabase.getName("Creator", driver)
+
+				parseDriverName(creator, , , &nickname)
 
 				SplitPath(bestSessionLap, , &directory, , &fileName)
 
@@ -2053,7 +2057,10 @@ class DrivingCoach extends GridRaceAssistant {
 
 					addMultiMapValues(info, bestInfo)
 
-					setMultiMapValue(info, "Lap", "Driver", getMultiMapValue(bestInfo, "Info", "Driver"))
+					setMultiMapValue(info, "Creator", "ID", SessionDatabase.ID)
+					setMultiMapValue(info, "Creator", "Name", creator)
+
+					setMultiMapValue(info, "Lap", "Driver", driver)
 					setMultiMapValue(info, "Lap", "LapTime", bestSessionLapTime)
 
 					if hasMultiMapValue(bestInfo, "Info", "SectorTimes")
@@ -2340,15 +2347,15 @@ class DrivingCoach extends GridRaceAssistant {
 			logMessage(kLogDebug, "Telemetry coaching: " . this.Simulator . " " . this.Track . " (" . this.TrackLength . ")")
 
 		if (!this.TelemetryCollector && this.Simulator && this.Track && ((this.TrackLength > 0) || isDebug())) {
-			DirCreate(kTempDirectory . "Driving Coach")
+			createDirectory(kTempDirectory . "Driving Coach")
 
 			deleteDirectory(kTempDirectory . "Driving Coach\Conversations")
 
 			if !isDebug()
 				deleteDirectory(kTempDirectory . "Driving Coach\Telemetry")
 
-			DirCreate(kTempDirectory . "Driving Coach\Telemetry")
-			DirCreate(kTempDirectory . "Driving Coach\Conversations")
+			createDirectory(kTempDirectory . "Driving Coach\Telemetry")
+			createDirectory(kTempDirectory . "Driving Coach\Conversations")
 
 			provider := getMultiMapValue(this.Settings, "Assistant.Coach", "Telemetry.Provider", "Internal")
 

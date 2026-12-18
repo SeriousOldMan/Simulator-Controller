@@ -197,7 +197,7 @@ class Database {
 			if !this.Files.Has(name) {
 				directory := this.Directory
 
-				DirCreate(directory)
+				createDirectory(directory)
 
 				while !done {
 					file := false
@@ -373,7 +373,7 @@ class Database {
 				directory := this.Directory
 				fileName := (directory . name . ".CSV")
 
-				DirCreate(directory)
+				createDirectory(directory)
 
 				row := (values2String(";", row*) . "`n")
 
@@ -510,7 +510,7 @@ class Database {
 					directory := this.Directory
 					fileName := (directory . name . ".CSV")
 
-					DirCreate(directory)
+					createDirectory(directory)
 
 					deleteFile(fileName, backup)
 

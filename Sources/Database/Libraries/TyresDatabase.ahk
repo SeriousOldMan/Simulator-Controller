@@ -145,7 +145,7 @@ class TyresDatabase extends SessionDatabase {
 		if (simulator && car && track) {
 			directory := (this.DatabaseDirectory . scope . "\" . this.getSimulatorCode(simulator) . "\" . car . "\" . track)
 
-			DirCreate(directory)
+			createDirectory(directory)
 
 			return Database(directory . "\", kTyresSchemas)
 		}

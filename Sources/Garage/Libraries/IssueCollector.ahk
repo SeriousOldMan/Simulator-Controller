@@ -205,7 +205,7 @@ class IssueCollector {
 
 		this.iSoundsDirectory := temporaryFileName("Sounds")
 
-		DirCreate(this.iSoundsDirectory)
+		createDirectory(this.iSoundsDirectory)
 
 		FileCopy(kResourcesDirectory . "Sounds\*", this.iSoundsDirectory)
 		FileCopy(kUserHomeDirectory . "Sounds\*", this.iSoundsDirectory, 1)

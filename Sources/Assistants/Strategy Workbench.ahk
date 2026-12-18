@@ -1281,6 +1281,9 @@ class StrategyWorkbench extends ConfigurationItem {
 		this.iAutoInitialize := getSetting("Strategy Workbench", "Auto Initialize", true)
 		this.iStrategyAxis := getSetting("Strategy Workbench", "Strategy Axis", "Auto")
 
+		if !inList(["Auto", "Time", "Lap"], this.StrategyAxis)
+			this.iStrategyAxis := "Auto"
+
 		this.iSelectedDataType := getSetting("Strategy Workbench", "Data Type", "Electronics")
 
 		chosen := inList(["Electronics", "Tyres"], this.SelectedDataType)
@@ -3229,7 +3232,7 @@ class StrategyWorkbench extends ConfigurationItem {
 
 						dirName := directory . "User\" . simulatorCode . "\" . car . "\" . track . "\Race Settings"
 
-						DirCreate(dirName)
+						createDirectory(dirName)
 
 						this.Window.Opt("+OwnDialogs")
 
@@ -3570,7 +3573,7 @@ class StrategyWorkbench extends ConfigurationItem {
 
 			dirName := directory . "User\" . simulatorCode . "\" . car . "\" . track . "\Race Strategies"
 
-			DirCreate(dirName)
+			createDirectory(dirName)
 		}
 		else
 			dirName := ""
@@ -3713,7 +3716,7 @@ class StrategyWorkbench extends ConfigurationItem {
 							sessionDB := SessionDatabase()
 
 							info := sessionDB.readStrategyInfo(simulator, car, track, name . ".strategy")
-							
+
 							setMultiMapValue(info, "Creator", "ID", SessionDatabase.ID)
 							setMultiMapValue(info, "Creator", "Name", SessionDatabase.getName("Creator"))
 

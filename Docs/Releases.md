@@ -1,5 +1,38 @@
 # Latest stable release
 
+## 7.4.2.0
+
+#### Date: 12/18/26
+
+#### Fixes
+
+  - Fixed the meta data for the Genesis GMR-001 in *Le Mans Ultimate*, which was formerly named "GMR001" by the simulator. If you already have driven this car and collected some data, take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-742).
+  - Fixed the startup sequence in "Simulator Startup", when no units had been defined so far.
+
+#### Changes
+
+  - You can now define different names for the *Conversation*, *Driver* and *Data* roles in the [user profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#changing-your-name).
+  - When saving a lap telemetry, that was recorded with the "Solo Canter" or "Team Center", the suggested name now follows the [naming conventions from the documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#naming-conventions).
+  - [Startup profiles](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles) can now be reordered.
+  - Support has been added for the Yandex V3 speech synthesis API. See the [updated documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#yandex) for more information.
+  - [Internal] Extended the special character filter for car and track names provided by the simulators, which are used as folder names and part of file paths.
+
+Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-742) if you have used the Genesis GMR-001 already.
+
+> ###### Important
+>
+> Since the last Windows patch day, several user see the following error in the logs:
+>
+> *Unexpected exception encountered in #1 at line 14695: (123) The filename, directory name, or volume label syntax is incorrect.*
+>
+> The problem seems to heal itself by a restart, but will come back randomly. The release of today contains special logging which will give me more information about the cause of this problem. Therefore, if you encounter this problem, let me know and send me a ZIP of the log files.
+
+# Upcoming release
+
+Not yet planned...
+
+# Release history
+
 ## 7.4.1.0
 
 #### Date: 12/11/26
@@ -27,27 +60,11 @@
   - The complete collection of car, tyres and track data for *RaceRoom Racing Experience* has been updated by @inthebagbud UK.
   - Updated 137 car definition files for *RaceRoom Racing Experience* for the "Setup Workbench" by @inthebagbud UK.
   - Added 93 car definition files for *RaceRoom Racing Experience* for the "Setup Workbench" by @inthebagbud UK.
-  - The actions input field for controller actions in "Simulator Configuration" now supports an additional pop-up editor for very long actions.
+  - The actions input field for [controller actions in "Simulator Configuration"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-controller) now supports an additional pop-up editor for very long actions.
   - [Internal] Migrated to AHK 2.1-alpha.40.
   - New car models for "Setup Workbench":
     - Le Mans Ultimate
 	  - Chevrolet Camaro ZL1
-
-# Upcoming release
-
-## 7.4.2.0
-
-#### Date: 12/18/26 (planned)
-
-#### Fixes
-
-  - None this time...
-
-#### Changes
-
-  - When saving a lap telemetry, that was recorded with the "Solo Canter" or "Team Center", the default name now follows the [naming conventions from the documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#naming-conventions).
-  
-# Release history
 
 ## 7.4.0.0
 

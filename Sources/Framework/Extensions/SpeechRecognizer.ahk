@@ -1050,7 +1050,7 @@ class SpeechRecognizer {
 		}
 		else if this.Model {
 			if (this.Engine = "Whisper Local") {
-				DirCreate(kTempDirectory . "Whisper")
+				createDirectory(kTempDirectory . "Whisper")
 
 				install := !FileExist(kProgramsDirectory . "Whisper Runtime\_models\faster-whisper-" . this.Model)
 

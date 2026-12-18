@@ -304,6 +304,34 @@ class FunctionsList extends ConfigurationItemList {
 			Run("https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions")
 		}
 
+		actionMenu(field) {
+			local actionMenu := Menu()
+			local action := field.Value
+			local hasScript := (isScript(action) && !GetKeyState("Ctrl"))
+
+			actionMenu.Add(translate("New Script..."), (*) {
+				local newAction := newScript(editor)
+
+				if (newAction != false)
+					field.Value := newAction
+			})
+
+			actionMenu.Add()
+
+			actionMenu.Add(hasScript ? translate("Edit Script...") : translate("Edit Action..."), (*) {
+				local newAction := (hasScript ? editScript(editor, action) : editAction(editor, action))
+
+				if (newAction != false)
+					field.Value := newAction
+			})
+
+			actionMenu.Add()
+
+			actionMenu.Add(translate("Cancel"), (*) => true)
+
+			actionMenu.Show( , , true)
+		}
+
 		window.Add("ListView", "x16 y200 w457 h186 W:Grow H:Grow -Multi -LV0x10 AltSubmit NoSort NoSortHdr VfunctionsListView", collect(["Function", "Number", "Hotkey(s) & Action(s)"], translate))
 
 		window.Add("Text", "x16 y396 w105 h23 Y:Move +0x200", translate("Function"))
@@ -342,62 +370,12 @@ class FunctionsList extends ConfigurationItemList {
 
 		window.Add("Edit", "x124 y484 w136 h21 Y:Move W:Grow(0.5) VfunctionOnActionEdit")
 		window.Add("Button", "x261 yp-1 w23 h23 X:Move(0.5) Y:Move Center +0x200 vonActionEditButton")
-		window["onActionEditButton"].OnEvent("Click", (*) {
-			local editMenu := Menu()
-
-			editMenu.Add(translate("New..."), (*) {
-				local newAction := newScript(editor)
-
-				if (newAction != false)
-					window["functionOnActionEdit"].Value := newAction
-			})
-
-			editMenu.Add()
-
-			editMenu.Add(translate("Edit..."), (*) {
-				local newAction := isScript(window["functionOnActionEdit"].Value) ? editScript(editor, window["functionOnActionEdit"].Value)
-																				  : editAction(editor, window["functionOnActionEdit"].Value)
-
-				if (newAction != false)
-					window["functionOnActionEdit"].Value := newAction
-			})
-
-			editMenu.Add()
-
-			editMenu.Add(translate("Cancel"), (*) => true)
-
-			editMenu.Show( , , true)
-		})
+		window["onActionEditButton"].OnEvent("Click", (*) => actionMenu(window["functionOnActionEdit"]))
 		setButtonIcon(window["onActionEditButton"], kIconsDirectory . "Pencil.ico", 1, "L4 T4 R4 B4")
 
 		window.Add("Edit", "x303 y484 w136 h21 Y:Move X:Move(0.5) W:Grow(0.5) VfunctionOffActionEdit")
 		window.Add("Button", "x440 yp-1 w23 h23 X:Move Y:Move Center +0x200 voffActionEditButton")
-		window["offActionEditButton"].OnEvent("Click", (*) {
-			local editMenu := Menu()
-
-			editMenu.Add(translate("New..."), (*) {
-				local newAction := newScript(editor)
-
-				if (newAction != false)
-					window["functionOffActionEdit"].Value := newAction
-			})
-
-			editMenu.Add()
-
-			editMenu.Add(translate("Edit..."), (*) {
-				local newAction := isScript(window["functionOffActionEdit"].Value) ? editScript(editor, window["functionOffActionEdit"].Value)
-																				   : editAction(editor, window["functionOffActionEdit"].Value)
-
-				if (newAction != false)
-					window["functionOffActionEdit"].Value := newAction
-			})
-
-			editMenu.Add()
-
-			editMenu.Add(translate("Cancel"), (*) => true)
-
-			editMenu.Show( , , true)
-		})
+		window["offActionEditButton"].OnEvent("Click", (*) => actionMenu(window["functionOffActionEdit"]))
 		setButtonIcon(window["offActionEditButton"], kIconsDirectory . "Pencil.ico", 1, "L4 T4 R4 B4")
 
 		/*
@@ -655,7 +633,7 @@ isScript(action) {
 
 newScript(editor) {
 	local translateNewCancelButtons := translateMsgDlgButtons.Bind(["New", "Cancel"])
-	local fileName, script
+	local fileName, script, newScript
 
 	editor.Window.Opt("+OwnDialogs")
 
@@ -667,9 +645,14 @@ newScript(editor) {
 		if !InStr(fileName, ".script")
 			fileName .= ".script"
 
-		script := editActionScript(editor, FileExist(fileName) ? FileRead(fileName) : false)
+		newScript := !FileExist(fileName)
+
+		script := editActionScript(editor,  newScript : false : FileRead(fileName))
 
 		if script {
+			if !newScript
+				deleteFile(fileName)
+
 			FileAppend(script, fileName)
 
 			return ("execute(`"" . fileName . "`")")

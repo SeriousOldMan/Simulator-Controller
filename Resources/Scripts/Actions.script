@@ -1,0 +1,110 @@
+-------------------------------------------------------------------------------
+---   Modular Simulator Controller System - Action Functions Script         ---
+---                                                                         ---
+---   Author:     Oliver Juwig (TheBigO)                                    ---
+---   License:    (2026) Creative Commons - BY-NC-SA                        ---
+-------------------------------------------------------------------------------
+
+-------------------------------------------------------------------------------
+---                           Public Modules Section                        ---
+-------------------------------------------------------------------------------
+
+Actions = {}
+
+
+-------------------------------------------------------------------------------
+---                          Public Functions Section                       ---
+-------------------------------------------------------------------------------
+
+--- Trigger actions
+Actions.speak = extern("speak")
+Actions.play = extern("play")
+Actions.execute = extern("execute")
+Actions.trigger = extern("trigger")
+
+--- Track automation
+Actions.enableTrackAutomation = extern("enableTrackAutomation")
+Actions.disableTrackAutomation = extern("disableTrackAutomation")
+Actions.selectTrackAutomation = extern("selectTrackAutomation")
+
+--- Assistant interface
+Actions.ask = extern("ask")
+Actions.command = extern("command")
+Actions.raiseEvent = extern("raiseEvent")
+Actions.triggerAction = extern("triggerAction")
+
+--- Custom Push-To-Talk
+Actions.targetListener = extern("targetListener")
+Actions.startActivation = extern("startActivation")
+Actions.startListen = extern("startListen")
+Actions.stopListen = extern("stopListen")
+
+--- Controller events
+Actions.pushButton = extern("pushButton")
+Actions.rotateDial = extern("rotateDial")
+Actions.switchToggle = extern("switchToggle")
+Actions.callCustom = extern("callCustom")
+Actions.setMode = extern("setMode")
+
+--- Pitstop control
+Actions.openPitstopMFD = extern("openPitstopMFD")
+Actions.closePitstopMFD = extern("closePitstopMFD")
+Actions.changePitstopOption = extern("changePitstopOption")
+Actions.changePitstopStrategy = extern("changePitstopStrategy")
+Actions.changePitstopDriver = extern("changePitstopDriver")
+Actions.changePitstopTyreSet = extern("changePitstopTyreSet")
+Actions.changePitstopTyreCompound = extern("changePitstopTyreCompound")
+Actions.changePitstopTyrePressure = extern("changePitstopTyrePressure")
+Actions.changePitstopBrakePadType = extern("changePitstopBrakePadType")
+Actions.planPitstop = extern("planPitstop")
+Actions.planDriverSwap = extern("planDriverSwap")
+Actions.preparePitstop = extern("preparePitstop")
+
+--- Coaching control
+Actions.startTelemetryCoaching = extern("startTelemetryCoaching")
+Actions.finishTelemetryCoaching = extern("finishTelemetryCoaching")
+Actions.startTrackCoaching = extern("startTrackCoaching")
+Actions.startLineCoaching = extern("startLineCoaching")
+Actions.startBrakeCoaching = extern("startBrakeCoaching")
+Actions.startRaceMotivation = extern("startRaceMotivation")
+Actions.finishCoaching = extern("finishCoaching")
+
+--- Feature and Function control
+Actions.enableListening = extern("enableListening")
+Actions.disableListening = extern("disableListening")
+Actions.enableDataCollection = extern("enableDataCollection")
+Actions.disableDataCollection = extern("disableDataCollection")
+Actions.enableRaceAssistant = extern("enableRaceAssistant")
+Actions.disableRaceAssistant = extern("disableRaceAssistant")
+Actions.enablePedalVibration = extern("enablePedalVibration")
+Actions.disablePedalVibration = extern("disablePedalVibration")
+Actions.enableFrontChassisVibration = extern("enableFrontChassisVibration")
+Actions.disableFrontChassisVibration = extern("disableFrontChassisVibration")
+Actions.enableRearChassisVibration = extern("enableRearChassisVibration")
+Actions.disableRearChassisVibration = extern("disableRearChassisVibration")
+Actions.startMotion = extern("startMotion")
+Actions.stopMotion = extern("stopMotion")
+Actions.enableTrackMapping = extern("enableTrackMapping")
+Actions.disableTrackMapping = extern("disableTrackMapping")
+Actions.enableTrackAutomation = extern("enableTrackAutomation")
+Actions.disableTrackAutomation = extern("disableTrackAutomation")
+Actions.enableTeamServer = extern("enableTeamServer")
+Actions.disableTeamServer = extern("disableTeamServer")
+Actions.startSimulation = extern("startSimulation")
+Actions.stopSimulation = extern("stopSimulation")
+Actions.openRaceSettings = extern("openRaceSettings")
+Actions.openSetupWorkbench = extern("openSetupWorkbench")
+Actions.openStrategyWorkbench = extern("openStrategyWorkbench")
+Actions.openRaceReports = extern("openRaceReports")
+Actions.openSessionDatabase = extern("openSessionDatabase")
+Actions.openSoloCenter = extern("openSoloCenter")
+Actions.openTeamCenter = extern("openTeamCenter")
+
+--- Runtime interface
+Actions.setDebug = extern("setDebug")
+Actions.setLogLevel = extern("setLogLevel")
+Actions.increaseLogLevel = extern("increaseLogLevel")
+Actions.decreaseLogLevel = extern("decreaseLogLevel")
+Actions.invoke = extern("invoke")
+Actions.property = extern("property")
+Actions.shutdownSystem = extern("shutdownSystem")

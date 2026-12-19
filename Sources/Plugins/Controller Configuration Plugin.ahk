@@ -748,7 +748,7 @@ editActionScript(editorOrCommand, originalScript := false, *) {
 		scriptGui := Window({Descriptor: "Simulator Configuration.Script", Resizeable: true, Options: "0x400000"}
 						  , translate("Script"))
 
-		scriptEditor := scriptGui.Add("CodeEditor", "x8 w462 h200 DefaultOpt SystemTheme Border Disabled W:Grow H:Grow")
+		scriptEditor := scriptGui.Add("CodeEditor", "x8 w662 h200 DefaultOpt SystemTheme Border Disabled W:Grow H:Grow")
 
 		scriptEditor.CaseSense := true
 
@@ -777,8 +777,8 @@ editActionScript(editorOrCommand, originalScript := false, *) {
 			scriptEditor.Loading := false
 		}
 
-		scriptGui.Add("Button", "x160 yp+210 w80 h23 Default Y:Move X:Move(0.5)", translate("Ok")).OnEvent("Click", editActionScript.Bind(kOk))
-		scriptGui.Add("Button", "x246 yp w80 h23 Y:Move X:Move(0.5)", translate("&Cancel")).OnEvent("Click", editActionScript.Bind(kCancel))
+		scriptGui.Add("Button", "x260 yp+210 w80 h23 Default Y:Move X:Move(0.5)", translate("Ok")).OnEvent("Click", editActionScript.Bind(kOk))
+		scriptGui.Add("Button", "x346 yp w80 h23 Y:Move X:Move(0.5)", translate("&Cancel")).OnEvent("Click", editActionScript.Bind(kCancel))
 
 		scriptGui.Opt("+Owner" . editorOrCommand.Window.Hwnd)
 

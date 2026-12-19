@@ -28,7 +28,7 @@ As said, you can call these action functions in various parts of Simulator Contr
 >
 >			execute("D:\My Scripts\BB Handler.script" 1 49.7)
 >
->		Single quotes "'" may also be used and are always preserved:
+>		Single quotes "'" may also be used, for example:
 >
 >			foo('"Bar" "Baz"')
 >

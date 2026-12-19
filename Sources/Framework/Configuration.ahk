@@ -456,7 +456,10 @@ class Function extends ConfigurationItem {
 										lastChar := SubStr(argument, StrLen(argument), 1)
 
 										if (((firstChar != "`"") && (firstChar != "'")) || ((lastChar != "`"") && (lastChar != "'")))
-											arguments[index] := ("`"" . argument . "`"")
+											if InStr(argument, "`"")
+												arguments[index] := ("'" . argument . "'")
+											else
+												arguments[index] := ("`"" . argument . "`"")
 									}
 								}
 						}

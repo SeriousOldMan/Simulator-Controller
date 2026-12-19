@@ -123,7 +123,6 @@ Many applications of Simulator Controller provide a couple of modifier keys for 
 | Assistant Booster configuration | Control | Holding down the Control key while clicking on the "Reload" button for the Assistant Booster instructions will reload all instruction categories at once. |
 | Booster Action configuration | Control | Holding down the Control key while clicking on the "Ok" button will open a text editor with the LLM tool definition in JSON format. |
 | Editing *Reasoning* instructions | Control | Holding down the Control key while clicking on the "Instructions..." button for the *Reasoning* booster will open up an editor for the internal instructions for the given Assistant, if there are any. |
-| Controller Action configuration | Control | When you click on the edit button for an action of a controller function and this action actually is a Lua script, you will not open the Lua script editor, but the external editor for the action field content.  |
 | Driving Coach configuration | Control | Holding down the Control key while clicking on the "Reload" button for Driving Coach instructions will reload all instruction categories at once. |
 | Creating a fresh configuration | Control + Shift | If you hold down Control together with the Shift key while starting "Simulator Configuration" you will be asked whether you want to clear your current configuration and start with a new one. Be careful here. |
 

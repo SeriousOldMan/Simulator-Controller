@@ -307,7 +307,6 @@ class FunctionsList extends ConfigurationItemList {
 		actionMenu(field) {
 			local actionMenu := Menu()
 			local action := field.Value
-			local hasScript := (isScript(action) && !GetKeyState("Ctrl"))
 
 			actionMenu.Add(translate("New Script..."), (*) {
 				local newAction := newScript(editor)
@@ -318,12 +317,32 @@ class FunctionsList extends ConfigurationItemList {
 
 			actionMenu.Add()
 
-			actionMenu.Add(hasScript ? translate("Edit Script...") : translate("Edit Action..."), (*) {
-				local newAction := (hasScript ? editScript(editor, action) : editAction(editor, action))
+			if isScript(action) {
+				editMenu := Menu()
 
-				if (newAction != false)
-					field.Value := newAction
-			})
+				editMenu.Add(translate("Script") . translate("..."), (*) {
+					local newAction := editScript(editor, action)
+
+					if (newAction != false)
+						field.Value := newAction
+				})
+
+				editMenu.Add(translate("Action") . translate("..."), (*) {
+					local newAction := editAction(editor, action)
+
+					if (newAction != false)
+						field.Value := newAction
+				})
+
+				actionMenu.Add(translate("Edit"), editMenu)
+			}
+			else
+				actionMenu.Add(translate("Edit Action..."), (*) {
+					local newAction := editAction(editor, action)
+
+					if (newAction != false)
+						field.Value := newAction
+				})
 
 			actionMenu.Add()
 
@@ -627,8 +646,25 @@ class FunctionsList extends ConfigurationItemList {
 ;;;-------------------------------------------------------------------------;;;
 
 isScript(action) {
-	return ((InStr(action, "execute(") == 1) && (InStr(action, ".lua") || InStr(action, ".script"))
-											 && !InStr(action, ";") && !InStr(action, "|"))
+	count(extension) {
+		local pos := 1
+		local count := 0
+
+		loop {
+			pos := InStr(action, extension, , pos)
+
+			if pos {
+				count += 1
+				pos += 1
+			}
+			else
+				break
+		}
+
+		return count
+	}
+
+	return (InStr(action, "execute(") && ((count(".lua") + count(".script")) == 1))
 }
 
 newScript(editor) {
@@ -665,55 +701,14 @@ newScript(editor) {
 }
 
 editScript(editor, action) {
-	local command, script
+	local command, script, match
 
-	parseCommand(command) {
-		local parts := []
-		local delimiter := false
-		local next := 1
-		local part := ""
-
-		command := Trim(command)
-
-		while (next <= StrLen(command)) {
-			char := SubStr(command, next, 1)
-
-			if (delimiter && (char = delimiter)) {
-				parts.Push(part)
-				part := ""
-
-				command := LTrim(SubStr(command, ++next))
-
-				delimiter := false
-				next := 1
-			}
-			else if (!delimiter && (StrLen(part) = 0) && ((char = "`"") || (char = "'"))) {
-				delimiter := char
-				next += 1
-			}
-			else if (!delimiter && ((char = A_Space) || (char = "`t"))) {
-				parts.Push(part)
-				part := ""
-
-				command := LTrim(SubStr(command, next))
-
-				next := 1
-			}
-			else {
-				part .= char
-				next += 1
-			}
-		}
-
-		if (StrLen(part) > 0)
-			parts.Push(part)
-
-		return parts
-	}
-
-	command := StrReplace(Trim(action), "execute(", "")
-	command := SubStr(command, 1, StrLen(command) - 1)
-	command := parseCommand(command)[1]
+	if RegExMatch(action, "iU)execute\([\'\`"](.*\.script)", &match)
+		command := match[1]
+	else if RegExMatch(action, "iU)execute\([\'\`"](.*\.lua)", &match)
+		command := match[1]
+	else
+		return false
 
 	script := editActionScript(editor, FileRead(command))
 

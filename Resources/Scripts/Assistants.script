@@ -9,34 +9,36 @@
 ---                           Public Modules Section                        ---
 -------------------------------------------------------------------------------
 
-Interaction = {}
-Reasoning = {}
+Assistant = {}
+Rules = {}
 
 
 -------------------------------------------------------------------------------
 ---                          Public Functions Section                       ---
 -------------------------------------------------------------------------------
 
-function Interaction.Ask(raceAssistant, question, ...)
+function Assistant.Ask(raceAssistant, question, ...)
 	local arguments = table.pack(...)
 	
 	return extern("ask")(raceAssistant, question, table.unpack(arguments))
 end
 
-function Interaction.Command(raceAssistant, grammar, ...)
+function Assistant.Command(raceAssistant, grammar, ...)
 	local arguments = table.pack(...)
 	
 	return extern("command")(raceAssistant, grammar, table.unpack(arguments))
 end
 
-function Reasoning.RaiseEvent(raceAssistant, event, ...)
+function Assistant.RaiseEvent(raceAssistant, event, ...)
 	local arguments = table.pack(...)
 	
 	return extern("raiseEvent")(raceAssistant, event, table.unpack(arguments))
 end
 
-function Reasoning.TriggerAction(raceAssistant, action, ...)
+function Assistant.TriggerAction(raceAssistant, action, ...)
 	local arguments = table.pack(...)
 	
 	return extern("triggerAction")(raceAssistant, action, table.unpack(arguments))
 end
+
+Rules.SetValue = __Rules_SetValue

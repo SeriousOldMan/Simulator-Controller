@@ -855,7 +855,7 @@ play(soundFileName) {
 
 execute(command) {
 	local thePlugin := false
-	local extension, context, message, arguments
+	local controller, extension, context, message, arguments
 
 	parseCommand(command) {
 		local parts := []
@@ -929,6 +929,17 @@ execute(command) {
 						return scriptExternHandler(c)
 					})
 					scriptSetGlobal(context, "extern")
+
+					scriptPushValue(context, (c) {
+						controller := SimulatorController.Instance
+						thePlugin := controller.findPlugin(scriptGetString(c))
+
+						if (thePlugin && controller.isActive(thePlugin))
+							thePlugin.setFact(scriptGetString(c, 2), scriptGetString(c, 3))
+
+						return Integer(0)
+					})
+					scriptSetGlobal(context, "__Rules_SetValue")
 
 					if scriptExecute(context, &message)
 						result := scriptGetBoolean(context)

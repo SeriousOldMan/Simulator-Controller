@@ -46,7 +46,9 @@ Please read the [Release Notes](https://github.com/SeriousOldMan/Simulator-Contr
 
 #### Current development build
 
-None for the moment...
+[7.4.3.0-release]() (Early build for 7.4.3. Changes: Auto save for track automations, Export/Import for track automations, Integrated script editor for controller function actions.)
+
+Please read the [Release Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Release-Notes#7430) and - sometimes even more important - the release specific [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-743) of this version and all the versions you might have skipped, before installing and using this version.
 
 ### Documentation
 

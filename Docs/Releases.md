@@ -29,7 +29,20 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
 
 # Upcoming release
 
-Not yet planned...
+## 7.4.3.0
+
+#### Date: 12/18/26
+
+#### Fixes
+
+  - None this time...
+
+#### Changes
+
+  - Changes to track automations in the "Session Database" are now saved automatically. The "Save" button has been removed.
+  - The selected track automation can be saved to a file and can be uploaded to a different car on the same track or can be passed to a team mate, or...
+  - A [script editor for Lua](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-controller) has been integrated for controller function actions. This will make using Lua scripts for controller actions much more simple.
+  - A new [script module](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-actions) has been added for Lua scripts which provides a streamlined use of all [controller action functions](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions).
 
 # Release history
 

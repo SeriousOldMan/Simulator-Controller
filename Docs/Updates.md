@@ -37,6 +37,10 @@ Although the code, that handles all the update tasks, is integrated into *Simula
 >
 > Some of you probably want to have more control. No problem. All the files in the *Simulator Controller\Config*, *Simulator Controller\Translations*, *Simulator Controller\Grammars*, *Simulator Controller\Rules* and other folders are human readable and using a text editor and some *Diff* tool, you can do everything the automated procedure does on its own. But be sure to make a backup copy of all the files, just for the peace of mind. Attention: These files use a two-byte character set, so be sure to use an editor that can handle this.
 
+## Release 7.4.3
+
+No actions required.
+
 ## Release 7.4.2
 
 The hypercar "Genesis GMR-001" has been renamed by the developers of *Le Mans Ultimate*. If you have used this car, you may want to move you already recorded data to the new location in the session database. Open the folder [Documents]\Simulator Controller\Database\User\LMU and merge the content of the "Genesis GMR001" folder into the newer "Genesis GMR-001" folder or rename the old one, if the new one isn't there yet.

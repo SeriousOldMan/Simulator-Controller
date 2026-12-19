@@ -3,7 +3,7 @@
 ;;;                                         Include Sequence                ;;;
 ;;;                                                                         ;;;
 ;;;   Author:     Oliver Juwig (TheBigO)                                    ;;;
-;;;   License:    (2026) Creative Commons - BY-NC-SA                        ;;;
+;;;   License:    (2027) Creative Commons - BY-NC-SA                        ;;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 #Include "Libraries\SimulatorProvider.ahk"	; Required, must be loaded before all other provides

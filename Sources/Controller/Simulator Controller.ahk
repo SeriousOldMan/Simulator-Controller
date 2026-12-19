@@ -2,7 +2,7 @@
 ;;;   Modular Simulator Controller System - Simulator Controller            ;;;
 ;;;                                                                         ;;;
 ;;;   Author:     Oliver Juwig (TheBigO)                                    ;;;
-;;;   License:    (2026) Creative Commons - BY-NC-SA                        ;;;
+;;;   License:    (2027) Creative Commons - BY-NC-SA                        ;;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ;;;-------------------------------------------------------------------------;;;
@@ -1344,7 +1344,7 @@ class SimulatorController extends ConfigurationItem {
 		if (show != kUndefined)
 			this.iShowLogo := show
 		else if (this.iShowLogo && !this.iLogoIsVisible) {
-			info := kVersion . " - 2026, Oliver Juwig`nCreative Commons - BY-NC-SA"
+			info := kVersion . " - 2027, Oliver Juwig`nCreative Commons - BY-NC-SA"
 
 			MonitorGetWorkArea(, &mainScreenLeft, &mainScreenTop, &mainScreenRight, &mainScreenBottom)
 

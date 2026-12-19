@@ -2,7 +2,7 @@
 ;;;   Modular Simulator Controller System - Build & Maintenance Tool        ;;;
 ;;;                                                                         ;;;
 ;;;   Author:     Oliver Juwig (TheBigO)                                    ;;;
-;;;   License:    (2026) Creative Commons - BY-NC-SA                        ;;;
+;;;   License:    (2027) Creative Commons - BY-NC-SA                        ;;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ;;;-------------------------------------------------------------------------;;;
@@ -1816,6 +1816,22 @@ updateInstallationForV500() {
 	}
 }
 */
+
+updateConfigurationForV743() {
+	local configuration, subtitle
+
+	if FileExist(kUserConfigDirectory . "Simulator Configuration.ini") {
+		configuration := readMultiMap(kUserConfigDirectory . "Simulator Configuration.ini")
+
+		subtitle := getMultiMapValue(configuration, "Splash Window", "Subtitle", false)
+
+		if subtitle {
+			setMultiMapValue(configuration, "Splash Window", "Subtitle", StrReplace(subtitle, "2026", "2027"))
+
+			writeMultiMap(kUserConfigDirectory . "Simulator Configuration.ini", configuration)
+		}
+	}
+}
 
 updateConfigurationForV741() {
 	updateConfigurationForV734()

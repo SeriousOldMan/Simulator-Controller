@@ -1318,6 +1318,8 @@ class SessionDatabaseEditor extends ConfigurationItem {
 							if moved {
 								action.X := currentX
 								action.Y := currentY
+
+								editor.saveTrackAutomation()
 							}
 							else {
 								editor.updateTrackMap()
@@ -1397,13 +1399,9 @@ class SessionDatabaseEditor extends ConfigurationItem {
 			local index, trackAutomation, checkedRows, checked, changed, ignore, row
 
 			if line {
-				trackAutomation := editor.TrackAutomations[line].Clone()
-				trackAutomation.Actions := trackAutomation.Actions.Clone()
-				trackAutomation.Origin := editor.TrackAutomations[line]
+				editor.iSelectedTrackAutomation := editor.TrackAutomations[line]
 
-				editor.iSelectedTrackAutomation := trackAutomation
-
-				editorGui["trackAutomationNameEdit"].Value := trackAutomation.Name
+				editorGui["trackAutomationNameEdit"].Value := editor.SelectedTrackAutomation.Name
 
 				editor.updateTrackAutomationInfo()
 
@@ -1474,6 +1472,14 @@ class SessionDatabaseEditor extends ConfigurationItem {
 
 			if (msgResult = translate("Yes"))
 				editor.deleteTrackAutomation()
+		}
+
+		updateTrackAutomation(*) {
+			if this.SelectedTrackAutomation {
+				this.SelectedTrackAutomation.Name := editorGui["trackAutomationNameEdit"].Value
+
+				this.saveTrackAutomation()
+			}
 		}
 
 		saveTrackAutomation(*) {
@@ -2336,28 +2342,26 @@ class SessionDatabaseEditor extends ConfigurationItem {
 
 		widget1 := editorGui.Add("Text", "x415 yp w60 h23 Y:Move(0.9) X:Move(0.8) +0x200", translate("Name"))
 		widget2 := editorGui.Add("Edit", "xp+60 yp w181 Y:Move(0.9) X:Move(0.8) W:Grow(0.2) vtrackAutomationNameEdit")
+		widget2.OnEvent("Change", updateTrackAutomation)
 
 		widget3 := editorGui.Add("Text", "x415 yp+24 w60 h23 Y:Move(0.9) X:Move(0.8) +0x200", translate("Actions"))
 		widget4 := editorGui.Add("Edit", "xp+60 yp w181 h90 Y:Move(0.9) X:Move(0.8) W:Grow(0.2) H:Grow(0.1) ReadOnly -Wrap vtrackAutomationInfoEdit")
 
-		widget5 := editorGui.Add("Button", "x530 yp+95 w23 h23 Y:Move(0.9) X:Move vaddTrackAutomationButton")
+		widget5 := editorGui.Add("Button", "x555 yp+95 w23 h23 Y:Move(0.9) X:Move vaddTrackAutomationButton")
 		widget5.OnEvent("Click", addTrackAutomation)
 		widget6 := editorGui.Add("Button", "xp+25 yp w23 h23 Y:Move(0.9) X:Move vdeleteTrackAutomationButton")
 		widget6.OnEvent("Click", deleteTrackAutomation)
-		widget7 := editorGui.Add("Button", "xp+25 yp w23 h23 Y:Move(0.9) X:Move Center +0x200 vsaveTrackAutomationButton")
-		widget7.OnEvent("Click", saveTrackAutomation)
 		setButtonIcon(editorGui["addTrackAutomationButton"], kIconsDirectory . "Plus.ico", 1)
 		setButtonIcon(editorGui["deleteTrackAutomationButton"], kIconsDirectory . "Minus.ico", 1)
-		setButtonIcon(editorGui["saveTrackAutomationButton"], kIconsDirectory . "Save.ico", 1, "L5 T5 R5 B5")
 
-		widget8 := editorGui.Add("Button", "xp+29 yp w23 h23 Y:Move(0.9) X:Move vuploadTrackAutomationButton")
-		widget8.OnEvent("Click", uploadTrackAutomation)
-		widget9 := editorGui.Add("Button", "xp+25 yp w23 h23 Y:Move(0.9) X:Move vdownloadTrackAutomationButton")
-		widget9.OnEvent("Click", downloadTrackAutomation)
+		widget7 := editorGui.Add("Button", "xp+29 yp w23 h23 Y:Move(0.9) X:Move vuploadTrackAutomationButton")
+		widget7.OnEvent("Click", uploadTrackAutomation)
+		widget8 := editorGui.Add("Button", "xp+25 yp w23 h23 Y:Move(0.9) X:Move vdownloadTrackAutomationButton")
+		widget8.OnEvent("Click", downloadTrackAutomation)
 		setButtonIcon(editorGui["uploadTrackAutomationButton"], kIconsDirectory . "Upload.ico", 1)
 		setButtonIcon(editorGui["downloadTrackAutomationButton"], kIconsDirectory . "Download.ico", 1)
 
-		this.iTrackAutomationsWidgets := [this.TrackAutomationsListView, widget1, widget2, widget3, widget4, widget5, widget6, widget7, widget8, widget9]
+		this.iTrackAutomationsWidgets := [this.TrackAutomationsListView, widget1, widget2, widget3, widget4, widget5, widget6, widget7, widget8]
 		this.iTrackSectionsWidgets := [this.TrackSectionsListView]
 
 		editorGui["settingsTab"].UseTab(8)
@@ -3101,13 +3105,11 @@ class SessionDatabaseEditor extends ConfigurationItem {
 		if this.SelectedTrackAutomation {
 			window["trackAutomationNameEdit"].Enabled := true
 			window["deleteTrackAutomationButton"].Enabled := true
-			window["saveTrackAutomationButton"].Enabled := true
 			window["downloadTrackAutomationButton"].Enabled := true
 		}
 		else {
 			window["trackAutomationNameEdit"].Enabled := false
 			window["deleteTrackAutomationButton"].Enabled := false
-			window["saveTrackAutomationButton"].Enabled := false
 			window["downloadTrackAutomationButton"].Enabled := false
 
 			this.clearTrackAutomationEditor()
@@ -4326,6 +4328,8 @@ class SessionDatabaseEditor extends ConfigurationItem {
 
 		this.updateTrackMap()
 		this.updateTrackAutomationInfo()
+
+		this.saveTrackAutomation()
 	}
 
 	updateTrackAction(action) {
@@ -4337,6 +4341,8 @@ class SessionDatabaseEditor extends ConfigurationItem {
 
 				this.updateTrackMap()
 				this.updateTrackAutomationInfo()
+
+				this.saveTrackAutomation()
 
 				break
 			}
@@ -4352,6 +4358,8 @@ class SessionDatabaseEditor extends ConfigurationItem {
 				this.updateTrackMap()
 				this.updateTrackAutomationInfo()
 
+				this.saveTrackAutomation()
+
 				break
 			}
 	}
@@ -4361,32 +4369,38 @@ class SessionDatabaseEditor extends ConfigurationItem {
 
 		this.readTrackAutomations()
 
-		this.iSelectedTrackAutomation := {Name: "...", Actions: [], Active: false}
+		this.iSelectedTrackAutomation := {Name: "", Actions: [], Active: false}
+
+		this.TrackAutomations.Push(this.SelectedTrackAutomation)
+
+		this.TrackAutomationsListView.Add("Select Vis", "", 0)
+
+		this.saveTrackAutomation()
 
 		this.updateState()
-
-		window["trackAutomationNameEdit"].Value := ""
 
 		ControlFocus(window["trackAutomationNameEdit"])
 
 		WinRedraw(window)
+
+		window["trackAutomationNameEdit"].Value := ""
 	}
 
 	deleteTrackAutomation() {
-		if this.SelectedTrackAutomation.HasProp("Origin") {
-			this.TrackAutomations.RemoveAt(inList(this.TrackAutomations, this.SelectedTrackAutomation.Origin))
+		local index := inList(this.TrackAutomations, this.SelectedTrackAutomation)
 
-			this.writeTrackAutomations()
-		}
-		else {
-			this.clearTrackAutomationEditor()
+		this.TrackAutomations.RemoveAt(index)
+		this.TrackAutomationsListView.Delete(index)
 
-			this.iSelectedTrackAutomation := false
+		this.writeTrackAutomations(false)
 
-			this.createTrackMap()
+		this.clearTrackAutomationEditor()
 
-			this.updateState()
-		}
+		this.iSelectedTrackAutomation := false
+
+		this.createTrackMap()
+
+		this.updateState()
 	}
 
 	saveTrackAutomation() {
@@ -4397,26 +4411,7 @@ class SessionDatabaseEditor extends ConfigurationItem {
 
 		trackAutomation.Name := window["trackAutomationNameEdit"].Value
 
-		if trackAutomation.HasProp("Origin") {
-			origin := this.SelectedTrackAutomation.Origin
-
-			origin.Name := trackAutomation.Name
-			origin.Actions := trackAutomation.Actions.Clone()
-
-			this.TrackAutomationsListView.Modify(this.TrackAutomationsListView.GetNext(0), "", trackAutomation.Name, trackAutomation.Actions.Length)
-		}
-		else {
-			newTrackAutomation := trackAutomation.Clone()
-			newTrackAutomation.Actions := trackAutomation.Actions.Clone()
-
-			trackAutomation.Origin := newTrackAutomation
-
-			this.TrackAutomations.Push(newTrackAutomation)
-
-			row := this.TrackAutomationsListView.Add("", trackAutomation.Name, trackAutomation.Actions.Length)
-
-			this.TrackAutomationsListView.Modify(row, "Vis Select")
-		}
+		this.TrackAutomationsListView.Modify(this.TrackAutomationsListView.GetNext(0), "", trackAutomation.Name, trackAutomation.Actions.Length)
 
 		this.TrackAutomationsListView.ModifyCol()
 

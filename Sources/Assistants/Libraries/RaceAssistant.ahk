@@ -1801,6 +1801,10 @@ class RaceAssistant extends ConfigurationItem {
 		}
 	}
 
+	speak(phrase, force := false) {
+		speakAssistant(this, phrase, force)
+	}
+
 	ask(grammar, question?, command?) {
 		local words, index, literal
 

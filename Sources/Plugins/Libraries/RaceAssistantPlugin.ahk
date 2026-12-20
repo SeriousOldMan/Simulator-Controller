@@ -187,6 +187,10 @@ class RaceAssistantPlugin extends ControllerPlugin {
 			this.callRemote("unmute", arguments*)
 		}
 
+		speak(phrase, arguments*) {
+			this.callRemote("speak", phrase, arguments*)
+		}
+
 		ask(arguments*) {
 			this.callRemote("ask", arguments*)
 		}
@@ -2610,6 +2614,11 @@ class RaceAssistantPlugin extends ControllerPlugin {
 	unmute() {
 		if this.RaceAssistant
 			this.RaceAssistant.unmute()
+	}
+
+	speak(phrase, force := false) {
+		if this.RaceAssistant
+			this.RaceAssistant.speak(phrase, force)
 	}
 
 	ask(question, command?) {

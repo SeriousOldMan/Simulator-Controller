@@ -813,35 +813,51 @@ startupExited() {
 ;;;                        Controller Action Section                        ;;;
 ;;;-------------------------------------------------------------------------;;;
 
-speak(message) {
-	local configuration, arguments
+speak(message, arguments*) {
+	local configuration, controller, plugin
 
 	static speaker := kUndefined
 
-	if (speaker == kUndefined)
+	if (arguments.Length > 0) {
+		controller := SimulatorController.Instance
+		plugin := controller.findPlugin(message)
+
+		protectionOn()
+
 		try {
-			configuration := SimulatorController.Instance.Configuration
+			if (plugin && controller.isActive(plugin))
+				plugin.speak(arguments*)
+		}
+		finally {
+			protectionOff()
+		}
+	}
+	else {
+		if (speaker == kUndefined)
+			try {
+				configuration := SimulatorController.Instance.Configuration
 
-			speaker := SystemPlugin.ActionsSpeechSynthesizer(getMultiMapValue(configuration, "Voice Control", "Synthesizer")
-														   , getMultiMapValue(configuration, "Voice Control", "Speaker")
-														   , getMultiMapValue(configuration, "Voice Control", "Language"))
+				speaker := SystemPlugin.ActionsSpeechSynthesizer(getMultiMapValue(configuration, "Voice Control", "Synthesizer")
+															   , getMultiMapValue(configuration, "Voice Control", "Speaker")
+															   , getMultiMapValue(configuration, "Voice Control", "Language"))
 
-			if getMultiMapValue(configuration, "Voice Control", "Language.Translated", false) {
-				arguments := string2Values("|", getMultiMapValue(configuration, "Voice Control", "Translator"))
+				if getMultiMapValue(configuration, "Voice Control", "Language.Translated", false) {
+					arguments := string2Values("|", getMultiMapValue(configuration, "Voice Control", "Translator"))
 
-				speaker.setTranslator(Translator(arguments[1], arguments[2], arguments[3]
-											   , arguments[4]
-											   , string2Values(",", arguments[5])*))
+					speaker.setTranslator(Translator(arguments[1], arguments[2], arguments[3]
+												   , arguments[4]
+												   , string2Values(",", arguments[5])*))
+				}
 			}
-		}
-		catch Any as exception {
-			logError(exception, true)
+			catch Any as exception {
+				logError(exception, true)
 
-			speaker := false
-		}
+				speaker := false
+			}
 
-	if speaker
-		speaker.speak(message)
+		if speaker
+			speaker.speak(message)
+	}
 }
 
 play(soundFileName) {

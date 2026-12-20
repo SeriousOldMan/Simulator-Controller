@@ -46,6 +46,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   - [Experts] The functions "Assistant.RaiseEvent" and "Assistant.TriggerAction" have been renamed to "Assistant.Raise" and "Assistant.Trigger" in the [script module Assistants](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-assistants) for Lua scripts. You should change your scripts if you are using this module, because the *old* names are deprecated and may be removed in a future version.
   - [Experts] The [script module Assistants](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-assistants) for Lua scripts exports a new function "Speak", which let you trigger an Assistant to speak a given phrase. 
   - [Experts] A new [script module](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-actions) has been added for Lua scripts which provides a streamlined use of all [controller action functions](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions).
+  - [Important] A new version of the local LLM Runtime is available. If you are using the local runtime, please follow the instructions in the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-743).
   - [Internal] Updated all copyright notes to 2027.
   - [Internal] Migrated to AHK 2.1-alpha.41.
 

@@ -39,7 +39,8 @@ Although the code, that handles all the update tasks, is integrated into *Simula
 
 ## Release 7.4.3
 
-No actions required.
+- The local LLM Runtime has been updated. If you are using the LLM Runtime, you may want to update it to the new version. Open "Simulator Setup", remove the "Local runtime system for LLMs" preset and reinstall it.
+- If you are using Lua scripts, you want to check out the [updated documentation for the available modules](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules). A lot have changed there.
 
 ## Release 7.4.2
 

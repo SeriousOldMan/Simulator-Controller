@@ -2,43 +2,67 @@
 ---   Modular Simulator Controller System - Assistants Control Script       ---
 ---                                                                         ---
 ---   Author:     Oliver Juwig (TheBigO)                                    ---
----   License:    (2026) Creative Commons - BY-NC-SA                        ---
+---   License:    (2027) Creative Commons - BY-NC-SA                        ---
 -------------------------------------------------------------------------------
 
 -------------------------------------------------------------------------------
 ---                           Public Modules Section                        ---
 -------------------------------------------------------------------------------
 
-Assistant = {}
-Rules = {}
+if Assistant == nil then
+	Assistant = {}
+end
+if Rules == nil then
+	Rules = {}
+end
+Interaction = {}
+Reasoning = {}
 
 
 -------------------------------------------------------------------------------
 ---                          Public Functions Section                       ---
 -------------------------------------------------------------------------------
 
-function Assistant.Ask(raceAssistant, question, ...)
-	local arguments = table.pack(...)
-	
-	return extern("ask")(raceAssistant, question, table.unpack(arguments))
+if Assistant.Ask == nil then
+	Assistant.Ask = function(raceAssistant, question, ...)
+		local arguments = table.pack(...)
+		
+		return extern("ask")(raceAssistant, question, table.unpack(arguments))
+	end
 end
 
-function Assistant.Command(raceAssistant, grammar, ...)
-	local arguments = table.pack(...)
-	
-	return extern("command")(raceAssistant, grammar, table.unpack(arguments))
+if Assistant.Command == nil then
+	Assistant.Command = function(raceAssistant, grammar, ...)
+		local arguments = table.pack(...)
+		
+		return extern("command")(raceAssistant, grammar, table.unpack(arguments))
+	end
 end
 
-function Assistant.RaiseEvent(raceAssistant, event, ...)
-	local arguments = table.pack(...)
-	
-	return extern("raiseEvent")(raceAssistant, event, table.unpack(arguments))
+if Assistant.RaiseEvent == nil then
+	Assistant.RaiseEvent = function(raceAssistant, event, ...)
+		local arguments = table.pack(...)
+		
+		return extern("raiseEvent")(raceAssistant, event, table.unpack(arguments))
+	end
 end
 
-function Assistant.TriggerAction(raceAssistant, action, ...)
-	local arguments = table.pack(...)
-	
-	return extern("triggerAction")(raceAssistant, action, table.unpack(arguments))
+if Assistant.TriggerAction == nil then
+	Assistant.TriggerAction = function(raceAssistant, action, ...)
+		local arguments = table.pack(...)
+		
+		return extern("triggerAction")(raceAssistant, action, table.unpack(arguments))
+	end
 end
 
-Rules.SetValue = __Rules_SetValue
+if __Rules_SetValue == nil then
+	Rules.SetValue = function(...)
+		return nil
+	end
+else
+	Rules.SetValue = __Rules_SetValue
+
+Interaction.Ask = Assistant.Ask
+Interaction.Command = Assistant.Command
+Reasoning.RaiseEvent = Assistant.RaiseEvent
+Reasoning.TriggerAction = Assistant.TriggerAction

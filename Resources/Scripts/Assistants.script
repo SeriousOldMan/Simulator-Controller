@@ -11,12 +11,12 @@
 
 if Assistant == nil then
 	Assistant = {}
+	Interaction = {}
+	Reasoning = {}
 end
 if Rules == nil then
 	Rules = {}
 end
-Interaction = {}
-Reasoning = {}
 
 
 -------------------------------------------------------------------------------
@@ -47,16 +47,16 @@ if Assistant.Command == nil then
 	end
 end
 
-if Assistant.RaiseEvent == nil then
-	Assistant.RaiseEvent = function(raceAssistant, event, ...)
+if Assistant.Raise == nil then
+	Assistant.Raise = function(raceAssistant, event, ...)
 		local arguments = table.pack(...)
 		
 		return extern("raiseEvent")(raceAssistant, event, table.unpack(arguments))
 	end
 end
 
-if Assistant.TriggerAction == nil then
-	Assistant.TriggerAction = function(raceAssistant, action, ...)
+if Assistant.Trigger == nil then
+	Assistant.Trigger = function(raceAssistant, action, ...)
 		local arguments = table.pack(...)
 		
 		return extern("triggerAction")(raceAssistant, action, table.unpack(arguments))
@@ -71,7 +71,11 @@ else
 	Rules.SetValue = __Rules_SetValue
 end
 
-Interaction.Ask = Assistant.Ask
-Interaction.Command = Assistant.Command
-Reasoning.RaiseEvent = Assistant.RaiseEvent
-Reasoning.TriggerAction = Assistant.TriggerAction
+if Interaction ~= nil then
+	Interaction.Ask = Assistant.Ask
+	Interaction.Command = Assistant.Command
+end
+if Reasoning ~= nil then
+	Reasoning.RaiseEvent = Assistant.Raise
+	Reasoning.TriggerAction = Assistant.Trigger
+end

@@ -95,7 +95,7 @@ This topic gives you access to the current standings including information about
 
 ## Module *Assistants*
 
-The "Assistants" module can be used in scripts which have been started from the controller action function [*execute*](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions#trigger-actions) or started as action in the currently active [track automation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Spotter#track-automation).
+The "Assistants" module can be used in scripts which have been started from the controller action function [*execute*](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions#trigger-actions) or started as action in the currently active [track automation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Spotter#track-automation). When running scripts in an Assistant process, similar functions are already predefined. see [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#managing-actions) for more information.
 
 ### Topics
 
@@ -105,17 +105,13 @@ Two topics are defined, which allow an interaction with a rnning Assistant.
 
 The topic "Assistant" allows a general interaction with an Assistant by simulating voice command or triggering events and actions in the *Reasoning* booster.
 
-> ###### Good to know
->
-> It is not necessary to load this module for scripts running in the process of a Race Assistant, because in this case, the topics are already predefined.
-
 | Function      | Arguments                                  | Description |
 |---------------|--------------------------------------------|-------------|
 | Speak         | assistant, phrase, [Optional] force       | Outputs the given *phrase* using the voice of the specified Race Assistant. *phrase* can be the label of a predefined phrase from the grammar definition of the Assistant. If *phrase* is not one of the predefined phrases it will be spoken as is. The *phrase* will not be spoken, if the Assistant is muted, unless you supply *true* for the optional parameter *force*. |
 | Ask           | assistant, question, [Optional] command    | This function will send the given *question* to the specified *assistant* as if it has been given by voice. If the optional argument *command* is supplied and *true*, full command processing is carried out, otherwise the *question* is passed directly to the *Conversation* booster. This function will have no effect, if the Assistant is not configured for listening. |
 | Command       | assistant, grammar, [Optional] command     | This function will trigger the command with the name *grammar* for the specified *assistant* as if it has been given by voice. This function will have no effect, if the Assistant is not configured for listening.<br><br>If the definition for the *grammar* requires variable parts in the command text, for example a number of liters for refueling, a full command text, that matches the defined grammar, must be supplied with *command*. Otherwise, it is optional. Example (for Race Engineer):<br><br>command("Race Engineer", "PitstopAdjustPressureUp", "Can we increase front left by 0.4?")<br><br>The names of the different command grammars can be found by looking into grammar files of the corresponding Assistant, which can be found in the *Resources\Grammars* folder which is located in the installation folder of Simulator Controller. |
-| RaiseEvent    | assistant, event, [Optional] arguments...  | Raises *event* in the *Reasoning* booster of the given *assistant*. Any number of arguments can be supplied as defined for the given *event*. See the documentation on [Customizing Assistants](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants) for more information. |
-| TriggerAction | assistant, action, [Optional] arguments... | Triggers *action* in the *Reasoning* booster of the given *assistant*. Any number of arguments can be supplied as defined for the given *action*. See the documentation on [Customizing Assistants](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants) for more information. |
+| Raise         | assistant, event, [Optional] arguments...  | Raises *event* in the *Reasoning* booster of the given *assistant*. Any number of arguments can be supplied as defined for the given *event*. See the documentation on [Customizing Assistants](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants) for more information. |
+| Trigger       | assistant, action, [Optional] arguments... | Triggers *action* in the *Reasoning* booster of the given *assistant*. Any number of arguments can be supplied as defined for the given *action*. See the documentation on [Customizing Assistants](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants) for more information. |
 
 #### Rules
 
@@ -131,7 +127,7 @@ The "Actions" module can be used in scripts which have been started from the con
 
 ### Topics
 
-Only one topic is defined, which contains all [controller action functions](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions).
+Only one topic is defined, which contains all [controller action functions](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions). This module can only be used in scripts started by the "Simulator Controller" background process, for example as an action for a hardware controller function.
 
 #### Actions
 

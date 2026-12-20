@@ -582,6 +582,14 @@ class RaceAssistant extends ConfigurationItem {
 						})
 						scriptSetGlobal(context, "__Assistant_Property")
 						scriptPushValue(context, (c) {
+							return raiseEvent(this.RaceAssistant, scriptGetArguments(c)*)
+						})
+						scriptSetGlobal(context, "__Assistant_Raise")
+						scriptPushValue(context, (c) {
+							return triggerAction(this.RaceAssistant, scriptGetArguments(c)*)
+						})
+						scriptSetGlobal(context, "__Assistant_Trigger")
+						scriptPushValue(context, (c) {
 							callController(this.RaceAssistant, scriptGetArguments(c)*)
 
 							return Integer(0)
@@ -5629,13 +5637,13 @@ raiseEvent(context, event, arguments*) {
 	local assistant, pid
 
 	try {
-		if inList(kRaceAssistants, context) {
-			assistant := context
+		if inList(kRaceAssistants, event) {
+			assistant := event
 			pid := ProcessExist(assistant . ".exe")
 
 			if pid {
 				messageSend(kFileMessage, assistant
-										, "handleEvent:" . event . ((arguments.Length > 0) ? (";" . values2String(";", normalizeArguments(arguments, true)*)) : "")
+										, "handleEvent:" . values2String(";", normalizeArguments(arguments, true)*)
 										, pid)
 
 				return true
@@ -5662,13 +5670,13 @@ triggerAction(context, action, arguments*) {
 	local assistant, pid
 
 	try {
-		if inList(kRaceAssistants, context) {
-			assistant := context
+		if inList(kRaceAssistants, action) {
+			assistant := action
 			pid := ProcessExist(assistant . ".exe")
 
 			if pid {
 				messageSend(kFileMessage, assistant
-										, "triggerAction:" . action . ((arguments.Length > 0) ? (";" . values2String(";", normalizeArguments(arguments, true)*)) : "")
+										, "triggerAction:" . values2String(";", normalizeArguments(arguments, true)*)
 										, pid)
 
 				return true
@@ -6034,6 +6042,14 @@ createTools(assistant, type, target := false, categories := ["Custom", "Builtin"
 					return propertyAssistant(assistant, scriptGetArguments(c)*)
 				})
 				scriptSetGlobal(context, "__Assistant_Property")
+				scriptPushValue(context, (c) {
+					return raiseEvent(assistant, scriptGetArguments(c)*)
+				})
+				scriptSetGlobal(context, "__Assistant_Raise")
+				scriptPushValue(context, (c) {
+					return triggerAction(assistant, scriptGetArguments(c)*)
+				})
+				scriptSetGlobal(context, "__Assistant_Trigger")
 				scriptPushValue(context, (c) {
 					callController(assistant, scriptGetArguments(c)*)
 

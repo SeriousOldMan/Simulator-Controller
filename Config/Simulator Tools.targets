@@ -32,6 +32,7 @@ Release 7.2.5=Release 7.2.2 -> updateConfigurationForV725
 Release 7.3.4=Release 7.2.5 -> updateConfigurationForV734
 Release 7.4.0=Release 7.3.4 -> updateStreamDeckIconPreset, updateActionLabels, updateActionIcons
 Release 7.4.1=Release 7.4.0 -> updateConfigurationForV741
+Release 7.4.3=Release 7.4.1 -> updateConfigurationForV743
 
 [Cleanup]
 Binaries Folder=%kBinariesDirectory%
@@ -122,8 +123,9 @@ Script Runtime.1=%kBinariesDirectory%Code Runtime\ <- %kHomeDirectory%Utilities\
 Script Runtime.2=%kBinariesDirectory%Code Runtime\ <- %kHomeDirectory%Utilities\3rd Party\Code Runtime\lua55.dll
 Script Runtime.3=%kBinariesDirectory%Code Runtime\ <- %kHomeDirectory%Utilities\3rd Party\Code Runtime\luac55.exe
 Script Modules.1=%kResourcesDirectory%Scripts\Actions.script <- %kSourcesDirectory%Controller\Scripts\Actions.script
-Script Modules.2=%kResourcesDirectory%Scripts\Simulator.script <- %kSourcesDirectory%Controller\Scripts\Simulator.script
-Script Modules.3=%kResourcesDirectory%Scripts\Environment.script <- %kSourcesDirectory%Controller\Scripts\Environment.script
+Script Modules.2=%kResourcesDirectory%Scripts\Assistants.script <- %kSourcesDirectory%Controller\Scripts\Assistants.script
+Script Modules.3=%kResourcesDirectory%Scripts\Simulator.script <- %kSourcesDirectory%Controller\Scripts\Simulator.script
+Script Modules.4=%kResourcesDirectory%Scripts\Environment.script <- %kSourcesDirectory%Controller\Scripts\Environment.script
 Markdown Converter.1=%kBinariesDirectory%Markdown\ <- %kHomeDirectory%Utilities\3rd Party\Markdown Converter\hoedown.dll
 Setup Workbench Configuration.1=%kResourcesDirectory%Garage\Setup Workbench.ini <- %kSourcesDirectory%Garage\Setup Workbench.ini
 Setup Workbench Configuration.2=%kTranslationsDirectory% <- %kSourcesDirectory%Garage\Translations\Setup Workbench.*

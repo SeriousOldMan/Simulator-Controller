@@ -2641,6 +2641,11 @@ class RaceAssistantPlugin extends ControllerPlugin {
 			this.RaceAssistant.triggerAction(action, arguments*)
 	}
 
+	setFact(fact, value) {
+		if this.RaceAssistant
+			this.RaceAssistant.setFact(fact, value)
+	}
+
 	updateTelemetryData(data) {
 	}
 

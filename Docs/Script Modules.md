@@ -105,6 +105,10 @@ Two topics are defined, which allow an interaction with a rnning Assistant.
 
 The topic "Assistant" allows a general interaction with an Assistant by simulating voice command or triggering events and actions in the *Reasoning* booster.
 
+> ###### Good to know
+>
+> It is not necessary to load this module for scripts running in the process of a Race Assistant, because in this case, the topics are already predefined.
+
 | Function      | Arguments                                  | Description |
 |---------------|--------------------------------------------|-------------|
 | Ask           | assistant, question, [Optional] command    | This function will send the given *question* to the specified *assistant* as if it has been given by voice. If the optional argument *command* is supplied and *true*, full command processing is carried out, otherwise the *question* is passed directly to the *Conversation* booster. This function will have no effect, if the Assistant is not configured for listening. |
@@ -264,8 +268,7 @@ And here comes an example how to use a *Lua* script as an action for a button on
 	
 	require("Simulator")
 	require("Environment")
-
-	local Trigger = extern("trigger")
+	require("Actions")
 
 	local HOTKEY_BB_UP     = ","
 	local HOTKEY_BB_DOWN   = "."
@@ -316,9 +319,9 @@ And here comes an example how to use a *Lua* script as an action for a button on
 
 		if math.abs(currentBB - PRESETS[PRESET]) > BB_SETTING_THRESHOLD then
 			if (PRESETS[PRESET] - currentBB) > 0 then
-				Trigger(HOTKEY_BB_UP)
+				Actions.trigger(HOTKEY_BB_UP)
 			else
-				Trigger(HOTKEY_BB_DOWN)
+				Actions.trigger(HOTKEY_BB_DOWN)
 			end
 		else
 			break

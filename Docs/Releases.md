@@ -41,10 +41,12 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
 
   - Changes to track automations in the "Session Database" are now saved automatically. The "Save" button has been removed.
   - The selected track automation can be saved to a file and can be uploaded to a different car on the same track or can be passed to a team mate, or...
-  - A [script editor for Lua](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-controller) has been integrated for controller function actions. This will make using Lua scripts for controller actions much more simple.
-  - [Important] The topics in the [script module Assistants](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-assistants) for Lua scripts has changed. You should change your scripts if you are using this module, because the *old* topicas are deprecated and may be removed in a future version.
-  - A new [script module](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-actions) has been added for Lua scripts which provides a streamlined use of all [controller action functions](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions).
+  - [Experts] A [script editor for Lua](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-controller) has been integrated for controller function actions. This will make using Lua scripts for controller actions much more simple.
+  - [Experts] The topics in the [script module Assistants](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-assistants) for Lua scripts has changed. You should change your scripts if you are using this module, because the *old* topicas are deprecated and may be removed in a future version.
+  - [Experts] The [script module Assistants](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-assistants) for Lua scripts exports a new function "Speak", which let you trigger an Assistant to speak a given phrase. 
+  - [Experts] A new [script module](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-actions) has been added for Lua scripts which provides a streamlined use of all [controller action functions](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions).
   - [Internal] Updated all copyright notes to 2027.
+  - [Internal] Migrated to AHK 2.1-alpha.41.
 
 # Release history
 

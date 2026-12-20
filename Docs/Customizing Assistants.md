@@ -584,7 +584,7 @@ Additionally you can export and import actions here to build a library for you a
 	 
    - Assistant.Speak(phrase [, force])
    
-	 Outputs the given *phrase* using the voice of the given Race Assistant. *phrase* can be the label of a predefined phrase from the grammar definition of the Assistant. If *phrase* is not one of the predefined phrases it will be spoken as is. The *phrase* will not be spoken, if the Assistant is muted, unless you supply *true* for the optional parameter *force*.
+	 Outputs the given phrase using the voice of the given Race Assistant. *phrase* can be the label of a predefined phrase from the grammar definition of the Assistant. If *phrase* is not one of the predefined phrases it will be spoken as is. The *phrase* will not be spoken, if the Assistant is muted, unless you supply *true* for the optional parameter *force*.
 	 
    - Assistant.Ask(question [, command])
    
@@ -595,6 +595,24 @@ Additionally you can export and import actions here to build a library for you a
      Triggers the specified grammar for the given Race Assistant as it has been given by voice input. This function will have no effect, if the Assistant is not configured for listening.
 	 
 	 If the grammar reacts to variable parts in the command text, this text can be passed as the optional second argument.
+	 
+   - Assistant.Raise(signal, arg1, arg2, ...)
+   
+     Raises the given *signal*, thereby identifying the event to be processed by the LLM.
+	 
+   - Assistant.Trigger(action, arg1, arg2, ...)
+   
+     Activates a defined action without going through the LLM processing. The action is located by its name and is invoked directly with the supplied arguments.
+	 
+   *Assistant.Raise* and *Assistant.Trigger* also come in a different flavour. When the first argument is the type of an Assistant (like "Race Engineer", "Race Strategist" and so on), the second argument must be the signal and this signal is raised for the supplied Assistant. This can be used for communication between the different Assistants.
+   
+   - Assistant.Raise(assistant, signal, arg1, arg2, ...)
+   
+     Raises the given *signal* for the given *assistant*, thereby identifying the event to be processed by the LLM.
+	 
+   - Assistant.Trigger(assistant, action, arg1, arg2, ...)
+   
+     Activates a defined *action* for the given *assistant*. The action is located by its name and is invoked directly with the supplied arguments.
 	 
    - Controller.Call(method, arg1, arg2, ...)
    
@@ -644,6 +662,22 @@ Additionally you can export and import actions here to build a library for you a
 	 
 	 If the grammar reacts to variable parts in the command text, this text can be given as the optional second argument.
 	 
+   - Assistant.Raise(signal :: \<string\>, arg1, arg2, ...)
+   
+     Raises the given *signal*, thereby identifying the event to be processed by the LLM.
+	 
+	 *Assistant.Raise* also comes in a different flavour. When the first argument is the type of an Assistant (like "Race Engineer", "Race Strategist" and so on), the second argument must be the signal and this signal is raised for the supplied Assistant. This can be used for communication between the different Assistants.
+
+		Assistant.Raise(assistant, signal, arg1, arg2, ...)
+	 
+   - Assistant.Trigger(action :: \<string\>, arg1, arg2, ...)
+   
+     Activates a defined action in the *Reasoning* booster of the current Assistant without going through the LLM processing. The action is located by its name and is invoked directly with the supplied arguments.
+	
+     *Assistant.Trigger* also comes in a different flavour. When the first argument is the type of an Assistant (like "Race Engineer", "Race Strategist" and so on), the second argument must be the name of the action. This can be used for communication between the different Assistants.
+
+		Assistant.Trigger(assistant :: \<string\>, action :: \<string\>, arg1, arg2, ...)
+  
    - Controller.Call(method :: \<string\>, arg1, arg2, ...)
    
      Invokes the *method* on the instance of the *SimulatorController* class in the process "Simulator Controller.exe". with some arguments. A variable number of arguments are supported.
@@ -707,28 +741,8 @@ As you can see, this editor looks very similar to the actions editor discussed a
    | Event Type  | Description |
    |-------------|-------------|
    | Event Class | The event is handled by an instance of a builtin class. This is mainly used for predefined events provided by the Assistant implementation. Butif you are an experienced developer, you can implement your own event classes, which are based on the "AssistantEvent" class. Notes:<br><br>1. The name of the class must be entered into the "Class" field. It must be in the global name space.<br><br>2. You have to supply the "Signal" identifier, but you don't have to provide an event phrase, since this is derived by the implementation of the event class. |
-   | Event Rule | The supplied rules are loaded into the rule engine of the given Race Assistant. These rules have full access to the knowledge base and all other rules of this Assistant.<br><br>The event rules can use the full knowledge to derive whether the event in question should be raised. They then raise the event by *calling* the "Assistant.Raise* predicate, optionally supplying additional arguments to the event, which can be referenced in the event phrase.<br><br>Note: Actually, you don't have to raise an event in the event rules, if you are able to handle the situation directly using the rules. In this case, the LLM is not activated. |
+   | Event Rule | The supplied rules are loaded into the rule engine of the given Race Assistant. These rules have full access to the knowledge base and all other rules of this Assistant.<br><br>The event rules can use the full knowledge to derive whether the event in question should be raised. They then raise the event by *calling* the "Assistant.Raise" predicate, optionally supplying additional arguments to the event, which can be referenced in the event phrase.<br><br>Note: Actually, you don't have to raise an event in the event rules, if you are able to handle the situation directly using the rules. In this case, the LLM is not activated. |
    | Event Disabled | This is a special one, inidcated by a "-" in the "Active" column in the list of events. It declares that the event is consumed, so that the rule engine does not do the default processing for this event. But the event is also not processed by the LLM, thereby effectively disabling this type of event at all. This makes sense in combination with very smart LLMs, which will trigger actions simply by looking at the data (see the discussion [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#connecting-events--actions)). This makes only sense for the builtin events, of course. |
-
-3. When defining the rules for a custom event, you can use all the predicates and functions introduced above for actions. Additionally, you can use:
-   
-   - Assistant.Raise(signal, arg1, arg2, ...)
-   
-     Raises the given *signal*, thereby identifying the event to be processed by the LLM.
-	 
-   - Assistant.Trigger(action, arg1, arg2, ...)
-   
-     Activates a defined action without going through the LLM processing. The action is located by its name and is invoked directly with the supplied arguments.
-	 
-   *Assistant.Raise* and *Assistant.Trigger* also come in a different flavour. When the first argument is the type of an Assistant (like "Race Engineer", "Race Strategist" and so on), the second argument must be the signal and this signal is raised for the supplied Assistant. This can be used for communication between the different Assistants.
-   
-   - Assistant.Raise(assistant, signal, arg1, arg2, ...)
-   
-     Raises the given *signal* for the given *assistant*, thereby identifying the event to be processed by the LLM.
-	 
-   - Assistant.Trigger(assistant, action, arg1, arg2, ...)
-   
-     Activates a defined *action* for the given *assistant*. The action is located by its name and is invoked directly with the supplied arguments.
 
 Here is an example of a few rules that together detect that it just started raining. Then the event "RainStart" is signalled to the LLM, which then can react and switch on the wiper, for example.
 

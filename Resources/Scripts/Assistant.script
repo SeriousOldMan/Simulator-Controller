@@ -47,6 +47,10 @@ Assistant.Call = __Assistant_Call
 
 Assistant.Property = __Assistant_Property
 
+Assistant.Raise = __Assistant_Raise
+
+Assistant.Trigger = __Assistant_Trigger
+
 Controller.Call = __Controller_Call
 
 Function.Call = __Function_Call

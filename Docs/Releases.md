@@ -57,6 +57,10 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   - [Important] A new version of the local LLM Runtime is available. If you are using the local runtime, please follow the instructions in the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-743).
   - [Internal] Updated all copyright notes to 2027.
   - [Internal] Migrated to AHK 2.1-alpha.41.
+  - New car models for "Setup Workbench":
+    - Assetto Corsa EVO (most of them by @\|FuZzYyY\|)
+	  - Lamborghini Temerario
+	  - Ferrari Purosangue
 
 # Release history
 

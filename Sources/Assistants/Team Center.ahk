@@ -5472,8 +5472,7 @@ class TeamCenter extends ConfigurationItem {
 				car := SessionDatabase.getCarCode(simulator, car)
 				track := SessionDatabase.getTrackCode(simulator, track)
 
-				dirName := (SessionDatabase.DatabasePath . "User\" . SessionDatabase.getSimulatorCode(simulator)
-						  . "\" . car . "\" . track . "\Race Strategies")
+				dirName := SessionDatabase().getStrategyDirectory(simulator, car, track, "User")
 
 				createDirectory(dirName)
 			}
@@ -10005,8 +10004,7 @@ class TeamCenter extends ConfigurationItem {
 
 			if copy {
 				if (simulator && car && track) {
-					dirName := (SessionDatabase.DatabasePath . "User\" . SessionDatabase.getSimulatorCode(simulator)
-							  . "\" . car . "\" . track . "\Team Sessions")
+					dirName := SessionDatabase().getSessionDirectory(simulator, car, track, "Team")
 
 					createDirectory(dirName)
 				}
@@ -10586,8 +10584,7 @@ class TeamCenter extends ConfigurationItem {
 					fileName := method
 				else {
 					if (simulator && car && track) {
-						dirName := (SessionDatabase.DatabasePath . "User\" . SessionDatabase.getSimulatorCode(simulator)
-								  . "\" . car . "\" . track . "\Team Sessions")
+						dirName := SessionDatabase().getSessionDirectory(simulator, car, track, "Team")
 
 						createDirectory(dirName)
 					}

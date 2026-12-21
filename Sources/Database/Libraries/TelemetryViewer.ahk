@@ -1862,8 +1862,7 @@ class TelemetryViewer {
 
 		if lap {
 			if (simulator && car && track) {
-				dirName := (SessionDatabase.DatabasePath . "User\" . SessionDatabase.getSimulatorCode(simulator)
-						  . "\" . car . "\" . track . "\Lap Telemetries")
+				dirName := SessionDatabase().getTelemetryDirectory(simulator, car, track, "User")
 
 				createDirectory(dirName)
 			}

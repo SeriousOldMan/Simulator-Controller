@@ -5086,8 +5086,7 @@ class SoloCenter extends ConfigurationItem {
 
 			if copy {
 				if (simulator && car && track) {
-					dirName := (SessionDatabase.DatabasePath . "User\" . SessionDatabase.getSimulatorCode(simulator)
-							  . "\" . car . "\" . track . "\Solo Sessions")
+					dirName := SessionDatabase().getSessionDirectory(simulator, car, track, "Solo")
 
 					createDirectory(dirName)
 				}

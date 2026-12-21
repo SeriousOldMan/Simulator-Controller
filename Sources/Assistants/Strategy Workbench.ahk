@@ -2956,7 +2956,7 @@ class StrategyWorkbench extends ConfigurationItem {
 		local track := this.SelectedTrack
 		local strategy, pitstopRule, pitstopWindow
 		local ignore, descriptor, directory, numPitstops, name, pitstop, tyreCompound, tyreCompoundColor, tyreLife
-		local simulator, car, track, simulatorCode, dirName, file, settings, settingsDB, msgResult
+		local simulator, car, track, dirName, file, settings, settingsDB, msgResult
 		local lapsDB, fastestLapTime, row, lapTime, prefix, data, fuelCapacity, initialFuelAmount, map
 		local validators, index, fileName, validator, index, forecast, time, hour, minute, value, fixedPitstop, found
 		local availableCompounds, found, fuelCapacity, initialFuelAmount, validCompounds
@@ -3228,9 +3228,11 @@ class StrategyWorkbench extends ConfigurationItem {
 				if (simulator && car && track) {
 					if GetKeyState("Ctrl") {
 						directory := SessionDatabase.DatabasePath
-						simulatorCode := SessionDatabase.getSimulatorCode(simulator)
 
-						dirName := directory . "User\" . simulatorCode . "\" . car . "\" . track . "\Race Settings"
+						dirName := directory . "User\" . SessionDatabase.getSimulatorCode(simulator)
+											 . "\" . SessionDatabase.getCarCode(simulator, car)
+											 . "\" . SessionDatabase.getTrackCode(simulator, track)
+											 . "\Race Settings"
 
 						createDirectory(dirName)
 
@@ -3564,14 +3566,11 @@ class StrategyWorkbench extends ConfigurationItem {
 		local simulator := this.SelectedSimulator
 		local car := this.SelectedCar
 		local track := this.SelectedTrack
-		local sessionDB, strategy, strategies, simulatorCode, dirName, ignore, fileName, configuration
+		local sessionDB, strategy, strategies, dirName, ignore, fileName, configuration
 		local info, name, files, directory, translator
 
 		if (simulator && car && track) {
-			directory := SessionDatabase.DatabasePath
-			simulatorCode := SessionDatabase.getSimulatorCode(simulator)
-
-			dirName := directory . "User\" . simulatorCode . "\" . car . "\" . track . "\Race Strategies"
+			dirName := SessionDatabase().getStrategyDirectory(simulator, car, track, "User")
 
 			createDirectory(dirName)
 		}

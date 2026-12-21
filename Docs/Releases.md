@@ -1,5 +1,13 @@
 # Latest stable release
 
+## 7.4.2.1
+
+#### Date: 12/21/26
+
+#### Fixes
+
+  - Fixed several bugs related to car and track names reported by simulators (especially *iRacing*) which cannot be used as file and directory names and provoke operating system exceptions. Saving of sessions in "Solo Center" and "Team Center" were affected.
+  
 ## 7.4.2.0
 
 #### Date: 12/18/26

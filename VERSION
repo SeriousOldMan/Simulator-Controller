@@ -8,9 +8,9 @@ Download=
 Changes=Auto save for track automations, Export/Import for track automations, Integrated script editor for controller function actions, Update LLM Runtime, Migrated to AHK 2.1-Alpha.41
 Components=Media->6.9.0,Configuration->7.4.0,Utilities->7.3.1
 [Release]
-Version=7.4.2.0-release
-Date=12/18/26
-Download=https://cutt.ly/zyKIUIz4;https://fileshare.impresion3d.pro/filebrowser/api/public/dl/BHzdF0wy?inline=true;https://www.dropbox.com/scl/fi/on4yzwseocfumhz01hjwz/Simulator-Controller-7.4.2.0-update.zip?rlkey=9skqbpag6atknst8dqm87dzst&st=2hqyt9vq&dl=1;http://%master%/Releases/Simulator Controller 7.4.2.0-update.zip;https://simulatorcontroller.s3.eu-central-1.amazonaws.com/Releases/Simulator+Controller+7.4.2.0-update.zip
+Version=7.4.2.1-release
+Date=12/21/26
+Download=https://cutt.ly/lyLXA1zz;https://fileshare.impresion3d.pro/filebrowser/api/public/dl/8_picxA0?inline=true;https://www.dropbox.com/scl/fi/6xqrsu1be6vps2tt5q735/Simulator-Controller-7.4.2.1-update.zip?rlkey=fcmjlq0zoqz7rx7tzlvn1l162&st=4m37ygpr&dl=1;http://%master%/Releases/Simulator Controller 7.4.2.1-update.zip;https://simulatorcontroller.s3.eu-central-1.amazonaws.com/Releases/Simulator+Controller+7.4.2.1-update.zip
 Changes=Telemetry default file name according to conventions, Support for startup profile reordering, Fixed Genesis GMR-001, Support for the Yandex V3 speech synthesis, Fixed profile startup with missing units
 Components=Media->6.9.0,Configuration->7.4.0,Utilities->7.3.1
 [Components]

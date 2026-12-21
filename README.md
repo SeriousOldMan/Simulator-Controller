@@ -34,7 +34,7 @@ Here is a short video which shows how to configure Simulator Controller for the 
 
 #### Latest release build
 
-[7.4.2.0-release](https://cutt.ly/HyKIJTr1) (Changes: Telemetry default file name according to conventions, Support for startup profile reordering, Fixed Genesis GMR-001, Support for the Yandex V3 speech synthesis, Fixed profile startup with missing units.)
+[7.4.2.1-release](https://cutt.ly/jyLXDsWF) (Changes: Telemetry default file name according to conventions, Support for startup profile reordering, Fixed Genesis GMR-001, Support for the Yandex V3 speech synthesis, Fixed profile startup with missing units.)
 
 Please read the [Release Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Release-Notes#7420) and - sometimes even more important - the release specific [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-742) of this version and all the versions you might have skipped, before installing and using this version.
 

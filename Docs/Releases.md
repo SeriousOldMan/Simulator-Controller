@@ -43,7 +43,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
 
 #### Fixes
 
-  - None this time...
+  - Fixed a naming issue for "Setup Workbench" where the driver name for recorded telemetry is set to "John Doe".
 
 #### Changes
 

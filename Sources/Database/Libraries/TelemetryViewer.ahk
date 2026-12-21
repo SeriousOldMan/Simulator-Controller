@@ -1872,16 +1872,17 @@ class TelemetryViewer {
 			if isNumber(lap) {
 				if this.getLapInformation(lap, fileName, &driver, &lapTime, &sectorTimes
 													   , &fuel, &weather, &airT, &trackT) {
-					if (fuel && weather && airT && trackT) {
-						parseDriverName(SessionDatabase.getName("Creator", driver), , , &nickname)
+					driver := SessionDatabase.getName("Creator", driver)
 
+					parseDriverName(driver, , , &nickname)
+
+					if (fuel && weather && airT && trackT)
 						fileName := (dirName . "\" . StrUpper(nickName) . A_Space
 												   . Round(airT) . A_Space . Round(trackT) . A_Space
 												   . weather . A_Space . Round(fuel, 0) . "L" . " - "
 												   . Round(lapTime, 2))
-					}
 					else
-						fileName := (dirName . "\Lap " . lap . translate(" (") . "John Doe (JD)" . translate(")"))
+						fileName := (dirName . "\Lap " . lap . translate(" (") . driver . translate(")"))
 				}
 				else
 					fileName := (dirName . "\Lap " . lap . translate(" (") . "John Doe (JD)" . translate(")"))

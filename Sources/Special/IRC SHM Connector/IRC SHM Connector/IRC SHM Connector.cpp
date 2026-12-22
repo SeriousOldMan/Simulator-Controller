@@ -111,7 +111,20 @@ void substring(const char s[], char sub[], int p, int l) {
 }
 
 inline void extractString(char* string, const char* value, int valueLength) {
-	substring(value, string, 0, valueLength);
+	int start = 0;(value[0] == '\"') ? 1 : 0;
+	int length = valueLength;
+	
+	if (valueLength > 0) {
+		if (value[0] == '\"') {
+			start = 1;
+			length -= 1;
+		}
+		
+		if (value[valueLength - 1] == '\"')
+			length -= 1;
+	}
+	
+	substring(value, string, start, length);
 }
 
 bool getYamlValue(char* result, const char* sessionInfo, const char* path) {
@@ -265,6 +278,7 @@ std::string normalizeName(std::string result) {
 	replace(result, "<", "");
 	replace(result, ">", "");
 	replace(result, "|", "");
+	replace(result, "\"", "");
 
 	return result;
 }

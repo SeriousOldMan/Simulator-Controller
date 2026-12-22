@@ -1,5 +1,14 @@
 # Latest stable release
 
+## 7.4.2.2
+
+#### Date: 12/22/26
+
+#### Fixes
+
+  - Fixed another set of issues related to the breaking change in the *iRacing* API. These issues prevented the "Solo Center" to start correctly. Furthermore many data items like driver names, track names and car names showed a **"** in their text.
+  - Fixed a bug that prevented the logbook entry to be created correctly when using the Issue Analyzer von "Setup Workbench".
+
 ## 7.4.2.1
 
 #### Date: 12/21/26

@@ -43,27 +43,27 @@ function __get_stint_value(table, item)
 		local compounds, tyrePressures, tyreTemperatures, tyreWears, brakeTemperatures, brakeWears,
 			  fuelConsumption, remainingFuel, bodyworkDamage, suspensionDamage, engineDamage = __get_data("Stint", "Car")
 		
-		return {tyres = {front_left = {compound = compounds[1], pressure = tyrePressures[1],
-									   temperature = tyreTemperatures[1], wear = tyreWears[1]},
-						 front_right = {compound = compounds[2], pressure = tyrePressures[2],
-										temperature = tyreTemperatures[2], wear = tyreWears[2]},
-						 rear_left = {compound = compounds[3], pressure = tyrePressures[3],
-									  temperature = tyreTemperatures[3], wear = tyreWears[3]},
-						 rear_right = {compound = compounds[4], pressure = tyrePressures[4],
-									   temperature = tyreTemperatures[4], wear = tyreWears[4]}},
-				brakes = {front_left = {temperature = brakeTemperatures[1], wear = brakeWears[1]},
-						  front_right = {temperature = brakeTemperatures[2], wear = brakeWears[2]},
-						  rear_left = {temperature = brakeTemperatures[3], wear = brakeWears[3]},
-						  rear_right = {temperature = brakeTemperatures[4], wear = brakeWears[4]}},
-				fuel_consumption = fuelConsumption, remaining_fuel = remainingFuel,
+		return {tyres = {frontLeft = {compound = compounds[1], pressure = tyrePressures[1],
+									  temperature = tyreTemperatures[1], wear = tyreWears[1]},
+						 frontRight = {compound = compounds[2], pressure = tyrePressures[2],
+									   temperature = tyreTemperatures[2], wear = tyreWears[2]},
+						 rearLeft = {compound = compounds[3], pressure = tyrePressures[3],
+									 temperature = tyreTemperatures[3], wear = tyreWears[3]},
+						 rearRight = {compound = compounds[4], pressure = tyrePressures[4],
+									  temperature = tyreTemperatures[4], wear = tyreWears[4]}},
+				brakes = {frontLeft = {temperature = brakeTemperatures[1], wear = brakeWears[1]},
+						  frontRight = {temperature = brakeTemperatures[2], wear = brakeWears[2]},
+						  rearLeft = {temperature = brakeTemperatures[3], wear = brakeWears[3]},
+						  rearRight = {temperature = brakeTemperatures[4], wear = brakeWears[4]}},
+				fuelConsumption = fuelConsumption, remainingFuel = remainingFuel,
 				damage = {bodywork = bodyworkDamage,
 						  suspension = suspensionDamage,
 						  engine = engineDamage}}
 	elseif item == "Conditions" then
 		local weather, airT, trackT, grip, weather10Min, weather30Min = __get_data("Stint", "Conditions")
 	
-		return {weather = weather, air_temperature = airT, track_temperature = trackT, grip = grip,
-				weather_10_min = weather10Min, weather_30_min = weather30Min}
+		return {weather = weather, airTemperature = airT, trackTemperature = trackT, grip = grip,
+				weather10Min = weather10Min, weather30Min = weather30Min}
 	else
 		return __get_data("Standings", item)
 	end

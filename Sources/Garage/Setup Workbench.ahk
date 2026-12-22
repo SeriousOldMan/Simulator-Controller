@@ -2614,7 +2614,7 @@ class SetupWorkbench extends ConfigurationItem {
 				result := %analyzerClass%(this, this.SelectedSimulator).createCharacteristics()
 
 				if result
-					if (result = "Track")
+					if (result.mode = "Track")
 						this.logAnalyzer("Track", result.Issues, result.Intensity, result.Frequency)
 					else
 						this.logAnalyzer("Telemetry", result.Issues

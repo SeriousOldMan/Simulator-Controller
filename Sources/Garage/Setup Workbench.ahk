@@ -2616,6 +2616,8 @@ class SetupWorkbench extends ConfigurationItem {
 				if result
 					if (result.Mode = "Track")
 						this.logAnalyzer("Track", result.Issues, result.Intensity, result.Frequency)
+					else if !result.HasProp("Telemetry")
+						this.logAnalyzer("Telemetry", result.Issues, result.Intensity, result.Frequency)
 					else
 						this.logAnalyzer("Telemetry", result.Issues
 													, result.Intensity, result.Frequency, result.Telemetry)

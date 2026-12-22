@@ -1,5 +1,6 @@
 #### General
   1. Increase compatibility for installations, where the user is Administrator by default
+  2. Add startup.bat to the Startup Profiles
 
 #### Simulation Support
   1. Full support for fully electric cars

@@ -632,6 +632,8 @@ class TelemetryViewer {
 
 	iTelemetryChart := false
 
+	iMode := "Fastest"
+
 	iLaps := []
 	iImportedLaps := []
 
@@ -755,6 +757,12 @@ class TelemetryViewer {
 	TelemetryDirectory {
 		Get {
 			return this.iTelemetryDirectory
+		}
+	}
+
+	Mode {
+		Get {
+			return this.iMode
 		}
 	}
 
@@ -926,6 +934,8 @@ class TelemetryViewer {
 		this.iSynchronize := synchronize
 		this.iCollect := collect
 		this.iSuspension := suspension
+
+		this.iMode := getSetting("Telemetry Viewer", "Mode", "Fastest")
 
 		this.loadLayouts()
 	}
@@ -1168,27 +1178,27 @@ class TelemetryViewer {
 		viewerGui.Add("Documentation", "x201 YP+20 w351 H:Center Center", translate("Telemetry Viewer")
 					 , "https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#telemetry-viewer")
 
-		button := viewerGui.Add("Button", "x683 yp+5 w23 h23 X:Move" . (!this.Collect ? " Disabled" : ""))
+		button := viewerGui.Add("Button", "x683 yp+5 w23 h23 X:Move")
 		button.OnEvent("Click", (*) {
 			local provider := getSetting("Telemetry Viewer", "Provider", "Internal")
-			local newProvider, collector
+			local collector
 
 			viewerGui.Block()
 
 			try {
-				newProvider := editTelemetrySettings(this, provider)
+				if editTelemetrySettings(this, this.Collect) {
+					this.iMode := getSetting("Telemetry Viewer", "Mode", "Fastest")
 
-				if (newProvider && (newProvider != provider)) {
-					setSetting("Telemetry Viewer", "Provider", newProvider)
+					if (getSetting("Telemetry Viewer", "Provider", "Internal") != provider) {
+						collector := this.TelemetryCollector
 
-					collector := this.TelemetryCollector
+						if collector {
+							this.shutdownCollector()
 
-					if collector {
-						this.shutdownCollector()
+							this.restart(this.TelemetryDirectory)
 
-						this.restart(this.TelemetryDirectory)
-
-						this.startupCollector(collector.Simulator, collector.Track, collector.TrackLength)
+							this.startupCollector(collector.Simulator, collector.Track, collector.TrackLength)
+						}
 					}
 				}
 			}
@@ -1196,7 +1206,7 @@ class TelemetryViewer {
 				viewerGui.Unblock()
 			}
 		})
-		setButtonIcon(button, kIconsDirectory . "Connect.ico", 1)
+		setButtonIcon(button, kIconsDirectory . "General Settings.ico", 1)
 
 		viewerGui.Add("Text", "x8 yp+25 w706 W:Grow 0x10")
 
@@ -2205,9 +2215,25 @@ class TelemetryViewer {
 			return theLap
 	}
 
+	lapLapTime(lap) {
+		local fileName := false
+		local theLap, driver, lapTime, sectorTimes
+
+		if isInteger(lap)
+			fileName := (this.TelemetryDirectory . "Lap " . lap . ".telemetry")
+
+		this.getLapInformation(lap, fileName, &driver, &lapTime, &sectorTimes)
+
+		if (lapTime && isNumber(lapTime))
+			return lapTime
+		else
+			return false
+	}
+
 	loadTelemetry(select := false) {
 		local laps := []
 		local lap, name, index, driver, lapTime, sectorTimes, info
+		local bestLap, bestLapTime, lastLap, candidate
 
 		newLap(lap) {
 			local file, fileName, analyzer, telemetry, lapTime
@@ -2295,6 +2321,8 @@ class TelemetryViewer {
 
 		this.Laps := concatenate(this.Laps, laps)
 
+		lastLap := ((laps.Length > 0) ? laps[laps.Length] : false)
+
 		if this.Window {
 			laps := collect(this.Laps, (l) => this.lapLabel(l))
 
@@ -2316,6 +2344,25 @@ class TelemetryViewer {
 
 			if select {
 				this.selectLap(select, true)
+				this.selectReferenceLap(false, true)
+			}
+			else if (lastLap && (this.Mode = "Fastest")) {
+				bestLap := false
+
+				for index, candidate in this.Laps {
+					lapTime := this.lapLapTime(candidate)
+
+					if (lapTime && (!bestLap || (lapTime < bestLapTime))) {
+						bestLap := candidate
+						bestLapTime := lapTime
+					}
+				}
+
+				this.selectLap(bestLap ? bestLap : lastLap)
+				this.selectReferenceLap(false, true)
+			}
+			else if (lastLap && (this.Mode = "Last")) {
+				this.selectLap(lastLap)
 				this.selectReferenceLap(false, true)
 			}
 			else if (!this.SelectedLap && (laps.Length > 0)) {
@@ -5176,10 +5223,11 @@ editLayoutSettings(telemetryViewerOrCommand, arguments*) {
 }
 
 editTelemetrySettings(telemetryViewerOrCommand, arguments*) {
-	local settingsGui
+	local settingsGui, provider
 
 	static result := false
 
+	static displayDropDown
 	static providerDropDown
 	static endpointLabel
 	static endpointEdit
@@ -5217,25 +5265,39 @@ editTelemetrySettings(telemetryViewerOrCommand, arguments*) {
 
 		settingsGui.SetFont("Norm", "Arial")
 
-		settingsGui.Add("Text", "x16 y16 w90 h23 +0x200", translate("Telemetry Provider"))
-		settingsGui.Add("Text", "x110 yp w160 h23 +0x200", "")
+		settingsGui.Add("Text", "x16 y16 w100 h23 +0x200", translate("Selection"))
+		displayDropDown := settingsGui.Add("DropDownList", "x120 yp+1 w150 Choose1", collect(["Default", "Fastest", "Last"], translate))
 
-		providerDropDown := settingsGui.Add("DropDownList", "x110 yp+1 w160 Choose1", collect(["Internal", "Second Monitor"], translate))
+		displayDropDown.Choose(inList(["Default", "Fastest", "Last"]
+									, getSetting("Telemetry Viewer", "Mode", "Fastest")))
+
+		settingsGui.SetFont("Italic", "Arial")
+
+		settingsGui.Add("GroupBox", "x8 yp+35 w262 h9", translate("Provider"))
+		settingsGui.Add("Text", "x100 yp+7 w170 0x10")
+
+		settingsGui.SetFont("Norm", "Arial")
+
+		providerDropDown := settingsGui.Add("DropDownList", "x16 yp+14 w100 Choose1", collect(["Internal", "Second Monitor"], translate))
 		providerDropDown.OnEvent("Change", chooseProvider)
 
-		endpointLabel := settingsGui.Add("Text", "x16 yp+30 w90 h23 +0x200", translate("Provider URL"))
-		endpointEdit := settingsGui.Add("Edit", "x110 yp+1 w160 h21")
+		endpointEdit := settingsGui.Add("Edit", "x120 yp+1 w150 h21")
 
 		settingsGui.Add("Button", "x60 yp+35 w80 h23 Default", translate("Ok")).OnEvent("Click", editTelemetrySettings.Bind(kOk))
 		settingsGui.Add("Button", "x146 yp w80 h23", translate("&Cancel")).OnEvent("Click", editTelemetrySettings.Bind(kCancel))
 
-		if (arguments[1] && (arguments[1] != "Internal")) {
+		provider := getSetting("Telemetry Viewer", "Provider", "Internal")
+
+		if (provider != "Internal") {
 			providerDropDown.Choose(2)
 
-			endpointEdit.Text := string2Values("|", arguments[1])[2]
+			endpointEdit.Text := string2Values("|", provider)[2]
 
 			editTelemetrySettings("UpdateState")
 		}
+
+		if !arguments[1]
+			providerDropDown.Enabled := false
 
 		settingsGui.Opt("+Owner" . telemetryViewerOrCommand.Window.Hwnd)
 
@@ -5250,10 +5312,14 @@ editTelemetrySettings(telemetryViewerOrCommand, arguments*) {
 			if (result == kCancel)
 				return false
 			else if (result == kOk) {
+				setSetting("Telemetry Viewer", "Mode", ["Default", "Fastest", "Last"][displayDropDown.Value])
+
 				if (providerDropDown.Value = 1)
-					return "Internal"
+					setSetting("Telemetry Viewer", "Provider", "Internal")
 				else
-					return ("Second Monitor|" . endpointEdit.Text)
+					setSetting("Telemetry Viewer", "Provider", "Second Monitor|" . endpointEdit.Text)
+
+				return true
 			}
 		}
 		finally {

@@ -219,9 +219,14 @@ If you want to go more into the details, use the graphs on the second tab. There
 
 Specialized graphs for suspension movement (deflection), velocity, acceleration and also the distribution of highspeed vs. lowspeed dampening are available and you can focus on any wheel, if required. Very useful is the fuunction to zoom in on the currently selected track position in the main telemetry window.
 
+> ###### Good to know
+>
+> - You can control which lap telemetry will be displayed while you are driving using the settings dialog by clicking on the button with the "Settings" icon in the upper right corner of the Telemetry Viewer window. 
+> - The telemetry data is stored lap by lap in the *Simulator Controller\Temp\Setup Workbench\Telemetry* folder which is located in your user *Documents* folder.
+
 #### Choosing the telemetry provider
 
-The Telemetry Viewer supports two different sources for telemetry data. One, which is the default, is integrated into Simulator Controller and will provide telemetry data after a learning phase of two to three laps. The other one uses a connection to ["Second Monitor"](https://gitlab.com/winzarten/SecondMonitor), a tool developed by @winzarten. You can choose, which telemetry provider to use by clicking on the button with the "Connect" icon in the upper right corner of the Telemetry Viewer window. If you choose "Second Monitor" here, make sure that this application is running while you are out on the track.
+The Telemetry Viewer supports two different sources for telemetry data. One, which is the default, is integrated into Simulator Controller and will provide telemetry data after a learning phase of two to three laps. The other one uses a connection to ["Second Monitor"](https://gitlab.com/winzarten/SecondMonitor), a tool developed by @winzarten. You can choose, which telemetry provider to use by clicking on the button with the "Settings" icon in the upper right corner of the Telemetry Viewer window. If you choose "Second Monitor" here, make sure that this application is running while you are out on the track.
 
 ###### Notes
 
@@ -275,7 +280,7 @@ The Setup Engineer works on numerical telemetry data. Therefore it is necessary 
 
 > ###### Good to know
 >
-> It is also possible to use laps recorded in other sessions by loading them into the telemetry viewer from the session database. Telemetry files from other locations than the session database may not be detected correctly or will lack information like the lap time.
+> It is also possible to use laps recorded in other sessions by loading them into the Telemetry Viewer from the session database. Telemetry files from other locations than the session database may not be detected correctly or will lack information like the lap time.
 
 #### Creating a lap analysis
 

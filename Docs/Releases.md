@@ -58,6 +58,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
 
   - Changes to track automations in the "Session Database" are now saved automatically. The "Save" button has been removed.
   - The selected track automation can be saved to a file and can be uploaded to a different car on the same track or can be passed to a team mate, or...
+  - You can now control which telemetry data is displayed in the Telemetry Viewer while driving using the settings dialog.
   - [Experts] A [script editor for Lua](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-controller) has been integrated for controller function actions. This will make using Lua scripts for controller actions much more simple.
   - [Experts] The topics in the [script module Assistants](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-assistants) for Lua scripts has changed. You should change your scripts if you are using this module, because the *old* topics are deprecated and may be removed in a future version.
   - [Experts] The functions "Assistant.RaiseEvent" and "Assistant.TriggerAction" have been renamed to "Assistant.Raise" and "Assistant.Trigger" in the [script module Assistants](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-assistants) for Lua scripts. You should change your scripts if you are using this module, because the *old* names are deprecated and may be removed in a future version.
@@ -588,7 +589,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   - The Driving Coach will try to load a track map at the beginning of each lap until success. This helps when the Coach is used on a track, that has neven been driven before.
   - Many improvements for the telemetry system:
     - The lap time of a recorded lap will now be displayed in the list of telemetries in the "Session Database", if available.
-	- The high resolution telemetry files implemented in the last release will now load much faster in the telemetry viewer.
+	- The high resolution telemetry files implemented in the last release will now load much faster in the Telemetry Viewer.
 	- The IBT file importer for *iRacing* will now import suspension deflection information, if available.
 	- The Second Monitor importer and also the corresponding telemetry provider for the telemetry system will now import suspension deflection information, if available.
   - [Internal] Handling of modal windows has been optimized so that always the window, which was on top before the modal window had been opened, will be on top again.
@@ -618,7 +619,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   - The internal telemetry file format has been extended with information about suspension travel. The [importer for CSV files](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#importing-telemetry-data) support the new information.
   - The resolution of telemetry data have been increased 10-fold from roughly 200 ms per sample down to 20 ms (50 Hz). This allows very detailed analysis of *fast* channels like suspension movement. But this comes for a price, of course. The file size also increased 10-fold and the processing time, for example by the Driving Coach, increased by several seconds for each lap.
   - Telemetry is now only recorded for valid laps in some simulators. This may change again with a future release, but for the time being it was necessary.
-  - The builtin telemetry viewer now offers five additional channels: Yaw rate and suspension deflection seperately for each wheel. Please note that *Automobilista 2* does not provide deflection, but remaining travel in the data. Therefore, this value is used with a reversed sign and will typically show negative values in the graphs. For all other simulators, deflection will show as positive values.
+  - The builtin Telemetry Viewer now offers five additional channels: Yaw rate and suspension deflection seperately for each wheel. Please note that *Automobilista 2* does not provide deflection, but remaining travel in the data. Therefore, this value is used with a reversed sign and will typically show negative values in the graphs. For all other simulators, deflection will show as positive values.
   - The [offline issue analysis](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Setup-Workbench#analyzing-handling-issues-based-on-saved-lep-telemetry-files), which uses telemetry files, can also detect suspension issues with all files generated with this release or later. However, because the sampling frequency for telemetry data is somewhat lower than that used by the live issue analyzer, some or even all bottom out events may be missed by the detection method.
   - The synchronization of the session database can now detect corrupt or invalid data objects and will skip them automatically.
   - New tracks of *Le Mans Ultimate* are included.

@@ -632,7 +632,7 @@ class TelemetryViewer {
 
 	iTelemetryChart := false
 
-	iMode := "Fastest"
+	iMode := "Last"
 
 	iLaps := []
 	iImportedLaps := []
@@ -935,7 +935,7 @@ class TelemetryViewer {
 		this.iCollect := collect
 		this.iSuspension := suspension
 
-		this.iMode := getSetting("Telemetry Viewer", "Mode", "Fastest")
+		this.iMode := getSetting("Telemetry Viewer", "Mode", "Last")
 
 		this.loadLayouts()
 	}
@@ -1178,7 +1178,7 @@ class TelemetryViewer {
 		viewerGui.Add("Documentation", "x201 YP+20 w351 H:Center Center", translate("Telemetry Viewer")
 					 , "https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#telemetry-viewer")
 
-		button := viewerGui.Add("Button", "x683 yp+5 w23 h23 X:Move")
+		button := viewerGui.Add("Button", "x683 yp+5 w23 h23 X:Move" . (!this.Collect ? " Disabled" : ""))
 		button.OnEvent("Click", (*) {
 			local provider := getSetting("Telemetry Viewer", "Provider", "Internal")
 			local collector
@@ -1187,7 +1187,7 @@ class TelemetryViewer {
 
 			try {
 				if editTelemetrySettings(this, this.Collect) {
-					this.iMode := getSetting("Telemetry Viewer", "Mode", "Fastest")
+					this.iMode := getSetting("Telemetry Viewer", "Mode", "Last")
 
 					if (getSetting("Telemetry Viewer", "Provider", "Internal") != provider) {
 						collector := this.TelemetryCollector
@@ -5265,11 +5265,18 @@ editTelemetrySettings(telemetryViewerOrCommand, arguments*) {
 
 		settingsGui.SetFont("Norm", "Arial")
 
-		settingsGui.Add("Text", "x16 y16 w100 h23 +0x200", translate("Selection"))
-		displayDropDown := settingsGui.Add("DropDownList", "x120 yp+1 w150 Choose1", collect(["Default", "Fastest", "Last"], translate))
+		settingsGui.SetFont("Italic", "Arial")
 
-		displayDropDown.Choose(inList(["Default", "Fastest", "Last"]
-									, getSetting("Telemetry Viewer", "Mode", "Fastest")))
+		settingsGui.Add("GroupBox", "x8 y16 w262 h9", translate("Plot"))
+		settingsGui.Add("Text", "x100 yp+7 w170 0x10")
+
+		settingsGui.SetFont("Norm", "Arial")
+
+		settingsGui.Add("Text", "x16 yp+14 w100 h23 +0x200", translate("Display"))
+		displayDropDown := settingsGui.Add("DropDownList", "x120 yp+1 w150 Choose1", collect(["Selection", "Fastest", "Last"], translate))
+
+		displayDropDown.Choose(inList(["Selection", "Fastest", "Last"]
+									, getSetting("Telemetry Viewer", "Mode", "Last")))
 
 		settingsGui.SetFont("Italic", "Arial")
 
@@ -5296,8 +5303,11 @@ editTelemetrySettings(telemetryViewerOrCommand, arguments*) {
 			editTelemetrySettings("UpdateState")
 		}
 
-		if !arguments[1]
+		if !arguments[1] {
+			displayDropDown.Enabled := false
 			providerDropDown.Enabled := false
+			endPointEdit.Enabled := false
+		}
 
 		settingsGui.Opt("+Owner" . telemetryViewerOrCommand.Window.Hwnd)
 
@@ -5312,7 +5322,7 @@ editTelemetrySettings(telemetryViewerOrCommand, arguments*) {
 			if (result == kCancel)
 				return false
 			else if (result == kOk) {
-				setSetting("Telemetry Viewer", "Mode", ["Default", "Fastest", "Last"][displayDropDown.Value])
+				setSetting("Telemetry Viewer", "Mode", ["Selection", "Fastest", "Last"][displayDropDown.Value])
 
 				if (providerDropDown.Value = 1)
 					setSetting("Telemetry Viewer", "Provider", "Internal")

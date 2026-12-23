@@ -34,7 +34,7 @@ Here is a short video which shows how to configure Simulator Controller for the 
 
 #### Latest release build
 
-[7.4.2.2-release](https://cutt.ly/wyL7SHgp) (Changes: Telemetry default file name according to conventions, Support for startup profile reordering, Fixed Genesis GMR-001, Support for the Yandex V3 speech synthesis, Fixed profile startup with missing units, Fixed several issues for *iRacing*, Fixed an error when creating log book entries from Issue Analyzer in "Setup Workbench".)
+[7.4.2.2-release](https://cutt.ly/wyL7SHgp) (Changes: Telemetry default file name according to conventions, Support for Startup Profile reordering, Fixed Genesis GMR-001, Support for the Yandex V3 speech synthesis, Fixed profile startup with missing units, Fixed several issues for *iRacing*, Fixed an error when creating log book entries from Issue Analyzer in "Setup Workbench".)
 
 Please read the [Release Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Release-Notes#7420) and - sometimes even more important - the release specific [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-742) of this version and all the versions you might have skipped, before installing and using this version.
 
@@ -46,7 +46,7 @@ Please read the [Release Notes](https://github.com/SeriousOldMan/Simulator-Contr
 
 #### Current development build
 
-[7.4.3.0-release]() (Early build for 7.4.3. Changes: Auto save for track automations, Export/Import for track automations, Integrated script editor for controller function actions, Update LLM Runtime, Migrated to AHK 2.1-Alpha.41, New car models for "Setup Workbench", Fixed telemetry naming in "Setup Workbench", Updated Lua module naming conventions.)
+[7.4.3.0-release]() (Early build for 7.4.3. Changes: Auto save for track automations, Export/Import for track automations, Integrated script editor for controller function actions, Update LLM Runtime, Migrated to AHK 2.1-Alpha.41, New car models for "Setup Workbench", Fixed telemetry naming in "Setup Workbench", Updated Lua module naming conventions, Startup cript support for Startup Profiles.)
 
 Please read the [Release Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Release-Notes#7430) and - sometimes even more important - the release specific [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-743) of this version and all the versions you might have skipped, before installing and using this version.
 

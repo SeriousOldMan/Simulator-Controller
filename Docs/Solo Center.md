@@ -16,7 +16,7 @@ Do **not** start the "Solo Center" after you have already started your session i
 
 ###### Notes
 
-- As mentioned, the Assistants are responsible to collect and prepare the data and supply it to the "Solo Center". Therefore, if the Assistants have been deactivated, for example by using a [startup profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles), only rudimentary information will be available in the "Solo Center".
+- As mentioned, the Assistants are responsible to collect and prepare the data and supply it to the "Solo Center". Therefore, if the Assistants have been deactivated, for example by using a [Startup Profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles), only rudimentary information will be available in the "Solo Center".
 - If you are [running a team session](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Team-Server#running-a-team-session), the "Solo Center" cannot be used (it will simply ignore the running session), since all data duties are handled by the Team Server in this case. But you may want to use the "Team Center" to control your race in this case anyway.
 - The "Solo Center" benefits from a high data update frequency of the Race Assistants. Therefore, if your PC is powerful enough, you can lower this value in the settings of the ["Session Database"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings#data-settings):
 

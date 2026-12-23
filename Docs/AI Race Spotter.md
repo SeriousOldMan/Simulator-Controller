@@ -357,7 +357,7 @@ For Track Automations to be active, you must enable them when you are on the tra
 1. The ["Race Spotter" plugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-race-spotter) provides an action, which you can bind to your controller to enable or disable Track Automations.
 2. The are also controller action functions ["enableTrackAutomation" and "disableTrackAutomation"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions#track-automation) available. Using them, you can define custom voice commands, for example.
 3. Automations can also be enabled in the Windows tray menu of the "Simulator Controller" process.
-4. And a corresponding function is available for [startup profiles](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles).
+4. And a corresponding function is available for [Startup Profiles](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles).
 
 There are other methods, but the ones mentioned above are the most common ones.
 

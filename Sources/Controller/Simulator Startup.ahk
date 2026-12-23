@@ -1783,7 +1783,8 @@ loadStartupProfiles(target, fileName := false) {
 								, "Mode", hasTeamServer ? getMultiMapValue(settings, "Profiles", name . ".Mode", "Solo") : false
 								, "Tools", values2String(",", tools*)
 								, "Units", getMultiMapValue(settings, "Profiles", name . ".Units", false)
-								, "Simulator", getMultiMapValue(settings, "Profiles", name . ".Simulator", false))
+								, "Simulator", getMultiMapValue(settings, "Profiles", name . ".Simulator", false)
+								, "Startup", getMultiMapValue(settings, "Profiles", name . ".Startup", false))
 
 		if !profile["Mode"]
 			profile["Mode"] := "Solo"
@@ -1830,6 +1831,7 @@ loadStartupProfiles(target, fileName := false) {
 		setMultiMapValue(settings, "Profiles", name . ".Tools", profile["Tools"])
 		setMultiMapValue(settings, "Profiles", name . ".Units", profile["Units"])
 		setMultiMapValue(settings, "Profiles", name . ".Simulator", profile["Simulator"])
+		setMultiMapValue(settings, "Profiles", name . ".Startup", profile["Startup"])
 
 		for ignore, assistant in kRaceAssistants
 			if (profile[assistant] != "Default")
@@ -1860,7 +1862,9 @@ loadStartupProfiles(target, fileName := false) {
 		setMultiMapValue(settings, "Session", "Mode", selected["Mode"])
 		setMultiMapValue(settings, "Session", "Tools", selected["Tools"])
 		setMultiMapValue(settings, "Session", "Units", selected["Units"])
+		setMultiMapValue(settings, "Session", "Startup", selected["Startup"])
 		setMultiMapValue(settings, "Session", "Simulator", selected.Has("Simulator") ? selected["Simulator"] : false)
+		setMultiMapValue(settings, "Session", "Startup", selected.Has("Simulator") ? selected["Startup"] : false)
 
 		for ignore, assistant in kRaceAssistants
 			if (selected[assistant] != "Default") {
@@ -2180,7 +2184,8 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 									, "Mode", (hasTeamServer ? getMultiMapValue(settings, "Profiles", name . ".Mode", "Solo") : "Solo")
 									, "Tools", values2String(",", tools*)
 									, "Units", getMultiMapValue(settings, "Profiles", name . ".Units", false)
-									, "Simulator", getMultiMapValue(settings, "Profiles", name . ".Simulator", false))
+									, "Simulator", getMultiMapValue(settings, "Profiles", name . ".Simulator", false)
+									, "Startup", getMultiMapValue(settings, "Profiles", name . ".Startup", false))
 
 			if !profile["Mode"]
 				profile["Mode"] := "Solo"
@@ -2254,6 +2259,7 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 			setMultiMapValue(settings, "Profiles", name . ".Tools", profile["Tools"])
 			setMultiMapValue(settings, "Profiles", name . ".Units", profile["Units"])
 			setMultiMapValue(settings, "Profiles", name . ".Simulator", profile["Simulator"])
+			setMultiMapValue(settings, "Profiles", name . ".Startup", profile["Startup"])
 
 			for ignore, assistant in kRaceAssistants
 				if (profile[assistant] != "Default")
@@ -2287,6 +2293,7 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 			setMultiMapValue(settings, "Session", "Tools", profile["Tools"])
 			setMultiMapValue(settings, "Session", "Units", profile["Units"])
 			setMultiMapValue(settings, "Session", "Simulator", profile["Simulator"])
+			setMultiMapValue(settings, "Session", "Startup", profile["Startup"])
 
 			for ignore, assistant in kRaceAssistants
 				if (profile[assistant] != "Default") {
@@ -2317,7 +2324,7 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 
 		profile := CaseInsenseMap("Name", "", "Mode", "Solo", "Tools", ""
 								, "Simulator", false, "Assistant.Autonomy", "Default"
-								, "Units", allUnits()[1])
+								, "Units", allUnits()[1], "Startup", false)
 
 		for ignore, assistant in kRaceAssistants
 			profile[assistant] := "Default"
@@ -2348,6 +2355,7 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 		profilesEditorGui["profilePitwallDropDown"].Choose(1 + inList(hasTeamServer ? ["Solo Center", "Team Center", "Team Center Lite"] : ["Solo Center"], profile["Tools"]))
 		profilesEditorGui["profileUnitsDropDown"].Choose(Max(1, inList(allUnits(), profile["Units"])))
 		profilesEditorGui["profileSimulatorDropDown"].Choose(1 + inList(string2Values("|", getMultiMapValue(kSimulatorConfiguration, "Configuration", "Simulators", "")), profile["Simulator"]))
+		profilesEditorGui["profileStartupEdit"].Text := (profile["Startup"] ? profile["Startup"] : "")
 
 		profilesEditorGui["profileAutonomyDropDown"].Choose(inList(["Yes", "No", "Default"], profile["Assistant.Autonomy"]))
 
@@ -2404,6 +2412,7 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 			profile["Mode"] :=  ["Solo", "Team"][profilesEditorGui["profileModeDropDown"].Value]
 			profile["Units"] := profilesEditorGui["profileUnitsDropDown"].Text
 			profile["Tools"] := ["", "Solo Center", "Team Center", "Team Center Lite"][profilesEditorGui["profilePitwallDropDown"].Value]
+			profile["Startup"] := ((Trim(profilesEditorGui["profileStartupEdit"].Text) != "") ? Trim(profilesEditorGui["profileStartupEdit"].Text) : false)
 
 			if (profilesEditorGui["profileSimulatorDropDown"].Text = translate("None"))
 				profile["Simulator"] := false
@@ -2738,6 +2747,17 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 
 			editStartupProfiles("Update State")
 		}
+		else if (arguments[1] = "File") {
+			profilesEditorGui.Opt("+OwnDialogs")
+
+			OnMessage(0x44, translateSelectCancelButtons)
+			fileName := withBlockedWindows(FileSelect, 1, profilesEditorGui["profileStartupEdit"].Text
+													 , translate("Select executable file..."), "Script (*.*)")
+			OnMessage(0x44, translateSelectCancelButtons, 0)
+
+			if fileName
+				profilesEditorGui["profileStartupEdit"].Text := fileName
+		}
 		else if (arguments[1] = "ManageSession") {
 			if editStartupProfiles(kEvent, "ProfileSave") {
 				profilesEditorGui.Block()
@@ -3061,6 +3081,8 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 			profilesEditorGui["profileUnitsDropDown"].Enabled := true
 			profilesEditorGui["profilePitwallDropDown"].Enabled := true
 			profilesEditorGui["profileSimulatorDropDown"].Enabled := true
+			profilesEditorGui["profileStartupEdit"].Enabled := true
+			profilesEditorGui["profileStartupButton"].Enabled := true
 
 			profilesEditorGui["profileAutonomyDropDown"].Enabled := true
 
@@ -3108,6 +3130,9 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 			profilesEditorGui["profilePitwallDropDown"].Choose(0)
 			profilesEditorGui["profileSimulatorDropDown"].Enabled := false
 			profilesEditorGui["profileSimulatorDropDown"].Choose(0)
+			profilesEditorGui["profileStartupEdit"].Enabled := false
+			profilesEditorGui["profileStartupEdit"].Text := ""
+			profilesEditorGui["profileStartupButton"].Enabled := false
 
 			profilesEditorGui["profileAutonomyDropDown"].Enabled := false
 			profilesEditorGui["profileAutonomyDropDown"].Choose(0)
@@ -3266,6 +3291,10 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 
 		profilesEditorGui.Add("Text", "x" . x0 . " yp+23 w120 h23 +0x200", translate("Simulator"))
 		profilesEditorGui.Add("DropDownList", "x" . x1 . " yp+1 w" . (392 - (x1 - x0)) . " vprofileSimulatorDropDown", concatenate([translate("None")], string2Values("|", getMultiMapValue(kSimulatorConfiguration, "Configuration", "Simulators", ""))))
+
+		profilesEditorGui.Add("Text", "x" . x0 . " yp+23 w120 h23 +0x200", translate("Command"))
+		profilesEditorGui.Add("Edit", "x" . x1 . " yp+1 w" . (392 - (x1 - x0 + 24)) . " vprofileStartupEdit")
+		profilesEditorGui.Add("Button", "x" . (x1 + (392 - (x1 - x0 + 23))) . " yp w23 h23 vprofileStartupButton", translate("...")).OnEvent("Click", editStartupProfiles.Bind(kEvent, "File"))
 
 		settingsTab := profilesEditorGui.Add("Tab3", "x" . x0 . " yp+30 w392 h180 Section", collect(hasTeamServer ? ["Assistants", "Team", "Functions"] : ["Assistants", "Functions"], translate))
 

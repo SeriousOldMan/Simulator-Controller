@@ -81,7 +81,7 @@ The second group lets you decide whether to start the different feedback compone
 
 If you have some additional tasks to run whenever you startup Simulator Controller, for example starting up the software for your VR headset, you can place the required commands in a file named "Startup.bat" or "Startup.cmd", which must be placed in the *Simulator Controller\Programs* folder which is located in your user *Documents* folder.
 
-Lastly, you can use the [startup profiles](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles) to control which Assistants will support you in a session and what functions of Simulator Controller will be activated by default.
+Lastly, you can use the [Startup Profiles](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles) to control which Assistants will support you in a session and what functions of Simulator Controller will be activated by default.
 
 ### Customizing Controller Notifications
 
@@ -152,7 +152,7 @@ Simulataor Controller is a modular software and consists of many functions, whic
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Simulator%20Controller%20Menu.JPG)
 
-Beside manually enabling and disabling functions when enterring a session, you can also manage your preferences using the so called startup profiles as described in the following section.
+Beside manually enabling and disabling functions when enterring a session, you can also manage your preferences using the so called Startup Profiles as described in the following section.
 
 > ###### Important
 >
@@ -160,26 +160,32 @@ Beside manually enabling and disabling functions when enterring a session, you c
 
 ### Startup Profiles
 
-Managing the different functions, as well as some function specific configurations and settings can be quite time-consuming, when you participate in very different kind of sessions. The setup for a team race using the [Team Server](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Team-Server) is very different from running a local practice session or a race against the AI of a given simulator. Therefore, Simulator Controller provides the possibility to manage the most common settings as a profile and you can choose and activate a given profile while starting Simulator Controller by clicking on the green triangle. You can open the startup profiles editor by either exactly hitting the small cog wheel icon in the "Startup" button or by holding down the Control key while clicking on the "Startup" button. The following window appears:
+Managing the different functions, as well as some function specific configurations and settings can be quite time-consuming, when you participate in very different kind of sessions. The setup for a team race using the [Team Server](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Team-Server) is very different from running a local practice session or a race against the AI of a given simulator. Therefore, Simulator Controller provides the possibility to manage the most common settings as a profile and you can choose and activate a given profile while starting Simulator Controller by clicking on the green triangle. You can open the Startup Profiles editor by either exactly hitting the small cog wheel icon in the "Startup" button or by holding down the Control key while clicking on the "Startup" button. The following window appears:
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Startup%20Profiles%201.JPG)
 
-In this editor you create as many different startup profiles as you want. Only one of them will be active as indicated by the checkmark in the list and will be used during the startup process. The profile named "Standard" is special, as it indicates **no** startup profile (all settings will be loaded *normally* from the sources described above).
+In this editor you create as many different Startup Profiles as you want. Only one of them will be active as indicated by the checkmark in the list and will be used during the startup process. The profile named "Standard" is special, as it indicates **no** Startup Profile (all settings will be loaded *normally* from the sources described above).
 
-If you want to create a startup profile, click on the button with the small "+" and give this profile a unique name. You may also use the copy button to create a copy of an already existing profile, but make sure that you change the name afterwards, so that all profile names are unique. And you can also export and import profiles to share them with your team mates, for example, using the corresponding buttons. Also take care here that all your profile names are unique before leaving the dialog.
+If you want to create a Startup Profile, click on the button with the small "+" and give this profile a unique name. You may also use the copy button to create a copy of an already existing profile, but make sure that you change the name afterwards, so that all profile names are unique. And you can also export and import profiles to share them with your team mates, for example, using the corresponding buttons. Also take care here that all your profile names are unique before leaving the dialog.
 
 > ###### Good to know
 >
 > 1. If you hold down the Control key when clicking on the "Download" button, only the currently selected profile will be exported, otherwise all your profiles will be in the export file.
-> 2. You can reorder the startup profiles using the up and down buttons. The order will be helpful, when the startup menu is used (see below).
+> 2. You can reorder the Startup Profiles using the up and down buttons. The order will be helpful, when the startup menu is used (see below).
 
 You can choose whether a profile will start a solo or a team session and you can decide whether you want to run the ["Solo Center"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Solo-Center), ["Team Center"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Team-Center) or ["Team Center Lite"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Team-Center#normal-vs-simple-user-interface) (a simplified version of "Team Center") automatically during startup. Please note, that running the "Team Center" is only useful in a team session.
 
-The set of units you choose here will be active for all applications and Assistants run by the selected startup profile. This can be very helpful, when a simulator is using specific units that cannot be changed and you want Simulator Controller to match those units.
+The set of units you choose here will be active for all applications and Assistants run by the selected Startup Profile. This can be very helpful, when a simulator is using specific units that cannot be changed and you want Simulator Controller to match those units.
 
 If you choose one of a the simulators that have been registered for Simulator Controller, this simulator will be started automatically after all other startup tasks have finished.
 
-And you can choose furthermore which Assistants will be available and whether they will talk and listen to you.
+Lastly, you can specify a script or an additional program that should be run, when this profile is started. This is additional to the startup scripting support described [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#customizing-startup-configuration) and is specific for the selected Startup Profile.
+
+> ###### Good to know
+>
+> The command will be run using the ["execute" action function](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions#trigger-actions). Thereby, if you select a Lua script here, this script will be run in the "Simulator Controller" process and will have access to all available [script modules](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules).
+
+In the lower part of the window you can choose furthermore which Assistants will be available and whether they will talk and listen to you.
 
 | Setting  | Description |
 | -------- | ----------- |
@@ -191,17 +197,17 @@ And you can choose furthermore which Assistants will be available and whether th
 
 > ###### Good to know
 >
-> Although it is technically possible to configure an Assistant with enabled voice output, but disabled voice recognition, this kind of configuration is not offered in the startup profiles, since in environment with an active *Push-To-Talk* button, this configuration is not necessary.
+> Although it is technically possible to configure an Assistant with enabled voice output, but disabled voice recognition, this kind of configuration is not offered in the Startup Profiles, since in environment with an active *Push-To-Talk* button, this configuration is not necessary.
 
 Additionally, you can activate the ["Autonomous Mode" for strategy handling](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Strategist#tab-strategy) by the Assistants, if required. "Default" is available here as well.
 
 For a more detailed description of the different settings, see [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#non-standard-voice-configurations).
 
-If the Team Server is part of your configuration and if you have chosen "Team" as the *Mode* of the startup profile, you can configure all [team session](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Team-Server) related stuff on the second tab.
+If the Team Server is part of your configuration and if you have chosen "Team" as the *Mode* of the Startup Profile, you can configure all [team session](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Team-Server) related stuff on the second tab.
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Startup%20Profiles%202.JPG)
 
-If you are the team manager, you can open up the [team management dialog](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#team-management) by clicking on the "Manage..." button. When you have created and saved a new team session there it will be loaded into the startup profile automatically. Otherwise, if you participate as a driver in a team session, you can either use the application "Race Settings" to manage your driver credentials, or you can enter them directly into the startup profile by chosing "Save with Profile" in the *Credential* drop down. The input fields below have the same meaning and behavior as those in the ["Race Settings"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Team-Server#preparing-a-team-session) application.
+If you are the team manager, you can open up the [team management dialog](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#team-management) by clicking on the "Manage..." button. When you have created and saved a new team session there it will be loaded into the Startup Profile automatically. Otherwise, if you participate as a driver in a team session, you can either use the application "Race Settings" to manage your driver credentials, or you can enter them directly into the Startup Profile by chosing "Save with Profile" in the *Credential* drop down. The input fields below have the same meaning and behavior as those in the ["Race Settings"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Team-Server#preparing-a-team-session) application.
 
 On the last tab you can select or deselect several functions provided by the different plugins of Simulator Controller. What is available here, totally depends on your overall configuration.
 
@@ -238,13 +244,13 @@ The checkbox for each function has three states - selected, deselected and indet
 |                  | Front Vibration                       | Controller Action | Enables or disables the the vibration motors at the front of the rig. |
 |                  | Rear Vibration                        | Controller Action | Enables or disables the the vibration motors at the rear of the rig. |
 
-Finally, if you are ready to start, choose the profile you want to start with and close the startup profiles editor. Then click again on the green triangle to start Simulator Controller with the selected profile. As a shortcut, you can hold down the Control key while saving and closing the startup profiles editor, which will trigger the startup process automatically.
+Finally, if you are ready to start, choose the profile you want to start with and close the Startup Profiles editor. Then click again on the green triangle to start Simulator Controller with the selected profile. As a shortcut, you can hold down the Control key while saving and closing the Startup Profiles editor, which will trigger the startup process automatically.
 
 ###### Notes
 
-1. If you want "Simulator Startup" to use a specific startup profile independent from what is chosen in the configuration of the startup profiles, you can run "Simulator Startup.exe" with the "-Startup [Profile]" option, where *[Profile]* is the name of the profile you want to use (possibly enclosed in quotes). This is especially helpful together with the "-NoLaunchPad" option, when running "Simulator Startup" from a Stream Deck, for example.
+1. If you want "Simulator Startup" to use a specific Startup Profile independent from what is chosen in the configuration of the Startup Profiles, you can run "Simulator Startup.exe" with the "-Startup [Profile]" option, where *[Profile]* is the name of the profile you want to use (possibly enclosed in quotes). This is especially helpful together with the "-NoLaunchPad" option, when running "Simulator Startup" from a Stream Deck, for example.
 
-2. If you click on the "Startup" button and hold down the mouse button for at least a second, a menu will appear with all available startup profiles. If you choose one here, the startup process will use this profile and this profile will be selected as the default profile for all subsequent startups.
+2. If you click on the "Startup" button and hold down the mouse button for at least a second, a menu will appear with all available Startup Profiles. If you choose one here, the startup process will use this profile and this profile will be selected as the default profile for all subsequent startups.
 
 ### Connecting to remote simulators
 
@@ -398,7 +404,7 @@ Normally you will use a standard configuration for voice control, which means, t
 
   2. Silent Assistant(s)
   
-     Choosing an Assitant to be *silent* in a startup profile will completely disable voice output and input for this Assistant. Commands issued by a Button Box or Stream Deck will still work and especially the remote control of the "Team Center" will work as well.
+     Choosing an Assitant to be *silent* in a Startup Profile will completely disable voice output and input for this Assistant. Commands issued by a Button Box or Stream Deck will still work and especially the remote control of the "Team Center" will work as well.
 
   3. No voice control for one or more Assistant(s)
   

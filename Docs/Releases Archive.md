@@ -444,7 +444,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
 
 #### Fixes
 
-  - The Spotter no longer raises errors when set to muted or silent in a [startup profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles).
+  - The Spotter no longer raises errors when set to muted or silent in a [Startup Profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles).
   - Fixed several errors in the grammars of the Spotter.
   - Temporary files created while importing into the "Session Database" are now removed correctly.
   - The low level Spotter process no longer crashes when cars join a session after the session has been started already.
@@ -497,7 +497,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   - The Driving Coach provides a new coaching mode that helps you to learn braking points and effective braking techniques. When this coaching mode is active, the Coach will tell you how to brake and also will tell you exactly where to brake and where to release the brake again. This coaching mode is based on telemetry data, therefore using a reference lap from a fast and experienced driver is the key for success.
     - See the [added documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Driving-Coach#practicing-braking-points) for more information about this new coching mode.
     - A [new voice command for the Driving Coach](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Driving-Coach-Commands-(EN)) lets you activate brake coaching.
-	- New "Brake Coaching" function in the [startup profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles), which automatically starts telemetry based coaching and brake coaching by the Driving Coach when this startup profile is active.
+	- New "Brake Coaching" function in the [Startup Profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles), which automatically starts telemetry based coaching and brake coaching by the Driving Coach when this Startup Profile is active.
 	- Brake coaching can also be started by choosing the corresponding item in the tray menu of the Simulator Controller process.
 	- A new action "BrakeCoaching" has been defined for the Driving Coach plugin, which let you activate brake coaching using a button on your wheel, your Button Box or your Stream Deck.
 	- A new icon in the Stream Deck icon set is provided for the new "BrakeCoaching" action.
@@ -1699,7 +1699,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
      - You can use the new "Scan" method while in the "Edit" mode of the track map in the Telemetry Viewer. Track sections will be created based on the currently selected telemetry data. Since this is a heuristical approach, please check (and edit) the created section starting points afterwards. Once you are fine with the track sections, store them permanently using the "Save" button.
      - The Telemetry Viewer will also create track sections on the fly, if no sections have been created and stored together with the track in the session database so far. Since this is using a quite complex data analysis, it takes a few seconds each time, and it is also not perfect, as just mentioned. Therefore I recommend to do it once and store the track sections into the session database.
      - The Driving Coach will also use automatically generated track sections if none are yet configured for the given track. Same remarks apply here.
-  8. New "On-track Coaching" function in the [startup profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles), which automatically starts telemetry based coaching and on-track coaching by the Driving Coach when this startup profile is active.
+  8. New "On-track Coaching" function in the [Startup Profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles), which automatically starts telemetry based coaching and on-track coaching by the Driving Coach when this Startup Profile is active.
   9. On-track coaching can now also enabled from the tray menu of the "Simulator Controller" process.
   10. Additional arguments for the controller action functions [*startTelemetryCoaching* and *startTrackCoaching*](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions), that let you control whether the Driving Coach will confirm the command.
   11. Support for an additional session type named "Time Trial" has been added to all applications.
@@ -1716,7 +1716,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   4. A new controller action "Interrupt" is available for all Assistants, which can be used to interrupt a lengthy speech. Bind it to a button on your steering wheel for all Assistants, for example.
   5. New Stream Deck icon for the above "Interrupt" action.
   6. The telemetry importer has been improved to also read the lap time, sector times, and so on, if this information is available. This is useful, when importing lap telemetry data after a race from the telemetry collection of the Driving Coach, which is located in [Documents]\Simulator Controller\Temp\Driving Coach\Telemetry.
-  7. A new convinience shortcut has been implemented in "Simulator Startup" to select the startup profile. Hold down the mouse button for at least a second when clicking on the "Startup" button to choose the profile for the next startup. See the [extended documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#notes) for more information.
+  7. A new convinience shortcut has been implemented in "Simulator Startup" to select the Startup Profile. Hold down the mouse button for at least a second when clicking on the "Startup" button to choose the profile for the next startup. See the [extended documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#notes) for more information.
   8. The Driving Coach now supplies a basic and somewhat [restricted on-track coaching](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Driving-Coach#using-the-driving-coach-without-a-llm) when a LLM for the Coach has not yet been configured. Since this is the default configuration for a fresh installation, the Coach is already usable to some extent without being fully configured.
   9. The automatic startup of the on-track coaching as described [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Driving-Coach#automatic-activation-of-coaching-mode) has been updated, so that the acquired knowledge does not get removed after the end of a session.
   10. "Session Database" now supports to open the documentation for the selected database category by holding down the Control key when clicking on the category. Or you can click on the small "Documentation" button in the upper right corner of the main window.
@@ -2117,7 +2117,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   6. The automatic choice of the next tyre set in *Assetto Corsa Competizione* are now display as "Auto" and no longer as **0** in "Race Center".
   7. Fixed the unit conversion of tyre pressures in the API of *Automobilista 2*. The API documentation says the values are reported as PSI, but they are actually in kPa.
   8. Fixed the reporting of remaining laps by the Spotter for races with fixed number of laps.
-  9. More consistency checks for Startup Profiles. It is no longer possible to create a startup profile with no name.
+  9. More consistency checks for Startup Profiles. It is no longer possible to create a Startup Profile with no name.
 
 ## 5.7.7.0-release 06/21/24
   1. Minor bugfixes, as always
@@ -2282,7 +2282,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   2. Documentation updates here and there, as always
   3. Fixed a bug in "Simulator Setup", where simulator localization on the basic setup page did not work.
   4. The "NextPitstop" action of the Race Strategist will ask for confirmation before instructing the Engineer even in full autonomous mode.
-  5. The active startup profile is now displayed below the startup button in "Simulator Startup".
+  5. The active Startup Profile is now displayed below the startup button in "Simulator Startup".
   6. The Spotter now starts track mapping immediately after the end of the first lap.
   7. Finished sessions will stay at least a week untouched on the Team Server.
   8. Removed "Save Session" from "Race Center" and "Practice Center", which was confusing to many users. You now always save a copy to your local hard drice.
@@ -2558,7 +2558,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
      - New standard setup settings for separate left / right aero height for "Setup Workbench". Please note, that this setting is not enabled by default in *Assetto Corsa*.
      - New standard setup settings for separate left / right aero wings for "Setup Workbench". Please note, that this setting is not enabled by default in *Assetto Corsa*.
   8. Optimized layout of the setup editor in "Setup Workbench" to give the settings editor more room.
-  9. New "-Startup" argument for "Simulator Startup", which let's you choose the [startup profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles) to launch independent of what has been configured.
+  9. New "-Startup" argument for "Simulator Startup", which let's you choose the [Startup Profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles) to launch independent of what has been configured.
   10. Added track meta data for Spielberg in *Assetto Corsa Competizione*.
   11. Added basic car meta data for the new cars in *Assetto Corsa Competizione*. Setup meta data for the "Setup Workbench" will follow with the next release.
   12. New car models for "Setup Workbench":
@@ -2599,18 +2599,18 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   6. Fixed some edge cases for Full Course Yellow handling by the Strategist.
   7. Fixed a bug in "Strategy Workbench", where in some cases the fuel calculation for races with formation lap was too high, resulting in too much fuel left at the end of the race.
   8. The default for *Save* mode in "Simulator Configuration" is now "Auto". If you changed the setting already, your choice will be preserved.
-  9. When the race settings are modified with the "Race Settings" app while already being in a session, all choices of the active startup profile are also incorporated.
+  9. When the race settings are modified with the "Race Settings" app while already being in a session, all choices of the active Startup Profile are also incorporated.
   10. The translation for the French language has been finalized by @SlatMars, with "Simulator Setup" now also available with a user interface in French.
   11. The "Controller Actions Editor" now shows preview icons in the list of available actions.
   12. The new logo for Simulator Controller has been added to the splash screens.
-  13. The preset "Race Engineer w/o Pitstop Control" has been deprecated because this setting is now available in the startup profiles (named "Pitstop Service").
+  13. The preset "Race Engineer w/o Pitstop Control" has been deprecated because this setting is now available in the Startup Profiles (named "Pitstop Service").
   14. The Stream Deck Icons are now also available when the French language is selected.
   15. New car models for "Setup Workbench":
       - Assetto Corsa
         - BMW Z4 E89
 
 ## 5.5.2.1-release 01/06/24
-  1. Fixed several bugs for function setting application in the new startup profiles.
+  1. Fixed several bugs for function setting application in the new Startup Profiles.
 
 ## 5.5.2.0-release 01/05/24
   1. Minor bugfixes, as always
@@ -2621,18 +2621,18 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   6. Fixed a bug for "Race Center", "Race Reports" and the Race Strategist where starting position were missing in big grid multiclass races.
   7. [Experts] Clarified several aspects in the documentation about [car meta data definition](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Setup-Workbench#introducing-a-new-car) for "Setup Workbench".
   8. [Experts] New [EnumerationHandler](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Setup-Workbench#introducing-new-car-specifications) for car meta data definition in "Setup Workbench".
-  9. "Simulator Startup" now supports the so-called startup profiles, which let you manage and activate the most important configuration settings for solo and team races in a matter of seconds. See the all new [documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles) for more information.
-  10. New [Control key modifiers](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Keyboard-Modifiers) for "Simulator Startup" allow you to quickly open the startup profiles editor and run the startup process automatically when closing the editor. Some of the former keyboard modifiers for "Simulator Startup" have changed, therefore take a close look at the [list of modifiers](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Keyboard-Modifiers).
-  11. Some presets, that were used to disable voice handling completely or to start the Assistants muted, has been deprecated in "Simulator Setup". The functionality is now available in the [startup profiles](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles).
-  12. A new preset has been added to "Simulator Setup" that installs a set of predefined startup profiles for you.
-  13. Information about the active startup profile has been added to the "System Monitor".
+  9. "Simulator Startup" now supports the so-called Startup Profiles, which let you manage and activate the most important configuration settings for solo and team races in a matter of seconds. See the all new [documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles) for more information.
+  10. New [Control key modifiers](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Keyboard-Modifiers) for "Simulator Startup" allow you to quickly open the Startup Profiles editor and run the startup process automatically when closing the editor. Some of the former keyboard modifiers for "Simulator Startup" have changed, therefore take a close look at the [list of modifiers](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Keyboard-Modifiers).
+  11. Some presets, that were used to disable voice handling completely or to start the Assistants muted, has been deprecated in "Simulator Setup". The functionality is now available in the [Startup Profiles](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles).
+  12. A new preset has been added to "Simulator Setup" that installs a set of predefined Startup Profiles for you.
+  13. Information about the active Startup Profile has been added to the "System Monitor".
   14. The Button Box visual representation got a little bit slicker.
   15. The memory of the Driving Coach is not cleared any longer after the end of a session, so that ou can talk about our recent race after crossing the finish line, for example.
   16. New version of the Team Server with some internal changes. If you are running your onw Team Server, you have to redeploy it.
   17. Added support for new AI driver swap in Automobilista 2.
   18. Optimized keyboard navigation in list views.
   19. All dialog boxes like alerts, file selectors, and so on, now fully shield their underlying windows against user interaction.
-  20. [Developer] Information about the active startup profile has been added to the "Session State.json" file.
+  20. [Developer] Information about the active Startup Profile has been added to the "Session State.json" file.
   21. [Developer] Information about the pitstop forecast has been added to the "Session State.json" file.
   22. [Developer] The new function *withBlockedWindows* allows you to execute a function with all open windows blocked against interaction.
   23. [Internal] Migrated to AHK version 2.0.11.

@@ -1891,7 +1891,7 @@ Now let's have a look at each oject:
 			"Profile": "Standard"
 		}
 
-   The property "Session" can have the values "Practice", "Qualifying", "Race", "Time Trial" and "Other" and "Profile" specifies the [startup profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles) in use.
+   The property "Session" can have the values "Practice", "Qualifying", "Race", "Time Trial" and "Other" and "Profile" specifies the [Startup Profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles) in use.
 
 3. *Duration*
 

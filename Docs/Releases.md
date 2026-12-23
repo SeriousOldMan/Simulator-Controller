@@ -60,6 +60,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   - Changes to track automations in the "Session Database" are now saved automatically. The "Save" button has been removed.
   - The selected track automation can be saved to a file and can be uploaded to a different car on the same track or can be passed to a team mate, or...
   - You can now control which telemetry data is displayed in the Telemetry Viewer while driving using the settings dialog.
+  - [Experts] You can now specify an external script to be executed as part of the startup process defined by a [Startup Profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles).
   - [Experts] A [script editor for Lua](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-controller) has been integrated for controller function actions. This will make using Lua scripts for controller actions much more simple.
   - [Experts] The topics in the [script module Assistants](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-assistants) for Lua scripts has changed. You should change your scripts if you are using this module, because the *old* topics are deprecated and may be removed in a future version.
   - [Experts] The functions "Assistant.RaiseEvent" and "Assistant.TriggerAction" have been renamed to "Assistant.Raise" and "Assistant.Trigger" in the [script module Assistants](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-assistants) for Lua scripts. You should change your scripts if you are using this module, because the *old* names are deprecated and may be removed in a future version.
@@ -201,7 +202,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   - Fixed a bug in the settings dialog of the "System Monitor", that prevented the correct loading of the last saved settings.
   - Fixed several potential UTF-related problems in the track names of *Le Mans Ultimate*.
   - Fixed a bug for the Driving Coach that prevented the Coach from telling you that he is available for coaching when a session restarts.
-  - Fixed a bug in the automatic unit selection as defined by a startup profile.
+  - Fixed a bug in the automatic unit selection as defined by a Startup Profile.
   
 #### Changes
 
@@ -426,7 +427,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   
 #### Changes
 
-  - It is now possible to define several sets of units, for example "Metric", "Imperial" or whatever you like. Switching between unit sets if possible using [startup profiles](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles). This allows you to switch to those units which are used by the simulator you are running.
+  - It is now possible to define several sets of units, for example "Metric", "Imperial" or whatever you like. Switching between unit sets if possible using [Startup Profiles](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles). This allows you to switch to those units which are used by the simulator you are running.
   - Implemented several optimizations in the strategy simulation when tyre sets are restricted and tyre wear is quite different between the available tyre compounds.
   - Updated track names database for *Automobilista 2* by @inthebagbud UK.
   - Updated track names database as well as car database for *RaceRoom Racing Experience* by @inthebagbud UK. All cars and tracks are now visible in the "Session Database", for example, if so chosen in the settings.

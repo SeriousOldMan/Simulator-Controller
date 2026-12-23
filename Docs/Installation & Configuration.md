@@ -352,7 +352,7 @@ Please be also aware, that changing any of the units in the user interface of Si
 
 > ###### Good to know
 >
-> You can create several named sets of units and formats. The set that is selected here is the default when running applications from "Simulator Startup", but you can switch to a specific set, when starting using a [startup profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles). This can be very helpful, when a simulator is using specific units that cannot be changed and you want Simulator Controller to match those units.
+> You can create several named sets of units and formats. The set that is selected here is the default when running applications from "Simulator Startup", but you can switch to a specific set, when starting using a [Startup Profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles). This can be very helpful, when a simulator is using specific units that cannot be changed and you want Simulator Controller to match those units.
 
 #### Tab *Voice Control*
 

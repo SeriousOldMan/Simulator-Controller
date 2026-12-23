@@ -345,6 +345,9 @@ class SystemPlugin extends ControllerPlugin {
 				controller.registerPlugin(name, this)
 
 			this.initializeBackgroundTasks()
+
+			if (this.StartupSettings && getMultiMapValue(this.StartupSettings, "Session", "Startup", false))
+				Task.startTask(() => execute(getMultiMapValue(this.StartupSettings, "Session", "Startup")), 2000)
 		}
 	}
 
@@ -918,6 +921,11 @@ execute(command) {
 	}
 
 	SimulatorController.Instance.runningSimulator(&thePlugin)
+
+	command := Trim(command)
+
+	if (InStr(command, "`"") != 1)
+		command := ("`"" . command . "`"")
 
 	if thePlugin
 		thePlugin.activateWindow()

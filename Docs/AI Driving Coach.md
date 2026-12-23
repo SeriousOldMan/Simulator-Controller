@@ -367,7 +367,7 @@ If this mode is active, Aiden will not only give you instructions for the corner
 
 1. On-track coaching will also work in restricted mode, i.e. without a GPT connection (see below), but the instructions given to the driver will be quite simple.
 2. You can either use corner by corner coaching or brake point coaching (see below).
-3. On-track coaching can be enabled by voice command, by enabling the corresponding function in the [startup profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles), by using a button on your Button Box or Stream Deck or by activating it in the tray menu of the "Simulator Controller" process.
+3. On-track coaching can be enabled by voice command, by enabling the corresponding function in the [Startup Profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles), by using a button on your Button Box or Stream Deck or by activating it in the tray menu of the "Simulator Controller" process.
 4. Several [settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings#driving-coach-settings) in the "Session Database" let you control many details of this coaching mode.
 
    - *Distance before Corner*
@@ -421,7 +421,7 @@ The following video gives you a good demonstration of this:
 ##### Notes
 
 1. This works also in restricted mode, i.e. without a GPT connection (see below).
-2. Line coaching can be enabled by voice command, by enabling the corresponding function in the [startup profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles), by using a button on your Button Box or Stream Deck or by activating it in the tray menu of the "Simulator Controller" process.
+2. Line coaching can be enabled by voice command, by enabling the corresponding function in the [Startup Profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles), by using a button on your Button Box or Stream Deck or by activating it in the tray menu of the "Simulator Controller" process.
 3. Several [settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings#driving-coach-settings) in the "Session Database" let you control how precise you have to match the ideal line and where on the track you will get these instructions.
 
    - *Deviation from Ideal Line*
@@ -463,7 +463,7 @@ The following video gives you a good demonstration of this:
 ###### Notes
 
 1. This works also in restricted mode, i.e. without a GPT connection (see below).
-2. Brake coaching can be enabled by voice command, by enabling the corresponding function in the [startup profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles), by using a button on your Button Box or Stream Deck or by activating it in the tray menu of the "Simulator Controller" process.
+2. Brake coaching can be enabled by voice command, by enabling the corresponding function in the [Startup Profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles), by using a button on your Button Box or Stream Deck or by activating it in the tray menu of the "Simulator Controller" process.
 3. Several [settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings#driving-coach-settings) in the "Session Database" let you control what is to be considered hard braking, when trail braking is detected, and so on.
 
    - *Time before Braking Point*
@@ -497,7 +497,7 @@ The following video gives you a good demonstration of this:
 
 This mode also uses the underlying telemtry data system to help you to retain your focus and your motivation to push. Once the Coach detects, that you are loosing pace, he will yell at you and will try to bring your attention back to the tarmac. You can enable this mode by asking the Coach, whether he can help you to keep your focus.
 
-You can activate this mode by asking the Coach "Can you help me to focus?", but it can also be activated using a [startup profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles), a controller action or by using the tray menu of the "Simulator Controller" process.
+You can activate this mode by asking the Coach "Can you help me to focus?", but it can also be activated using a [Startup Profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles), a controller action or by using the tray menu of the "Simulator Controller" process.
 
 You can control the level of verbosity by modifying the *Motivation.TimeLoss* instruction (see above). You can even delete the whole content of this instructions and the Coach will then only tell you that you have lost pace and that you should focus again. But that is only half of the fun, so if the default instruction produces too much output for your taste and distracts you, let's take a look at two alternatives:
 
@@ -528,7 +528,7 @@ But of course, you can go even shorter:
 Normally you will only use the telemetry-based coaching during practice sessions. And maybe you want to have the Coach on your side in each practice session. Always having to ask the Coach to come along can become boring with time. As always with Simulator Controller, there are several methods to do this:
 
 1. Actions (e.g. "TrackCoaching", "BrakeCoaching", etc.) can be bound to buttons on your steering wheel or Button Box.
-2. Also, corresponding functions are available for "On-track Coaching", "Line Coaching", "Brake Coaching" and "Race Motivation" in a [startup profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles). This will not only start the collection of telemetry data, but will also start the coaching mode, once telemetry data is available.
+2. Also, corresponding functions are available for "On-track Coaching", "Line Coaching", "Brake Coaching" and "Race Motivation" in a [Startup Profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles). This will not only start the collection of telemetry data, but will also start the coaching mode, once telemetry data is available.
 3. Or you use the tray menu of the "Simulator Controller" process to activate a coaching mode.
 4. Lastly, and more as an expert example, it is possible to automate almost anything by using the [*Reasoning* booster](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#reasoning-booster).
 

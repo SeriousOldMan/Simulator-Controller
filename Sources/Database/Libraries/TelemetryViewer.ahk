@@ -5280,7 +5280,7 @@ editTelemetrySettings(telemetryViewerOrCommand, arguments*) {
 
 		settingsGui.SetFont("Italic", "Arial")
 
-		settingsGui.Add("GroupBox", "x8 yp+35 w262 h9", translate("Provider"))
+		settingsGui.Add("GroupBox", "x8 yp+26 w262 h9", translate("Provider"))
 		settingsGui.Add("Text", "x100 yp+7 w170 0x10")
 
 		settingsGui.SetFont("Norm", "Arial")

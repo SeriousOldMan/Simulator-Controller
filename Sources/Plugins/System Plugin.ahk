@@ -924,7 +924,7 @@ execute(command) {
 
 	command := Trim(command)
 
-	if ((InStr(command, "`"") != 1) && (InStr(command, "'") != 1))
+	if (InStr(command, A_Space) && (InStr(command, "`"") != 1) && (InStr(command, "'") != 1))
 		command := ("`"" . command . "`"")
 
 	if thePlugin

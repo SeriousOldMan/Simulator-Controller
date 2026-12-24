@@ -39,8 +39,7 @@ global kSHMMessage := 4
 ;;;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -;;;
 
 class MessageManager extends PeriodicTask {
-	static kSHMSize := 10000
-
+	static kSHMSize := getMultiMapValue(readMultiMap(getFileName("Core Settings.ini", kUserConfigDirectory, kConfigDirectory)), "Messages", "MaxSize", 8192)
 	static sSchedule := getMultiMapValue(readMultiMap(getFileName("Core Settings.ini", kUserConfigDirectory, kConfigDirectory)), "Messages", "Schedule", 200)
 
 	static sMessageHandlers := false
@@ -432,7 +431,12 @@ class MessageManager extends PeriodicTask {
 			messages := file.read()
 			message := (request . ":" . category . ":" . encode(data) . "`n")
 
-			if (((StrLen(messages) + StrLen(message) + 1) * 2) < MessageManager.kSHMSize) {
+			msgSize := ((StrLen(message) + 1) * 2)
+
+			if (msgSize > MessageManager.kSHMSize)
+				return true
+
+			if (((StrLen(messages) * 2) + msgSize) < MessageManager.kSHMSize) {
 				file.write(messages . message)
 
 				return true

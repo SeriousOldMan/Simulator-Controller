@@ -33,6 +33,12 @@ class SharedBuffer {
 		}
 	}
 
+	Handle {
+		Get {
+			return this.iHandle
+		}
+	}
+
 	Buffer {
 		Get {
 			return this.iBuffer
@@ -56,6 +62,8 @@ class SharedBuffer {
 	}
 
 	open(size := 10000) {
+		local new := false
+
 		static FILE_MAP_ALL_ACCESS := 0xF001F
 		static PAGE_READ_WRITE := 0x4
 		static INVALID_HANDLE_VALUE := -1
@@ -70,13 +78,16 @@ class SharedBuffer {
 		    if (this.iHandle := DllCall("CreateFileMapping", "Ptr", INVALID_HANDLE_VALUE, "Ptr", 0
 														   , "Int", PAGE_READ_WRITE, "Int", 0
 														   , "Int", size, "Str", this.Name))
-				this.write("")
+				new := true
 			else
 				throw "Unable to create or open the file mapping in SharedBuffer.open..."
 
 		if !(this.iBuffer := DllCall("MapViewOfFile", "Ptr", this.iHandle, "Int", FILE_MAP_ALL_ACCESS
 													, "Int", 0, "Int", 0, "Int", size))
 			throw "Unable to map view of file in SharedBuffer.open..."
+
+		if new
+			this.write("")
 	}
 
 	close() {
@@ -96,7 +107,7 @@ class SharedBuffer {
 										  , "Int", Min(buffer.size, this.Size - offset
 													 , size ?? this.Size - offset))
 		else
-			return StrGet(this.pBuf+offset)
+			return StrGet(this.Buffer + offset)
 	}
 
 	write(data, offset := 0) {

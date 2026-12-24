@@ -26,7 +26,7 @@
 global kLocalMessage := 0
 global kWindowMessage := 1
 global kPipeMessage := 2
-global kFileMessage := 4
+global kFileMessage := 3
 global kSHMMessage := 4
 
 
@@ -231,7 +231,8 @@ class MessageManager extends PeriodicTask {
 	receiveFileMessages() {
 		local result := []
 		local pid := ProcessExist()
-		local messageHandlers, messageHandler, fileName, file, line, request, data, category
+		local messageHandlers := MessageManager.MessageHandlers
+		local messageHandler, fileName, file, line, request, data, category
 
 		fileName := (kTempDirectory . "Messages\" . pid . ".msg")
 
@@ -252,8 +253,6 @@ class MessageManager extends PeriodicTask {
 
 				return result
 			}
-
-			messageHandlers := MessageManager.MessageHandlers
 
 			while !file.AtEOF {
 				line := Trim(file.ReadLine(), " `t`n`r")
@@ -296,28 +295,29 @@ class MessageManager extends PeriodicTask {
 
 	receiveSHMMessages() {
 		local result := []
-		local file := false
-		local mutex := false
-		local messageHandlers, messageHandler, messages, pid, line, request, data, category
+		local mtx := false
+		local messageHandlers := MessageManager.MessageHandlers
+		local messageHandler, messages, pid, line, request, data, category
+
+		static receiver := false
 
 		pid := ProcessExist()
 
-		mutex := Mutex("Local\SimulatorControllerSHMLock" . pid)
+		mtx := Mutex("Local\SimulatorControllerSHMLock" . pid)
 
-		mutex.lock()
+		mtx.lock()
 
 		try {
-			file := SharedBuffer("Local\SimulatorControllerSHMFile" . pid, MessageManager.kSHMSize)
+			if !receiver
+				receiver := SharedBuffer("Local\SimulatorControllerSHMFile" . pid, MessageManager.kSHMSize)
 
-			messages := file.read()
+			messages := receiver.read()
 
 			if (messages != "") {
-				file.write("")
-				file.close()
-				mutex.unlock()
+				receiver.write("")
 
-				file := false
-				mutex := false
+				mtx.unlock()
+				mtx := false
 
 				for ignore, line in string2Values("`n", messages)
 					if InStr(line, ":") {
@@ -346,11 +346,8 @@ class MessageManager extends PeriodicTask {
 			}
 		}
 		finally {
-			if file
-				file.close()
-
-			if mutex
-				mutex.unlock()
+			if mtx
+				mtx.unlock()
 		}
 
 		return result
@@ -415,12 +412,13 @@ class MessageManager extends PeriodicTask {
 
 	sendSHMMessage(pid, category, data, request) {
 		local file := false
-		local mutex := false
+		local mtx := false
+		local messages, message
 
-		mutex := Mutex("Local\SimulatorControllerSHMLock" . pid, 200)
+		mtx := Mutex("Local\SimulatorControllerSHMLock" . pid)
 
 		try {
-			mutex.lock()
+			mtx.lock(200)
 		}
 		catch Any as exception {
 			logError(exception, true)
@@ -431,14 +429,23 @@ class MessageManager extends PeriodicTask {
 		try {
 			file := SharedBuffer("Local\SimulatorControllerSHMFile" . pid, MessageManager.kSHMSize)
 
-			file.write(file.read() . request . ":" . category . ":" . encode(data) . "`n")
+			messages := file.read()
+			message := (request . ":" . category . ":" . encode(data) . "`n")
+
+			if (((StrLen(messages) + StrLen(message) + 1) * 2) < MessageManager.kSHMSize) {
+				file.write(messages . message)
+
+				return true
+			}
+			else
+				return false
 		}
 		finally {
 			if file
 				file.close()
 
-			if mutex
-				mutex.unlock()
+			if mtx
+				mtx.unlock()
 		}
 	}
 

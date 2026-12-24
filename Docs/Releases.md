@@ -71,7 +71,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   - [Internal] Updated all copyright notes to 2027.
   - [Internal] Migrated to AHK 2.1-alpha.41.
   - New car models for "Setup Workbench":
-    - Assetto Corsa EVO (most of them by @\|FuZzYyY\|)
+    - Assetto Corsa EVO (by @\|FuZzYyY\|)
 	  - Lamborghini Temerario
 	  - Ferrari Purosangue
 

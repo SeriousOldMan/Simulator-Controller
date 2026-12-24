@@ -66,10 +66,10 @@ class SharedBuffer {
 			throw "Shared memory file already open in SharedBuffer.open..."
 
 		if !(this.iHandle := DllCall("OpenFileMapping", "Ptr", FILE_MAP_ALL_ACCESS, "Int", 0
-													  , "Ptr", StrPtr(name)))
+													  , "Ptr", StrPtr(this.Name)))
 		    if (this.iHandle := DllCall("CreateFileMapping", "Ptr", INVALID_HANDLE_VALUE, "Ptr", 0
 														   , "Int", PAGE_READ_WRITE, "Int", 0
-														   , "Int", size, "Str", name))
+														   , "Int", size, "Str", this.Name))
 				this.write("")
 			else
 				throw "Unable to create or open the file mapping in SharedBuffer.open..."

@@ -46,7 +46,7 @@ Please read the [Release Notes](https://github.com/SeriousOldMan/Simulator-Contr
 
 #### Current development build
 
-[7.4.3.0-release]() (Early build for 7.4.3. Changes: Auto save for track automations, Export/Import for track automations, Integrated script editor for controller function actions, Update LLM Runtime, Migrated to AHK 2.1-Alpha.41, New car models for "Setup Workbench", Fixed telemetry naming in "Setup Workbench", Updated Lua module naming conventions, Startup script support for Startup Profiles.)
+[7.4.3.0-release]() (Early build for 7.4.3. Changes: Auto save for track automations, Export/Import for track automations, Integrated script editor for controller function actions, Update LLM Runtime, Migrated to AHK 2.1-Alpha.41, New car models for "Setup Workbench", Fixed telemetry naming in "Setup Workbench", Updated Lua module naming conventions, Startup script support for Startup Profiles, New message type using shared memory.)
 
 Please read the [Release Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Release-Notes#7430) and - sometimes even more important - the release specific [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-743) of this version and all the versions you might have skipped, before installing and using this version.
 

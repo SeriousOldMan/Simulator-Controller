@@ -45,8 +45,7 @@ global kProcMessage := [kPipeMessage, kFileMessage, kSHMMessage][inList(["Pipe",
 ;;;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -;;;
 
 class MessageManager extends PeriodicTask {
-	static kSHMSize := 10000
-
+	static kSHMSize := getMultiMapValue(readMultiMap(getFileName("Core Settings.ini", kUserConfigDirectory, kConfigDirectory)), "Messages", "MaxSize", 8192)
 	static sSchedule := getMultiMapValue(readMultiMap(getFileName("Core Settings.ini", kUserConfigDirectory, kConfigDirectory)), "Messages", "Schedule", 200)
 
 	static sMessageHandlers := false
@@ -416,22 +415,27 @@ class MessageManager extends PeriodicTask {
 	}
 
 	sendSHMMessage(pid, category, data, request) {
-		local file := false
+		local buffer := false
 		local mtx := false
-		local messages, message
+		local messages, message, msgSize
 
 		mtx := Mutex("Local\SimulatorControllerSHMLock" . pid)
 
 		if mtx.lock(200) {
 			try {
-				file := SharedBuffer("Local\SimulatorControllerSHMFile" . pid, false)
+				buffer := SharedBuffer("Local\SimulatorControllerSHMFile" . pid, false)
 
-				if file.open(false, MessageManager.kSHMSize) {
-					messages := file.read()
+				if buffer.open(false, MessageManager.kSHMSize) {
+					messages := buffer.read()
 					message := (request . ":" . category . ":" . encode(data) . "`n")
 
-					if (((StrLen(messages) + StrLen(message) + 1) * 2) < MessageManager.kSHMSize) {
-						file.write(messages . message)
+					msgSize := ((StrLen(message) + 1) * 2)
+
+					if (msgSize > MessageManager.kSHMSize)
+						return true
+
+					if (((StrLen(messages) * 2) + msgSize) < MessageManager.kSHMSize) {
+						buffer.write(messages . message)
 
 						return true
 					}
@@ -442,8 +446,8 @@ class MessageManager extends PeriodicTask {
 					return false
 			}
 			finally {
-				if file
-					file.close()
+				if buffer
+					buffer.close()
 
 				if mtx
 					mtx.unlock()

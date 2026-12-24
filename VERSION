@@ -3,9 +3,9 @@ Type=Development
 [Development]
 Version=7.4.3.0-dev
 Target=7.4.3.0-release
-Date=12/23/26
+Date=12/24/26
 Download=
-Changes=Auto save for track automations, Export/Import for track automations, Integrated script editor for controller function actions, Update LLM Runtime, Migrated to AHK 2.1-Alpha.41, New car models for "Setup Workbench", Fixed telemetry naming in "Setup Workbench", Updated Lua module naming conventions, Startup script support for startup profiles
+Changes=Auto save for track automations, Export/Import for track automations, Integrated script editor for controller function actions, Update LLM Runtime, Migrated to AHK 2.1-Alpha.41, New car models for "Setup Workbench", Fixed telemetry naming in "Setup Workbench", Updated Lua module naming conventions, Startup script support for startup profiles, New message type using shared memory
 Components=Media->6.9.0,Configuration->7.4.0,Utilities->7.3.1
 [Release]
 Version=7.4.2.2-release

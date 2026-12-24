@@ -17,6 +17,101 @@
 
 
 ;;;-------------------------------------------------------------------------;;;
+;;;                     Public Classes Declaration Section                  ;;;
+;;;-------------------------------------------------------------------------;;;
+
+class SharedBuffer {
+	iName := false
+	iSize := false
+
+	iHandle := false
+	iBuffer := false
+
+	Name {
+		Get {
+			return this.iName
+		}
+	}
+
+	Buffer {
+		Get {
+			return this.iBuffer
+		}
+	}
+
+	Size {
+		Get {
+			return this.iSize
+		}
+	}
+
+	__New(name, size := 10000) {
+		this.iName := name
+
+		this.open(size)
+	}
+
+	__Delete() {
+		this.close()
+	}
+
+	open(size := 10000) {
+		static FILE_MAP_ALL_ACCESS := 0xF001F
+		static PAGE_READ_WRITE := 0x4
+		static INVALID_HANDLE_VALUE := -1
+
+		this.iSize := size
+
+		if this.Buffer
+			throw "Shared memory file already open in SharedBuffer.open..."
+
+		if !(this.iHandle := DllCall("OpenFileMapping", "Ptr", FILE_MAP_ALL_ACCESS, "Int", 0
+													  , "Ptr", StrPtr(name)))
+		    if !(this.iHandle := DllCall("CreateFileMapping", "Ptr", INVALID_HANDLE_VALUE, "Ptr", 0
+															, "Int", PAGE_READ_WRITE, "Int", 0
+															, "Int", size, "Str", name))
+				throw "Unable to create or open the file mapping in SharedBuffer.open..."
+
+		if !(this.iBuffer := DllCall("MapViewOfFile", "Ptr", this.iHandle, "Int", FILE_MAP_ALL_ACCESS
+													, "Int", 0, "Int", 0, "Int", size))
+			throw "Unable to map view of file in SharedBuffer.open..."
+	}
+
+	close() {
+		DllCall("UnmapViewOfFile", "Ptr", this.Buffer)
+		DllCall("CloseHandle", "Ptr", this.Handle)
+
+		this.iSize := false
+		this.iHandle := false
+		this.iBuffer := false
+	}
+
+    read(buffer?, offset := 0, size?) {
+		if isSet(buffer)
+			return DllCall("RtlCopyMemory", "Ptr", buffer, "Ptr", this.Buffer + offset
+										  , "Int", Min(buffer.size, this.Size - offset
+													 , size ?? this.Size - offset))
+		else
+			return StrGet(this.pBuf+offset)
+	}
+
+	write(data, offset := 0) {
+		if this.Buffer {
+            if isInstance(data, String)
+			    StrPut(data, this.Buffer + offset, this.Size - offset)
+            else if isInstance(data, Buffer)
+                DllCall("RtlCopyMemory", "Ptr", this.Buffer + offset, "Ptr", data
+									   , "Int", Min(data.Size, this.Size - offset))
+            else
+                throw "Unsupported data type detected in SharedMemory.Write..."
+        }
+		else
+            throw "Shared memory not allocated in SharedMemory.write..."
+	}
+}
+
+
+;;;-------------------------------------------------------------------------;;;
 ;;;                    Public Function Declaration Section                  ;;;
 ;;;-------------------------------------------------------------------------;;;
 

@@ -27,6 +27,58 @@ global kInterruptPriority := 4
 ;;;-------------------------------------------------------------------------;;;
 
 ;;;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -;;;
+;;; Class                           Mutex                                   ;;;
+;;;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -;;;
+
+class Mutex {
+	iHandle := false
+	iName := false
+
+	Handle {
+		Get {
+			return this.iHandle
+		}
+	}
+
+	Name {
+		Get {
+			return this.iName
+		}
+	}
+
+	__New(name) {
+		this.iName := name
+
+		this.iHandle := DllCall("CreateMutexW", "Ptr", 0, "Int", 0, "Str", name, "Ptr")
+
+		if !this.Handle
+			throw "Mutex cannot be created in Mutex.__New..."
+	}
+
+	__Delete() {
+		if this.Handle
+			DllCall("CloseHandle", "Ptr", this.Handle)
+	}
+
+	lock(timeout := false) {
+		local result
+
+		if timeout
+			waitResult := DllCall("WaitForSingleObject", "Ptr", this.Handle, "UInt", timeout, "UInt")
+		else
+			waitResult := DllCall("WaitForSingleObject", "Ptr", this.Handle, "UInt", 0, "UInt")
+
+		if ((waitResult != 0) && (waitResult != 0x80))
+			throw "Mutex cannot be acquired in Mutex.lock..."
+	}
+-
+	unlock() {
+		DllCall("ReleaseMutex", "Ptr", this.Handle)
+	}
+}
+
+
+;;;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -;;;
 ;;; Class                           Task                                    ;;;
 ;;;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -;;;
 

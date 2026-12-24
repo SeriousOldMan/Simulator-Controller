@@ -26,7 +26,8 @@
 global kLocalMessage := 0
 global kWindowMessage := 1
 global kPipeMessage := 2
-global kFileMessage := 3
+global kFileMessage := 4
+global kSHMMessage := 4
 
 
 ;;;-------------------------------------------------------------------------;;;
@@ -38,6 +39,8 @@ global kFileMessage := 3
 ;;;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -;;;
 
 class MessageManager extends PeriodicTask {
+	static kSHMSize := 10000
+
 	static sSchedule := getMultiMapValue(readMultiMap(getFileName("Core Settings.ini", kUserConfigDirectory, kConfigDirectory)), "Messages", "Schedule", 200)
 
 	static sMessageHandlers := false
@@ -227,9 +230,8 @@ class MessageManager extends PeriodicTask {
 
 	receiveFileMessages() {
 		local result := []
-		local messageHandlers, messageHandler, result, pid, fileName, file, line, request, data, category
-
-		pid := ProcessExist()
+		local pid := ProcessExist()
+		local messageHandlers, messageHandler, fileName, file, line, request, data, category
 
 		fileName := (kTempDirectory . "Messages\" . pid . ".msg")
 
@@ -292,6 +294,68 @@ class MessageManager extends PeriodicTask {
 		return result
 	}
 
+	receiveSHMMessages() {
+		local result := []
+		local file := false
+		local mutex := false
+		local messageHandlers, messageHandler, messages, pid, line, request, data, category
+
+		pid := ProcessExist()
+
+		mutex := Mutex("Local\SimulatorControllerSHMLock" . pid)
+
+		mutex.lock()
+
+		try {
+			file := SharedBuffer("Local\SimulatorControllerSHMFile" . pid, MessageManager.kSHMSize)
+
+			messages := file.read()
+
+			if (messages != "") {
+				file.write("")
+				file.close()
+				mutex.unlock()
+
+				file := false
+				mutex := false
+
+				for ignore, line in string2Values("`n", messages)
+					if InStr(line, ":") {
+						line := StrSplit(line, ":", , 3)
+
+						request := line[1]
+						category := line[2]
+						data := line[3]
+
+						messageHandler := (messageHandlers.Has(category) ? messageHandlers[category] : messageHandlers["*"])
+
+						if (!isDebug() && isLogLevel(kLogInfo))
+							logMessage(kLogInfo, translate("Dispatching message `"") . category . (data ? translate("`": ") . data : translate("`"")))
+
+						if (request = "INTR") {
+							try {
+								withProtection(ObjBindMethod(messageHandler, "call", category, decode(data)))
+							}
+							catch Any as exception {
+								logError(exception, true)
+							}
+						}
+						else
+							result.Push(Array(messageHandler, category, decode(data)))
+					}
+			}
+		}
+		finally {
+			if file
+				file.close()
+
+			if mutex
+				mutex.unlock()
+		}
+
+		return result
+	}
+
 	sendPipeMessage(category, data) {
 		local zero := 0
 		local pipeName, pipe
@@ -320,7 +384,6 @@ class MessageManager extends PeriodicTask {
 
 	sendFileMessage(pid, category, data, request) {
 		local fileName := (kTempDirectory . "Messages\" . pid . ".msg")
-		local text := (request . ":" . category . ":" . encode(data) . "`n")
 		local file := false
 
 		try {
@@ -331,7 +394,7 @@ class MessageManager extends PeriodicTask {
 			if !file
 				return false
 			else {
-				file.Write(text)
+				file.Write(request . ":" . category . ":" . encode(data) . "`n")
 
 				return true
 			}
@@ -350,10 +413,46 @@ class MessageManager extends PeriodicTask {
 		}
 	}
 
-	receiveMessages() {
-		local fileMessages := this.receiveFileMessages()
+	sendSHMMessage(pid, category, data, request) {
+		local file := false
+		local mutex := false
 
-		return ((fileMessages.Length > 0) ? fileMessages : this.receivePipeMessages())
+		mutex := Mutex("Local\SimulatorControllerSHMLock" . pid, 200)
+
+		try {
+			mutex.lock()
+		}
+		catch Any as exception {
+			logError(exception, true)
+
+			return false
+		}
+
+		try {
+			file := SharedBuffer("Local\SimulatorControllerSHMFile" . pid, MessageManager.kSHMSize)
+
+			file.write(file.read() . request . ":" . category . ":" . encode(data) . "`n")
+		}
+		finally {
+			if file
+				file.close()
+
+			if mutex
+				mutex.unlock()
+		}
+	}
+
+	receiveMessages() {
+		local shmMessages := this.receiveSHMMessages()
+		local fileMessages
+
+		if (shmMessages.Length > 0)
+			return shmMessages
+		else {
+			fileMessages := this.receiveFileMessages()
+
+			return ((fileMessages.Length > 0) ? fileMessages : this.receivePipeMessages())
+		}
 	}
 
 	deliverMessages() {
@@ -435,6 +534,11 @@ class MessageManager extends PeriodicTask {
 					logMessage(kLogInfo, translate("Sending message `"") . category . (data ? translate("`": ") . data : translate("`"")))
 
 				this.OutgoingMessages.Push(ObjBindMethod(this, "sendPipeMessage", category, data))
+			case kSHMMessage:
+				if (!isDebug() && isLogLevel(kLogInfo))
+					logMessage(kLogInfo, translate("Sending message `"") . category . (data ? translate("`": ") . data : translate("`"")) . translate(" to target ") . target)
+
+				this.OutgoingMessages.Push(ObjBindMethod(this, "sendSHMMessage", target, category, data, request))
 			case kFileMessage:
 				if (!isDebug() && isLogLevel(kLogInfo))
 					logMessage(kLogInfo, translate("Sending message `"") . category . (data ? translate("`": ") . data : translate("`"")) . translate(" to target ") . target)

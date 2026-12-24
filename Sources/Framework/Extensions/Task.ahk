@@ -71,7 +71,7 @@ class Mutex {
 		if ((waitResult != 0) && (waitResult != 0x80))
 			throw "Mutex cannot be acquired in Mutex.lock..."
 	}
--
+
 	unlock() {
 		DllCall("ReleaseMutex", "Ptr", this.Handle)
 	}

@@ -67,9 +67,11 @@ class SharedBuffer {
 
 		if !(this.iHandle := DllCall("OpenFileMapping", "Ptr", FILE_MAP_ALL_ACCESS, "Int", 0
 													  , "Ptr", StrPtr(name)))
-		    if !(this.iHandle := DllCall("CreateFileMapping", "Ptr", INVALID_HANDLE_VALUE, "Ptr", 0
-															, "Int", PAGE_READ_WRITE, "Int", 0
-															, "Int", size, "Str", name))
+		    if (this.iHandle := DllCall("CreateFileMapping", "Ptr", INVALID_HANDLE_VALUE, "Ptr", 0
+														   , "Int", PAGE_READ_WRITE, "Int", 0
+														   , "Int", size, "Str", name))
+				this.write("")
+			else
 				throw "Unable to create or open the file mapping in SharedBuffer.open..."
 
 		if !(this.iBuffer := DllCall("MapViewOfFile", "Ptr", this.iHandle, "Int", FILE_MAP_ALL_ACCESS
@@ -78,12 +80,14 @@ class SharedBuffer {
 	}
 
 	close() {
-		DllCall("UnmapViewOfFile", "Ptr", this.Buffer)
-		DllCall("CloseHandle", "Ptr", this.Handle)
+		if this.Buffer {
+			DllCall("UnmapViewOfFile", "Ptr", this.Buffer)
+			DllCall("CloseHandle", "Ptr", this.Handle)
 
-		this.iSize := false
-		this.iHandle := false
-		this.iBuffer := false
+			this.iSize := false
+			this.iHandle := false
+			this.iBuffer := false
+		}
 	}
 
     read(buffer?, offset := 0, size?) {

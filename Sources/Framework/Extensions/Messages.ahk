@@ -314,7 +314,7 @@ class MessageManager extends PeriodicTask {
 		if mtx.lock()
 			try {
 				if !receiver
-					receiver := SharedBuffer("Local\SimulatorControllerSHMFile" . pid, MessageManager.kSHMSize)
+					receiver := SharedBuffer("Local\SimulatorControllerSHMFile" . pid, true, MessageManager.kSHMSize)
 
 				messages := receiver.read()
 
@@ -424,15 +424,19 @@ class MessageManager extends PeriodicTask {
 
 		if mtx.lock(200) {
 			try {
-				file := SharedBuffer("Local\SimulatorControllerSHMFile" . pid, MessageManager.kSHMSize)
+				file := SharedBuffer("Local\SimulatorControllerSHMFile" . pid, false)
 
-				messages := file.read()
-				message := (request . ":" . category . ":" . encode(data) . "`n")
+				if file.open(false, MessageManager.kSHMSize) {
+					messages := file.read()
+					message := (request . ":" . category . ":" . encode(data) . "`n")
 
-				if (((StrLen(messages) + StrLen(message) + 1) * 2) < MessageManager.kSHMSize) {
-					file.write(messages . message)
+					if (((StrLen(messages) + StrLen(message) + 1) * 2) < MessageManager.kSHMSize) {
+						file.write(messages . message)
 
-					return true
+						return true
+					}
+					else
+						return false
 				}
 				else
 					return false

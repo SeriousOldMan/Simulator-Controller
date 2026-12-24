@@ -230,7 +230,7 @@ logMessage(logLevel, message, monitor := true, error := false, header := true) {
 				message := StrReplace(StrReplace(StrReplace(StrReplace(message, "`n", A_Space), "`r", A_Space), "`t", A_Space), ";", A_Space)
 
 				try {
-					messageSend(kFileMessage, "Monitoring", "logMessage:" . values2String(";", script, time, logLevel, StrReplace(message, ";", ","))
+					messageSend(kProcMessage, "Monitoring", "logMessage:" . values2String(";", script, time, logLevel, StrReplace(message, ";", ","))
 											, pid)
 				}
 				finally {

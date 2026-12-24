@@ -594,7 +594,7 @@ class RaceEngineerPlugin extends RaceAssistantPlugin {
 			pid := ProcessExist("Solo Center.exe")
 
 			if pid
-				messageSend(kFileMessage, "Solo Center", "updatePressures:" . values2String(";", lapNumber, simulator, car, track, weather
+				messageSend(kProcMessage, "Solo Center", "updatePressures:" . values2String(";", lapNumber, simulator, car, track, weather
 																							   , airTemperature, trackTemperature
 																							   , compound, compoundColor
 																							   , coldPressures, hotPressures, pressuresLosses), pid)

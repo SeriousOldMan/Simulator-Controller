@@ -198,7 +198,7 @@ class VoiceManager extends ConfigurationItem {
 				if focus
 					options.Important := true
 
-				messageSend(kFileMessage, "Voice", "speak:" . values2String(";", this.VoiceManager.Name, text, focus, options ? map2String("|", "->", toMap(options)) : false)
+				messageSend(kProcMessage, "Voice", "speak:" . values2String(";", this.VoiceManager.Name, text, focus, options ? map2String("|", "->", toMap(options)) : false)
 										, this.VoiceManager.VoiceServer)
 			}
 		}
@@ -950,7 +950,7 @@ class VoiceManager extends ConfigurationItem {
 			return false
 
 		if (this.VoiceServer && this.iSpeechSynthesizer) {
-			messageSend(kFileMessage, "Voice", "unregisterVoiceClient:" . values2String(";", this.Name, ProcessExist()), this.VoiceServer)
+			messageSend(kProcMessage, "Voice", "unregisterVoiceClient:" . values2String(";", this.Name, ProcessExist()), this.VoiceServer)
 
 			Sleep(2000)
 		}
@@ -1272,7 +1272,7 @@ class VoiceManager extends ConfigurationItem {
 		if (mode = "Mixed")
 			mode := "Text"
 
-		messageSend(kFileMessage, "Voice"
+		messageSend(kProcMessage, "Voice"
 								, "registerVoiceClient:" . values2String(";", this.Name, this.Routing, ProcessExist()
 																			, StrReplace(activationCommand, ";", ",")
 																			, "remoteActivationRecognized", "remoteDeactivationRecognized"
@@ -1506,7 +1506,7 @@ class VoiceManager extends ConfigurationItem {
 					spRecognizer.Booster.setChoices(name, choices)
 			}
 			else
-				messageSend(kFileMessage, "Voice", "registerChoices:" . values2String(";", this.Name, name, string2Values(",", StrReplace(choices, ";", ","))*)
+				messageSend(kProcMessage, "Voice", "registerChoices:" . values2String(";", this.Name, name, string2Values(",", StrReplace(choices, ";", ","))*)
 										, this.VoiceServer)
 		}
 
@@ -1572,13 +1572,13 @@ class VoiceManager extends ConfigurationItem {
 					if (mode = "Text")
 						throw "Listener grammars are not supported in continuous text recognition..."
 
-					messageSend(kFileMessage, "Voice", "registerVoiceCommand:" . values2String(";", this.Name, grammar, StrReplace(definition, ";", ","), "remoteCommandRecognized")
+					messageSend(kProcMessage, "Voice", "registerVoiceCommand:" . values2String(";", this.Name, grammar, StrReplace(definition, ";", ","), "remoteCommandRecognized")
 											, this.VoiceServer)
 				}
 		}
 
 		if !spRecognizer
-			messageSend(kFileMessage, "Voice", "registerVoiceCommand:" . values2String(";", this.Name, "Text", "*", "remoteTextRecognized")
+			messageSend(kProcMessage, "Voice", "registerVoiceCommand:" . values2String(";", this.Name, "Text", "*", "remoteTextRecognized")
 									, this.VoiceServer)
 
 		if (mode = "Grammar") {
@@ -1593,7 +1593,7 @@ class VoiceManager extends ConfigurationItem {
 				}
 			}
 			else
-				messageSend(kFileMessage, "Voice", "registerVoiceCommand:" . values2String(";", this.Name, "?", "[Unknown]", "remoteCommandRecognized")
+				messageSend(kProcMessage, "Voice", "registerVoiceCommand:" . values2String(";", this.Name, "?", "[Unknown]", "remoteCommandRecognized")
 										, this.VoiceServer)
 		}
 	}
@@ -1745,7 +1745,7 @@ class VoiceManager extends ConfigurationItem {
 
 	recognize(text) {
 		if this.VoiceServer
-			messageSend(kFileMessage, "Voice", "recognize:" . values2String(";", this.Name, text), this.VoiceServer)
+			messageSend(kProcMessage, "Voice", "recognize:" . values2String(";", this.Name, text), this.VoiceServer)
 		else
 			this.iSpeechRecognizer.recognize(text)
 	}
@@ -1807,12 +1807,12 @@ class VoiceManager extends ConfigurationItem {
 	}
 
 	recognizeActivation(grammar, words) {
-		messageSend(kFileMessage, "Voice", "recognizeActivation:" . values2String(";", this.Name, grammar, words*), this.VoiceServer)
+		messageSend(kProcMessage, "Voice", "recognizeActivation:" . values2String(";", this.Name, grammar, words*), this.VoiceServer)
 	}
 
 	recognizeCommand(grammar, words) {
 		if this.VoiceServer
-			messageSend(kFileMessage, "Voice", "recognizeCommand:" . values2String(";", grammar, words*), this.VoiceServer)
+			messageSend(kProcMessage, "Voice", "recognizeCommand:" . values2String(";", grammar, words*), this.VoiceServer)
 		else if this.Grammars.Has(grammar)
 			this.phraseRecognized(grammar, words)
 	}

@@ -120,7 +120,7 @@ class RaceAssistantPlugin extends ControllerPlugin {
 			else
 				return
 
-			messageSend(kFileMessage, this.iRemoteEvent, function . ":" . values2String(";", arguments*), this.RemotePID)
+			messageSend(kProcMessage, this.iRemoteEvent, function . ":" . values2String(";", arguments*), this.RemotePID)
 		}
 
 		shutdown(arguments*) {

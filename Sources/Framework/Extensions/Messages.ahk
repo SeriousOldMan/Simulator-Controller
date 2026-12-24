@@ -29,6 +29,12 @@ global kPipeMessage := 2
 global kFileMessage := 3
 global kSHMMessage := 4
 
+global kProcMessage := [kPipeMessage, kFileMessage, kSHMMessage][inList(["Pipe", "File", "SHM"]
+																	  , getMultiMapValue(readMultiMap(getFileName("Core Settings.ini"
+																												, kUserConfigDirectory
+																												, kConfigDirectory))
+																					   , "Messages", "Type", "SHM"))]
+
 
 ;;;-------------------------------------------------------------------------;;;
 ;;;                         Public Classes Section                          ;;;
@@ -305,50 +311,49 @@ class MessageManager extends PeriodicTask {
 
 		mtx := Mutex("Local\SimulatorControllerSHMLock" . pid)
 
-		mtx.lock()
+		if mtx.lock()
+			try {
+				if !receiver
+					receiver := SharedBuffer("Local\SimulatorControllerSHMFile" . pid, MessageManager.kSHMSize)
 
-		try {
-			if !receiver
-				receiver := SharedBuffer("Local\SimulatorControllerSHMFile" . pid, MessageManager.kSHMSize)
+				messages := receiver.read()
 
-			messages := receiver.read()
+				if (messages != "") {
+					receiver.write("")
 
-			if (messages != "") {
-				receiver.write("")
+					mtx.unlock()
+					mtx := false
 
-				mtx.unlock()
-				mtx := false
+					for ignore, line in string2Values("`n", messages)
+						if InStr(line, ":") {
+							line := StrSplit(line, ":", , 3)
 
-				for ignore, line in string2Values("`n", messages)
-					if InStr(line, ":") {
-						line := StrSplit(line, ":", , 3)
+							request := line[1]
+							category := line[2]
+							data := line[3]
 
-						request := line[1]
-						category := line[2]
-						data := line[3]
+							messageHandler := (messageHandlers.Has(category) ? messageHandlers[category] : messageHandlers["*"])
 
-						messageHandler := (messageHandlers.Has(category) ? messageHandlers[category] : messageHandlers["*"])
+							if (!isDebug() && isLogLevel(kLogInfo))
+								logMessage(kLogInfo, translate("Dispatching message `"") . category . (data ? translate("`": ") . data : translate("`"")))
 
-						if (!isDebug() && isLogLevel(kLogInfo))
-							logMessage(kLogInfo, translate("Dispatching message `"") . category . (data ? translate("`": ") . data : translate("`"")))
-
-						if (request = "INTR") {
-							try {
-								withProtection(ObjBindMethod(messageHandler, "call", category, decode(data)))
+							if (request = "INTR") {
+								try {
+									withProtection(ObjBindMethod(messageHandler, "call", category, decode(data)))
+								}
+								catch Any as exception {
+									logError(exception, true)
+								}
 							}
-							catch Any as exception {
-								logError(exception, true)
-							}
+							else
+								result.Push(Array(messageHandler, category, decode(data)))
 						}
-						else
-							result.Push(Array(messageHandler, category, decode(data)))
-					}
+				}
 			}
-		}
-		finally {
-			if mtx
-				mtx.unlock()
-		}
+			finally {
+				if mtx
+					mtx.unlock()
+			}
 
 		return result
 	}
@@ -417,36 +422,31 @@ class MessageManager extends PeriodicTask {
 
 		mtx := Mutex("Local\SimulatorControllerSHMLock" . pid)
 
-		try {
-			mtx.lock(200)
-		}
-		catch Any as exception {
-			logError(exception, true)
+		if mtx.lock(200) {
+			try {
+				file := SharedBuffer("Local\SimulatorControllerSHMFile" . pid, MessageManager.kSHMSize)
 
-			return false
-		}
+				messages := file.read()
+				message := (request . ":" . category . ":" . encode(data) . "`n")
 
-		try {
-			file := SharedBuffer("Local\SimulatorControllerSHMFile" . pid, MessageManager.kSHMSize)
+				if (((StrLen(messages) + StrLen(message) + 1) * 2) < MessageManager.kSHMSize) {
+					file.write(messages . message)
 
-			messages := file.read()
-			message := (request . ":" . category . ":" . encode(data) . "`n")
-
-			if (((StrLen(messages) + StrLen(message) + 1) * 2) < MessageManager.kSHMSize) {
-				file.write(messages . message)
-
-				return true
+					return true
+				}
+				else
+					return false
 			}
-			else
-				return false
-		}
-		finally {
-			if file
-				file.close()
+			finally {
+				if file
+					file.close()
 
-			if mtx
-				mtx.unlock()
+				if mtx
+					mtx.unlock()
+			}
 		}
+		else
+			return false
 	}
 
 	receiveMessages() {

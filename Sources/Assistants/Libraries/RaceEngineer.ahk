@@ -5232,7 +5232,7 @@ class RaceEngineer extends RaceAssistant {
 
 		writeMultiMap(filename, this.createPitstopHistory())
 
-		messageSend(kFileMessage, callbackCategory, callbackMessage . ":" . values2String(";", fileName, arguments*), callbackPID)
+		messageSend(kProcMessage, callbackCategory, callbackMessage . ":" . values2String(";", fileName, arguments*), callbackPID)
 	}
 
 	lowFuelWarning(remainingFuel, remainingLaps, planPitstop := true) {

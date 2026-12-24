@@ -991,7 +991,7 @@ class SimulatorController extends ConfigurationItem {
 					else
 						name := "Controller"
 
-					messageSend(kFileMessage, "Voice", "registerVoiceClient:" . values2String(";", name, "Controller", pid
+					messageSend(kProcMessage, "Voice", "registerVoiceClient:" . values2String(";", name, "Controller", pid
 																								 , activationCommand, "controllerActivation", false, false
 																								 , true, true, true
 																								 , false, false, true, true)
@@ -1001,7 +1001,7 @@ class SimulatorController extends ConfigurationItem {
 				}
 
 				if !registeredCommands.Has(command) {
-					messageSend(kFileMessage, "Voice", "registerVoiceCommand:" . values2String(";", "Controller", false, command, "controllerCommand")
+					messageSend(kProcMessage, "Voice", "registerVoiceCommand:" . values2String(";", "Controller", false, command, "controllerCommand")
 											, this.VoiceServer)
 
 					registeredCommands[command] := true
@@ -1090,7 +1090,7 @@ class SimulatorController extends ConfigurationItem {
 			else
 				descriptor := "Chat"
 
-			messageSend(kFileMessage, "Voice", "registerVoiceClient:" . values2String(";", descriptor, "Chat", pid
+			messageSend(kProcMessage, "Voice", "registerVoiceClient:" . values2String(";", descriptor, "Chat", pid
 																						 , activationCommand, "chatActivation" , false, false
 																						 , true, true, true
 																						 , false, false, true, true
@@ -1098,7 +1098,7 @@ class SimulatorController extends ConfigurationItem {
 																						 , false, false, "Text")
 					  , this.VoiceServer)
 
-			messageSend(kFileMessage, "Voice", "registerVoiceCommand:" . values2String(";", descriptor, "Text", "*", "chatMessage")
+			messageSend(kProcMessage, "Voice", "registerVoiceCommand:" . values2String(";", descriptor, "Text", "*", "chatMessage")
 									, this.VoiceServer)
 
 			this.iChatHandler := {Descriptor: descriptor, Handler: handler}
@@ -1107,7 +1107,7 @@ class SimulatorController extends ConfigurationItem {
 
 	disableChatMessage() {
 		if this.iChatHandler {
-			messageSend(kFileMessage, "Voice", "unregisterVoiceClient:" . values2String(";", this.iChatHandler.Descriptor, ProcessExist()))
+			messageSend(kProcMessage, "Voice", "unregisterVoiceClient:" . values2String(";", this.iChatHandler.Descriptor, ProcessExist()))
 
 			this.iChatHandler := false
 		}

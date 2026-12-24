@@ -2445,7 +2445,7 @@ class RaceStrategist extends GridRaceAssistant {
 					if (tyreSets != lastTyreSets) {
 						lastTyreSets := tyreSets
 
-						messageSend(kFileMessage, "Race Engineer", "updateTyreUsage:" . tyreSets, engineerPID)
+						messageSend(kProcMessage, "Race Engineer", "updateTyreUsage:" . tyreSets, engineerPID)
 					}
 
 					if (strategy != lastStrategy) {
@@ -2463,14 +2463,14 @@ class RaceStrategist extends GridRaceAssistant {
 
 						FileAppend(JSON.print(rules, isDebug() ? "  " : ""), fileName)
 
-						messageSend(kFileMessage, "Race Engineer", "updateRaceRules:" . fileName, engineerPID)
+						messageSend(kProcMessage, "Race Engineer", "updateRaceRules:" . fileName, engineerPID)
 					}
 				}
 
 				if (this.TeamSession && (lastPitstop != knowledgeBase.getValue("Pitstop.Last", false))) {
 					lastPitstop := knowledgeBase.getValue("Pitstop.Last", false)
 
-					Task.startTask(() => messageSend(kFileMessage, "Race Engineer"
+					Task.startTask(() => messageSend(kProcMessage, "Race Engineer"
 																 , "requestPitstopHistory:Race Strategist;updatePitstopHistory;" . ProcessExist()
 																 , engineerPID)
 												   , 60000, kLowPriority)
@@ -3083,7 +3083,7 @@ class RaceStrategist extends GridRaceAssistant {
 			engineerPID := ProcessExist("Race Engineer.exe")
 
 			if engineerPID
-				messageSend(kFileMessage, "Race Engineer", "requestPitstopHistory:Race Strategist;runSimulation;"
+				messageSend(kProcMessage, "Race Engineer", "requestPitstopHistory:Race Strategist;runSimulation;"
 														 . values2String(";", ProcessExist()
 																			, options.HasProp("Confirm") && options.Confirm
 																			, request, fullCourseYellow, forcedPitstop)
@@ -4495,14 +4495,14 @@ class RaceStrategist extends GridRaceAssistant {
 		if engineerPID
 			if plannedLap {
 				if (refuel != kUndefined)
-					messageSend(kFileMessage, "Race Engineer", (this.TeamSession ? "planDriverSwap:" : "planPitstop:")
+					messageSend(kProcMessage, "Race Engineer", (this.TeamSession ? "planDriverSwap:" : "planPitstop:")
 															 . values2String(";", "!" . plannedLap, refuel, tyreChange, kUndefined
 																				, tyreCompound, tyreCompoundColor), engineerPID)
 				else
-					messageSend(kFileMessage, "Race Engineer", (this.TeamSession ? "planDriverSwap:" : "planPitstop:") . "!" . plannedLap, engineerPID)
+					messageSend(kProcMessage, "Race Engineer", (this.TeamSession ? "planDriverSwap:" : "planPitstop:") . "!" . plannedLap, engineerPID)
 			}
 			else
-				messageSend(kFileMessage, "Race Engineer", this.TeamSession ? "planDriverSwap" : "planPitstop:Now", engineerPID)
+				messageSend(kProcMessage, "Race Engineer", this.TeamSession ? "planDriverSwap" : "planPitstop:Now", engineerPID)
 
 		if this.Debug[kStrategyProtocol] {
 			createDirectory(kTempDirectory . "Race Strategist\Strategy")
@@ -4658,7 +4658,7 @@ class RaceStrategist extends GridRaceAssistant {
 			engineerPID := ProcessExist("Race Engineer.exe")
 
 			if engineerPID
-				Task.startTask(() => messageSend(kFileMessage, "Race Engineer"
+				Task.startTask(() => messageSend(kProcMessage, "Race Engineer"
 															 , "requestPitstopHistory:Race Strategist;updatePitstopHistory;" . ProcessExist()
 															 , engineerPID)
 							 , 60000, kLowPriority)

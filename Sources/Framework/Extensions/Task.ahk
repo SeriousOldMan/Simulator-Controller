@@ -69,7 +69,9 @@ class Mutex {
 			waitResult := DllCall("WaitForSingleObject", "Ptr", this.Handle, "UInt", 0, "UInt")
 
 		if ((waitResult != 0) && (waitResult != 0x80))
-			throw "Mutex cannot be acquired in Mutex.lock..."
+			return false
+		else
+			return true
 	}
 
 	unlock() {

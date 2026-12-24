@@ -192,7 +192,7 @@ getControllerState(configuration?, force := false) {
 			}
 			else if (!FileExist(kTempDirectory . "Simulator Controller.state") && pid && (StrSplit(A_ScriptName, ".")[1] != "Simulator Controller")) {
 				if (pid != ProcessExist())
-					messageSend(kFileMessage, "Controller", "writeControllerState", pid)
+					messageSend(kProcMessage, "Controller", "writeControllerState", pid)
 
 				Sleep(1000)
 
@@ -234,9 +234,9 @@ createGUID() {
 
 broadcastMessage(applications, message, arguments*) {
 	if (arguments.Length > 0)
-		doApplications(applications, messageSend.Bind(kFileMessage, "Core", message . ":" . values2String(";", arguments*)))
+		doApplications(applications, messageSend.Bind(kProcMessage, "Core", message . ":" . values2String(";", arguments*)))
 	else
-		doApplications(applications, messageSend.Bind(kFileMessage, "Core", message))
+		doApplications(applications, messageSend.Bind(kProcMessage, "Core", message))
 
 }
 

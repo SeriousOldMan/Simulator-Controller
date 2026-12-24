@@ -390,7 +390,7 @@ class SimulatorStartup extends ConfigurationItem {
 	startComponent(component) {
 		logMessage(kLogInfo, translate("Starting component ") . component)
 
-		messageSend(kFileMessage, "Startup", "startupComponent:" . component, this.ControllerPID)
+		messageSend(kProcMessage, "Startup", "startupComponent:" . component, this.ControllerPID)
 	}
 
 	startComponents(section, components, &startSimulator, &runningIndex) {
@@ -428,7 +428,7 @@ class SimulatorStartup extends ConfigurationItem {
 			simulator := this.iSimulators[1]
 
 		if simulator
-			messageSend(kFileMessage, "Startup", "startupSimulator:" . simulator, this.ControllerPID)
+			messageSend(kProcMessage, "Startup", "startupSimulator:" . simulator, this.ControllerPID)
 	}
 
 	startup(remote := false) {
@@ -436,7 +436,7 @@ class SimulatorStartup extends ConfigurationItem {
 
 		playSong(songFile) {
 			if (!remote && songFile && FileExist(getFileName(songFile, kUserSplashMediaDirectory, kSplashMediaDirectory)))
-				messageSend(kFileMessage, "Startup", "playStartupSong:" . songFile, SimulatorStartup.Instance.ControllerPID)
+				messageSend(kProcMessage, "Startup", "playStartupSong:" . songFile, SimulatorStartup.Instance.ControllerPID)
 		}
 
 		if this.prepareConfiguration() {
@@ -3731,14 +3731,14 @@ cancelStartup(*) {
 
 				if (msgResult = translate("Yes")) {
 					if (startupManager.ControllerPID != 0)
-						messageSend(kFileMessage, "Startup", "stopStartupSong", startupManager.ControllerPID)
+						messageSend(kProcMessage, "Startup", "stopStartupSong", startupManager.ControllerPID)
 
 					startupManager.cancelStartup()
 				}
 			}
 			else {
 				if (startupManager.ControllerPID != 0)
-					messageSend(kFileMessage, "Startup", "stopStartupSong", startupManager.ControllerPID)
+					messageSend(kProcMessage, "Startup", "stopStartupSong", startupManager.ControllerPID)
 
 				startupManager.hideSplashScreen()
 
@@ -3758,7 +3758,7 @@ cancelStartup(*) {
 
 exitStartup(sayGoodBye := false) {
 	if (sayGoodBye && (SimulatorStartup.Instance.ControllerPID != false)) {
-		messageSend(kFileMessage, "Startup", "startupExited", SimulatorStartup.Instance.ControllerPID)
+		messageSend(kProcMessage, "Startup", "startupExited", SimulatorStartup.Instance.ControllerPID)
 
 		Task.startTask(exitStartup, 2000)
 	}

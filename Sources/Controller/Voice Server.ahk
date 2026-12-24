@@ -643,12 +643,12 @@ class VoiceServer extends ConfigurationItem {
 
 		startSpeaking() {
 			if this.SpeakingStatusCallback
-				messageSend(kFileMessage, "Voice", this.SpeakingStatusCallback . ":Start", this.PID)
+				messageSend(kProcMessage, "Voice", this.SpeakingStatusCallback . ":Start", this.PID)
 		}
 
 		stopSpeaking() {
 			if this.SpeakingStatusCallback
-				messageSend(kFileMessage, "Voice", this.SpeakingStatusCallback . ":Stop", this.PID)
+				messageSend(kProcMessage, "Voice", this.SpeakingStatusCallback . ":Stop", this.PID)
 		}
 
 		startListening(retry := true) {
@@ -802,16 +802,16 @@ class VoiceServer extends ConfigurationItem {
 					words := []
 
 				if (words.Length = 0) {
-					messageSend(kFileMessage, "Voice", this.ActivationCallback, this.PID)
+					messageSend(kProcMessage, "Voice", this.ActivationCallback, this.PID)
 				}
 				else
-					messageSend(kFileMessage, "Voice", this.ActivationCallback . ":" . values2String(";", words*), this.PID)
+					messageSend(kProcMessage, "Voice", this.ActivationCallback . ":" . values2String(";", words*), this.PID)
 			}
 		}
 
 		deactivate() {
 			if this.DeactivationCallback
-				messageSend(kFileMessage, "Voice", this.DeactivationCallback, this.PID)
+				messageSend(kProcMessage, "Voice", this.DeactivationCallback, this.PID)
 		}
 
 		recognize(text) {
@@ -1863,7 +1863,7 @@ class VoiceServer extends ConfigurationItem {
 		if this.Debug[kDebugRecognitions]
 			showMessage("Command phrase recognized: " . grammar . " => " . values2String(A_Space, words*), false, "Information.ico", 5000)
 
-		messageSend(kFileMessage, "Voice", descriptor[2] . ":" . values2String(";", grammar, descriptor[1], words*), voiceClient.PID)
+		messageSend(kProcMessage, "Voice", descriptor[2] . ":" . values2String(";", grammar, descriptor[1], words*), voiceClient.PID)
 	}
 
 	textRecognized(voiceClient, text) {
@@ -1872,7 +1872,7 @@ class VoiceServer extends ConfigurationItem {
 		if this.Debug[kDebugRecognitions]
 			showMessage("Text recognized: " . text, false, "Information.ico", 5000)
 
-		messageSend(kFileMessage, "Voice", descriptor[2] . ":" . values2String(";", "Text", descriptor[1], StrReplace(text, ";", ","))
+		messageSend(kProcMessage, "Voice", descriptor[2] . ":" . values2String(";", "Text", descriptor[1], StrReplace(text, ";", ","))
 								, voiceClient.PID)
 	}
 
@@ -1885,7 +1885,7 @@ class VoiceServer extends ConfigurationItem {
 			if this.Debug[kDebugRecognitions]
 				showMessage("Text not recognized: " . text, false, "Information.ico", 5000)
 
-			messageSend(kFileMessage, "Voice", descriptor[2] . ":" . values2String(";", "Text", descriptor[1], StrReplace(text, ";", ","))
+			messageSend(kProcMessage, "Voice", descriptor[2] . ":" . values2String(";", "Text", descriptor[1], StrReplace(text, ";", ","))
 									, voiceClient.PID)
 
 			return true

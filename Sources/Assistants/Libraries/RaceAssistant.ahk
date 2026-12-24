@@ -344,7 +344,7 @@ class RaceAssistant extends ConfigurationItem {
 		}
 
 		callRemote(function, arguments*) {
-			messageSend(kFileMessage, this.Event, function . ":" . values2String(";", arguments*), this.RemotePID)
+			messageSend(kProcMessage, this.Event, function . ":" . values2String(";", arguments*), this.RemotePID)
 		}
 
 		shutdown(arguments*) {
@@ -5642,7 +5642,7 @@ raiseEvent(context, event, arguments*) {
 			pid := ProcessExist(assistant . ".exe")
 
 			if pid {
-				messageSend(kFileMessage, assistant
+				messageSend(kProcMessage, assistant
 										, "handleEvent:" . values2String(";", normalizeArguments(arguments, true)*)
 										, pid)
 
@@ -5675,7 +5675,7 @@ triggerAction(context, action, arguments*) {
 			pid := ProcessExist(assistant . ".exe")
 
 			if pid {
-				messageSend(kFileMessage, assistant
+				messageSend(kProcMessage, assistant
 										, "triggerAction:" . values2String(";", normalizeArguments(arguments, true)*)
 										, pid)
 
@@ -5707,7 +5707,7 @@ ask(assistant, question, command?) {
 			pid := ProcessExist(assistant . ".exe")
 
 			if pid {
-				messageSend(kFileMessage, assistant, "ask:TEXT;" . question . (isSet(command) ? (";" . command) : ""), pid)
+				messageSend(kProcMessage, assistant, "ask:TEXT;" . question . (isSet(command) ? (";" . command) : ""), pid)
 
 				return true
 			}
@@ -5739,7 +5739,7 @@ command(assistant, grammar, command?) {
 			pid := ProcessExist(assistant . ".exe")
 
 			if pid {
-				messageSend(kFileMessage, assistant, "ask:" . grammar . (isSet(command) ? (";" . command) : ""), pid)
+				messageSend(kProcMessage, assistant, "ask:" . grammar . (isSet(command) ? (";" . command) : ""), pid)
 
 				return true
 			}

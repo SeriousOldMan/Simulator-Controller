@@ -1844,7 +1844,7 @@ class SessionDatabaseEditor extends ConfigurationItem {
 																							   , compound, compoundColor, driver)
 				tyrePressures.Push(pressureInfo["Pressure"] + ((pressureInfo["Delta Air"] + Round(pressureInfo["Delta Track"] * 0.49)) * 0.1))
 
-			messageSend(kFileMessage, "Setup", "setTyrePressures:" . values2String(";", compound, compoundColor, tyrePressures*), editor.RequestorPID)
+			messageSend(kProcMessage, "Setup", "setTyrePressures:" . values2String(";", compound, compoundColor, tyrePressures*), editor.RequestorPID)
 		}
 
 		chooseTrackEditorMode(*) {

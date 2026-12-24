@@ -65,7 +65,7 @@ class MessagesTest extends Assert {
 		pid := ProcessExist()
 
 		loop 5
-			messageSend(kFileMessage, "Test", "registerValue:" . A_Index, pid)
+			messageSend(kProcMessage, "Test", "registerValue:" . A_Index, pid)
 
 		while (vIncomingValues.Length < 5) {
 			Task.startTask(disturb, 50, Round(Random(1, 4)))
@@ -95,7 +95,7 @@ disturb() {
 	pid := ProcessExist()
 
 	loop 2
-		messageSend(kFileMessage, "Test", "ignore:" . A_Index, pid)
+		messageSend(kProcMessage, "Test", "ignore:" . A_Index, pid)
 }
 
 

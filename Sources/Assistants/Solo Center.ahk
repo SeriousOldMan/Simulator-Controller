@@ -3474,7 +3474,7 @@ class SoloCenter extends ConfigurationItem {
 							if isDebug()
 								logMessage(kLogDebug, "newRun(1) - Run: " . newRun.Nr . "; TyreSet: " . tyreSet . "; TyreLaps: " . newRun.TyreLaps)
 
-							messageSend(kFileMessage, "Race Engineer"
+							messageSend(kProcMessage, "Race Engineer"
 												    , "performService:" . values2String(";", lap, 0
 																						   , values2String(",", tyreCompound*)
 																						   , values2String(",", tyreCompoundColor*)

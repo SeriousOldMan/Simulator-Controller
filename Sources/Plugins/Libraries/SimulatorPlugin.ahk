@@ -1170,7 +1170,7 @@ class RaceAssistantSimulatorPlugin extends SimulatorPlugin {
 
 			writeMultiMap(dataFile, data)
 
-			messageSend(kFileMessage, "Solo Center", "startSession:" . dataFile, pid)
+			messageSend(kProcMessage, "Solo Center", "startSession:" . dataFile, pid)
 		}
 	}
 
@@ -1206,7 +1206,7 @@ class RaceAssistantSimulatorPlugin extends SimulatorPlugin {
 
 			writeMultiMap(fileName, data)
 
-			messageSend(kFileMessage, "Solo Center", "updateLap:" . values2String(";", lap, fileName), pid)
+			messageSend(kProcMessage, "Solo Center", "updateLap:" . values2String(";", lap, fileName), pid)
 		}
 	}
 
@@ -1220,7 +1220,7 @@ class RaceAssistantSimulatorPlugin extends SimulatorPlugin {
 
 			writeMultiMap(fileName, data)
 
-			messageSend(kFileMessage, "Solo Center", "updateLap:" . values2String(";", lap, fileName, true), pid)
+			messageSend(kProcMessage, "Solo Center", "updateLap:" . values2String(";", lap, fileName, true), pid)
 		}
 	}
 

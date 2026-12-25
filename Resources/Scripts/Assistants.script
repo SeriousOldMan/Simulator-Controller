@@ -9,6 +9,71 @@
 ---                           Public Modules Section                        ---
 -------------------------------------------------------------------------------
 
+if assistant == nil then
+	assistant = {}
+end
+if rules == nil then
+	rules = {}
+end
+
+
+-------------------------------------------------------------------------------
+---                          Public Functions Section                       ---
+-------------------------------------------------------------------------------
+
+if assistant.speak == nil then
+	assistant.speak = function(race_assistant, message, ...)
+		local arguments = table.pack(...)
+		
+		return extern("speak")(race_assistant, message, table.unpack(arguments))
+	end
+end
+
+if assistant.ask == nil then
+	assistant.ask = function(race_assistant, question, ...)
+		local arguments = table.pack(...)
+		
+		return extern("ask")(race_assistant, question, table.unpack(arguments))
+	end
+end
+
+if assistant.command == nil then
+	assistant.command = function(race_assistant, grammar, ...)
+		local arguments = table.pack(...)
+		
+		return extern("command")(race_assistant, grammar, table.unpack(arguments))
+	end
+end
+
+if assistant.raise == nil then
+	assistant.raise = function(race_assistant, event, ...)
+		local arguments = table.pack(...)
+		
+		return extern("raiseEvent")(race_assistant, event, table.unpack(arguments))
+	end
+end
+
+if assistant.trigger == nil then
+	assistant.trigger = function(race_assistant, action, ...)
+		local arguments = table.pack(...)
+		
+		return extern("triggerAction")(race_assistant, action, table.unpack(arguments))
+	end
+end
+
+if __Rules_SetValue == nil then
+	rules.set_value = function(...)
+		return nil
+	end
+else
+	rules.set_value = __Rules_SetValue
+end
+
+
+-------------------------------------------------------------------------------
+---                           Backward compatibilty                         ---
+-------------------------------------------------------------------------------
+
 if Assistant == nil then
 	Assistant = {}
 	Interaction = {}
@@ -18,58 +83,12 @@ if Rules == nil then
 	Rules = {}
 end
 
-
--------------------------------------------------------------------------------
----                          Public Functions Section                       ---
--------------------------------------------------------------------------------
-
-if Assistant.Speak == nil then
-	Assistant.Speak = function(raceAssistant, message, ...)
-		local arguments = table.pack(...)
-		
-		return extern("speak")(raceAssistant, message, table.unpack(arguments))
-	end
-end
-
-if Assistant.Ask == nil then
-	Assistant.Ask = function(raceAssistant, question, ...)
-		local arguments = table.pack(...)
-		
-		return extern("ask")(raceAssistant, question, table.unpack(arguments))
-	end
-end
-
-if Assistant.Command == nil then
-	Assistant.Command = function(raceAssistant, grammar, ...)
-		local arguments = table.pack(...)
-		
-		return extern("command")(raceAssistant, grammar, table.unpack(arguments))
-	end
-end
-
-if Assistant.Raise == nil then
-	Assistant.Raise = function(raceAssistant, event, ...)
-		local arguments = table.pack(...)
-		
-		return extern("raiseEvent")(raceAssistant, event, table.unpack(arguments))
-	end
-end
-
-if Assistant.Trigger == nil then
-	Assistant.Trigger = function(raceAssistant, action, ...)
-		local arguments = table.pack(...)
-		
-		return extern("triggerAction")(raceAssistant, action, table.unpack(arguments))
-	end
-end
-
-if __Rules_SetValue == nil then
-	Rules.SetValue = function(...)
-		return nil
-	end
-else
-	Rules.SetValue = __Rules_SetValue
-end
+Assistant.Speak = assistant.speak
+Assistant.Ask = assistant.ask
+Assistant.Command = assistant.command
+Assistant.Raise = assistant.raise
+Assistant.Trigger = assistant.trigger
+Rules.SetValue = rules.set_value
 
 if Interaction ~= nil then
 	Interaction.Ask = Assistant.Ask

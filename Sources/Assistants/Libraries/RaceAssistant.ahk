@@ -522,6 +522,8 @@ class RaceAssistant extends ConfigurationItem {
 
 						scriptPushArray(context, collect(arguments, (a) => ((a = kNotInitialized) ? kUndefined : a)))
 						scriptSetGlobal(context, "Arguments")
+						scriptPushArray(context, collect(arguments, (a) => ((a = kNotInitialized) ? kUndefined : a)))
+						scriptSetGlobal(context, "arguments")
 
 						scriptPushValue(context, kUndefined)
 						scriptSetGlobal(context, "__Undefined")
@@ -1447,9 +1449,9 @@ class RaceAssistant extends ConfigurationItem {
 							return knowledgeBase.getValue("Session.Format", "Time")
 						case "Laps":
 							return knowledgeBase.getValue("Lap", 0)
-						case "RemainingLaps":
+						case "RemainingLaps", "remaining_laps":
 							return Ceil(knowledgeBase.getValue("Lap.Remaining.Session", 0))
-						case "RemainingTime":
+						case "RemainingTime", "remaining_time":
 							return Round(knowledgeBase.getValue("Session.Time.Remaining", 0) / 1000)
 						case "Data":
 							return printMultiMap(this.Data)
@@ -1466,15 +1468,15 @@ class RaceAssistant extends ConfigurationItem {
 							return (knowledgeBase.getValue("Lap", 0) + 1)
 						case "Laps":
 							return (knowledgeBase.getValue("Lap", 0) - this.BaseLap + 1)
-						case "RemainingLaps":
+						case "RemainingLaps", "remaining_laps":
 							return Ceil(Min(knowledgeBase.getValue("Driver.Time.Remaining", 0), knowledgeBase.getValue("Driver.Time.Stint.Remaining", 0)) / (getMultiMapValue(this.Data, "Stint Data", "LapLastTime", 0) + 1))
-						case "RemainingTime":
+						case "RemainingTime", "remaining_time":
 							return Round(Min(knowledgeBase.getValue("Driver.Time.Remaining", 0), knowledgeBase.getValue("Driver.Time.Stint.Remaining", 0)) / 1000)
 						case "Sector":
 							return getMultiMapValue(this.Data, "Stint Data", "Sector", kUndefined)
-						case "LastTime":
+						case "LastTime", "last_time":
 							return Round(getMultiMapValue(this.Data, "Stint Data", "LapLastTime", 0) / 1000, 2)
-						case "BestTime":
+						case "BestTime", "best_time":
 							return Round(getMultiMapValue(this.Data, "Stint Data", "LapBestTime", 0) / 1000, 2)
 						case "Conditions":
 							return Values(knowledgeBase.getValue("Weather.Weather.Now")

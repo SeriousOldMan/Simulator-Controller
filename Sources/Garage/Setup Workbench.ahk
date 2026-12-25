@@ -4040,6 +4040,8 @@ class ScriptHandler extends SettingHandler {
 
 			scriptPushArray(context, this.Arguments)
 			scriptSetGlobal(context, "Arguments")
+			scriptPushArray(context, this.Arguments)
+			scriptSetGlobal(context, "arguments")
 
 			scriptPushValue(context, command)
 			scriptSetGlobal(context, "__COMMAND")

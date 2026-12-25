@@ -9,15 +9,15 @@
 ---                          Public Functions Section                       ---
 -------------------------------------------------------------------------------
 
-function totalFuel()
-	return startFuel(), pitstopFuel()
+function total_fuel()
+	return start_fuel(), pitstop_fuel()
 end
 
-function startFuel()
+function start_fuel()
 	return __Setup[1]
 end
 
-function pitstopFuel()
+function pitstop_fuel()
 	local nf = 0
 	local f = 0
 	
@@ -32,15 +32,15 @@ function pitstopFuel()
 	return f, nf
 end
 
-function startTyreCompound()
+function start_tyre_compound()
 	return {compound = __Setup[2], color = __Setup[3]}
 end
 
-function startTyreSet()
+function start_tyre_set()
 	return __Setup[4]
 end
 
-function pitstopTyreCompounds()
+function pitstop_tyre_compounds()
 	local tcs = {}
 	
 	for i=1, #__PitstopTyreCompounds do
@@ -54,7 +54,7 @@ function pitstopTyreCompounds()
 	return tcs
 end
 
-function pitstopTyreSets()
+function pitstop_tyre_sets()
 	local tss = {}
 	
 	for i, ts in ipairs(__PitstopTyreSets) do
@@ -67,25 +67,25 @@ function pitstopTyreSets()
 end
 
 function refuels()
-	local f, nf = pitstopFuel()
+	local f, nf = pitstop_fuel()
 	
 	return nf
 end
 
-function tyreCompounds()
-	local tcs = { startTyreCompound() }
+function tyre_compounds()
+	local tcs = { start_tyre_compound() }
 	
-	for i, tc in ipairs(pitstopTyreCompounds()) do
+	for i, tc in ipairs(pitstop_tyre_compounds()) do
 		table.insert(tcs, tc)
 	end
 	
 	return tcs
 end
 
-function tyreSets()
-	local tss = { startTyreSet() }
+function tyre_sets()
+	local tss = { start_tyre_set() }
 	
-	for i, ts in ipairs(pitstopTyreSets()) do
+	for i, ts in ipairs(pitstop_tyre_sets()) do
 		table.insert(tss, ts)
 	end
 	
@@ -109,7 +109,25 @@ function pitstop(nr)
 	return {lap = __PitstopLaps[nr],
 			time = __PitstopTimes[nr],
 			fuel = __PitstopRefuels[nr],
+			tyre_compound = tc,
 			tyreCompound = tc,
+			tyre_compound_color = tcc,
 			tyreCompoundColor = tcc,
+			tyre_set = ts,
 			tyreSet = ts}
 end
+
+
+-------------------------------------------------------------------------------
+---                           Backward compatibilty                         ---
+-------------------------------------------------------------------------------
+
+totalFuel = total_fuel
+startFuel = start_fuel
+pitstopFuel = pitstop_fuel
+startTyreCompound = start_tyre_compound
+startTyreSet = start_tyre_set
+pitstopTyreCompounds = pitstop_tyre_compounds
+pitstopTyreSets = pitstop_tyre_sets
+tyreCompounds = tyre_compounds
+tyreSets = tyre_sets

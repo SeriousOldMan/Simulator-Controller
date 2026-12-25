@@ -50,7 +50,7 @@ All currently defined and supported simulator session types. *kSessionFinished =
 ## Messsaging Types ([Messages.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Framework/Extensions/Messages.ahk))
 Delivery method types used to supply to [sendMessage](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Functions-Reference#sendmessagemessagetype--oneofklocalmessage-kwindowmessage-kpipemessage-kfilemessage-category--string-data--string-target--false).
 
-#### *kLocalMessage, kWindowMessage, kPipeMessage, kFileMessage*
+#### *kLocalMessage, kWindowMessage, kPipeMessage, kFileMessage*, *kSHMMessage*, *kProcMessage*
 These constants define the various delivery methods for messages send by the function [sendMessage](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Functions-Reference#sendmessagemessagetype--oneofklocalmessage-kwindowmessage-kpipemessage-kfilemessage-category--string-data--string-target--false).
 
 ***

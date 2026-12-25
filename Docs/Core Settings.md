@@ -42,8 +42,7 @@ Built on top of the Task Manager, the Message Manager handles the communcation b
 | Messages | Schedule | 200 | The number of milliseconds to wait between each run of the message scheduler, which sends messages to and receives messages from other processes of Simulator Controller. |
 |          | Dispatch | 100 | All received messages are placed in a queue for processing. This setting defines the number of milliseconds to let other activities run between each message processing. |
 |          | Type     | SHM | Several message types are supported: "Pipe", "File" and "SHM", with "File" the most reliable, but slow method. "Pipe" is the fastest, because no polling is needed, by there is a small possibility for deadlocks. Default is "SHM" (aka shared memory). |
-|          | MaxSize  | 8192 | The maximum number of bytes a message may contain. Longer messages will be dropped. |
-
+|          | MaxSize  | 8192 | The maximum number of bytes a message may contain. Longer messages may be dropped. |
 
 ### Development Settings
 

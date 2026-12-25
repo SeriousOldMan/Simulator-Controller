@@ -9,17 +9,17 @@
 ---                           Public Modules Section                        ---
 -------------------------------------------------------------------------------
 
-Assistant = {}
-Controller = {}
-Function = {}
-Rules = {}
+assistant = {}
+controller = {}
+function = {}
+rules = {}
 
 
 -------------------------------------------------------------------------------
 ---                          Public Functions Section                       ---
 -------------------------------------------------------------------------------
 
-function Assistant.Ask(question, ...)
+function assistant.ask(question, ...)
 	local arguments = table.pack(...)
 	
 	assert(#arguments == 0 or (#arguments == 1 and type(arguments[1]) == "boolean"))
@@ -27,7 +27,7 @@ function Assistant.Ask(question, ...)
 	return __Assistant_Ask(question, table.unpack(arguments))
 end
 
-function Assistant.Command(grammar, ...)
+function assistant.command(grammar, ...)
 	local arguments = table.pack(...)
 	
 	assert(#arguments == 0 or (#arguments == 1 and type(arguments[1]) == "string"))
@@ -35,7 +35,7 @@ function Assistant.Command(grammar, ...)
 	return __Assistant_Command(grammar, table.unpack(arguments))
 end
 
-function Assistant.Speak(message, ...)
+function assistant.speak(message, ...)
 	local arguments = table.pack(...)
 	
 	assert(#arguments == 0 or (#arguments == 1 and type(arguments[1]) == "boolean"))
@@ -43,19 +43,14 @@ function Assistant.Speak(message, ...)
 	return __Assistant_Speak(message, table.unpack(arguments))
 end
 
-Assistant.Call = __Assistant_Call
+assistant.call = __Assistant_Call
+assistant.property = __Assistant_Property
+assistant.raise = __Assistant_Raise
+assistant.trigger = __Assistant_Trigger
+controller.call = __Controller_Call
+function.call = __Function_Call
 
-Assistant.Property = __Assistant_Property
-
-Assistant.Raise = __Assistant_Raise
-
-Assistant.Trigger = __Assistant_Trigger
-
-Controller.Call = __Controller_Call
-
-Function.Call = __Function_Call
-
-function Rules.GetValue(name, ...)
+function rules.get_value(name, ...)
 	local arguments = table.pack(...)
 	local value = __Rules_GetValue(name)
 	
@@ -74,8 +69,30 @@ function Rules.GetValue(name, ...)
 	return value
 end
 
+rules.set_value = __Rules_SetValue
+rules.execute = __Rules_Execute
+rules.produce = __Rules_Execute
+
+
+-------------------------------------------------------------------------------
+---                           Backward compatibilty                         ---
+-------------------------------------------------------------------------------
+
+Assistant = {}
+Controller = {}
+Function = {}
+Rules = {}
+
+Assistant.Ask = assistant.ask
+Assistant.Command = assisant.command
+Assistant.Speak = assistant.speak
+Assistant.Call = __Assistant_Call
+Assistant.Property = __Assistant_Property
+Assistant.Raise = __Assistant_Raise
+Assistant.Trigger = __Assistant_Trigger
+Controller.Call = __Controller_Call
+Function.Call = __Function_Call
+Rules.GetValue = rules.get_value
 Rules.SetValue = __Rules_SetValue
-
 Rules.Execute = __Rules_Execute
-
 Rules.Produce = __Rules_Execute

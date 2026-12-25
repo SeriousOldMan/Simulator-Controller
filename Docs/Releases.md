@@ -61,13 +61,14 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   - The selected track automation can be saved to a file and can be uploaded to a different car on the same track or can be passed to a team mate, or...
   - You can now control which telemetry data is displayed in the Telemetry Viewer while driving using the settings dialog.
   - [Experts] You can now specify a script, command file or an application to be executed as part of the startup process defined by a [Startup Profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles).
-  - [Experts] A [script editor for Lua](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-controller) has been integrated for controller function actions. This will make using Lua scripts for controller actions much more simple.
-  - [Experts] The topics in the [script module Assistants](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-assistants) for Lua scripts has changed. You should change your scripts if you are using this module, because the *old* topics are deprecated and may be removed in a future version.
-  - [Experts] The functions "Assistant.RaiseEvent" and "Assistant.TriggerAction" have been renamed to "Assistant.Raise" and "Assistant.Trigger" in the [script module Assistants](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-assistants) for Lua scripts. You should change your scripts if you are using this module, because the *old* names are deprecated and may be removed in a future version.
-  - [Experts] The [script module Assistants](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-assistants) for Lua scripts exports a new function "Speak", which let you trigger an Assistant to speak a given phrase. 
-  - [Experts] A new [script module](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-actions) has been added for Lua scripts which provides a streamlined use of all [controller action functions](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions).
-  - [Experts] Many names in the Lua [script modules](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules) have changed. If you have used some of them, you have to adopt your sources.
-  - [Experts] A new inter process message type using shared memory is supported, which now is the default. If you experience problems, you can go back to file based messaging using a [core setting](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings#message-settings).
+  - [Experts] A [script editor for Lua](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-controller) has been integrated for controller function actions. This will make using *Lua* scripts for controller actions much more simple.
+  - [Experts] The topics in the [script module Assistants](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-assistants) for *Lua* scripts has changed. You should change your scripts if you are using this module, because the *old* topics are deprecated and may be removed in a future version.
+  - [Experts] The functions "Assistant.RaiseEvent" and "Assistant.TriggerAction" have been renamed to "Assistant.Raise" and "Assistant.Trigger" in the [script module Assistants](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-assistants) for *Lua* scripts. You should change your scripts if you are using this module, because the *old* names are deprecated and may be removed in a future version.
+  - [Experts] The [script module Assistants](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-assistants) for *Lua* scripts exports a new function "Speak", which let you trigger an Assistant to speak a given phrase. 
+  - [Experts] A new [script module](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-actions) has been added for *Lua* scripts which provides a streamlined use of all [controller action functions](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions).
+  - [Experts] Many names in the *Lua* [script modules](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules) have changed. If you have used some of them, you have to adopt your sources.
+  - [Experts] The "extern" function in *Lua* scripts now handle object notations like in *extern("RaceEngineer.Instance.planPitstop")*.
+  - [Experts] A new interprocess message type using shared memory is supported, which now is the default. If you experience problems, you can go back to file based messaging using a [core setting](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings#message-settings).
   - [Important] A new version of the local LLM Runtime is available. If you are using the local runtime, please follow the instructions in the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-743).
   - [Internal] Updated all copyright notes to 2027.
   - [Internal] Migrated to AHK 2.1-alpha.41.
@@ -88,7 +89,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   - Fixed a wrong question dialog definition when manually adding drivers to the stint plan in "Team Center".
   - Fixed another bug that prevented the state and Assistant knowledge handover to the next driver in team races with *Le Mans Ultimate*.
   - Fixed the lap history cleanup in the knowledge base of the Race Assistants.
-  - Fixed several bugs in the Lua script interface for the Race Assistants, especially for the *Assistant.Ask* and *Assistant.Command* functions, that did not handle the optional arguments correctly.
+  - Fixed several bugs in the *Lua* script interface for the Race Assistants, especially for the *Assistant.Ask* and *Assistant.Command* functions, that did not handle the optional arguments correctly.
   - Fixed a crash, when *Assistant.Command* is called from a rule or script with a supplied optional argument.
   - Fixed the LLM tool/function handling for the Driving Coach. An exception was thrown due to a wrong signature of *getTools* when a *Reasoning* booster had been activated for the Coach.
   - Fixed the signature of the builtin action "report_low_energy" for the *Reasoning* booster of the Race Engineer.
@@ -852,7 +853,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
 #### Changes
 
   - [Experts] Clarified the behavior of *Assistant.Property* and *Assistant.Call* in the [documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#managing-actions) for rules and scripts running in an Assistant process.
-  - [Experts] Added new predicates *Assistant.Call=* and *Assistant.Property=* for the rule engine running in an Assistant process as well as the equally named functions for the Lua script engine. They allow to acquire the return value of the called method or property.
+  - [Experts] Added new predicates *Assistant.Call=* and *Assistant.Property=* for the rule engine running in an Assistant process as well as the equally named functions for the *Lua* script engine. They allow to acquire the return value of the called method or property.
   - [Developer] Some very useful features have been added to the rule engine.
     - Added support for foreign functions called by the rule engine to return a value, which then is unified with the last argument to the function call. See the [updated documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine#builtin-predicates) for more information.
 	- Added support for using foreign function aliases (with or without return values) in production rule conditions and actions. Example:
@@ -963,7 +964,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
 
   - The native interface of Anthropic (for the experts: the *Messages* API) is now supported as [GPT provider](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Driving-Coach#anthropic).
   - The installer of Simulator Controller now allows new users to specify the location of the local data folder, which is normally located in the user *Documents* folder. There will still be a small folder in the *Documents* folder, though, to point to the *real* data folder, if a different location is chosen.
-  - [Experts] A new version of the Lua 5.5 runtime is included. Default is still version 5.4 for compatibility reasons.
+  - [Experts] A new version of the *Lua* 5.5 runtime is included. Default is still version 5.4 for compatibility reasons.
   - [Developer] The class tree of "LLMConnector" is no longer *sealed*, i.e. it is now possible to create own connector classes in custom plugins.
   - [Internal] Migrated to AHK 2.1-alpha.24.
   

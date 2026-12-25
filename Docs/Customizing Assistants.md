@@ -638,63 +638,63 @@ Additionally you can export and import actions here to build a library for you a
    >
    > During the execution of a rule you can use the *execute* action / predicate not only to call batch files and executables, but you can also run any script defined in the *Lua* scripting language. The arguments passed to the script will be available in the global array *Arguments*. Since the script is run in the host process it will have access to the same global functions as defined for the "Assistant Script" *Action Type* below.
 
-4. Equally useful as "Assistant Rule" is "Assistant Script" and since *Lua* is a widespread scripting language, it may be more accessible to the typical user. When defining the script for a custom action, you can use the following functions to connect to the given Assistant or even the "Simulator Controller.exe" process:
+4. Equally useful as "Assistant Rule" is "Assistant Script" and because *Lua* is a widespread scripting language, it may be more accessible to the typical user. When defining the script for a custom action, you can use the following functions to connect to the given Assistant or even the "Simulator Controller.exe" process:
    
-   - Assistant.Call(method :: \<string\>, arg1, arg2, ...)
+   - assistant.call(method :: \<string\>, arg1, arg2, ...)
    
-     Invokes the *method* on the instance of the Race Assistant instance with some arguments. A variable number of arguments are supported. The value returned by *method* will be returnd by *Assistant.Call*. If the method invocation throws an error, *nil* is returned.
+     Invokes the *method* on the instance of the Race Assistant instance with some arguments. A variable number of arguments are supported. The value returned by *method* will be returnd by *assistant.call*. If the method invocation throws an error, *nil* is returned.
    
-   - Assistant.Property(property :: \<string\>, arg1, arg2, ...)
+   - assistant.property(property :: \<string\>, arg1, arg2, ...)
    
-     Accesses the *property* of the instance of the Race Assistant instance, optionally with a variable number of arguments. The value of the *property* will be returnd by *Assistant.Property*. If the property access throws an error, *nil* is returned.
+     Accesses the *property* of the instance of the Race Assistant instance, optionally with a variable number of arguments. The value of the *property* will be returnd by *assistant.property*. If the property access throws an error, *nil* is returned.
 	 
-   - Assistant.Speak(phrase :: \<string\> [, force :: \<booelan\>])
+   - assistant.speak(phrase :: \<string\> [, force :: \<booelan\>])
    
 	 Outputs the given phrase using the voice of the given Race Assistant. *phrase* can be the label of a predefined phrase from the grammar definition of the Assistant. If *phrase* is not one of the predefined phrases it will be spoken as is. The *phrase* will not be spoken, if the Assistant is muted, unless you supply *true* for the optional parameter *force*.
 	 
-   - Assistant.Ask(question :: \<string\> [, command :: \<boolean\>])
+   - assistant.ask(question :: \<string\> [, command :: \<boolean\>])
    
      Asks the given Race Assistant a question or give a command. The result will be the same, as if the question or the command has been given by voice input. If the optional argument command is supplied and not *false*, full command processing is carried out, otherwise the question is passed directly to the *Conversation* booster. This function will have no effect, if the Assistant is not configured for listening.
 	 
-   - Assistant.Command(grammar :: \<string\> [, command :: \<string\>])
+   - assistant.command(grammar :: \<string\> [, command :: \<string\>])
    
      Triggers the specified grammar for the given Race Assistant as it has been given by voice input. This function will have no effect, if the Assistant is not configured for listening.
 	 
 	 If the grammar reacts to variable parts in the command text, this text can be given as the optional second argument.
 	 
-   - Assistant.Raise(signal :: \<string\>, arg1, arg2, ...)
+   - assistant.raise(signal :: \<string\>, arg1, arg2, ...)
    
      Raises the given *signal*, thereby identifying the event to be processed by the LLM.
 	 
-	 *Assistant.Raise* also comes in a different flavour. When the first argument is the type of an Assistant (like "Race Engineer", "Race Strategist" and so on), the second argument must be the signal and this signal is raised for the supplied Assistant. This can be used for communication between the different Assistants.
+	 *assistant.raise* also comes in a different flavour. When the first argument is the type of an Assistant (like "Race Engineer", "Race Strategist" and so on), the second argument must be the signal and this signal is raised for the supplied Assistant. This can be used for communication between the different Assistants.
 
-		Assistant.Raise(assistant, signal, arg1, arg2, ...)
+		assistant.raise(assistant, signal, arg1, arg2, ...)
 	 
-   - Assistant.Trigger(action :: \<string\>, arg1, arg2, ...)
+   - assistant.trigger(action :: \<string\>, arg1, arg2, ...)
    
      Activates a defined action in the *Reasoning* booster of the current Assistant without going through the LLM processing. The action is located by its name and is invoked directly with the supplied arguments.
 	
-     *Assistant.Trigger* also comes in a different flavour. When the first argument is the type of an Assistant (like "Race Engineer", "Race Strategist" and so on), the second argument must be the name of the action. This can be used for communication between the different Assistants.
+     *assistant.trigger* also comes in a different flavour. When the first argument is the type of an Assistant (like "Race Engineer", "Race Strategist" and so on), the second argument must be the name of the action. This can be used for communication between the different Assistants.
 
-		Assistant.Trigger(assistant :: \<string\>, action :: \<string\>, arg1, arg2, ...)
+		assistant.trigger(assistant :: \<string\>, action :: \<string\>, arg1, arg2, ...)
   
-   - Controller.Call(method :: \<string\>, arg1, arg2, ...)
+   - controller.call(method :: \<string\>, arg1, arg2, ...)
    
      Invokes the *method* on the instance of the *SimulatorController* class in the process "Simulator Controller.exe". with some arguments. A variable number of arguments are supported.
 	 
-   - Function.Call(function :: \<string\>, arg1, arg2, ...)
+   - function.call(function :: \<string\>, arg1, arg2, ...)
    
      Invokes the global *function* in the process "Simulator Controller.exe". with some arguments. A variable number of arguments are supported.
 
-   - Rules.SetValue(fact :: \<string\>, value :: \<string\>)
+   - rules.set_value(fact :: \<string\>, value :: \<string\>)
    
      Changes the value for the given fact in the knowledge base of the Assistant.
 
-   - Rules.GetValue(fact :: \<string\> [, default)
+   - rules.get_value(fact :: \<string\> [, default)
    
      Returns the value for the given fact in the knowledge base of the Assistant. If there is no such value, the default will be returned if supplied, or *nil*.
 
-   - Rules.Execute() or Rules.Produce()
+   - rules.execute() or rules.produce()
    
      Runs a full production cycle of the Rule Engine of the Assistant.
 	 
@@ -707,6 +707,14 @@ Additionally you can export and import actions here to build a library for you a
    - extern(name :: \<string\>)
    
    During the execution of a script you can use the *extern* function to call any global *AutoHotkey* object in the current process. Example: extern("showMessage")("Hello World!"). Beside calling functions, *extern* can also be used to access any global variable in that process.
+   
+   > ###### Good to know
+   >
+   > *extern* also accepts dot notation to traverse object hierarchies. Example:
+   >
+   >     extern("RaceEngineer.Instance.planPitstop")(nil, 0, true)
+   >
+   > This will ask the Engineer to plan a pitstop for tyre change only.
    
    Beside the *builtin* functions described above, additional modules are available, which can be loaded on demand. They can be used to interface with the current simulation and session. Please see the [reference cards for these modules](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules) and several examples how to use them.
    

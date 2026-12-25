@@ -46,7 +46,7 @@ Please read the [Release Notes](https://github.com/SeriousOldMan/Simulator-Contr
 
 #### Current development build
 
-[7.4.3.0-release]() (Early build for 7.4.3. Changes: Auto save for track automations, Export/Import for track automations, Integrated script editor for controller function actions, Update LLM Runtime, Migrated to AHK 2.1-Alpha.41, New car models for "Setup Workbench", Fixed telemetry naming in "Setup Workbench", Updated Lua module naming conventions, Startup script support for Startup Profiles, New message type using shared memory.)
+[7.4.3.0-release]() (Early build for 7.4.3. Changes: Auto save for track automations, Export/Import for track automations, Integrated script editor for controller function actions, Update LLM Runtime, Migrated to AHK 2.1-Alpha.41, New car models for "Setup Workbench", Fixed telemetry naming in "Setup Workbench", Updated *Lua* module naming conventions, Startup script support for Startup Profiles, New message type using shared memory, Lua extern can handle object notation.)
 
 Please read the [Release Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Release-Notes#7430) and - sometimes even more important - the release specific [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-743) of this version and all the versions you might have skipped, before installing and using this version.
 
@@ -128,7 +128,7 @@ Beside the quite extensive documentation (more than 900 pages - I know, nobody r
 
 34. [Telemetry System Revisited](https://youtu.be/pPPSqs5Bdrk) - This video provides you with updated information about the telemetry system of Simulator Controller, since many functions have been added recently.
 
-35. [Scripting Assistant behavior](https://youtu.be/zu3WJwKBhj0) - This video introduces Lua scripting for the Race Assistants. Lua is an easy to learn, simple language which now can be used to define new voice commands, interact with the simulator and so on.
+35. [Scripting Assistant behavior](https://youtu.be/zu3WJwKBhj0) - This video introduces *Lua* scripting for the Race Assistants. *Lua* is an easy to learn, simple language which now can be used to define new voice commands, interact with the simulator and so on.
 
 36. [Brake coaching by an AI](https://youtu.be/ADI3DvOu_bw) - Demonstration of the new brake coaching mode of the Driving Coach as released for the 5th anniversary of Simulator Controller.
 

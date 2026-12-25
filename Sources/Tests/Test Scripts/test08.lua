@@ -1,4 +1,4 @@
--- test06
+-- test08
 -- Test to see if we:
 -- * can handle arrays in both directions.
 

@@ -21,20 +21,30 @@ __read_simulator = extern("_readSimulator")
 ---                             Simulator                                   ---
 -------------------------------------------------------------------------------
 
-Simulator = {}
+simulator = {}
 
 -------------------------------------------------------------------------------
 ---                             Functions                                   ---
 -------------------------------------------------------------------------------
 
-Simulator.Read = function (simulator, ...)
+simulator.read = function (simulator, ...)
 	local arguments = table.pack(...)
 	
 	return __read_simulator(simulator, table.unpack(arguments))
 end
 
-Simulator.Call = function (simulator, ...)
+simulator.call = function (simulator, ...)
 	local arguments = table.pack(...)
 	
 	return __call_simulator(simulator, table.unpack(arguments))
 end
+
+
+-------------------------------------------------------------------------------
+---                           Backward compatibilty                         ---
+-------------------------------------------------------------------------------
+
+Simulator = {}
+
+Simulator.Read = simulator.read
+Simulator.Call = simulator.call

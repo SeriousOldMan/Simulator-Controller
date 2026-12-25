@@ -97,6 +97,14 @@ arraysEqual(a1, a2) {
 ;;;                         Private Classes Section                         ;;;
 ;;;-------------------------------------------------------------------------;;;
 
+class GlobalClass {
+	static Foo := 42
+
+	static testMethod(value) {
+		return this.Foo + value
+	}
+}
+
 class LuaTable {
 	__New(L, narr, nrec) {
 		this.L := L
@@ -223,6 +231,25 @@ class BasicTest extends Assert {
 		lua_close(L)
 	}
 
+	Extern_Test() {
+		global vTestResult
+
+		vTestResult := []
+
+		L := scriptOpenContext()
+
+		setPrint(L, lua_print)
+
+		luaL_dofile(L, kSourcesDirectory . "Tests\Test Scripts\test09.lua")
+
+		this.AssertTrue(vTestResult.Length > 0, "Foreign function calling failed...")
+
+		if (vTestResult.Length > 0)
+			this.AssertEqual(vTestResult[1], "Success", "Foreign function calling failed...")
+
+		lua_close(L)
+	}
+
 	JSON_Test() {
 		global vTestResult
 
@@ -303,6 +330,8 @@ class SharedDataTest extends Assert {
 
 		scriptPushArray(L, ["One", "Two", ["Three", 4]])
 		scriptSetGlobal(L, "Arguments")
+		scriptPushArray(L, ["One", "Two", ["Three", 4]])
+		scriptSetGlobal(L, "arguments")
 
 		luaL_dofile(L, kSourcesDirectory . "Tests\Test Scripts\test08.lua")
 

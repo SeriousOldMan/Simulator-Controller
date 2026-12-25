@@ -240,8 +240,29 @@ envGetGlobal(name, default := kUndefined) {
 }
 
 scriptExternHandler(context) {
-	local value := %scriptGetString(context, 1)%
-	local ignore, theValue
+	local value := scriptGetString(context, 1)
+	local ignore, theValue, object, callable
+
+	try {
+		value := %value%
+	}
+	catch Any {
+		if InStr(value, ".") {
+			callable := string2Values(".", value)
+
+			loop callable.Length
+				if (A_Index = callable.Length) {
+					value := object.%callable[A_Index]%
+
+					if isInstance(value, Func)
+						value := ObjBindMethod(object, callable[A_Index])
+				}
+				else if (A_Index = 1)
+					object := %callable[A_Index]%
+				else
+					object := object.%callable[A_Index]%
+		}
+	}
 
 	if isSet(value) {
 		if isInstance(value, Func) {

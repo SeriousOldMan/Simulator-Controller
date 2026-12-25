@@ -736,49 +736,49 @@ When the rule engine is run as part of an Assistant, the *Execute* action and th
 
 When this script is executed, the following global variables and functions are available:
 
-   - Arguments :: \<table\>
+   - arguments :: \<table\>
    
      This table represents an array with all arguments passed to the script.
 
-   - Assistant.Call(method, arg1, arg2, ...)
+   - assistant.call(method, arg1, arg2, ...)
    
      Invokes the *method* on the instance of the Race Assistant instance with some arguments. A variable number of arguments are supported. The function will return *nil*, if the method invocation throws an error.
    
-   - Assistant.Property(property, arg1, arg2, ...)
+   - assistant.property(property, arg1, arg2, ...)
    
      Accesses the *property* of the instance of the Race Assistant instance, optionally with some arguments. The function returns *nil*, if the property access throws an error.
 	 
-   - Assistant.Speak(phrase :: \<string\> [, force :: \<booelan\>])
+   - assistant.speak(phrase :: \<string\> [, force :: \<booelan\>])
    
 	 Outputs the given phrase using the voice of the given Race Assistant. *phrase* can be the label of a predefined phrase from the grammar definition of the Assistant. If *phrase* is not one of the predefined phrases it will be spoken as is. The *phrase* will not be spoken, if the Assistant is muted, unless you supply *true* for the optional parameter *force*.
 	 
-   - Assistant.Ask(question :: \<string\> [, command :: \<boolean\>])
+   - assistant.ask(question :: \<string\> [, command :: \<boolean\>])
    
      Asks the given Race Assistant a question or give a command. The result will be the same, as if the question or the command has been given by voice input. If the optional argument command is supplied and not false, full command processing is carried out, otherwise the question is passed directly to the *Conversation* booster. This function will have no effect, if the Assistant is not configured for listening.
 	 
-   - Assistant.Command(grammar :: \<string\> [, command :: \<string\>])
+   - assistant.command(grammar :: \<string\> [, command :: \<string\>])
    
      Triggers the specified grammar for the given Race Assistant as it has been given by voice input. This function will have no effect, if the Assistant is not configured for listening.
 	 
 	 If the grammar reacts to variable parts in the command text, this text can be given as the optional second argument.
 	 
-   - Controller.Call(method :: \<string\>, arg1, arg2, ...)
+   - controller.call(method :: \<string\>, arg1, arg2, ...)
    
      Invokes the *method* on the instance of the *SimulatorController* class in the process "Simulator Controller.exe". with some arguments. A variable number of arguments are supported.
 	 
-   - Function.Call(function :: \<string\>, arg1, arg2, ...)
+   - function.call(function :: \<string\>, arg1, arg2, ...)
    
      Invokes the global *function* in the process "Simulator Controller.exe". with some arguments. A variable number of arguments are supported.
 
-   - Rules.SetValue(fact :: \<string\>, value :: \<string\>)
+   - rules.set_value(fact :: \<string\>, value :: \<string\>)
    
      Changes the value for the given fact in the knowledgebase of the Assistant.
 
-   - Rules.GetValue(fact :: \<string\> [, default)
+   - rules.get_value(fact :: \<string\> [, default)
    
      Returns the value for the given fact in the knowledgebase of the Assistant. If there is no such value, the default will be returned if supplied, or nil.
 
-   - Rules.Execute() or Rules.Produce()
+   - rules.execute() or rules.produce()
    
      Runs a full production cycle of the rule engine of the Assistant.
 

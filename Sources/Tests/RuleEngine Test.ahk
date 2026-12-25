@@ -228,6 +228,8 @@ class ScriptKnowledgeBase extends KnowledgeBase {
 
 					scriptPushArray(context, collect(arguments, (a) => ((a = kNotInitialized) ? kUndefined : a)))
 					scriptSetGlobal(context, "Arguments")
+					scriptPushArray(context, collect(arguments, (a) => ((a = kNotInitialized) ? kUndefined : a)))
+					scriptSetGlobal(context, "arguments")
 
 					scriptPushValue(context, kUndefined)
 					scriptSetGlobal(context, "__Undefined")

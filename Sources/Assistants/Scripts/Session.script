@@ -16,20 +16,21 @@ function __get_session_value(table, item)
 end
 
 function __get_standings_value(table, item)
-	if item == "Standings" then
-		local nrs, cars, drivers, classes, classPositions, laps, times = __get_data("Standings", "Standings")
+	if item == "standings" or item == "Standings" then
+		local nrs, cars, drivers, classes, class_positions, laps, times = __get_data("Standings", "Standings")
 		local positions = {}
 		
 		for position, car in ipairs(cars) do
-			table.insert(positions, {overallPosition = position, classPosition = classPositions[position],
+			table.insert(positions, {overall_position = position, overallPosition = position,
+									 class_position = class_positions[position], classPosition = class_positions[position],
 									 car = car, nr = nrs[position],
 									 laps = laps[position], time = times[position], driver = drivers[position]})
 		end
 		
 		return positions
-	elseif item == "OverallPosition" then
+	elseif item == "overall_position" or item == "OverallPosition" then
 		return __get_data("Standings", "Position")
-	elseif item == "ClassPosition" then
+	elseif item == "class_position" or item == "ClassPosition" then
 		local oPos, cPos = __get_data("Standings", "Position")
 		
 		return cPos
@@ -39,31 +40,34 @@ function __get_standings_value(table, item)
 end
 
 function __get_stint_value(table, item)
-	if item == "Car" then
-		local compounds, tyrePressures, tyreTemperatures, tyreWears, brakeTemperatures, brakeWears,
-			  fuelConsumption, remainingFuel, bodyworkDamage, suspensionDamage, engineDamage = __get_data("Stint", "Car")
+	if item == "car" or item == "Car" then
+		local compounds, tyre_pressures, tyre_temperatures, tyre_wears,
+			  brake_temperatures, brake_wears, fuel_consumption, remaining_fuel,
+			  bodywork_damage, suspension_damage, engine_damage = __get_data("Stint", "Car")
 		
-		return {tyres = {frontLeft = {compound = compounds[1], pressure = tyrePressures[1],
-									  temperature = tyreTemperatures[1], wear = tyreWears[1]},
-						 frontRight = {compound = compounds[2], pressure = tyrePressures[2],
-									   temperature = tyreTemperatures[2], wear = tyreWears[2]},
-						 rearLeft = {compound = compounds[3], pressure = tyrePressures[3],
-									 temperature = tyreTemperatures[3], wear = tyreWears[3]},
-						 rearRight = {compound = compounds[4], pressure = tyrePressures[4],
-									  temperature = tyreTemperatures[4], wear = tyreWears[4]}},
-				brakes = {frontLeft = {temperature = brakeTemperatures[1], wear = brakeWears[1]},
-						  frontRight = {temperature = brakeTemperatures[2], wear = brakeWears[2]},
-						  rearLeft = {temperature = brakeTemperatures[3], wear = brakeWears[3]},
-						  rearRight = {temperature = brakeTemperatures[4], wear = brakeWears[4]}},
-				fuelConsumption = fuelConsumption, remainingFuel = remainingFuel,
-				damage = {bodywork = bodyworkDamage,
-						  suspension = suspensionDamage,
-						  engine = engineDamage}}
-	elseif item == "Conditions" then
-		local weather, airT, trackT, grip, weather10Min, weather30Min = __get_data("Stint", "Conditions")
+		return {tyres = {frontLeft = {compound = compounds[1], pressure = tyre_pressures[1],
+									  temperature = tyre_temperatures[1], wear = tyre_wears[1]},
+						 frontRight = {compound = compounds[2], pressure = tyre_pressures[2],
+									   temperature = tyre_temperatures[2], wear = tyre_wears[2]},
+						 rearLeft = {compound = compounds[3], pressure = tyre_pressures[3],
+									 temperature = tyre_temperatures[3], wear = tyre_wears[3]},
+						 rearRight = {compound = compounds[4], pressure = tyre_pressures[4],
+									  temperature = tyre_temperatures[4], wear = tyre_wears[4]}},
+				brakes = {frontLeft = {temperature = brake_temperatures[1], wear = brake_wears[1]},
+						  frontRight = {temperature = brake_temperatures[2], wear = brake_wears[2]},
+						  rearLeft = {temperature = brake_temperatures[3], wear = brake_wears[3]},
+						  rearRight = {temperature = brake_temperatures[4], wear = brake_wears[4]}},
+				fuel_consumption = fuel_consumption, remaining_fuel = remaining_fuel,
+				damage = {bodywork = bodywork_damage,
+						  suspension = suspension_damage,
+						  engine = engine_damage}}
+	elseif item == "conditions" or item == "Conditions" then
+		local weather, air_t, track_t, grip, weather_10_min, weather_30_min = __get_data("Stint", "Conditions")
 	
-		return {weather = weather, airTemperature = airT, trackTemperature = trackT, grip = grip,
-				weather10Min = weather10Min, weather30Min = weather30Min}
+		return {weather = weather, air_temperature = air_t, airTemperature = air_t,
+				track_temperature = track_t, trackTemperature = track_t, grip = grip,
+				weather_10_min = weather_10_min, weather10Min = weather_10_min,
+				weather_30_min = weather_30_min, weather30Min = weather_30_min}
 	else
 		return __get_data("Standings", item)
 	end
@@ -78,11 +82,66 @@ end
 ---                              Session                                    ---
 -------------------------------------------------------------------------------
 
-Session = setmetatable({}, {__index = __get_session_value})
+session = setmetatable({}, {__index = __get_session_value})
 
 -------------------------------------------------------------------------------
 ---                             Properties                                  ---
 -------------------------------------------------------------------------------
+
+-- session.active
+-- session.simulator
+-- session.track
+-- session.car
+-- session.type
+-- session.format
+-- session.laps
+-- session.remaining_laps
+-- session.remaining_time
+-- session.data
+-- session.knowledge
+
+
+-------------------------------------------------------------------------------
+---                             Standings                                   ---
+-------------------------------------------------------------------------------
+
+standings = setmetatable({}, {__index = __get_standings_value})
+
+-------------------------------------------------------------------------------
+---                             Properties                                  ---
+-------------------------------------------------------------------------------
+
+-- standings.position
+-- standings.standings
+
+
+-------------------------------------------------------------------------------
+---                               Stint                                     ---
+-------------------------------------------------------------------------------
+
+Stint = setmetatable({}, {__index = __get_stint_value})
+
+-------------------------------------------------------------------------------
+---                             Properties                                  ---
+-------------------------------------------------------------------------------
+
+-- stint.driver
+-- stint.car
+-- stint.conditions
+-- stint.lap
+-- stint.sector
+-- stint.last_time
+-- stint.best_time
+-- stint.laps
+-- stint.remaining_laps
+-- stint.remaining_time
+
+
+-------------------------------------------------------------------------------
+---                           Backward compatibilty                         ---
+-------------------------------------------------------------------------------
+
+Session = setmetatable({}, {__index = __get_session_value})
 
 -- Session.Active
 -- Session.Simulator
@@ -96,30 +155,12 @@ Session = setmetatable({}, {__index = __get_session_value})
 -- Session.Data
 -- Session.Knowledge
 
-
--------------------------------------------------------------------------------
----                             Standings                                   ---
--------------------------------------------------------------------------------
-
 Standings = setmetatable({}, {__index = __get_standings_value})
-
--------------------------------------------------------------------------------
----                             Properties                                  ---
--------------------------------------------------------------------------------
 
 -- Standings.Position
 -- Standings.Standings
 
-
--------------------------------------------------------------------------------
----                               Stint                                     ---
--------------------------------------------------------------------------------
-
 Stint = setmetatable({}, {__index = __get_stint_value})
-
--------------------------------------------------------------------------------
----                             Properties                                  ---
--------------------------------------------------------------------------------
 
 -- Stint.Driver
 -- Stint.Car

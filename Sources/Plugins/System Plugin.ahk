@@ -948,6 +948,8 @@ execute(command) {
 
 					scriptPushArray(context, arguments)
 					scriptSetGlobal(context, "Arguments")
+					scriptPushArray(context, arguments)
+					scriptSetGlobal(context, "arguments")
 
 					scriptPushValue(context, (c) {
 						return scriptExternHandler(c)

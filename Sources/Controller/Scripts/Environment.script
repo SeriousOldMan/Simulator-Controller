@@ -13,11 +13,21 @@
 ---                             Simulator                                   ---
 -------------------------------------------------------------------------------
 
-Environment = {}
+environment = {}
 
 -------------------------------------------------------------------------------
 ---                             Functions                                   ---
 -------------------------------------------------------------------------------
 
-Environment.Get = extern("envGetGlobal")
-Environment.Set = extern("envSetGlobal")
+environment.get = extern("envGetGlobal")
+environment.set = extern("envSetGlobal")
+
+
+-------------------------------------------------------------------------------
+---                           Backward compatibilty                         ---
+-------------------------------------------------------------------------------
+
+Environment = {}
+
+Environment.Get = environment.get
+Environment.Set = environment.set

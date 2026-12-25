@@ -9,7 +9,7 @@
 ---                           Public Modules Section                        ---
 -------------------------------------------------------------------------------
 
-Actions = {}
+actions = {}
 
 
 -------------------------------------------------------------------------------
@@ -17,94 +17,176 @@ Actions = {}
 -------------------------------------------------------------------------------
 
 --- Trigger actions
-Actions.speak = extern("speak")
-Actions.play = extern("play")
-Actions.execute = extern("execute")
-Actions.trigger = extern("trigger")
+actions.speak = extern("speak")
+actions.play = extern("play")
+actions.execute = extern("execute")
+actions.trigger = extern("trigger")
 
 --- Track automation
-Actions.enableTrackAutomation = extern("enableTrackAutomation")
-Actions.disableTrackAutomation = extern("disableTrackAutomation")
-Actions.selectTrackAutomation = extern("selectTrackAutomation")
+actions.enable_track_automation = extern("enableTrackAutomation")
+actions.disable_track_automation = extern("disableTrackAutomation")
+actions.select_track_automation = extern("selectTrackAutomation")
+
+actions.enableTrackAutomation = actions.enable_track_automation
+actions.disableTrackAutomation = actions.disable_track_automation
+actions.selectTrackAutomation = actions.select_track_automation
 
 --- Assistant interface
-Actions.ask = extern("ask")
-Actions.command = extern("command")
-Actions.raiseEvent = extern("raiseEvent")
-Actions.triggerAction = extern("triggerAction")
+actions.ask = extern("ask")
+actions.command = extern("command")
+actions.raise_event = extern("raiseEvent")
+actions.trigger_action = extern("triggerAction")
+
+actions.raiseEvent = actions.raise_event
+actions.triggerAction = actions.trigger_action
 
 --- Custom Push-To-Talk
-Actions.targetListener = extern("targetListener")
-Actions.startActivation = extern("startActivation")
-Actions.startListen = extern("startListen")
-Actions.stopListen = extern("stopListen")
+actions.target_listener = extern("targetListener")
+actions.start_activation = extern("startActivation")
+actions.start_listen = extern("startListen")
+actions.stop_listen = extern("stopListen")
+
+actions.targetListener = actions.target_listener
+actions.startActivation = actions.start_activation
+actions.startListen = actions.start_listen
+actions.stopListen = actions.stop_listen
 
 --- Controller events
-Actions.pushButton = extern("pushButton")
-Actions.rotateDial = extern("rotateDial")
-Actions.switchToggle = extern("switchToggle")
-Actions.callCustom = extern("callCustom")
-Actions.setMode = extern("setMode")
+actions.push_button = extern("pushButton")
+actions.rotate_dial = extern("rotateDial")
+actions.switch_toggle = extern("switchToggle")
+actions.call_custom = extern("callCustom")
+actions.set_mode = extern("setMode")
+
+actions.pushButton = actions.push_button
+actions.rotateDial = actions.rotate_dial
+actions.switchToggle = actions.switch_toggle
+actions.callCustom = actions.call_custom
+actions.setMode = actions.set_mode
 
 --- Pitstop control
-Actions.openPitstopMFD = extern("openPitstopMFD")
-Actions.closePitstopMFD = extern("closePitstopMFD")
-Actions.changePitstopOption = extern("changePitstopOption")
-Actions.changePitstopStrategy = extern("changePitstopStrategy")
-Actions.changePitstopDriver = extern("changePitstopDriver")
-Actions.changePitstopTyreSet = extern("changePitstopTyreSet")
-Actions.changePitstopTyreCompound = extern("changePitstopTyreCompound")
-Actions.changePitstopTyrePressure = extern("changePitstopTyrePressure")
-Actions.changePitstopBrakePadType = extern("changePitstopBrakePadType")
-Actions.planPitstop = extern("planPitstop")
-Actions.planDriverSwap = extern("planDriverSwap")
-Actions.preparePitstop = extern("preparePitstop")
+actions.open_pitstop_mfd = extern("openPitstopMFD")
+actions.close_pitstop_mfd = extern("closePitstopMFD")
+actions.change_pitstop_option = extern("changePitstopOption")
+actions.change_pitstop_strategy = extern("changePitstopStrategy")
+actions.change_pitstop_driver = extern("changePitstopDriver")
+actions.change_pitstop_tyre_set = extern("changePitstopTyreSet")
+actions.change_pitstop_tyre_compound = extern("changePitstopTyreCompound")
+actions.change_pitstop_tyre_pressure = extern("changePitstopTyrePressure")
+actions.change_pitstop_brake_pad_type = extern("changePitstopBrakePadType")
+actions.plan_pitstop = extern("planPitstop")
+actions.plan_driver_swap = extern("planDriverSwap")
+actions.prepare_pitstop = extern("preparePitstop")
+
+actions.openPitstopMFD = actions.open_pitstop_mfd
+actions.closePitstopMFD = actions.close_pitstop_mfd
+actions.changePitstopOption = actions.change_pitstop_option
+actions.changePitstopStrategy = actions.change_pitstop_strategy
+actions.changePitstopDriver = actions.change_pitstop_driver
+actions.changePitstopTyreSet = actions.change_pitstop_tyre_set
+actions.changePitstopTyreCompound = actions.change_pitstop_tyre_compound
+actions.changePitstopTyrePressure = actions.change_pitstop_tyre_pressure
+actions.changePitstopBrakePadType = actions.change_pitstop_brake_pad_type
+actions.planPitstop = actions.plan_pitstop
+actions.planDriverSwap = actions.plan_driver_swap
+actions.preparePitstop = actions.prepare_pitstop
 
 --- Coaching control
-Actions.startTelemetryCoaching = extern("startTelemetryCoaching")
-Actions.finishTelemetryCoaching = extern("finishTelemetryCoaching")
-Actions.startTrackCoaching = extern("startTrackCoaching")
-Actions.startLineCoaching = extern("startLineCoaching")
-Actions.startBrakeCoaching = extern("startBrakeCoaching")
-Actions.startRaceMotivation = extern("startRaceMotivation")
-Actions.finishCoaching = extern("finishCoaching")
+actions.start_telemetry_coaching = extern("startTelemetryCoaching")
+actions.finish_telemetry_coaching = extern("finishTelemetryCoaching")
+actions.start_track_coaching = extern("startTrackCoaching")
+actions.start_line_coaching = extern("startLineCoaching")
+actions.start_brake_coaching = extern("startBrakeCoaching")
+actions.start_race_motivation = extern("startRaceMotivation")
+actions.finish_coaching = extern("finishCoaching")
+
+actions.startTelemetryCoaching = actions.start_telemetry_coaching
+actions.finishTelemetryCoaching = actions.finish_telemetry_coaching
+actions.startTrackCoaching = actions.start_track_coaching
+actions.startLineCoaching = actions.start_line_coaching
+actions.startBrakeCoaching = actions.start_brake_coaching
+actions.startRaceMotivation = actions.start_race_motivation
+actions.finishCoaching = actions.finish_coaching
 
 --- Feature and Function control
-Actions.enableListening = extern("enableListening")
-Actions.disableListening = extern("disableListening")
-Actions.enableDataCollection = extern("enableDataCollection")
-Actions.disableDataCollection = extern("disableDataCollection")
-Actions.enableRaceAssistant = extern("enableRaceAssistant")
-Actions.disableRaceAssistant = extern("disableRaceAssistant")
-Actions.enablePedalVibration = extern("enablePedalVibration")
-Actions.disablePedalVibration = extern("disablePedalVibration")
-Actions.enableFrontChassisVibration = extern("enableFrontChassisVibration")
-Actions.disableFrontChassisVibration = extern("disableFrontChassisVibration")
-Actions.enableRearChassisVibration = extern("enableRearChassisVibration")
-Actions.disableRearChassisVibration = extern("disableRearChassisVibration")
-Actions.startMotion = extern("startMotion")
-Actions.stopMotion = extern("stopMotion")
-Actions.enableTrackMapping = extern("enableTrackMapping")
-Actions.disableTrackMapping = extern("disableTrackMapping")
-Actions.enableTrackAutomation = extern("enableTrackAutomation")
-Actions.disableTrackAutomation = extern("disableTrackAutomation")
-Actions.enableTeamServer = extern("enableTeamServer")
-Actions.disableTeamServer = extern("disableTeamServer")
-Actions.startSimulation = extern("startSimulation")
-Actions.stopSimulation = extern("stopSimulation")
-Actions.openRaceSettings = extern("openRaceSettings")
-Actions.openSetupWorkbench = extern("openSetupWorkbench")
-Actions.openStrategyWorkbench = extern("openStrategyWorkbench")
-Actions.openRaceReports = extern("openRaceReports")
-Actions.openSessionDatabase = extern("openSessionDatabase")
-Actions.openSoloCenter = extern("openSoloCenter")
-Actions.openTeamCenter = extern("openTeamCenter")
+actions.enable_listening = extern("enableListening")
+actions.disable_listening = extern("disableListening")
+actions.enable_data_collection = extern("enableDataCollection")
+actions.disable_data_collection = extern("disableDataCollection")
+actions.enable_race_assistant = extern("enableRaceAssistant")
+actions.disable_race_assistant = extern("disableRaceAssistant")
+actions.enable_pedal_vibration = extern("enablePedalVibration")
+actions.disable_pedal_vibration = extern("disablePedalVibration")
+actions.enable_front_chassis_vibration = extern("enableFrontChassisVibration")
+actions.disable_front_chassis_vibration = extern("disableFrontChassisVibration")
+actions.enable_rear_chassis_vibration = extern("enableRearChassisVibration")
+actions.disable_rear_chassis_vibration = extern("disableRearChassisVibration")
+actions.start_motion = extern("startMotion")
+actions.stop_motion = extern("stopMotion")
+actions.enable_track_mapping = extern("enableTrackMapping")
+actions.disable_track_mapping = extern("disableTrackMapping")
+actions.enable_track_automation = extern("enableTrackAutomation")
+actions.disable_track_automation = extern("disableTrackAutomation")
+actions.enable_team_server = extern("enableTeamServer")
+actions.disable_team_server = extern("disableTeamServer")
+actions.start_simulation = extern("startSimulation")
+actions.stop_simulation = extern("stopSimulation")
+actions.open_race_settings = extern("openRaceSettings")
+actions.open_setup_workbench = extern("openSetupWorkbench")
+actions.open_strategy_workbench = extern("openStrategyWorkbench")
+actions.open_race_reports = extern("openRaceReports")
+actions.open_session_database = extern("openSessionDatabase")
+actions.open_solo_center = extern("openSoloCenter")
+actions.open_team_center = extern("openTeamCenter")
+
+actions.enableListening = actions.enable_listening
+actions.disableListening = actions.disable_listening
+actions.enableDataCollection = actions.enable_data_collection
+actions.disableDataCollection = actions.disable_data_collection
+actions.enableRaceAssistant = actions.enable_race_assistant
+actions.disableRaceAssistant = actions.disable_race_assistant
+actions.enablePedalVibration = actions.enable_pedal_vibration
+actions.disablePedalVibration = actions.disable_pedal_vibration
+actions.enableFrontChassisVibration = actions.enable_front_chassis_vibration
+actions.disableFrontChassisVibration = actions.disable_front_chassis_vibration
+actions.enableRearChassisVibration = actions.enable_rear_chassis_vibration
+actions.disableRearChassisVibration = actions.disable_rear_chassis_vibration
+actions.startMotion = actions.start_motion
+actions.stopMotion = actions.stop_motion
+actions.enableTrackMapping = actions.enable_track_mapping
+actions.disableTrackMapping = actions.disable_track_mapping
+actions.enableTrackAutomation = actions.enable_track_automation
+actions.disableTrackAutomation = actions.disable_track_automation
+actions.enableTeamServer = actions.enable_team_server
+actions.disableTeamServer = actions.disable_team_server
+actions.startSimulation = actions.start_simulation
+actions.stopSimulation = actions.stop_simulation
+actions.openRaceSettings = actions.open_race_setting
+actions.openSetupWorkbench = actions.open_setup_workbench
+actions.openStrategyWorkbench = actions.open_strategy_workbench
+actions.openRaceReports = actions.open_race_reports
+actions.openSessionDatabase = actions.open_session_database
+actions.openSoloCenter = actions.open_solo_center
+actions.openTeamCenter = actions.open_team_center
 
 --- Runtime interface
-Actions.setDebug = extern("setDebug")
-Actions.setLogLevel = extern("setLogLevel")
-Actions.increaseLogLevel = extern("increaseLogLevel")
-Actions.decreaseLogLevel = extern("decreaseLogLevel")
-Actions.invoke = extern("invoke")
-Actions.property = extern("property")
-Actions.shutdownSystem = extern("shutdownSystem")
+actions.set_debug = extern("setDebug")
+actions.set_log_level = extern("setLogLevel")
+actions.increase_log_level = extern("increaseLogLevel")
+actions.decrease_log_level = extern("decreaseLogLevel")
+actions.invoke = extern("invoke")
+actions.property = extern("property")
+actions.shutdown_system = extern("shutdownSystem")
+
+actions.setDebug = actions.set_debug
+actions.setLogLevel = actions.set_log_level
+actions.increaseLogLevel = actions.increase_log_level
+actions.decreaseLogLevel = actions.decrease_log_level
+actions.shutdownSystem = actions.shutdown_system
+
+
+-------------------------------------------------------------------------------
+---                           Backward compatibilty                         ---
+-------------------------------------------------------------------------------
+
+Actions = actions

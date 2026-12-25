@@ -313,7 +313,7 @@ class MessageManager extends PeriodicTask {
 		if mtx.lock()
 			try {
 				if !receiver
-					receiver := SharedBuffer("Local\SimulatorControllerSHMFile" . pid, MessageManager.kSHMSize)
+					receiver := SharedBuffer("Local\SimulatorControllerSHMFile" . pid, true, MessageManager.kSHMSize)
 
 				messages := receiver.read()
 
@@ -415,7 +415,7 @@ class MessageManager extends PeriodicTask {
 	}
 
 	sendSHMMessage(pid, category, data, request) {
-		local file := false
+		local buffer := false
 		local mtx := false
 		local messages, message, msgSize
 
@@ -423,27 +423,31 @@ class MessageManager extends PeriodicTask {
 
 		if mtx.lock(200) {
 			try {
-				file := SharedBuffer("Local\SimulatorControllerSHMFile" . pid, MessageManager.kSHMSize)
+				buffer := SharedBuffer("Local\SimulatorControllerSHMFile" . pid, false)
 
-				messages := file.read()
-				message := (request . ":" . category . ":" . encode(data) . "`n")
+				if buffer.open(false, MessageManager.kSHMSize) {
+					messages := buffer.read()
+					message := (request . ":" . category . ":" . encode(data) . "`n")
 
-				msgSize := ((StrLen(message) + 1) * 2)
+					msgSize := ((StrLen(message) + 1) * 2)
 
-				if (msgSize > MessageManager.kSHMSize)
-					return true
+					if (msgSize > MessageManager.kSHMSize)
+						return true
 
-				if (((StrLen(messages) * 2) + msgSize) < MessageManager.kSHMSize) {
-					file.write(messages . message)
+					if (((StrLen(messages) * 2) + msgSize) < MessageManager.kSHMSize) {
+						buffer.write(messages . message)
 
-					return true
+						return true
+					}
+					else
+						return false
 				}
 				else
 					return false
 			}
 			finally {
-				if file
-					file.close()
+				if buffer
+					buffer.close()
 
 				if mtx
 					mtx.unlock()

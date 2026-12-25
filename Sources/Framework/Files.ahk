@@ -51,17 +51,18 @@ class SharedBuffer {
 		}
 	}
 
-	__New(name, size := 10000) {
+	__New(name, open := true, size := 8192) {
 		this.iName := name
 
-		this.open(size)
+		if open
+			this.open(true, size)
 	}
 
 	__Delete() {
 		this.close()
 	}
 
-	open(size := 10000) {
+	open(create := true, size := 8192) {
 		local new := false
 
 		static FILE_MAP_ALL_ACCESS := 0xF001F
@@ -75,30 +76,46 @@ class SharedBuffer {
 
 		if !(this.iHandle := DllCall("OpenFileMapping", "Ptr", FILE_MAP_ALL_ACCESS, "Int", 0
 													  , "Ptr", StrPtr(this.Name)))
-		    if (this.iHandle := DllCall("CreateFileMapping", "Ptr", INVALID_HANDLE_VALUE, "Ptr", 0
-														   , "Int", PAGE_READ_WRITE, "Int", 0
-														   , "Int", size, "Str", this.Name))
-				new := true
-			else
-				throw "Unable to create or open the file mapping in SharedBuffer.open..."
+			if create {
+				if (this.iHandle := DllCall("CreateFileMapping", "Ptr", INVALID_HANDLE_VALUE, "Ptr", 0
+															   , "Int", PAGE_READ_WRITE, "Int", 0
+															   , "Int", size, "Str", this.Name))
+					new := true
+				else {
+					this.close()
+
+					return false
+				}
+			}
+			else {
+				this.close()
+
+				return false
+			}
 
 		if !(this.iBuffer := DllCall("MapViewOfFile", "Ptr", this.iHandle, "Int", FILE_MAP_ALL_ACCESS
-													, "Int", 0, "Int", 0, "Int", size))
-			throw "Unable to map view of file in SharedBuffer.open..."
+													, "Int", 0, "Int", 0, "Int", size)) {
+			this.close()
+
+			return false
+		}
 
 		if new
 			this.write("")
+
+		return true
 	}
 
 	close() {
-		if this.Buffer {
+		if this.Buffer
 			DllCall("UnmapViewOfFile", "Ptr", this.Buffer)
+
+		if this.Handle
 			DllCall("CloseHandle", "Ptr", this.Handle)
 
-			this.iSize := false
-			this.iHandle := false
-			this.iBuffer := false
-		}
+		this.iSize := false
+		this.iHandle := false
+		this.iBuffer := false
 	}
 
     read(buffer?, offset := 0, size?) {
@@ -238,7 +255,7 @@ temporaryFileName(name, extension := "") {
 		extension := ("." . extension)
 
 	loop {
-		fileName := (kTempDirectory . name . "_" . Round(Random(1, 100000)) . extension)
+		fileName := (kTempDirectory . name . "_" . Round(Random(1, 81920)) . extension)
 
 		if !FileExist(fileName)
 			return fileName

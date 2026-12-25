@@ -1,6 +1,10 @@
 This documentation provides reference information for all modules which are available to include in *Lua* scripts. These modules can be used to interface with the simulator and provide information about the current session. The modules can be loaded into any script which is used to implement an action for an [Assistant Booster](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants) as described [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#managing-actions). They also can be called as a response to a button press, of course.
+   
+> ###### Important
+>
+> *Lua* is a case-sensitive language. Therefore all identifiers and names documented in this chapter must be used exactly as shown below. Even string arguments are handled case-sensitive by most of the functions in *Lua*, so be precise.
 
-Use the "require" function to load a given module, which then defines some global objects which provide the specific properties and functions. which in turn keeps the namespace clean. Example:
+Use the "require" function to load a given module, which then defines some global objects (called *topics* in the remainder of this this chapter) which provide the specific properties and functions. which in turn keeps the namespace clean. Example:
 
 	require("session")
 
@@ -58,7 +62,7 @@ In the following sections you will find an overview for all objects. Please note
 
 #### session
 
-The *session* topic gives you access to the overall state of the current session. *session* provides the following properties (please note, that *Lua* ia a case-sensitive language):
+The *session* topic gives you access to the overall state of the current session. *session* provides the following properties:
 
 | Property      | Description |
 |---------------|-------------|

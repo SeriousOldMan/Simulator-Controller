@@ -5,9 +5,9 @@
 
 extern("MsgBox")("Hello!")
 
-method = extern("GlobalClass.testMethod")
+method = extern("AnswerClass.question")
 
-if method(42) == 84 then
+if method("Question", 41) == 42 then
 	print("Success")
 else
 	print("Failure")

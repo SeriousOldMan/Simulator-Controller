@@ -173,8 +173,8 @@ This example demonstrates many techniques to interface to a simulator. *Le Mans 
 
 	if session.simulator == "Le Mans Ultimate" then
 		local json = require("lunajson")
-		local httpGet = extern("httpGet")
-		local httpPost = extern("httpPost")
+		local http_get = extern("httpGet")
+		local http_post = extern("httpPost")
 
 		function lookup(data, name)
 			for ignore, candidate in ipairs(data) do
@@ -192,7 +192,7 @@ This example demonstrates many techniques to interface to a simulator. *Le Mans 
 			return math.floor(value * mult + 0.5) / mult
 		end
 
-		local pitstop = json.decode(httpGet("http://localhost:6397/rest/garage/PitMenu/receivePitMenu"))
+		local pitstop = json.decode(http_get("http://localhost:6397/rest/garage/PitMenu/receivePitMenu"))
 		local ratio = lookup(pitstop, "FUEL RATIO:")
 
 		if ratio then
@@ -212,7 +212,7 @@ This example demonstrates many techniques to interface to a simulator. *Le Mans 
 				end
 			end
 
-			httpPost("http://localhost:6397/rest/garage/PitMenu/loadPitMenu", json.encode(pitstop))
+			http_post("http://localhost:6397/rest/garage/PitMenu/loadPitMenu", json.encode(pitstop))
 		else
 			assistant.speak("This is not possible right now!")
 		end

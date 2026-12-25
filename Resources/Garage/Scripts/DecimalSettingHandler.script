@@ -8,7 +8,7 @@ local PRECISION = Arguments[6]
 math.round = function(value, places)
 	local mult = 10 ^ (places or 0)
 	
-    return math.floor(value * mult + 0.5) / mult
+	return math.floor(value * mult + 0.5) / mult
 end
 
 function _is_valid(value)

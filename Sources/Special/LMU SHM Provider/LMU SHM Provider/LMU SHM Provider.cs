@@ -311,12 +311,23 @@ namespace LMUSHMProvider {
                 Console.Write("Position="); Console.WriteLine(playerScoring.mPlace);
 
                 Console.Write("LapValid="); Console.WriteLine((playerScoring.mCountLapFlag == 2) ? "true" : "false");
-				
-				Console.Write("LapLastTime="); Console.WriteLine(Math.Round(Normalize(playerScoring.mLastLapTime > 0 ? playerScoring.mLastLapTime
-																													 : playerScoring.mBestLapTime) * 1000));
-				Console.Write("LapBestTime="); Console.WriteLine(Math.Round(Normalize(playerScoring.mBestLapTime) * 1000));
 
-				if (playerScoring.mNumPenalties > 0)
+                int lapTime = (int)Math.Round(Normalize(playerScoring.mLastLapTime) * 1000);
+                int bestLapTime = (int)Math.Round(Normalize(playerScoring.mBestLapTime) * 1000);
+
+                if (lapTime == 0)
+                    lapTime = bestLapTime;
+
+                Console.Write("LapLastTime="); Console.WriteLine(lapTime);
+                Console.Write("LapBestTime="); Console.WriteLine(bestLapTime);
+
+                int sector1Time = (int)Math.Round(Normalize(playerScoring.mLastSector1) * 1000);
+                int sector2Time = (int)Math.Round(Normalize(playerScoring.mLastSector2) * 1000) - sector1Time;
+                int sector3Time = lapTime - sector1Time - sector2Time;
+
+                Console.Write("LapLastSectorTimes="); Console.WriteLine(sector1Time + "," + sector2Time + "," + sector3Time);
+
+                if (playerScoring.mNumPenalties > 0)
                     Console.WriteLine("Penalty=true");
 
                 Console.Write("Sector="); Console.WriteLine(playerScoring.mSector == 0 ? 3 : playerScoring.mSector);

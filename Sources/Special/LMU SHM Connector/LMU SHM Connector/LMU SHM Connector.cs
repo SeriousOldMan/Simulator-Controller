@@ -383,11 +383,22 @@ namespace SHMConnector {
 
 				strWriter.Write("LapValid="); strWriter.WriteLine((playerScoring.mCountLapFlag == 2) ? "true" : "false");
 
-				strWriter.Write("LapLastTime="); strWriter.WriteLine(Math.Round(Normalize(playerScoring.mLastLapTime > 0 ? playerScoring.mLastLapTime
-																														 : playerScoring.mBestLapTime) * 1000));
-				strWriter.Write("LapBestTime="); strWriter.WriteLine(Math.Round(Normalize(playerScoring.mBestLapTime) * 1000));
+                int lapTime = (int)Math.Round(Normalize(playerScoring.mLastLapTime) * 1000);
+                int bestLapTime = (int)Math.Round(Normalize(playerScoring.mBestLapTime) * 1000);
 
-				if (playerScoring.mNumPenalties > 0)
+                if (lapTime == 0)
+                    lapTime = bestLapTime;
+
+                strWriter.Write("LapLastTime="); strWriter.WriteLine(lapTime);
+				strWriter.Write("LapBestTime="); strWriter.WriteLine(bestLapTime);
+
+                int sector1Time = (int)Math.Round(Normalize(playerScoring.mLastSector1) * 1000);
+                int sector2Time = (int)Math.Round(Normalize(playerScoring.mLastSector2) * 1000) - sector1Time;
+                int sector3Time = lapTime - sector1Time - sector2Time;
+
+                strWriter.Write("LapLastSectorTimes="); strWriter.WriteLine(sector1Time + "," + sector2Time + "," + sector3Time);
+
+                if (playerScoring.mNumPenalties > 0)
 					strWriter.WriteLine("Penalty=true");
 
 				strWriter.Write("Sector="); strWriter.WriteLine(playerScoring.mSector == 0 ? 3 : playerScoring.mSector);

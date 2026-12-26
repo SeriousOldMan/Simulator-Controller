@@ -61,14 +61,10 @@ class Mutex {
 	}
 
 	lock(timeout := false) {
-		local result
+		local result := DllCall("WaitForSingleObject", "Ptr", this.Handle
+													 , "UInt", timeout ? timeout : 0, "UInt")
 
-		if timeout
-			waitResult := DllCall("WaitForSingleObject", "Ptr", this.Handle, "UInt", timeout, "UInt")
-		else
-			waitResult := DllCall("WaitForSingleObject", "Ptr", this.Handle, "UInt", 0, "UInt")
-
-		if ((waitResult != 0) && (waitResult != 0x80))
+		if ((result != 0) && (result != 0x80))
 			return false
 		else
 			return true

@@ -355,7 +355,7 @@ The above functions will give you summarized information about all pitstops, whi
 	 
   2. *pitstop(nr) => pitstop :: { lap :: \<integer\>, time :: \<integer\>, fuel :: \<number\>,
 					 tyre_compound :: false or \<string\>, tyre_compound_color = false or \<string\>,
-					 tyre_set :: false or \<string\>}
+					 tyre_set :: false or \<string\>}*
   
      This function returns an object which fully describes a planned pitstop. Tyre information will be *false*, if no tyre change is planned. The time represents the number of minutes into the race. 
 

@@ -811,6 +811,8 @@ class SetupWorkbench extends ConfigurationItem {
 	iSelectedTrack := true
 	iSelectedWeather := "Dry"
 
+	iLapData := Map()
+
 	iLogbookDirectory := false
 	iLogbook := false
 	iOriginalLogbook := false
@@ -2720,6 +2722,8 @@ class SetupWorkbench extends ConfigurationItem {
 
 			this.iTelemetryViewer := false
 		}
+
+		this.iLapData := Map()
 	}
 
 	closedTelemetryViewer() {
@@ -2810,6 +2814,71 @@ class SetupWorkbench extends ConfigurationItem {
 	}
 
 	getLapInformation(lapNumber, &driver, &lapTime, &sectorTimes, &fuel, &weather, &airT, &trackT) {
+		local lapData, provider, data
+
+		lapNumber := Integer(lapNumber)
+
+		if this.iLapData.Has(lapNumber) {
+			lapData := this.iLapData[lapNumber]
+
+			driver := lapData.Driver
+			lapTime := lapData.LapTime
+			sectorTimes := lapData.SectorTimes
+			fuel := lapData.Fuel
+			weather := lapData.Weather
+			airT := lapData.AirTemperature
+			trackT := lapData.TrackTemperature
+
+			return true
+		}
+		else {
+			provider := SimulatorProvider.createSimulatorProvider(this.SelectedSimulator
+																, this.SelectedCar, this.SelectedTrack)
+
+			data := (provider ? provider.acquireTelemetryData() : false)
+
+			if (data && (getMultiMapValue(data, "Stint Data", "Laps", 0) = lapNumber)) {
+				driver := driverName(getMultiMapValue(data, "Stint Data", "DriverForname", "John")
+								   , getMultiMapValue(data, "Stint Data", "DriverSurname", "Doe")
+								   , getMultiMapValue(data, "Stint Data", "DriverNickname", "JD")
+				lapTime := getMultiMapValue(data, "Stint Data", "LapLastTime", 0)
+				fuel := getMultiMapValue(data, "Car Data", "FuelRemaining", 0)
+				weather := getMultiMapValue(data, "Weather Data", "Weather", "Dry")
+				airT := getMultiMapValue(data, "Weather Data", "Temperature", 23)
+				trackT := getMultiMapValue(data, "Track Data", "Temperature", 27)
+
+				sectorTimes := getMultiMapValue(data, "Stint Data", "LapLastTime", 0)
+
+				if (sectorTimes && (sectorTimes != "")) {
+					sectorTimes := string2Values(",", sectorTimes)
+
+					loop sectorTimes.Length
+						if !isNumber(sectorTimes[A_Index]) {
+							sectorTimes := false
+
+							break
+						}
+
+					if (sectorTimes && !first(sectorTimes, (s) => (s != 0)))
+						sectorTimes := false
+				}
+				else
+					sectorTimes := false
+
+				if (!lapTime || isNull(lapTime))
+					lapTime := "-"
+
+				if (!sectorTimes || (isObject(sectorTimes) && (sectorTimes.Length = 0)))
+					sectorTimes := ["-"]
+
+				this.iLapData[lapNumber] := {Driver: driver, LapTime: laptime, SectorTimes: sectorTimes
+										   , Fuel: fuel, Weather: weather
+										   , AirTemperature: airT, TrackTemperature: trackT}
+
+				return true
+			}
+		}
+
 		driver := SessionDatabase.getName("Driver")
 
 		lapTime := "-"

@@ -97,11 +97,14 @@ arraysEqual(a1, a2) {
 ;;;                         Private Classes Section                         ;;;
 ;;;-------------------------------------------------------------------------;;;
 
-class GlobalClass {
-	static Foo := 42
+class AnswerClass {
+	static Foo := 1
 
-	static testMethod(value) {
-		return this.Foo + value
+	static question(question, value) {
+		if (question = "Question")
+			return this.Foo + value
+		else
+			return false
 	}
 }
 

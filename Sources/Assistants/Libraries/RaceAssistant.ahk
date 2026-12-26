@@ -4965,7 +4965,7 @@ class GridRaceAssistant extends RaceAssistant {
 					break
 				}
 
-			if (sectorTimes && !first(sectorTimes, (s) => (isNumber(s) && (s != 0))))
+			if (sectorTimes && !first(sectorTimes, (s) => (s != 0)))
 				sectorTimes := false
 		}
 		else
@@ -5568,7 +5568,10 @@ propertyAssistant(context, property, arguments*) {
 	local value
 
 	try {
-		value := assistant.%property%[normalizeArguments(arguments)*]
+		if (arguments.Length > 0)
+			value := assistant.%property%[normalizeArguments(arguments)*]
+		else
+			value := assistant.%property%
 
 		return (script ? value : true)
 	}

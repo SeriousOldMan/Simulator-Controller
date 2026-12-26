@@ -42,6 +42,33 @@ global kProperInstallation := true
 ;;;                    Private Function Declaration Section                 ;;;
 ;;;-------------------------------------------------------------------------;;;
 
+coreCall(function, arguments) {
+	local callable, object
+
+	try {
+		function := %function%
+	}
+	catch Any {
+		if InStr(function, ".") {
+			callable := string2Values(".", function)
+
+			loop callable.Length
+				if (A_Index = callable.Length) {
+					function := object.%callable[A_Index]%
+
+					if isInstance(function, Func)
+						function := ObjBindMethod(object, callable[A_Index])
+				}
+				else if (A_Index = 1)
+					object := %callable[A_Index]%
+				else
+					object := object.%callable[A_Index]%
+		}
+	}
+
+	function.Call(arguments*)
+}
+
 loadSimulatorConfiguration() {
 	global kSimulatorConfiguration, kVersion, kDatabaseDirectory, kAHKDirectory, kMSBuildDirectory, kNirCmd, kSox, kSilentMode, kDiagnosticsStartup
 
@@ -409,6 +436,50 @@ initializeEnvironment() {
 ;;;-------------------------------------------------------------------------;;;
 ;;;                    Public Function Declaration Section                  ;;;
 ;;;-------------------------------------------------------------------------;;;
+
+processCall(process, function, arguments*) {
+	local pid
+
+	normalizeArguments(arguments, remote := false) {
+		local result := []
+		local ignore, argument
+
+		loop arguments.Length {
+			if arguments.Has(A_index)
+				argument := arguments[A_Index]
+			else
+				argument := unset
+
+			if (!isSet(argument) || (argument = kNotInitialized) || (argument = kUndefined) || (argument = kNull))
+				result.Push(remote ? kUndefined : unset)
+			else
+				try {
+					if ((InStr(argument, "?") = 1) || (InStr(argument, "!") = 1))
+						result.Push(remote ? kUndefined : unset)
+					else
+						result.Push(argument)
+				}
+				catch Any {
+					result.Push(argument)
+				}
+			}
+
+		return result
+	}
+
+	if !InStr(process, ".exe")
+		process .= ".exe"
+
+	pid := ProcessExist(process)
+
+	if pid {
+		messageSend(kProcMessage, "Core", "coreCall:" . values2String(";", function, normalizeArguments(arguments, true)*), pid)
+
+		return true
+	}
+	else
+		return false
+}
 
 isDetachedInstallation() {
 	return kDetachedInstallation

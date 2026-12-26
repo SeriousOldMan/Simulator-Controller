@@ -160,6 +160,8 @@ class LLMBooster extends ConfigurationItem {
 
 			scriptPushValue(context, answer)
 			scriptSetGlobal(context, "Answer")
+			scriptPushValue(context, answer)
+			scriptSetGlobal(context, "answer")
 
 			scriptPushValue(context, (c) {
 				return scriptExternHandler(c)

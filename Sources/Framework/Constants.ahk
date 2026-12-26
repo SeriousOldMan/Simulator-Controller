@@ -55,7 +55,7 @@ global kSimulatorConfigurationFile := "Simulator Configuration.ini"
 global kSimulatorSettingsFile := "Simulator Settings.ini"
 
 global kUndefined := "__Undefined__"
-
+global kNotInitialized := "__NotInitialized__"
 global kVersion := "0.0.0.0-dev"
 
 global kSimulatorConfiguration := newMultiMap()

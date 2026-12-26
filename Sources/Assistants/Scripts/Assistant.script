@@ -11,7 +11,6 @@
 
 assistant = {}
 controller = {}
-function = {}
 rules = {}
 
 
@@ -47,8 +46,6 @@ assistant.call = __Assistant_Call
 assistant.property = __Assistant_Property
 assistant.raise = __Assistant_Raise
 assistant.trigger = __Assistant_Trigger
-controller.call = __Controller_Call
-function.call = __Function_Call
 
 function rules.get_value(name, ...)
 	local arguments = table.pack(...)
@@ -91,7 +88,11 @@ Assistant.Property = __Assistant_Property
 Assistant.Raise = __Assistant_Raise
 Assistant.Trigger = __Assistant_Trigger
 Controller.Call = __Controller_Call
-Function.Call = __Function_Call
+Function.Call = function(...)
+	local arguments = table.pack(...)
+	
+	return __Process_Call("Simulator Controller", table.unpack(arguments))
+end
 Rules.GetValue = rules.get_value
 Rules.SetValue = __Rules_SetValue
 Rules.Execute = __Rules_Execute

@@ -598,11 +598,11 @@ class RaceAssistant extends ConfigurationItem {
 						})
 						scriptSetGlobal(context, "__Controller_Call")
 						scriptPushValue(context, (c) {
-							callFunction(this.RaceAssistant, scriptGetArguments(c)*)
+							callProcess(this.RaceAssistant, scriptGetArguments(c)*)
 
 							return Integer(0)
 						})
-						scriptSetGlobal(context, "__Function_Call")
+						scriptSetGlobal(context, "__Process_Call")
 
 						scriptPushValue(context, (c) {
 							local name := scriptGetString(c, 1)
@@ -5584,26 +5584,15 @@ propertyAssistant(context, property, arguments*) {
 
 Assistant_Property := propertyAssistant
 
-callFunction(context, function, arguments*) {
-	local assistant := (isInstance(context, RaceAssistant) ? context : context.KnowledgeBase.RaceAssistant)
-	local remoteHandler := assistant.RemoteHandler
-
-	if remoteHandler
-		remoteHandler.customAction("Function", function, normalizeArguments(arguments, true)*)
-
-	return true
+callProcess(context, process, function, arguments*) {
+	return processCall(process, function, arguments*)
 }
 
-Function_Call := callFunction
+Process_Call := callProcess
 
 callController(context, method, arguments*) {
-	local assistant := (isInstance(context, RaceAssistant) ? context : context.KnowledgeBase.RaceAssistant)
-	local remoteHandler := assistant.RemoteHandler
-
-	if remoteHandler
-		remoteHandler.customAction("Method", method, normalizeArguments(arguments, true)*)
-
-	return true
+	return processCall("Simulator Controller", "SimulatorController.Instance." . method
+											 , normalizeArguments(arguments, true)*)
 }
 
 Controller_Call := callController
@@ -6062,11 +6051,11 @@ createTools(assistant, type, target := false, categories := ["Custom", "Builtin"
 				})
 				scriptSetGlobal(context, "__Controller_Call")
 				scriptPushValue(context, (c) {
-					callFunction(assistant, scriptGetArguments(c)*)
+					callProcess(assistant, scriptGetArguments(c)*)
 
 					return Integer(0)
 				})
-				scriptSetGlobal(context, "__Function_Call")
+				scriptSetGlobal(context, "__Process_Call")
 
 				scriptPushValue(context, (c) {
 					local name := scriptGetString(c, 1)

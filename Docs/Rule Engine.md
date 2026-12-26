@@ -742,7 +742,7 @@ When this script is executed, the following global variables and functions are a
 
    - assistant.call(method, arg1, arg2, ...)
    
-     Invokes the *method* on the instance of the Race Assistant instance with some arguments. A variable number of arguments are supported. The function will return *nil*, if the method invocation throws an error.
+     Invokes the *method* on the instance of the Race Assistant instance with some arguments. A variable number of arguments is supported. The function will return *nil*, if the method invocation throws an error.
    
    - assistant.property(property, arg1, arg2, ...)
    
@@ -761,14 +761,6 @@ When this script is executed, the following global variables and functions are a
      Triggers the specified grammar for the given Race Assistant as it has been given by voice input. This function will have no effect, if the Assistant is not configured for listening.
 	 
 	 If the grammar reacts to variable parts in the command text, this text can be given as the optional second argument.
-	 
-   - controller.call(method :: \<string\>, arg1, arg2, ...)
-   
-     Invokes the *method* on the instance of the *SimulatorController* class in the process "Simulator Controller.exe". with some arguments. A variable number of arguments are supported.
-	 
-   - function.call(function :: \<string\>, arg1, arg2, ...)
-   
-     Invokes the global *function* in the process "Simulator Controller.exe". with some arguments. A variable number of arguments are supported.
 
    - rules.set_value(fact :: \<string\>, value :: \<string\>)
    

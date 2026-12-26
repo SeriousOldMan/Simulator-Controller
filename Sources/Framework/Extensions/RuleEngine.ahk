@@ -69,7 +69,6 @@ global kBuiltinAritys := [2, 2, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 1, -1, -1, -1, 2, 
 global kProduction := "Production"
 global kReduction := "Reduction"
 
-global kNotInitialized := "__NotInitialized__"
 global kNotFound := "__NotFound__"
 
 global kTraceFull := 1

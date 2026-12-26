@@ -24,16 +24,28 @@ After the module references below, several examples are provided which demonstra
 
 ## Module *environment*
 
-This module provides global state for scripts that are running in the same process. This state is persistent as long as the current process is alive.
+This module provides global state for scripts that are running in the same process. This state is persistent as long as the current process is alive. Additionally, a simple form of interprocess communication is available.
 
 ### Topics
 
-Only one topic is defined, which is named "enviroment". It defines the following functions:
+Two topics are defined which are described below.
+
+#### environment
+
+The topic *environment* defines the following functions:
 
 | Function | Arguments                      | Description |
 |----------|--------------------------------|-------------|
 | get      | name, [Optional] default       | Returns the global value for the given *name*. If no value is defined, either the value *default* (if provided) or *nil* is returned. |
 | set      | name, value                    | Sets the global value for the given *name*. *value* may be of type string, number or simple arrays, that consists of values of these types. Please note, that *name* is case-sensitive. |
+
+#### process
+
+The topic *process* defines the following function:
+
+| Function | Arguments                      | Description |
+|----------|--------------------------------|-------------|
+| call     | process, function, ...         | Invokes the global *function* in the process named by *process* with some arguments. A variable number of arguments is supported and dotted notation can be used in the *function* name for object access paths. Example: "SimulatorController.Instance.setMode". |
 
 ## Module *simulator*
 

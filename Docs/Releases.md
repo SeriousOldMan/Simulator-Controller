@@ -60,6 +60,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   - Changes to track automations in the "Session Database" are now saved automatically. The "Save" button has been removed.
   - The selected track automation can be saved to a file and can be uploaded to a different car on the same track or can be passed to a team mate, or...
   - You can now control which telemetry data is displayed in the Telemetry Viewer while driving using the settings dialog of the Telemetry Viewer.
+  - Additional data for sector times and weather is now recorded for telemetry in the "Setup Workbench".
   - [Experts] The *Lua* integration as script engine has been updated and extended. Some of the changes may require a change in your scripts, so read the following carefully.
     - All module names in the *Lua* [script modules](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules) are now in lowercase to comply with *Lua* naming conventions.
     - Many names for objects and functions in the *Lua* [script modules](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules) have also changed to comply with *Lua* naming conventions. However, the old names are still supported for backward compatibility, but are deprecated and may be removed in a future version.

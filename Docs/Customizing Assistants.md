@@ -560,7 +560,7 @@ Additionally you can export and import actions here to build a library for you a
 
 3. The most versatile *Action Type* is obviously the "Assistant Rule", since it allows you to do almost anything, but it requires very good programming skills in the area of logical programming languages like Prolog and forward chaining production rule systems. Simulator Controller comes with a builtin [Hybrid Rule Engine](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-engine), which has been created exclusivly with the requirements of intelligent agents in mind. The Race Assistants have been implemented using this rule engine, but other applications of Simulator Controller are using it as well. You will find an extensive, developer-oriented documentation for the rule engine [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-engine) and you can take a look at the rule sets of the Race Assistants to learn the language. They can be found in the *Resources\Rules* folder in the program folder of Simulator Controller. Start with "Race Engineer.rules".
 
-   When defining the rules for a custom action, you can use the following predicates and functions to connect to the given Assistant or even the "Simulator Controller.exe" process:
+   When defining the rules for a custom action, you can use the following predicates and functions to connect to the given Assistant:
    
    - Assistant.Call(method, arg1, arg2, ...)
    
@@ -614,6 +614,8 @@ Additionally you can export and import actions here to build a library for you a
    
      Activates a defined *action* for the given *assistant*. The action is located by its name and is invoked directly with the supplied arguments.
 	 
+   In addition to the predicates and functions above the following predicate provides a simple interprocess communication with any running Simulator Controller process.
+	 
    - Process.Call(process, function, arg1, arg2, ...)
    
      Invokes the global *function* in the process named by *process* with some arguments. A variable number of arguments is supported and dotted notation can be used in the *function* name for object access paths. Example: "SimulatorController.Instance.setMode".
@@ -632,7 +634,7 @@ Additionally you can export and import actions here to build a library for you a
    
    > ###### Good to know
    >
-   > During the execution of a rule you can use the *execute* action / predicate not only to call batch files and executables, but you can also run any script defined in the *Lua* scripting language. The arguments passed to the script will be available in the global array *Arguments*. Since the script is run in the host process it will have access to the same global functions as defined for the "Assistant Script" *Action Type* below.
+   > During the execution of a rule you can use the *execute* action / predicate not only to call batch files and executables, but you can also run any script defined in the *Lua* scripting language. The arguments passed to the script will be available in the global array *arguments*. Since the script is run in the host process it will have access to the same global functions as defined for the "Assistant Script" *Action Type* below.
 
 4. Equally useful as "Assistant Rule" is "Assistant Script" and because *Lua* is a widespread scripting language, it may be more accessible to the typical user. When defining the script for a custom action, you can use the following functions to connect to the given Assistant or even the "Simulator Controller.exe" process:
    
@@ -685,26 +687,26 @@ Additionally you can export and import actions here to build a library for you a
    - rules.execute() or rules.produce()
    
      Runs a full production cycle of the Rule Engine of the Assistant.
+   
+   - extern(name :: \<string\>)
+   
+     During the execution of a script you can use the *extern* function to call any global *AutoHotkey* object in the current process. Example: extern("showMessage")("Hello World!"). Beside calling functions, *extern* can also be used to access any global variable in that process.
+   
+     > ###### Good to know
+     >
+     > *extern* also accepts dot notation to traverse object hierarchies. Example:
+     >
+     >     extern("RaceEngineer.Instance.planPitstop")(nil, 0, true)
+     >
+     > This will ask the Engineer to plan a pitstop for tyre change only.
+   
+   Beside the *builtin* functions described above, additional modules are available which can be loaded on demand. These modules can be used to interface with the current simulation and session, handle global state. Please see the [reference cards for the available modules](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules) and several examples how to use them.
 	 
    Here is an example that demonstrates several of the above functions:
    
    ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Action%20Definition%202.JPG)
    
    For this example it is assumed, that two keyboard commands are defined in the current simulator: 1. "i" increases the brake balance and "k" decreases the brake balance.
-   
-   - extern(name :: \<string\>)
-   
-   During the execution of a script you can use the *extern* function to call any global *AutoHotkey* object in the current process. Example: extern("showMessage")("Hello World!"). Beside calling functions, *extern* can also be used to access any global variable in that process.
-   
-   > ###### Good to know
-   >
-   > *extern* also accepts dot notation to traverse object hierarchies. Example:
-   >
-   >     extern("RaceEngineer.Instance.planPitstop")(nil, 0, true)
-   >
-   > This will ask the Engineer to plan a pitstop for tyre change only.
-   
-   Beside the *builtin* functions described above, additional modules are available, which can be loaded on demand. They can be used to interface with the current simulation and session, for example. Please see the [reference cards for the available modules](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules) and several examples how to use them.
    
 As you can see, defining individual actions is really an expert topic and requires some programming skills when using rules and/or scripts. Therefore it may be no option for the casual user, and even for the experienced programmer it will require some knowledge about the inner workings. If you want to use this feature, I can offer a personal introduction and coaching as part of the Patreon membership. However, when using the *Action Type* "Controller Function", even the technically non-experienced users can achieve impressive results. Here is a corresponding example:
 

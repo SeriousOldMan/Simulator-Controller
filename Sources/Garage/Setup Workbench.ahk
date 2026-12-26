@@ -2840,14 +2840,14 @@ class SetupWorkbench extends ConfigurationItem {
 			if (data && (getMultiMapValue(data, "Stint Data", "Laps", 0) = lapNumber)) {
 				driver := driverName(getMultiMapValue(data, "Stint Data", "DriverForname", "John")
 								   , getMultiMapValue(data, "Stint Data", "DriverSurname", "Doe")
-								   , getMultiMapValue(data, "Stint Data", "DriverNickname", "JD")
+								   , getMultiMapValue(data, "Stint Data", "DriverNickname", "JD"))
 				lapTime := getMultiMapValue(data, "Stint Data", "LapLastTime", 0)
 				fuel := getMultiMapValue(data, "Car Data", "FuelRemaining", 0)
 				weather := getMultiMapValue(data, "Weather Data", "Weather", "Dry")
 				airT := getMultiMapValue(data, "Weather Data", "Temperature", 23)
 				trackT := getMultiMapValue(data, "Track Data", "Temperature", 27)
 
-				sectorTimes := getMultiMapValue(data, "Stint Data", "LapLastTime", 0)
+				sectorTimes := getMultiMapValue(data, "Stint Data", "LapLastSectorTimes", false)
 
 				if (sectorTimes && (sectorTimes != "")) {
 					sectorTimes := string2Values(",", sectorTimes)
@@ -2867,11 +2867,15 @@ class SetupWorkbench extends ConfigurationItem {
 
 				if (!lapTime || isNull(lapTime))
 					lapTime := "-"
+				else
+					lapTime := Round(lapTime / 1000, 1)
 
 				if (!sectorTimes || (isObject(sectorTimes) && (sectorTimes.Length = 0)))
 					sectorTimes := ["-"]
+				else
+					sectorTimes := collect(sectorTimes, (t) => Round(t / 1000, 2))
 
-				this.iLapData[lapNumber] := {Driver: driver, LapTime: laptime, SectorTimes: sectorTimes
+				this.iLapData[lapNumber] := {Driver: driver, LapTime: lapTime, SectorTimes: sectorTimes
 										   , Fuel: fuel, Weather: weather
 										   , AirTemperature: airT, TrackTemperature: trackT}
 

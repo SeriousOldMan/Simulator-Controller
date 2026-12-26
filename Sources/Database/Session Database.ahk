@@ -1844,7 +1844,7 @@ class SessionDatabaseEditor extends ConfigurationItem {
 																							   , compound, compoundColor, driver)
 				tyrePressures.Push(pressureInfo["Pressure"] + ((pressureInfo["Delta Air"] + Round(pressureInfo["Delta Track"] * 0.49)) * 0.1))
 
-			messageSend(kProcMessage, "Setup", "setTyrePressures:" . values2String(";", compound, compoundColor, tyrePressures*), editor.RequestorPID)
+			messageSend(kFileMessage, "Setup", "setTyrePressures:" . values2String(";", compound, compoundColor, tyrePressures*), editor.RequestorPID)
 		}
 
 		chooseTrackEditorMode(*) {
@@ -6956,9 +6956,10 @@ class SessionDatabaseEditor extends ConfigurationItem {
 														  , driver)
 
 						if info {
-							driver := getMultiMapValue(info, "Info", "Driver", this.SessionDatabase.getName("Driver"))
-							lapTime := getMultiMapValue(info, "Info", "LapTime", false)
-							sectorTimes := getMultiMapValue(info, "Info", "SectorTimes", false)
+							driver := getMultiMapValue(info, "Lap", "Driver"
+														   , getMultiMapValue(info, "Info", "Driver", this.SessionDatabase.getName("Driver")))
+							lapTime := getMultiMapValue(info, "Lap", "LapTime", getMultiMapValue(info, "Info", "LapTime", false))
+							sectorTimes := getMultiMapValue(info, "Lap", "SectorTimes", getMultiMapValue(info, "Info", "SectorTimes", false))
 						}
 						else {
 							driver := this.SessionDatabase.getName("Driver")
@@ -7023,6 +7024,15 @@ class SessionDatabaseEditor extends ConfigurationItem {
 				file.RawWrite(telemetryData, size)
 
 				file.Close()
+			}
+
+			info := this.SessionDatabase.readTelemetryInfo(this.SelectedSimulator
+														 , this.SelectedCar, this.SelectedTrack, telemetryName)
+
+			if info {
+				deleteFile(fileName . ".info")
+
+				writeMultiMap(fileName . ".info", info)
 			}
 		}
 	}

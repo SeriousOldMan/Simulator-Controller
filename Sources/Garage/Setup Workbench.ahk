@@ -2847,7 +2847,7 @@ class SetupWorkbench extends ConfigurationItem {
 				airT := getMultiMapValue(data, "Weather Data", "Temperature", 23)
 				trackT := getMultiMapValue(data, "Track Data", "Temperature", 27)
 
-				sectorTimes := getMultiMapValue(data, "Stint Data", "LapLastTime", 0)
+				sectorTimes := getMultiMapValue(data, "Stint Data", "LapLastSectorTimes", 0)
 
 				if (sectorTimes && (sectorTimes != "")) {
 					sectorTimes := string2Values(",", sectorTimes)

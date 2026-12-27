@@ -15,11 +15,11 @@ function actions.__call(name)
 	return function(...)
 		local arguments = table.pack(...)
 		local handler = extern(name)
-		
-		if handler == nil then
-			extern("processCall")("Simulator Controller", name, table.unpack(arguments))
+
+		if type(handler) == "function" then
+			handler(table.unpack(arguments))
 		else
-			handler(name, table.unpack(arguments))
+			extern("processCall")("Simulator Controller", name, table.unpack(arguments))
 		end
 	end
 end

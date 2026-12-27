@@ -81,7 +81,7 @@ Function = {}
 Rules = {}
 
 Assistant.Ask = assistant.ask
-Assistant.Command = assisant.command
+Assistant.Command = assistant.command
 Assistant.Speak = assistant.speak
 Assistant.Call = __Assistant_Call
 Assistant.Property = __Assistant_Property

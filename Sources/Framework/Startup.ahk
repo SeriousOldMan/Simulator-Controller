@@ -42,7 +42,7 @@ global kProperInstallation := true
 ;;;                    Private Function Declaration Section                 ;;;
 ;;;-------------------------------------------------------------------------;;;
 
-coreCall(function, arguments) {
+coreCall(function, arguments*) {
 	local callable, object
 
 	try {

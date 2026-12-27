@@ -15,11 +15,12 @@ function actions.__call(name)
 	return function(...)
 		local arguments = table.pack(...)
 		local handler = extern(name)
-		
-		if handler = nil then
-			extern("processCall")("Simulator Controller", name, table.unpack(arguments))
+
+		if type(handler) == "function" then
+			handler(table.unpack(arguments))
 		else
-			handler(name, table.unpack(arguments))
+			extern("processCall")("Simulator Controller", name, table.unpack(arguments))
+		end
 	end
 end
 
@@ -29,34 +30,34 @@ end
 -------------------------------------------------------------------------------
 
 --- Trigger actions
-actions.speak = actions.__call"speak")
-actions.play = actions.__call"play")
-actions.execute = actions.__call"execute")
-actions.trigger = actions.__call"trigger")
+actions.speak = actions.__call("speak")
+actions.play = actions.__call("play")
+actions.execute = actions.__call("execute")
+actions.trigger = actions.__call("trigger")
 
 --- Track automation
-actions.enable_track_automation = actions.__call"enableTrackAutomation")
-actions.disable_track_automation = actions.__call"disableTrackAutomation")
-actions.select_track_automation = actions.__call"selectTrackAutomation")
+actions.enable_track_automation = actions.__call("enableTrackAutomation")
+actions.disable_track_automation = actions.__call("disableTrackAutomation")
+actions.select_track_automation = actions.__call("selectTrackAutomation")
 
 actions.enableTrackAutomation = actions.enable_track_automation
 actions.disableTrackAutomation = actions.disable_track_automation
 actions.selectTrackAutomation = actions.select_track_automation
 
 --- Assistant interface
-actions.ask = actions.__call"ask")
-actions.command = actions.__call"command")
-actions.raise_event = actions.__call"raiseEvent")
-actions.trigger_action = actions.__call"triggerAction")
+actions.ask = actions.__call("ask")
+actions.command = actions.__call("command")
+actions.raise_event = actions.__call("raiseEvent")
+actions.trigger_action = actions.__call("triggerAction")
 
 actions.raiseEvent = actions.raise_event
 actions.triggerAction = actions.trigger_action
 
 --- Custom Push-To-Talk
-actions.target_listener = actions.__call"targetListener")
-actions.start_activation = actions.__call"startActivation")
-actions.start_listen = actions.__call"startListen")
-actions.stop_listen = actions.__call"stopListen")
+actions.target_listener = actions.__call("targetListener")
+actions.start_activation = actions.__call("startActivation")
+actions.start_listen = actions.__call("startListen")
+actions.stop_listen = actions.__call("stopListen")
 
 actions.targetListener = actions.target_listener
 actions.startActivation = actions.start_activation
@@ -64,11 +65,11 @@ actions.startListen = actions.start_listen
 actions.stopListen = actions.stop_listen
 
 --- Controller events
-actions.push_button = actions.__call"pushButton")
-actions.rotate_dial = actions.__call"rotateDial")
-actions.switch_toggle = actions.__call"switchToggle")
-actions.call_custom = actions.__call"callCustom")
-actions.set_mode = actions.__call"setMode")
+actions.push_button = actions.__call("pushButton")
+actions.rotate_dial = actions.__call("rotateDial")
+actions.switch_toggle = actions.__call("switchToggle")
+actions.call_custom = actions.__call("callCustom")
+actions.set_mode = actions.__call("setMode")
 
 actions.pushButton = actions.push_button
 actions.rotateDial = actions.rotate_dial
@@ -77,18 +78,18 @@ actions.callCustom = actions.call_custom
 actions.setMode = actions.set_mode
 
 --- Pitstop control
-actions.open_pitstop_mfd = actions.__call"openPitstopMFD")
-actions.close_pitstop_mfd = actions.__call"closePitstopMFD")
-actions.change_pitstop_option = actions.__call"changePitstopOption")
-actions.change_pitstop_strategy = actions.__call"changePitstopStrategy")
-actions.change_pitstop_driver = actions.__call"changePitstopDriver")
-actions.change_pitstop_tyre_set = actions.__call"changePitstopTyreSet")
-actions.change_pitstop_tyre_compound = actions.__call"changePitstopTyreCompound")
-actions.change_pitstop_tyre_pressure = actions.__call"changePitstopTyrePressure")
-actions.change_pitstop_brake_pad_type = actions.__call"changePitstopBrakePadType")
-actions.plan_pitstop = actions.__call"planPitstop")
-actions.plan_driver_swap = actions.__call"planDriverSwap")
-actions.prepare_pitstop = actions.__call"preparePitstop")
+actions.open_pitstop_mfd = actions.__call("openPitstopMFD")
+actions.close_pitstop_mfd = actions.__call("closePitstopMFD")
+actions.change_pitstop_option = actions.__call("changePitstopOption")
+actions.change_pitstop_strategy = actions.__call("changePitstopStrategy")
+actions.change_pitstop_driver = actions.__call("changePitstopDriver")
+actions.change_pitstop_tyre_set = actions.__call("changePitstopTyreSet")
+actions.change_pitstop_tyre_compound = actions.__call("changePitstopTyreCompound")
+actions.change_pitstop_tyre_pressure = actions.__call("changePitstopTyrePressure")
+actions.change_pitstop_brake_pad_type = actions.__call("changePitstopBrakePadType")
+actions.plan_pitstop = actions.__call("planPitstop")
+actions.plan_driver_swap = actions.__call("planDriverSwap")
+actions.prepare_pitstop = actions.__call("preparePitstop")
 
 actions.openPitstopMFD = actions.open_pitstop_mfd
 actions.closePitstopMFD = actions.close_pitstop_mfd
@@ -104,13 +105,13 @@ actions.planDriverSwap = actions.plan_driver_swap
 actions.preparePitstop = actions.prepare_pitstop
 
 --- Coaching control
-actions.start_telemetry_coaching = actions.__call"startTelemetryCoaching")
-actions.finish_telemetry_coaching = actions.__call"finishTelemetryCoaching")
-actions.start_track_coaching = actions.__call"startTrackCoaching")
-actions.start_line_coaching = actions.__call"startLineCoaching")
-actions.start_brake_coaching = actions.__call"startBrakeCoaching")
-actions.start_race_motivation = actions.__call"startRaceMotivation")
-actions.finish_coaching = actions.__call"finishCoaching")
+actions.start_telemetry_coaching = actions.__call("startTelemetryCoaching")
+actions.finish_telemetry_coaching = actions.__call("finishTelemetryCoaching")
+actions.start_track_coaching = actions.__call("startTrackCoaching")
+actions.start_line_coaching = actions.__call("startLineCoaching")
+actions.start_brake_coaching = actions.__call("startBrakeCoaching")
+actions.start_race_motivation = actions.__call("startRaceMotivation")
+actions.finish_coaching = actions.__call("finishCoaching")
 
 actions.startTelemetryCoaching = actions.start_telemetry_coaching
 actions.finishTelemetryCoaching = actions.finish_telemetry_coaching
@@ -121,35 +122,35 @@ actions.startRaceMotivation = actions.start_race_motivation
 actions.finishCoaching = actions.finish_coaching
 
 --- Feature and Function control
-actions.enable_listening = actions.__call"enableListening")
-actions.disable_listening = actions.__call"disableListening")
-actions.enable_data_collection = actions.__call"enableDataCollection")
-actions.disable_data_collection = actions.__call"disableDataCollection")
-actions.enable_race_assistant = actions.__call"enableRaceAssistant")
-actions.disable_race_assistant = actions.__call"disableRaceAssistant")
-actions.enable_pedal_vibration = actions.__call"enablePedalVibration")
-actions.disable_pedal_vibration = actions.__call"disablePedalVibration")
-actions.enable_front_chassis_vibration = actions.__call"enableFrontChassisVibration")
-actions.disable_front_chassis_vibration = actions.__call"disableFrontChassisVibration")
-actions.enable_rear_chassis_vibration = actions.__call"enableRearChassisVibration")
-actions.disable_rear_chassis_vibration = actions.__call"disableRearChassisVibration")
-actions.start_motion = actions.__call"startMotion")
-actions.stop_motion = actions.__call"stopMotion")
-actions.enable_track_mapping = actions.__call"enableTrackMapping")
-actions.disable_track_mapping = actions.__call"disableTrackMapping")
-actions.enable_track_automation = actions.__call"enableTrackAutomation")
-actions.disable_track_automation = actions.__call"disableTrackAutomation")
-actions.enable_team_server = actions.__call"enableTeamServer")
-actions.disable_team_server = actions.__call"disableTeamServer")
-actions.start_simulation = actions.__call"startSimulation")
-actions.stop_simulation = actions.__call"stopSimulation")
-actions.open_race_settings = actions.__call"openRaceSettings")
-actions.open_setup_workbench = actions.__call"openSetupWorkbench")
-actions.open_strategy_workbench = actions.__call"openStrategyWorkbench")
-actions.open_race_reports = actions.__call"openRaceReports")
-actions.open_session_database = actions.__call"openSessionDatabase")
-actions.open_solo_center = actions.__call"openSoloCenter")
-actions.open_team_center = actions.__call"openTeamCenter")
+actions.enable_listening = actions.__call("enableListening")
+actions.disable_listening = actions.__call("disableListening")
+actions.enable_data_collection = actions.__call("enableDataCollection")
+actions.disable_data_collection = actions.__call("disableDataCollection")
+actions.enable_race_assistant = actions.__call("enableRaceAssistant")
+actions.disable_race_assistant = actions.__call("disableRaceAssistant")
+actions.enable_pedal_vibration = actions.__call("enablePedalVibration")
+actions.disable_pedal_vibration = actions.__call("disablePedalVibration")
+actions.enable_front_chassis_vibration = actions.__call("enableFrontChassisVibration")
+actions.disable_front_chassis_vibration = actions.__call("disableFrontChassisVibration")
+actions.enable_rear_chassis_vibration = actions.__call("enableRearChassisVibration")
+actions.disable_rear_chassis_vibration = actions.__call("disableRearChassisVibration")
+actions.start_motion = actions.__call("startMotion")
+actions.stop_motion = actions.__call("stopMotion")
+actions.enable_track_mapping = actions.__call("enableTrackMapping")
+actions.disable_track_mapping = actions.__call("disableTrackMapping")
+actions.enable_track_automation = actions.__call("enableTrackAutomation")
+actions.disable_track_automation = actions.__call("disableTrackAutomation")
+actions.enable_team_server = actions.__call("enableTeamServer")
+actions.disable_team_server = actions.__call("disableTeamServer")
+actions.start_simulation = actions.__call("startSimulation")
+actions.stop_simulation = actions.__call("stopSimulation")
+actions.open_race_settings = actions.__call("openRaceSettings")
+actions.open_setup_workbench = actions.__call("openSetupWorkbench")
+actions.open_strategy_workbench = actions.__call("openStrategyWorkbench")
+actions.open_race_reports = actions.__call("openRaceReports")
+actions.open_session_database = actions.__call("openSessionDatabase")
+actions.open_solo_center = actions.__call("openSoloCenter")
+actions.open_team_center = actions.__call("openTeamCenter")
 
 actions.enableListening = actions.enable_listening
 actions.disableListening = actions.disable_listening
@@ -182,13 +183,13 @@ actions.openSoloCenter = actions.open_solo_center
 actions.openTeamCenter = actions.open_team_center
 
 --- Runtime interface
-actions.set_debug = actions.__call"setDebug")
-actions.set_log_level = actions.__call"setLogLevel")
-actions.increase_log_level = actions.__call"increaseLogLevel")
-actions.decrease_log_level = actions.__call"decreaseLogLevel")
-actions.invoke = actions.__call"invoke")
-actions.property = actions.__call"property")
-actions.shutdown_system = actions.__call"shutdownSystem")
+actions.set_debug = actions.__call("setDebug")
+actions.set_log_level = actions.__call("setLogLevel")
+actions.increase_log_level = actions.__call("increaseLogLevel")
+actions.decrease_log_level = actions.__call("decreaseLogLevel")
+actions.invoke = actions.__call("invoke")
+actions.property = actions.__call("property")
+actions.shutdown_system = actions.__call("shutdownSystem")
 
 actions.setDebug = actions.set_debug
 actions.setLogLevel = actions.set_log_level

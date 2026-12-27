@@ -7764,13 +7764,13 @@ actionDialog(xOrCommand := false, y := false, action := false, *) {
 
 			if (actionTypeDropDown.Value = 3) {
 				scriptMenu.Add(substituteVariables(translate("Select %name% executable...")
-												 , {name: translate("Action")}), (*) {
+												 , {name: translate("Command")}), (*) {
 					actionDialogGui.Opt("+OwnDialogs")
 
 					OnMessage(0x44, translateSelectCancelButtons)
 					fileName := withBlockedWindows(FileSelect, 1, actionEdit.Text
 															 , substituteVariables(translate("Select %name% executable...")
-																				 , {name: translate("Action")})
+																				 , {name: translate("Command")})
 															 , "Executable (*.*)")
 					OnMessage(0x44, translateSelectCancelButtons, 0)
 

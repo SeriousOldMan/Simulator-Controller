@@ -25,7 +25,7 @@ if assistant.speak == nil then
 	assistant.speak = function(race_assistant, message, ...)
 		local arguments = table.pack(...)
 		
-		return extern("speak")(race_assistant, message, table.unpack(arguments))
+		return extern("processCall")(race_assistant, "speakAssistant", false, message, table.unpack(arguments))
 	end
 end
 
@@ -33,7 +33,7 @@ if assistant.ask == nil then
 	assistant.ask = function(race_assistant, question, ...)
 		local arguments = table.pack(...)
 		
-		return extern("ask")(race_assistant, question, table.unpack(arguments))
+		return extern("processCall")(race_assistant, "ask", false, question, table.unpack(arguments))
 	end
 end
 
@@ -41,7 +41,7 @@ if assistant.command == nil then
 	assistant.command = function(race_assistant, grammar, ...)
 		local arguments = table.pack(...)
 		
-		return extern("command")(race_assistant, grammar, table.unpack(arguments))
+		return extern("processCall")(race_assistant, "command", false, grammar, table.unpack(arguments))
 	end
 end
 
@@ -49,7 +49,7 @@ if assistant.raise == nil then
 	assistant.raise = function(race_assistant, event, ...)
 		local arguments = table.pack(...)
 		
-		return extern("raiseEvent")(race_assistant, event, table.unpack(arguments))
+		return extern("processCall")(race_assistant, "raiseEvent", false, event, table.unpack(arguments))
 	end
 end
 
@@ -57,7 +57,7 @@ if assistant.trigger == nil then
 	assistant.trigger = function(race_assistant, action, ...)
 		local arguments = table.pack(...)
 		
-		return extern("triggerAction")(race_assistant, action, table.unpack(arguments))
+		return extern("processCall")(race_assistant, "triggerAction", false, action, table.unpack(arguments))
 	end
 end
 

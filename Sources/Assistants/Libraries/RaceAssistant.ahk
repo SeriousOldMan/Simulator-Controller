@@ -600,15 +600,8 @@ class RaceAssistant extends ConfigurationItem {
 						})
 						scriptSetGlobal(context, "__Assistant_Command")
 						scriptPushValue(context, (c) {
-							local arguments
-
-							if inList(kRaceAssistants, scriptGetString(c)) {
-								arguments := scriptGetArguments(c)
-
-								arguments.RemoveAt(1)
-
-								processCall("Simulator Controller", "speak", arguments*)
-							}
+							if inList(kRaceAssistants, scriptGetString(c))
+								speakAssistant(scriptGetArguments(c)*)
 							else
 								speakAssistant(this.RaceAssistant, scriptGetString(c)
 											 , (scriptGetArgsCount(c) > 1) ? scriptGetBoolean(c, 2) : unset)
@@ -1039,6 +1032,8 @@ class RaceAssistant extends ConfigurationItem {
 
 		local userName := SessionDatabase.getName("Driver")
 		local options, forname, booster
+
+		RaceAssistant.Instance := this
 
 		if !kUnknown
 			kUnknown := translate("Unknown")
@@ -5639,17 +5634,20 @@ callController(context, method, arguments*) {
 Controller_Call := callController
 
 speakAssistant(context, message, arguments*) {
-	local assistant := (isInstance(context, RaceAssistant) ? context : context.KnowledgeBase.RaceAssistant)
-	local speaker, ignore, part, force
+	local assistant, speaker, ignore, part, force
 
-	if inList(kRaceAssistants, message) {
-		message := arguments[1]
-		force := ((arguments.Length > 1) ? arguments[2] : false)
+	if inList(kRaceAssistants, context) {
+		assistant := context
+		force := ((arguments.Length > 0) ? arguments[2] : false)
 
-		processCall("Simulator Controller", "speak", message, force)
+		processCall(assistant, "speakAssistant", false, message, force)
 	}
 	else {
-		assistant := (isInstance(context, RaceAssistant) ? context : context.KnowledgeBase.RaceAssistant)
+		if context
+			assistant := (isInstance(context, RaceAssistant) ? context : context.KnowledgeBase.RaceAssistant)
+		else
+			assistant := RaceAssistant.Instance
+
 		force := ((arguments.Length > 0) ? arguments[1] : false)
 
 		if assistant.Speaker[force] {
@@ -5698,7 +5696,10 @@ raiseEvent(context, event, arguments*) {
 				return false
 		}
 		else {
-			assistant := (isInstance(context, RaceAssistant) ? context : context.KnowledgeBase.RaceAssistant)
+			if context
+				assistant := (isInstance(context, RaceAssistant) ? context : context.KnowledgeBase.RaceAssistant)
+			else
+				assistant := RaceAssistant.Instance
 
 			return assistant.handleEvent(normalizeArguments(Array(event, arguments*))*)
 		}
@@ -5731,7 +5732,10 @@ triggerAction(context, action, arguments*) {
 				return false
 		}
 		else {
-			assistant := (isInstance(context, RaceAssistant) ? context : context.KnowledgeBase.RaceAssistant)
+			if context
+				assistant := (isInstance(context, RaceAssistant) ? context : context.KnowledgeBase.RaceAssistant)
+			else
+				assistant := RaceAssistant.Instance
 
 			return assistant.triggerAction(normalizeArguments(Array(action, arguments*))*)
 		}
@@ -5764,7 +5768,10 @@ ask(assistant, question, arguments*) {
 				return false
 		}
 		else {
-			assistant := (isInstance(assistant, RaceAssistant) ? assistant : assistant.KnowledgeBase.RaceAssistant)
+			if assistant
+				assistant := (isInstance(assistant, RaceAssistant) ? assistant : assistant.KnowledgeBase.RaceAssistant)
+			else
+				assistant := RaceAssistant.Instance
 
 			if inList(kRaceAssistants, question) {
 				if (arguments.Length > 1)
@@ -5810,7 +5817,10 @@ command(assistant, grammar, arguments*) {
 				return false
 		}
 		else {
-			assistant := (isInstance(assistant, RaceAssistant) ? assistant : assistant.KnowledgeBase.RaceAssistant)
+			if assistant
+				assistant := (isInstance(assistant, RaceAssistant) ? assistant : assistant.KnowledgeBase.RaceAssistant)
+			else
+				assistant := RaceAssistant.Instance
 
 			if inList(kRaceAssistants, grammar) {
 				if (arguments.Length > 1)
@@ -6133,15 +6143,8 @@ createTools(assistant, type, target := false, categories := ["Custom", "Builtin"
 				})
 				scriptSetGlobal(context, "__Assistant_Command")
 				scriptPushValue(context, (c) {
-					local arguments
-
-					if inList(kRaceAssistants, scriptGetString(c)) {
-						arguments := scriptGetArguments(c)
-
-						arguments.RemoveAt(1)
-
-						processCall("Simulator Controller", "speak", arguments*)
-					}
+					if inList(kRaceAssistants, scriptGetString(c))
+						speakAssistant(scriptGetArguments(c)*)
 					else
 						speakAssistant(assistant, scriptGetString(c)
 									 , (scriptGetArgsCount(c) > 1) ? scriptGetBoolean(c, 2) : unset)

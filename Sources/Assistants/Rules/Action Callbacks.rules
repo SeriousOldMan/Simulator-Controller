@@ -9,14 +9,17 @@
 ;;;                               Callback Rules                            ;;;
 ;;;-------------------------------------------------------------------------;;;
 
-Assistant.Speak(?message) <= Call(speakAssistant, ?message)
-Assistant.Speak(?message, ?force) <= Call(speakAssistant, ?message, ?force)
+Assistant.Speak(?p1) <= Call(speakAssistant, ?p1)
+Assistant.Speak(?p1, ?p2) <= Call(speakAssistant, ?p1, ?p2)
+Assistant.Speak(?p1, ?p2, ?p3) <= Call(speakAssistant, ?p1, ?p2, ?p3)
 
-Assistant.Ask(?question) <= Call(ask, ?question)
-Assistant.Ask(?question, ?command) <= Call(ask, ?question, ?commaand)
+Assistant.Ask(?p1) <= Call(ask, ?p1)
+Assistant.Ask(?p1, ?p2) <= Call(ask, ?p1, ?p2)
+Assistant.Ask(?p1, ?p2, ?p3) <= Call(ask, ?p1, ?p2, ?p3)
 
-Assistant.Command(?grammar) <= Call(command, ?grammar)
-Assistant.Command(?grammar, ?command) <= Call(command, ?grammar, ?command)
+Assistant.Command(?p1) <= Call(command, ?p1)
+Assistant.Command(?p1, ?p2) <= Call(command, ?p1, ?p2)
+Assistant.Command(?p1, ?p2, ?p3) <= Call(command, ?p1, ?p2, ?p3)
 
 Assistant.Call(?function) <= Call(callAssistant, ?function)
 Assistant.Call(?function, ?p1) <= Call(callAssistant, ?function, ?p1)

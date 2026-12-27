@@ -1649,8 +1649,8 @@ class CallbacksEditor {
 				this.ScriptEditor.CaseSense := false
 
 				this.ScriptEditor.SetKeywords("priority"
-											, "Any All None One Predicate"
-											, "Call Prove ProveAll Set Get Clear Produce Option Sqrt Unbound Append get"
+											, "Any All None One Predicate Is"
+											, "Call Prove ProveAll Let Execute Set Get Clear Produce Option Sqrt Unbound Append get"
 											, "messageShow messageBox"
 											, "? ! fail"
 											, ""

@@ -2916,7 +2916,9 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 
 			OnMessage(0x44, translateSelectCancelButtons)
 			fileName := withBlockedWindows(FileSelect, 1, profilesEditorGui["profileStartupEdit"].Text
-													 , translate("Select executable file..."), "Script (*.*)")
+													 , substituteVariables(translate("Select %name% executable...")
+																		 , {name: translate("Startup")})
+													 , translate("Executable") . " (*.*)")
 			OnMessage(0x44, translateSelectCancelButtons, 0)
 
 			if fileName
@@ -2924,6 +2926,12 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 		}
 		else if (arguments[1] = "Script") {
 			scriptMenu := Menu()
+
+			scriptMenu.Add(substituteVariables(translate("Select %name% executable...")
+											 , {name: translate("Startup")})
+						 , (*) => editStartupProfiles(kEvent, "File"))
+
+			scriptMenu.Add()
 
 			scriptMenu.Add(translate("New Script..."), (*) {
 				local script := newScript(profilesEditorGui)
@@ -2933,8 +2941,6 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 			})
 
 			fileName := profilesEditorGui["profileStartupEdit"].Text
-
-			scriptMenu.Add()
 
 			scriptMenu.Add(translate("Edit Script..."), (*) {
 				if RegExMatch(fileName, "iU)execute\([\'\`"](.*\.script)", &match)
@@ -3286,7 +3292,6 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 			profilesEditorGui["profilePitwallDropDown"].Enabled := true
 			profilesEditorGui["profileSimulatorDropDown"].Enabled := true
 			profilesEditorGui["profileStartupEdit"].Enabled := true
-			profilesEditorGui["profileStartupButton"].Enabled := true
 			profilesEditorGui["profileStartupEditButton"].Enabled := true
 
 			profilesEditorGui["profileAutonomyDropDown"].Enabled := true
@@ -3337,7 +3342,6 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 			profilesEditorGui["profileSimulatorDropDown"].Choose(0)
 			profilesEditorGui["profileStartupEdit"].Enabled := false
 			profilesEditorGui["profileStartupEdit"].Text := ""
-			profilesEditorGui["profileStartupButton"].Enabled := false
 			profilesEditorGui["profileStartupEditButton"].Enabled := false
 
 			profilesEditorGui["profileAutonomyDropDown"].Enabled := false
@@ -3498,11 +3502,10 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 		profilesEditorGui.Add("Text", "x" . x0 . " yp+23 w120 h23 +0x200", translate("Simulator"))
 		profilesEditorGui.Add("DropDownList", "x" . x1 . " yp+1 w" . (392 - (x1 - x0)) . " vprofileSimulatorDropDown", concatenate([translate("None")], string2Values("|", getMultiMapValue(kSimulatorConfiguration, "Configuration", "Simulators", ""))))
 
-		profilesEditorGui.Add("Text", "x" . x0 . " yp+23 w96 h23 +0x200", translate("Command"))
-		profilesEditorGui.Add("Edit", "x" . x1 . " yp+1 w" . (392 - (x1 - x0 + 48)) . " vprofileStartupEdit").OnEvent("Change", editStartupProfiles.Bind("Update State"))
-		profilesEditorGui.Add("Button", "x" . (x1 + (392 - (x1 - x0 + 47))) . " yp w23 h23 vprofileStartupButton", translate("...")).OnEvent("Click", editStartupProfiles.Bind(kEvent, "File"))
+		profilesEditorGui.Add("Text", "x" . x0 . " yp+23 w96 h23 +0x200", translate("Startup"))
+		profilesEditorGui.Add("Edit", "x" . x1 . " yp+1 w" . (392 - (x1 - x0 + 24)) . " vprofileStartupEdit").OnEvent("Change", editStartupProfiles.Bind("Update State"))
 		profilesEditorGui.Add("Button", "x" . (x1 + (392 - (x1 - x0 + 23))) . " yp w23 h23 vprofileStartupEditButton").OnEvent("Click", editStartupProfiles.Bind(kEvent, "Script"))
-		setButtonIcon(profilesEditorGui["profileStartupEditButton"], kIconsDirectory . "Pencil.ico", 1, "L4 T4 R4 B4")
+		setButtonIcon(profilesEditorGui["profileStartupEditButton"], kIconsDirectory . "Burger.ico", 1, "L2 T2 R2 B2")
 
 		settingsTab := profilesEditorGui.Add("Tab3", "x" . x0 . " yp+30 w392 h180 Section", collect(hasTeamServer ? ["Assistants", "Team", "Functions"] : ["Assistants", "Functions"], translate))
 

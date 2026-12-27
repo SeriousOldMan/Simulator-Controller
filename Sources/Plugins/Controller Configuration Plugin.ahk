@@ -392,12 +392,12 @@ class FunctionsList extends ConfigurationItemList {
 		window.Add("Edit", "x124 y484 w136 h21 Y:Move W:Grow(0.5) VfunctionOnActionEdit")
 		window.Add("Button", "x261 yp-1 w23 h23 X:Move(0.5) Y:Move Center +0x200 vonActionEditButton")
 		window["onActionEditButton"].OnEvent("Click", (*) => actionMenu(window["functionOnActionEdit"]))
-		setButtonIcon(window["onActionEditButton"], kIconsDirectory . "Pencil.ico", 1, "L4 T4 R4 B4")
+		setButtonIcon(window["onActionEditButton"], kIconsDirectory . "Burger.ico", 1, "L4 T4 R4 B4")
 
 		window.Add("Edit", "x303 y484 w136 h21 Y:Move X:Move(0.5) W:Grow(0.5) VfunctionOffActionEdit")
 		window.Add("Button", "x440 yp-1 w23 h23 X:Move Y:Move Center +0x200 voffActionEditButton")
 		window["offActionEditButton"].OnEvent("Click", (*) => actionMenu(window["functionOffActionEdit"]))
-		setButtonIcon(window["offActionEditButton"], kIconsDirectory . "Pencil.ico", 1, "L4 T4 R4 B4")
+		setButtonIcon(window["offActionEditButton"], kIconsDirectory . "Burger.ico", 1, "L4 T4 R4 B4")
 
 		/*
 		window.Add("Button", "x264 y530 w46 h23 Y:Move X:Move VfunctionAddButton", translate("Add"))
@@ -676,7 +676,7 @@ newScript(editor) {
 	editor.Window.Opt("+OwnDialogs")
 
 	OnMessage(0x44, translateNewCancelButtons)
-	fileName := withBlockedWindows(FileSelect, "S8", kUserHomeDirectory . "Scripts\New.script", translate("New script..."), translate("Script") . " (*.script)")
+	fileName := withBlockedWindows(FileSelect, "S8", kUserHomeDirectory . "Scripts\New.script", translate("New script..."), "Script (*.script)")
 	OnMessage(0x44, translateNewCancelButtons, 0)
 
 	if (fileName && (fileName != "")) {
@@ -685,7 +685,7 @@ newScript(editor) {
 
 		newScript := !FileExist(fileName)
 
-		script := editActionScript(editor,  newScript ? false : FileRead(fileName))
+		script := editActionScript(editor, newScript ? false : FileRead(fileName))
 
 		if script {
 			if !newScript

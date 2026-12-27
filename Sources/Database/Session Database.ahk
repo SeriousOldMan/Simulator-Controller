@@ -40,6 +40,8 @@
 #Include "..\Framework\Extensions\Hotkeys.ahk"
 #Include "..\Framework\Extensions\GDIP.ahk"
 #Include "..\Framework\Extensions\CLR.ahk"
+#Include "..\Framework\Extensions\CodeEditor.ahk"
+#Include "..\Framework\Extensions\ScriptEngine.ahk"
 #Include "Libraries\SettingsDatabase.ahk"
 #Include "Libraries\LapsDatabase.ahk"
 #Include "Libraries\TyresDatabase.ahk"
@@ -7358,10 +7360,319 @@ lapTimeDisplayValue(lapTime) {
 	}
 }
 
+
+
+isScript(action) {
+	count(extension) {
+		local pos := 1
+		local count := 0
+
+		loop {
+			pos := InStr(action, extension, , pos)
+
+			if pos {
+				count += 1
+				pos += 1
+			}
+			else
+				break
+		}
+
+		return count
+	}
+
+	return (InStr(action, "execute(") && ((count(".lua") + count(".script")) == 1))
+}
+
+newActionScript(window) {
+	local translateNewCancelButtons := translateMsgDlgButtons.Bind(["New", "Cancel"])
+	local fileName, script, newScript
+
+	window.Opt("+OwnDialogs")
+
+	OnMessage(0x44, translateNewCancelButtons)
+	fileName := withBlockedWindows(FileSelect, "S8", kUserHomeDirectory . "Scripts\New.script", translate("New script..."), "Script (*.script)")
+	OnMessage(0x44, translateNewCancelButtons, 0)
+
+	if (fileName && (fileName != "")) {
+		if !InStr(fileName, ".script")
+			fileName .= ".script"
+
+		newScript := !FileExist(fileName)
+
+		script := editScript(window, newScript ? false : FileRead(fileName))
+
+		if script {
+			if !newScript
+				deleteFile(fileName)
+
+			FileAppend(script, fileName)
+
+			return ("execute('" . fileName . "')")
+		}
+		else
+			return false
+	}
+	else
+		return false
+}
+
+editActionScript(window, action) {
+	local command, script, match
+
+	if RegExMatch(action, "iU)execute\([\'\`"](.*\.script)", &match)
+		command := match[1]
+	else if RegExMatch(action, "iU)execute\([\'\`"](.*\.lua)", &match)
+		command := match[1]
+	else
+		return false
+
+	script := editScript(window, FileRead(command))
+
+	if script {
+		deleteFile(command)
+
+		FileAppend(script, command)
+
+		return action
+	}
+	else
+		return false
+}
+
+newScript(window) {
+	local translateNewCancelButtons := translateMsgDlgButtons.Bind(["New", "Cancel"])
+	local fileName, script, newScript
+
+	window.Opt("+OwnDialogs")
+
+	OnMessage(0x44, translateNewCancelButtons)
+	fileName := withBlockedWindows(FileSelect, "S8", kUserHomeDirectory . "Scripts\New.script", translate("New script..."), translate("Executable") . " (*.script)")
+	OnMessage(0x44, translateNewCancelButtons, 0)
+
+	if (fileName && (fileName != "")) {
+		if !InStr(fileName, ".script")
+			fileName .= ".script"
+
+		newScript := !FileExist(fileName)
+
+		script := editScript(window,  newScript ? false : FileRead(fileName))
+
+		if script {
+			if !newScript
+				deleteFile(fileName)
+
+			FileAppend(script, fileName)
+
+			return fileName
+		}
+		else
+			return false
+	}
+	else
+		return false
+}
+
+editScript(windowOrCommand, originalScript := false, *) {
+	local valid, errorMessage, messages, fileName, new
+
+	static scriptGui, scriptEditor, result
+
+	if (windowOrCommand == kOk)
+		result := kOk
+	else if (windowOrCommand == kCancel)
+		result := kCancel
+	else {
+		result := false
+
+		if (!originalScript || (Trim(originalScript) = "")) {
+			originalScript := "-- Insert your script here...`n--`n"
+			originalScript .= ("-- For an overview of the available modules see here:`n--`n-- https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules`n`n")
+
+			new := true
+		}
+		else
+			new := false
+
+		scriptGui := Window({Descriptor: "Session Database.Script", Resizeable: true, Options: "0x400000"}
+						  , translate("Script"))
+
+		scriptEditor := scriptGui.Add("CodeEditor", "x8 w662 h200 DefaultOpt SystemTheme Border Disabled W:Grow H:Grow")
+
+		scriptEditor.CaseSense := true
+
+		scriptEditor.SetKeywords("_VERSION assert collectgarbage dofile error gcinfo loadfile loadstring print rawget rawset require tonumber tostring type unpack"
+							   , "_ALERT _ERRORMESSAGE _INPUT _PROMPT _OUTPUT _STDERR _STDIN _STDOUT call dostring foreach foreachi getn globals newtype sort tinsert tremove"
+							   , "and break do else elseif end false for function if in local nil not or repeat return then true until while"
+							   , "abs acos asin atan atan2 ceil cos deg exp floor format frexp gsub ldexp log log10 max min mod rad random randomseed sin sqrt strbyte strchar strfind strlen strlower strrep strsub strupper tan"
+							   , "openfile closefile readfrom writeto appendto remove rename flush seek tmpfile tmpname read write clock date difftime execute exit getenv setlocale time"
+							   , "_G getfenv getmetatable ipairs loadlib next pairs pcall rawequal setfenv setmetatable xpcall string table math coroutine io os debug load module select"
+							   , "string.byte string.char string.dump string.find string.len string.lower string.rep string.sub string.upper string.format string.gfind string.gsub table.concat table.foreach table.foreachi table.getn table.sort table.insert table.remove table.setn math.abs math.acos math.asin math.atan math.atan2 math.ceil math.cos math.deg math.exp math.floor math.frexp math.ldexp math.log math.log10 math.max math.min math.mod math.pi math.pow math.rad math.random math.randomseed math.sin math.sqrt math.tan string.gmatch string.match string.reverse table.maxn math.cosh math.fmod math.modf math.sinh math.tanh math.huge")
+
+		scriptEditor.Brace.Chars := "()[]{}"
+		scriptEditor.SyntaxEscapeChar := ""
+		scriptEditor.SyntaxCommentLine := "--"
+
+		scriptEditor.Tab.Width := 4
+
+		scriptEditor.Loading := true
+
+		try {
+			scriptEditor.Content[true] := originalScript
+			scriptEditor.Editable := true
+			scriptEditor.Enabled := true
+		}
+		finally {
+			scriptEditor.Loading := false
+		}
+
+		scriptGui.Add("Button", "x260 yp+210 w80 h23 Default Y:Move X:Move(0.5)", translate("Ok")).OnEvent("Click", editScript.Bind(kOk))
+		scriptGui.Add("Button", "x346 yp w80 h23 Y:Move X:Move(0.5)", translate("&Cancel")).OnEvent("Click", editScript.Bind(kCancel))
+
+		scriptGui.Opt("+Owner" . windowOrCommand.Hwnd)
+
+		scriptGui.Show("AutoSize Center")
+
+		if getWindowPosition("Session Database.Script", &x, &y)
+			scriptGui.Show("x" . x . " y" . y)
+		else
+			scriptGui.Show("AutoSize Center")
+
+		if getWindowSize("Session Database.Script", &w, &h)
+			scriptGui.Resize("Initialize", w, h)
+
+		SendInput(new ? "{Right}" : "{Left}")
+
+		windowOrCommand.Block()
+
+		try {
+			loop {
+				while !result
+					Sleep(100)
+
+				try {
+					if (result == kCancel)
+						return false
+					else if (result == kOk) {
+						fileName := temporaryFilename("Script", "script")
+						valid := true
+
+						try {
+							FileAppend(scriptEditor.Content[true], fileName)
+
+							if !scriptCheck(fileName, &messages){
+								errorMessage .= ("`n" . values2String("`n", collect(messages, (m) => (translate("Error: ") . m))*))
+
+								valid := false
+							}
+						}
+						catch Any as exception {
+							errorMessage .= ("`n" . translate("Error: ") . (isObject(exception) ? exception.Message : exception))
+
+							valid := false
+						}
+						finally {
+							deleteFile(fileName)
+						}
+
+						if valid
+							return scriptEditor.Content[true]
+						else {
+							if (StrLen(errorMessage) > 0)
+								errorMessage := ("`n" . errorMessage)
+
+							withBlockedWindows(MsgDlg, translate("Invalid values detected - please correct...") . errorMessage, translate("Error"), 262160)
+
+							result := false
+
+							continue
+						}
+					}
+				}
+			}
+		}
+		finally {
+			scriptEditor.Destroy()
+
+			scriptGui.Destroy()
+
+			windowOrCommand.Unblock()
+			windowOrCommand.Show("NoActivate")
+		}
+	}
+}
+
+editAction(windowOrCommand, arguments*) {
+	global kOk, kCancel
+
+	local x, y, w, h, actions
+
+	static actionGui, result, actionEdit
+
+	if (windowOrCommand == kOk)
+		result := kOk
+	else if (windowOrCommand == kCancel)
+		result := kCancel
+	else {
+		result := false
+
+		actionGui := Window({Descriptor: "Session Database.Action", Resizeable: true, Options: "0x400000"}, translate("Action"))
+
+		actionGui.SetFont("Norm", "Arial")
+
+		choices := []
+
+		actions := (InStr(arguments[1], "|") ? string2Values("|", arguments[1])
+											 : string2Values(";", arguments[1]))
+
+		actionGui.Add("Edit", "x16 y16 w484 h200 Multi vactionEdit W:Grow H:Grow", values2String("`n", actions*))
+
+		actionGui.Add("Button", "x175 yp+210 w80 h23 Default Y:Move X:Move(0.5)", translate("Ok")).OnEvent("Click", editAction.Bind(kOk))
+		actionGui.Add("Button", "x261 yp w80 h23 Y:Move X:Move(0.5)", translate("&Cancel")).OnEvent("Click", editAction.Bind(kCancel))
+
+		actionGui.Opt("+Owner" . windowOrCommand.Hwnd)
+
+		actionGui.Show("AutoSize Center")
+
+		if getWindowPosition("Session Database.Action", &x, &y)
+			actionGui.Show("x" . x . " y" . y)
+		else
+			actionGui.Show("AutoSize Center")
+
+		if getWindowSize("Session Database.Action", &w, &h)
+			actionGui.Resize("Initialize", w, h)
+
+		windowOrCommand.Block()
+
+		try {
+			loop
+				Sleep(200)
+			until result
+		}
+		finally {
+			windowOrCommand.Unblock()
+			windowOrCommand.Show("NoActivate")
+		}
+
+		try {
+			if (result == kCancel)
+				return false
+			else if (result == kOk)
+				if InStr(actionGui["actionEdit"].Value, "|")
+					return Trim(StrReplace(actionGui["actionEdit"].Value, "`n", "; "))
+				else
+					return Trim(StrReplace(actionGui["actionEdit"].Value, "`n", " | "))
+		}
+		finally {
+			actionGui.Destroy()
+		}
+	}
+}
+
 actionDialog(xOrCommand := false, y := false, action := false, *) {
 	global gPositionInfoEnabled
 
-	local fileName, chosen, x
+	local fileName, chosen, x, scriptMenu, script
 
 	static result := false
 
@@ -7383,6 +7694,53 @@ actionDialog(xOrCommand := false, y := false, action := false, *) {
 		}
 	}
 
+	actionMenu(field) {
+		local actionMenu := Menu()
+		local action := field.Value
+
+		actionMenu.Add(translate("New Script..."), (*) {
+			local newAction := newActionScript(actionDialogGui)
+
+			if (newAction != false)
+				field.Value := newAction
+		})
+
+		actionMenu.Add()
+
+		if isScript(action) {
+			editMenu := Menu()
+
+			editMenu.Add(translate("Script") . translate("..."), (*) {
+				local newAction := editActionScript(actionDialogGui, action)
+
+				if (newAction != false)
+					field.Value := newAction
+			})
+
+			editMenu.Add(translate("Action") . translate("..."), (*) {
+				local newAction := editAction(actionDialogGui, action)
+
+				if (newAction != false)
+					field.Value := newAction
+			})
+
+			actionMenu.Add(translate("Edit"), editMenu)
+		}
+		else
+			actionMenu.Add(translate("Edit Action..."), (*) {
+				local newAction := editAction(actionDialogGui, action)
+
+				if (newAction != false)
+					field.Value := newAction
+			})
+
+		actionMenu.Add()
+
+		actionMenu.Add(translate("Cancel"), (*) => true)
+
+		actionMenu.Show( , , true)
+	}
+
 	if (xOrCommand == kOk)
 		result := kOk
 	else if (xOrCommand == kCancel)
@@ -7395,20 +7753,80 @@ actionDialog(xOrCommand := false, y := false, action := false, *) {
 	else if (xOrCommand = "Update") {
 		actionLabel.Text := translate(["Hotkey(s)", "Action(s)", "Command", "Speech", "Audio"][actionTypeDropDown.Value])
 
-		commandChooserButton.Enabled := ((actionTypeDropDown.Value = 3) || (actionTypeDropDown.Value = 5))
+		commandChooserButton.Enabled := ((actionTypeDropDown.Value = 2) || (actionTypeDropDown.Value = 3)
+																		|| (actionTypeDropDown.Value = 5))
 	}
-	else if (xOrCommand = "File") {
-		actionDialogGui.Opt("+OwnDialogs")
+	else if (xOrCommand = "Script") {
+		if (actionTypeDropDown.Value = 2)
+			actionMenu(actionEdit)
+		else {
+			scriptMenu := Menu()
 
-		OnMessage(0x44, translateSelectCancelButtons)
-		if (actionTypeDropDown.Value = 3)
-			fileName := withBlockedWindows(FileSelect, 1, actionEdit.Text, translate("Select executable file..."), "Script (*.*)")
-		else
-			fileName := withBlockedWindows(FileSelect, 1, actionEdit.Text, translate("Select Sound File..."), "Audio (*.*)")
-		OnMessage(0x44, translateSelectCancelButtons, 0)
+			if (actionTypeDropDown.Value = 3) {
+				scriptMenu.Add(substituteVariables(translate("Select %name% executable...")
+												 , {name: translate("Action")}), (*) {
+					actionDialogGui.Opt("+OwnDialogs")
 
-		if fileName
-			actionEdit.Text := fileName
+					OnMessage(0x44, translateSelectCancelButtons)
+					fileName := withBlockedWindows(FileSelect, 1, actionEdit.Text
+															 , substituteVariables(translate("Select %name% executable...")
+																				 , {name: translate("Action")})
+															 , "Executable (*.*)")
+					OnMessage(0x44, translateSelectCancelButtons, 0)
+
+					if fileName
+						actionEdit.Text := fileName
+				})
+
+				scriptMenu.Add()
+
+				scriptMenu.Add(translate("New Script..."), (*) {
+					fileName := newScript(actionDialogGui)
+
+					if (fileName != false)
+						actionEdit.Text := fileName
+				})
+
+				fileName := actionEdit.Text
+
+				scriptMenu.Add(translate("Edit Script..."), (*) {
+					if RegExMatch(fileName, "iU)execute\([\'\`"](.*\.script)", &match)
+						fileName := match[1]
+					else if RegExMatch(fileName, "iU)execute\([\'\`"](.*\.lua)", &match)
+						fileName := match[1]
+
+					if (fileName && FileExist(fileName)) {
+						script := editScript(actionDialogGui, FileRead(fileName))
+
+						if script {
+							deleteFile(fileName)
+
+							FileAppend(script, fileName)
+						}
+					}
+				})
+
+				if (!InStr(fileName, ".script") && !InStr(fileName, ".lua"))
+					scriptMenu.Disable(translate("Edit Script..."))
+			}
+			else
+				scriptMenu.Add(translate("Select Sound File..."), (*) {
+					actionDialogGui.Opt("+OwnDialogs")
+
+					OnMessage(0x44, translateSelectCancelButtons)
+					fileName := withBlockedWindows(FileSelect, 1, actionEdit.Text, translate("Select Sound File..."), "Audio (*.*)")
+					OnMessage(0x44, translateSelectCancelButtons, 0)
+
+					if fileName
+						actionEdit.Text := fileName
+				})
+
+			scriptMenu.Add()
+
+			scriptMenu.Add(translate("Cancel"), (*) => true)
+
+			scriptMenu.Show( , , true)
+		}
 	}
 	else {
 		result := false
@@ -7435,8 +7853,9 @@ actionDialog(xOrCommand := false, y := false, action := false, *) {
 
 		actionLabel := actionDialogGui.Add("Text", "x16 yp+23 w70 h23 +0x200", translate("Hotkey(s)"))
 		actionEdit := actionDialogGui.Add("Edit", "x90 yp+1 w155 h21", actionEdit)
-		commandChooserButton := actionDialogGui.Add("Button", "x247 yp w23 h23", translate("..."))
-		commandChooserButton.OnEvent("Click", actionDialog.Bind("File"))
+		commandChooserButton := actionDialogGui.Add("Button", "x247 yp w23 h23")
+		commandChooserButton.OnEvent("Click", actionDialog.Bind("Script"))
+		setButtonIcon(commandChooserButton, kIconsDirectory . "Burger.ico", 1, "L4 T4 R4 B4")
 
 		actionDialogGui.Add("Button", "x16 yp+35 w80 h23 Y:Move", translate("Trigger...")).OnEvent("Click", toggleTriggerDetector)
 		actionDialogGui.Add("Button", "x104 yp w80 h23 Default", translate("Ok")).OnEvent("Click", actionDialog.Bind(kOk))

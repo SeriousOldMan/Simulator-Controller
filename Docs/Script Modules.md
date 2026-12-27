@@ -151,15 +151,15 @@ The topic "rules" allow you to interact with the knowledge base of a given Race 
 
 ## Module *actions*
 
-The "actions" module can be used in scripts which have been started from the controller action function [*execute*](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions#trigger-actions) or started as action in the currently active [track automation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Spotter#track-automation).
+The "actions" module is useful in scripts which have been started from the controller action function [*execute*](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions#trigger-actions) or started as action in the currently active [track automation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Spotter#track-automation), for example.
 
 ### Topics
 
-Only one topic is defined, which contains all [controller action functions](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions). This module can only be used in scripts started by the "Simulator Controller" background process, for example as an action for a hardware controller function.
+Only one topic is defined, which contains all [controller action functions](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions).
 
 #### actions
 
-The topic "actions" contains all public functions which typically are used as actions for controller functions like a button on a Stream Deck. The functions are accept all arguments as described in the [reference documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions). Example: *actions.trigger("!w")*
+The topic "actions" contains all public functions which typically are used as actions for controller functions like a button on a Stream Deck. The functions accept all arguments as described in the [reference documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions). Example: *actions.trigger("!w")*
 
 > ###### Good to know
 >

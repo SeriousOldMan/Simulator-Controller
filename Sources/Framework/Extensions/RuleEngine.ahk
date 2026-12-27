@@ -1238,6 +1238,11 @@ class CallAction extends Action {
 			if InStr(function, ".") {
 				try {
 					callable := %StrReplace(function, ".", "_")%
+
+					if this.iExternal
+						callable.Call(arguments*)
+					else
+						callable.Call(knowledgeBase, arguments*)
 				}
 				catch Any {
 					callable := string2Values(".", function)
@@ -1245,20 +1250,15 @@ class CallAction extends Action {
 					loop callable.Length
 						if (A_Index = callable.Length) {
 							if this.iExternal
-								return object.%callable[A_Index]%(arguments*)
+								object.%callable[A_Index]%(arguments*)
 							else
-								return object.%callable[A_Index]%(knowledgeBase, arguments*)
+								object.%callable[A_Index]%(knowledgeBase, arguments*)
 						}
 						else if (A_Index = 1)
 							object := %callable[A_Index]%
 						else
 							object := object.%callable[A_Index]%
 				}
-
-				if this.iExternal
-					callable.Call(arguments*)
-				else
-					callable.Call(knowledgeBase, arguments*)
 			}
 			else {
 				if this.iExternal

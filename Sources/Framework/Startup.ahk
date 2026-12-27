@@ -49,24 +49,30 @@ coreCall(function, arguments) {
 		function := %function%
 	}
 	catch Any {
-		if InStr(function, ".") {
-			callable := string2Values(".", function)
+		try {
+			if InStr(function, ".") {
+				callable := string2Values(".", function)
 
-			loop callable.Length
-				if (A_Index = callable.Length) {
-					function := object.%callable[A_Index]%
+				loop callable.Length
+					if (A_Index = callable.Length) {
+						function := object.%callable[A_Index]%
 
-					if isInstance(function, Func)
-						function := ObjBindMethod(object, callable[A_Index])
-				}
-				else if (A_Index = 1)
-					object := %callable[A_Index]%
-				else
-					object := object.%callable[A_Index]%
+						if isInstance(function, Func)
+							function := ObjBindMethod(object, callable[A_Index])
+					}
+					else if (A_Index = 1)
+						object := %callable[A_Index]%
+					else
+						object := object.%callable[A_Index]%
+			}
+		}
+		catch Any {
+			function := false
 		}
 	}
 
-	function.Call(arguments*)
+	if function
+		function.Call(arguments*)
 }
 
 loadSimulatorConfiguration() {

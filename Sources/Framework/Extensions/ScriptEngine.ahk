@@ -247,20 +247,25 @@ scriptExternHandler(context) {
 		value := %value%
 	}
 	catch Any {
-		if InStr(value, ".") {
-			callable := string2Values(".", value)
+		try {
+			if InStr(value, ".") {
+				callable := string2Values(".", value)
 
-			loop callable.Length
-				if (A_Index = callable.Length) {
-					value := object.%callable[A_Index]%
+				loop callable.Length
+					if (A_Index = callable.Length) {
+						value := object.%callable[A_Index]%
 
-					if isInstance(value, Func)
-						value := ObjBindMethod(object, callable[A_Index])
-				}
-				else if (A_Index = 1)
-					object := %callable[A_Index]%
-				else
-					object := object.%callable[A_Index]%
+						if isInstance(value, Func)
+							value := ObjBindMethod(object, callable[A_Index])
+					}
+					else if (A_Index = 1)
+						object := %callable[A_Index]%
+					else
+						object := object.%callable[A_Index]%
+			}
+		}
+		catch Any {
+			value := unset
 		}
 	}
 

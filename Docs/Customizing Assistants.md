@@ -604,15 +604,13 @@ Additionally you can export and import actions here to build a library for you a
    
      Activates a defined action without going through the LLM processing. The action is located by its name and is invoked directly with the supplied arguments.
 	 
-   *Assistant.Raise* and *Assistant.Trigger* also come in a different flavour. When the first argument is the type of an Assistant (like "Race Engineer", "Race Strategist" and so on), the second argument must be the signal and this signal is raised for the supplied Assistant. This can be used for communication between the different Assistants.
-   
-   - Assistant.Raise(assistant, signal, arg1, arg2, ...)
-   
-     Raises the given *signal* for the given *assistant*, thereby identifying the event to be processed by the LLM.
+   *Assistant.Speak*, *Assistant.Ask*, *Assistant.Command*, *Assistant.Raise* and *Assistant.Trigger* also come in a different flavour. When the first argument is the type of an Assistant (like "Race Engineer", "Race Strategist" and so on), the corresponding function is called for the supplied Assistant. This can be used for communication between the different Assistants.
 	 
+   - Assistant.Speak(assistant, phrase [, force])
+   - Assistant.Ask(assistant, question [, command])
+   - Assistant.Command(assistant, grammar [, command])
+   - Assistant.Raise(assistant, signal, arg1, arg2, ...)
    - Assistant.Trigger(assistant, action, arg1, arg2, ...)
-   
-     Activates a defined *action* for the given *assistant*. The action is located by its name and is invoked directly with the supplied arguments.
 	 
    In addition to the predicates and functions above the following predicate provides a simple interprocess communication with any running Simulator Controller process.
 	 
@@ -650,9 +648,17 @@ Additionally you can export and import actions here to build a library for you a
    
 	 Outputs the given phrase using the voice of the given Race Assistant. *phrase* can be the label of a predefined phrase from the grammar definition of the Assistant. If *phrase* is not one of the predefined phrases it will be spoken as is. The *phrase* will not be spoken, if the Assistant is muted, unless you supply *true* for the optional parameter *force*.
 	 
+	 *assistant.speak* also comes in a different flavour. When the first argument is the type of an Assistant (like "Race Engineer", "Race Strategist" and so on), the *phrase* is spoken by this Assistant.
+	 
+		assistant.speak(assistant :: \<string\>, phrase :: \<string\> [, force :: \<boolean\>])
+	 
    - assistant.ask(question :: \<string\> [, command :: \<boolean\>])
    
      Asks the given Race Assistant a question or give a command. The result will be the same, as if the question or the command has been given by voice input. If the optional argument command is supplied and not *false*, full command processing is carried out, otherwise the question is passed directly to the *Conversation* booster. This function will have no effect, if the Assistant is not configured for listening.
+	 
+	 *assistant.ask* also comes in a different flavour. When the first argument is the type of an Assistant (like "Race Engineer", "Race Strategist" and so on), the *question* is asked for this Assistant.
+	 
+		assistant.ask(assistant :: \<string\>, question :: \<string\> [, command :: \<boolean\>])
 	 
    - assistant.command(grammar :: \<string\> [, command :: \<string\>])
    
@@ -660,13 +666,17 @@ Additionally you can export and import actions here to build a library for you a
 	 
 	 If the grammar reacts to variable parts in the command text, this text can be given as the optional second argument.
 	 
+	 *assistant.command* also comes in a different flavour. When the first argument is the type of an Assistant (like "Race Engineer", "Race Strategist" and so on), the *grammer* is triggered for this Assistant.
+	 
+		assistant.command(assistant :: \<string\>, grammar :: \<string\> [, command :: \<string\>])
+	 
    - assistant.raise(signal :: \<string\>, arg1, arg2, ...)
    
      Raises the given *signal*, thereby identifying the event to be processed by the LLM.
 	 
 	 *assistant.raise* also comes in a different flavour. When the first argument is the type of an Assistant (like "Race Engineer", "Race Strategist" and so on), the second argument must be the signal and this signal is raised for the supplied Assistant. This can be used for communication between the different Assistants.
 
-		assistant.raise(assistant, signal, arg1, arg2, ...)
+		assistant.raise(assistant :: \<string\>, signal :: \<string\>, arg1, arg2, ...)
 	 
    - assistant.trigger(action :: \<string\>, arg1, arg2, ...)
    
@@ -679,6 +689,10 @@ Additionally you can export and import actions here to build a library for you a
    - rules.set_value(fact :: \<string\>, value :: \<string\>)
    
      Changes the value for the given fact in the knowledge base of the Assistant.
+	 
+	 *rules.set_value* also comes in a different flavour. When the first argument is the type of an Assistant (like "Race Engineer", "Race Strategist" and so on), the fact is set in the rule engine of that Assistant.
+	 
+		rules.set_value(assistant :: \<string\>, fact :: \<string\>, value :: \<string\>)
 
    - rules.get_value(fact :: \<string\> [, default)
    
@@ -687,6 +701,10 @@ Additionally you can export and import actions here to build a library for you a
    - rules.execute() or rules.produce()
    
      Runs a full production cycle of the Rule Engine of the Assistant.
+	 
+	 Both functions also come in a different flavour. When the first argument is the type of an Assistant (like "Race Engineer", "Race Strategist" and so on), the rule engine of that Assistant will run a production cycle.
+	 
+		rules.produce(assistant :: \<string\>) or rules.execute(assistant :: \<string\>)
    
    - extern(name :: \<string\>)
    

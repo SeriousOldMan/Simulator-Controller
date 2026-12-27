@@ -495,6 +495,31 @@ class RaceAssistant extends ConfigurationItem {
 			local result := false
 			local extension, context, script, scriptFileName, message
 
+			setFact(arguments*) {
+				local assistant
+
+				if (arguments.Length = 2)
+					this.setFact(arguments[1], arguments[2])
+				else {
+					assistant := arguments[1]
+
+					processCall(assistant, StrReplace(assistant, A_Space, "") . ".Instance.KnowledgeBase.setFact"
+										 , arguments[2], arguments[3])
+				}
+			}
+
+			produce(arguments*) {
+				local assistant
+
+				if (arguments.Length = 0)
+					this.produce()
+				else {
+					assistant := arguments[1]
+
+					processCall(assistant, StrReplace(assistant, A_Space, "") . ".Instance.KnowledgeBase.produce")
+				}
+			}
+
 			try {
 				SplitPath(executable, , , &extension)
 
@@ -531,7 +556,7 @@ class RaceAssistant extends ConfigurationItem {
 						scriptSetGlobal(context, "__NotInitialized")
 
 						scriptPushValue(context, (c) {
-							this.setFact(scriptGetString(c), scriptGetString(c, 2))
+							setFact(scriptGetArguments(c)*)
 
 							return Integer(0)
 						})
@@ -548,29 +573,45 @@ class RaceAssistant extends ConfigurationItem {
 						})
 						scriptSetGlobal(context, "__Rules_GetValue")
 						scriptPushValue(context, (c) {
-							this.produce()
+							produce(scriptGetArguments(c)*)
 
 							return Integer(0)
 						})
 						scriptSetGlobal(context, "__Rules_Execute")
 
 						scriptPushValue(context, (c) {
-							ask(this.RaceAssistant, scriptGetString(c)
-							  , (scriptGetArgsCount(c) > 1) ? scriptGetBoolean(c, 2) : unset)
+							if inList(kRaceAssistants, scriptGetString(c))
+								ask(scriptGetArguments(c)*)
+							else
+								ask(this.RaceAssistant, scriptGetString(c)
+								  , (scriptGetArgsCount(c) > 1) ? scriptGetBoolean(c, 2) : unset)
 
 							return Integer(0)
 						})
 						scriptSetGlobal(context, "__Assistant_Ask")
 						scriptPushValue(context, (c) {
-							command(this.RaceAssistant, scriptGetString(c)
-								  , (scriptGetArgsCount(c) > 1) ? scriptGetString(c, 2) : unset)
+							if inList(kRaceAssistants, scriptGetString(c))
+								command(scriptGetArguments(c)*)
+							else
+								command(this.RaceAssistant, scriptGetString(c)
+									  , (scriptGetArgsCount(c) > 1) ? scriptGetString(c, 2) : unset)
 
 							return Integer(0)
 						})
 						scriptSetGlobal(context, "__Assistant_Command")
 						scriptPushValue(context, (c) {
-							speakAssistant(this.RaceAssistant, scriptGetString(c)
-										 , (scriptGetArgsCount(c) > 1) ? scriptGetBoolean(c, 2) : unset)
+							local arguments
+
+							if inList(kRaceAssistants, scriptGetString(c)) {
+								arguments := scriptGetArguments(c)
+
+								arguments.RemoveAt(1)
+
+								processCall("Simulator Controller", "speak", arguments*)
+							}
+							else
+								speakAssistant(this.RaceAssistant, scriptGetString(c)
+											 , (scriptGetArgsCount(c) > 1) ? scriptGetBoolean(c, 2) : unset)
 
 							return Integer(0)
 						})
@@ -5597,29 +5638,40 @@ callController(context, method, arguments*) {
 
 Controller_Call := callController
 
-speakAssistant(context, message, force := false) {
+speakAssistant(context, message, arguments*) {
 	local assistant := (isInstance(context, RaceAssistant) ? context : context.KnowledgeBase.RaceAssistant)
-	local speaker, ignore, part
+	local speaker, ignore, part, force
 
-	if assistant.Speaker[force] {
-		speaker := assistant.getSpeaker()
+	if inList(kRaceAssistants, message) {
+		message := arguments[1]
+		force := ((arguments.Length > 1) ? arguments[2] : false)
 
-		if speaker.Phrases.Has(message)
-			speaker.speakPhrase(message)
-		else if assistant.VoiceManager.UseTalking
-			speaker.speak(message)
-		else if InStr(message, "。") {
-			for ignore, part in string2Values("。", message)
-				if (Trim(part) != "")
-					speaker.speak(part . "。", false, false, {Click: (A_Index = 1)})
+		processCall("Simulator Controller", "speak", message, force)
+	}
+	else {
+		assistant := (isInstance(context, RaceAssistant) ? context : context.KnowledgeBase.RaceAssistant)
+		force := ((arguments.Length > 0) ? arguments[1] : false)
+
+		if assistant.Speaker[force] {
+			speaker := assistant.getSpeaker()
+
+			if speaker.Phrases.Has(message)
+				speaker.speakPhrase(message)
+			else if assistant.VoiceManager.UseTalking
+				speaker.speak(message)
+			else if InStr(message, "。") {
+				for ignore, part in string2Values("。", message)
+					if (Trim(part) != "")
+						speaker.speak(part . "。", false, false, {Click: (A_Index = 1)})
+			}
+			else if InStr(message, translate(". ")) {
+				for ignore, part in string2Values(translate(". "), message)
+					if (Trim(part) != "")
+						speaker.speak(part . translate("."), false, false, {Click: (A_Index = 1)})
+			}
+			else
+				speaker.speak(message)
 		}
-		else if InStr(message, translate(". ")) {
-			for ignore, part in string2Values(translate(". "), message)
-				if (Trim(part) != "")
-					speaker.speak(part . translate("."), false, false, {Click: (A_Index = 1)})
-		}
-		else
-			speaker.speak(message)
 	}
 
 	return true
@@ -5693,14 +5745,17 @@ triggerAction(context, action, arguments*) {
 
 Assistant_Trigger:= triggerAction
 
-ask(assistant, question, command?) {
-	local pid
+ask(assistant, question, arguments*) {
+	local pid, command
 
 	try {
 		if inList(kRaceAssistants, assistant) {
 			pid := ProcessExist(assistant . ".exe")
 
 			if pid {
+				if (arguments.Length > 0)
+					command := arguments[1]
+
 				messageSend(kProcMessage, assistant, "ask:TEXT;" . question . (isSet(command) ? (";" . command) : ""), pid)
 
 				return true
@@ -5711,7 +5766,18 @@ ask(assistant, question, command?) {
 		else {
 			assistant := (isInstance(assistant, RaceAssistant) ? assistant : assistant.KnowledgeBase.RaceAssistant)
 
-			assistant.ask("TEXT", question, command?)
+			if inList(kRaceAssistants, question) {
+				if (arguments.Length > 1)
+					processCall("Simulator Controller", "ask", arguments[1], arguments[2])
+				else
+					processCall("Simulator Controller", "ask", arguments[1])
+			}
+			else {
+				if (arguments.Length > 0)
+					command := arguments[1]
+
+				assistant.ask("TEXT", question, command?)
+			}
 
 			return true
 		}
@@ -5725,14 +5791,17 @@ ask(assistant, question, command?) {
 
 Assistant_Ask := ask
 
-command(assistant, grammar, command?) {
-	local pid
+command(assistant, grammar, arguments*) {
+	local pid, command
 
 	try {
 		if inList(kRaceAssistants, assistant) {
 			pid := ProcessExist(assistant . ".exe")
 
 			if pid {
+				if (arguments.Length > 0)
+					command := arguments[1]
+
 				messageSend(kProcMessage, assistant, "ask:" . grammar . (isSet(command) ? (";" . command) : ""), pid)
 
 				return true
@@ -5743,7 +5812,18 @@ command(assistant, grammar, command?) {
 		else {
 			assistant := (isInstance(assistant, RaceAssistant) ? assistant : assistant.KnowledgeBase.RaceAssistant)
 
-			assistant.ask(grammar, command?)
+			if inList(kRaceAssistants, grammar) {
+				if (arguments.Length > 1)
+					processCall("Simulator Controller", "command", arguments[1], arguments[2])
+				else
+					processCall("Simulator Controller", "command", arguments[1])
+			}
+			else {
+				if (arguments.Length > 0)
+					command := arguments[1]
+
+				assistant.ask(grammar, command?)
+			}
 
 			return true
 		}
@@ -5933,6 +6013,31 @@ createTools(assistant, type, target := false, categories := ["Custom", "Builtin"
 		local knowledgeBase := assistant.KnowledgeBase
 		local index, parameter, argument, script, context, message
 
+		setFact(arguments*) {
+			local assistant
+
+			if (arguments.Length = 2)
+				knowledgeBase.setFact(arguments[1], arguments[2])
+			else {
+				assistant := arguments[1]
+
+				processCall(assistant, StrReplace(assistant, A_Space, "") . ".Instance.KnowledgeBase.setFact"
+									 , arguments[2], arguments[3])
+			}
+		}
+
+		produce(arguments*) {
+			local assistant
+
+			if (arguments.Length = 0)
+				knowledgeBase.produce()
+			else {
+				assistant := arguments[1]
+
+				processCall(assistant, StrReplace(assistant, A_Space, "") . ".Instance.KnowledgeBase.produce")
+			}
+		}
+
 		if !runAction(enoughData, confirm)
 			return
 
@@ -5984,7 +6089,7 @@ createTools(assistant, type, target := false, categories := ["Custom", "Builtin"
 				scriptSetGlobal(context, "__NotInitialized")
 
 				scriptPushValue(context, (c) {
-					knowledgeBase.setFact(scriptGetString(c), scriptGetString(c, 2))
+					setFact(scriptGetArguments(c)*)
 
 					return Integer(0)
 				})
@@ -6001,29 +6106,45 @@ createTools(assistant, type, target := false, categories := ["Custom", "Builtin"
 				})
 				scriptSetGlobal(context, "__Rules_GetValue")
 				scriptPushValue(context, (c) {
-					knowledgeBase.produce()
+					produce(scriptGetArguments(c)*)
 
 					return Integer(0)
 				})
 				scriptSetGlobal(context, "__Rules_Execute")
 
 				scriptPushValue(context, (c) {
-					ask(assistant, scriptGetString(c)
-					  , (scriptGetArgsCount(c) > 1) ? scriptGetBoolean(c, 2) : unset)
+					if inList(kRaceAssistants, scriptGetString(c))
+						ask(scriptGetArguments(c)*)
+					else
+						ask(assistant, scriptGetString(c)
+						  , (scriptGetArgsCount(c) > 1) ? scriptGetBoolean(c, 2) : unset)
 
 					return Integer(0)
 				})
 				scriptSetGlobal(context, "__Assistant_Ask")
 				scriptPushValue(context, (c) {
-					command(assistant, scriptGetString(c)
-						  , (scriptGetArgsCount(c) > 1) ? scriptGetString(c, 2) : unset)
+					if inList(kRaceAssistants, scriptGetString(c))
+						command(scriptGetArguments(c)*)
+					else
+						command(assistant, scriptGetString(c)
+							  , (scriptGetArgsCount(c) > 1) ? scriptGetString(c, 2) : unset)
 
 					return Integer(0)
 				})
 				scriptSetGlobal(context, "__Assistant_Command")
 				scriptPushValue(context, (c) {
-					speakAssistant(assistant, scriptGetString(c)
-								 , (scriptGetArgsCount(c) > 1) ? scriptGetBoolean(c, 2) : unset)
+					local arguments
+
+					if inList(kRaceAssistants, scriptGetString(c)) {
+						arguments := scriptGetArguments(c)
+
+						arguments.RemoveAt(1)
+
+						processCall("Simulator Controller", "speak", arguments*)
+					}
+					else
+						speakAssistant(assistant, scriptGetString(c)
+									 , (scriptGetArgsCount(c) > 1) ? scriptGetBoolean(c, 2) : unset)
 
 					return Integer(0)
 				})

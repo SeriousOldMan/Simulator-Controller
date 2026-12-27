@@ -148,6 +148,7 @@ The topic "rules" allow you to interact with the knowledge base of a given Race 
 | Function      | Arguments                                  | Description |
 |---------------|--------------------------------------------|-------------|
 | set_value     | assistant, fact, value  | Changes the *value* for the given *fact* in the knowledge base of the specified *assistant*. |
+| produce / execute | assistant  | Triggers an execution of the rule engine of the specified *assistant*. *produce* and *execute* are synonymous. |
 
 ## Module *actions*
 

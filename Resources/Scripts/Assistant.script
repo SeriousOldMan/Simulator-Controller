@@ -62,7 +62,7 @@ function rules.get_value(name, ...)
 	elseif #arguments == 0 and (value == __NotInitialized or value == __Undefined) then
 		value = nil
 	end
-		
+	
 	return value
 end
 

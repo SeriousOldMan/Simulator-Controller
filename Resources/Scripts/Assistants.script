@@ -61,12 +61,26 @@ if assistant.trigger == nil then
 	end
 end
 
-if __Rules_SetValue == nil then
-	rules.set_value = function(...)
-		return nil
+if rules.set_value == nil then
+	if __Rules_SetValue == nil then
+		rules.set_value = function(assistant, fact, value)
+			local processCall = extern("processCall")
+			
+			return processCall(assistant, string.gsub(assistant, " ", "") .. ".Instance.KnowledgeBase.setFact", fact, value)
+		end
+	else
+		rules.set_value = __Rules_SetValue
 	end
-else
-	rules.set_value = __Rules_SetValue
+end
+
+if rules.produce == nil then
+	rules.produce = function(assistant)
+		local processCall = extern("processCall")
+		
+		return processCall(assistant, string.gsub(assistant, " ", "") .. ".Instance.KnowledgeBase.produce")
+	end
+	
+	rules.execute = rules.produce
 end
 
 

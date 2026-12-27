@@ -183,7 +183,7 @@ Lastly, you can specify a script or an additional program that should be run, wh
 
 > ###### Good to know
 >
-> The command will be run using the ["execute" action function](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions#trigger-actions). Thereby, if you select a *Lua* script here, this script will be run in the "Simulator Controller" process and will have access to all available [script modules](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules).
+> The command will be run using the ["execute" action function](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions#trigger-actions). Thereby, if you select a *Lua* script here, this script will be run in the "Simulator Controller" process and will have access to all available [script modules](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules). And, by the way, you can edit a *Lua* script with the integrated script editor by clicking on the button with small "Pencil" icon.
 
 In the lower part of the window you can choose furthermore which Assistants will be available and whether they will talk and listen to you.
 

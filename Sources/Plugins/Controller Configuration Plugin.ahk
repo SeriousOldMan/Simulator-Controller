@@ -10,6 +10,8 @@
 ;;;-------------------------------------------------------------------------;;;
 
 #Include "..\Configuration\Libraries\ControllerEditor.ahk"
+#Include "..\Framework\Extensions\CodeEditor.ahk"
+#Include "..\Framework\Extensions\ScriptEngine.ahk"
 
 
 ;;;-------------------------------------------------------------------------;;;
@@ -726,14 +728,13 @@ editScript(editor, action) {
 editActionScript(editorOrCommand, originalScript := false, *) {
 	local valid, errorMessage, messages, fileName, new
 
-	static editor, scriptGui, scriptEditor, result
+	static scriptGui, scriptEditor, result
 
 	if (editorOrCommand == kOk)
 		result := kOk
 	else if (editorOrCommand == kCancel)
 		result := kCancel
 	else {
-		editor := editorOrCommand
 		result := false
 
 		if (!originalScript || (Trim(originalScript) = "")) {

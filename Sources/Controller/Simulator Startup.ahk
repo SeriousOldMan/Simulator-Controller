@@ -39,6 +39,8 @@
 #Include "..\Framework\Extensions\Task.ahk"
 #Include "..\Framework\Extensions\Messages.ahk"
 #Include "..\Framework\Extensions\HTMLViewer.ahk"
+#Include "..\Framework\Extensions\CodeEditor.ahk"
+#Include "..\Framework\Extensions\ScriptEngine.ahk"
 #Include "..\Database\Libraries\SessionDatabase.ahk"
 #Include "..\Configuration\Libraries\SettingsEditor.ahk"
 #Include "..\Configuration\Libraries\TeamManagementPanel.ahk"
@@ -1889,6 +1891,168 @@ loadStartupProfiles(target, fileName := false) {
 	return settings
 }
 
+newScript(window) {
+	local translateNewCancelButtons := translateMsgDlgButtons.Bind(["New", "Cancel"])
+	local fileName, script, newScript
+
+	window.Opt("+OwnDialogs")
+
+	OnMessage(0x44, translateNewCancelButtons)
+	fileName := withBlockedWindows(FileSelect, "S8", kUserHomeDirectory . "Scripts\New.script", translate("New script..."), translate("Script") . " (*.script)")
+	OnMessage(0x44, translateNewCancelButtons, 0)
+
+	if (fileName && (fileName != "")) {
+		if !InStr(fileName, ".script")
+			fileName .= ".script"
+
+		newScript := !FileExist(fileName)
+
+		script := editScript(window,  newScript ? false : FileRead(fileName))
+
+		if script {
+			if !newScript
+				deleteFile(fileName)
+
+			FileAppend(script, fileName)
+
+			return fileName
+		}
+		else
+			return false
+	}
+	else
+		return false
+}
+
+editScript(windowOrCommand, originalScript := false, *) {
+	local valid, errorMessage, messages, fileName, new
+
+	static scriptGui, scriptEditor, result
+
+	if (windowOrCommand == kOk)
+		result := kOk
+	else if (windowOrCommand == kCancel)
+		result := kCancel
+	else {
+		result := false
+
+		if (!originalScript || (Trim(originalScript) = "")) {
+			originalScript := "-- Insert your script here...`n--`n"
+			originalScript .= ("-- For an overview of the available modules see here:`n--`n-- https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules`n`n")
+
+			new := true
+		}
+		else
+			new := false
+
+		scriptGui := Window({Descriptor: "Simulator Startup.Script", Resizeable: true, Options: "0x400000"}
+						  , translate("Script"))
+
+		scriptEditor := scriptGui.Add("CodeEditor", "x8 w662 h200 DefaultOpt SystemTheme Border Disabled W:Grow H:Grow")
+
+		scriptEditor.CaseSense := true
+
+		scriptEditor.SetKeywords("_VERSION assert collectgarbage dofile error gcinfo loadfile loadstring print rawget rawset require tonumber tostring type unpack"
+							   , "_ALERT _ERRORMESSAGE _INPUT _PROMPT _OUTPUT _STDERR _STDIN _STDOUT call dostring foreach foreachi getn globals newtype sort tinsert tremove"
+							   , "and break do else elseif end false for function if in local nil not or repeat return then true until while"
+							   , "abs acos asin atan atan2 ceil cos deg exp floor format frexp gsub ldexp log log10 max min mod rad random randomseed sin sqrt strbyte strchar strfind strlen strlower strrep strsub strupper tan"
+							   , "openfile closefile readfrom writeto appendto remove rename flush seek tmpfile tmpname read write clock date difftime execute exit getenv setlocale time"
+							   , "_G getfenv getmetatable ipairs loadlib next pairs pcall rawequal setfenv setmetatable xpcall string table math coroutine io os debug load module select"
+							   , "string.byte string.char string.dump string.find string.len string.lower string.rep string.sub string.upper string.format string.gfind string.gsub table.concat table.foreach table.foreachi table.getn table.sort table.insert table.remove table.setn math.abs math.acos math.asin math.atan math.atan2 math.ceil math.cos math.deg math.exp math.floor math.frexp math.ldexp math.log math.log10 math.max math.min math.mod math.pi math.pow math.rad math.random math.randomseed math.sin math.sqrt math.tan string.gmatch string.match string.reverse table.maxn math.cosh math.fmod math.modf math.sinh math.tanh math.huge")
+
+		scriptEditor.Brace.Chars := "()[]{}"
+		scriptEditor.SyntaxEscapeChar := ""
+		scriptEditor.SyntaxCommentLine := "--"
+
+		scriptEditor.Tab.Width := 4
+
+		scriptEditor.Loading := true
+
+		try {
+			scriptEditor.Content[true] := originalScript
+			scriptEditor.Editable := true
+			scriptEditor.Enabled := true
+		}
+		finally {
+			scriptEditor.Loading := false
+		}
+
+		scriptGui.Add("Button", "x260 yp+210 w80 h23 Default Y:Move X:Move(0.5)", translate("Ok")).OnEvent("Click", editScript.Bind(kOk))
+		scriptGui.Add("Button", "x346 yp w80 h23 Y:Move X:Move(0.5)", translate("&Cancel")).OnEvent("Click", editScript.Bind(kCancel))
+
+		scriptGui.Opt("+Owner" . windowOrCommand.Hwnd)
+
+		scriptGui.Show("AutoSize Center")
+
+		if getWindowPosition("Simulator Startup.Script", &x, &y)
+			scriptGui.Show("x" . x . " y" . y)
+		else
+			scriptGui.Show("AutoSize Center")
+
+		if getWindowSize("Simulator Startup.Script", &w, &h)
+			scriptGui.Resize("Initialize", w, h)
+
+		SendInput(new ? "{Right}" : "{Left}")
+
+		windowOrCommand.Block()
+
+		try {
+			loop {
+				while !result
+					Sleep(100)
+
+				try {
+					if (result == kCancel)
+						return false
+					else if (result == kOk) {
+						fileName := temporaryFilename("Script", "script")
+						valid := true
+
+						try {
+							FileAppend(scriptEditor.Content[true], fileName)
+
+							if !scriptCheck(fileName, &messages){
+								errorMessage .= ("`n" . values2String("`n", collect(messages, (m) => (translate("Error: ") . m))*))
+
+								valid := false
+							}
+						}
+						catch Any as exception {
+							errorMessage .= ("`n" . translate("Error: ") . (isObject(exception) ? exception.Message : exception))
+
+							valid := false
+						}
+						finally {
+							deleteFile(fileName)
+						}
+
+						if valid
+							return scriptEditor.Content[true]
+						else {
+							if (StrLen(errorMessage) > 0)
+								errorMessage := ("`n" . errorMessage)
+
+							withBlockedWindows(MsgDlg, translate("Invalid values detected - please correct...") . errorMessage, translate("Error"), 262160)
+
+							result := false
+
+							continue
+						}
+					}
+				}
+			}
+		}
+		finally {
+			scriptEditor.Destroy()
+
+			scriptGui.Destroy()
+
+			windowOrCommand.Unblock()
+			windowOrCommand.Show("NoActivate")
+		}
+	}
+}
+
 editProfile(launchPadOrCommand := false, *) {
 	local profileGui, settings, errorLogsDropDown, usageStatsDropDown, sessionDataDropDown, x, y
 	local roles
@@ -2038,7 +2202,7 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 	local checkedRows, checked, settingsTab, first, configuration
 	local profile, plugin, pluginConfiguration, ignore, lastModified
 	local dllFile, connection
-	local names, exception, chosen, fileName, selected, msgResult
+	local names, exception, chosen, fileName, selected, msgResult, script, match, scriptMenu
 
 	static done := false
 
@@ -2758,6 +2922,46 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 			if fileName
 				profilesEditorGui["profileStartupEdit"].Text := fileName
 		}
+		else if (arguments[1] = "Script") {
+			scriptMenu := Menu()
+
+			scriptMenu.Add(translate("New Script..."), (*) {
+				local script := newScript(profilesEditorGui)
+
+				if (script != false)
+					profilesEditorGui["profileStartupEdit"].Text := script
+			})
+
+			fileName := profilesEditorGui["profileStartupEdit"].Text
+
+			scriptMenu.Add()
+
+			scriptMenu.Add(translate("Edit Script..."), (*) {
+				if RegExMatch(fileName, "iU)execute\([\'\`"](.*\.script)", &match)
+					fileName := match[1]
+				else if RegExMatch(fileName, "iU)execute\([\'\`"](.*\.lua)", &match)
+					fileName := match[1]
+
+				if (fileName && FileExist(fileName)) {
+					script := editScript(profilesEditorGui, FileRead(fileName))
+
+					if script {
+						deleteFile(fileName)
+
+						FileAppend(script, fileName)
+					}
+				}
+			})
+
+			if (!InStr(fileName, ".script") && !InStr(fileName, ".lua"))
+				scriptMenu.Disable(translate("Edit Script..."))
+
+			scriptMenu.Add()
+
+			scriptMenu.Add(translate("Cancel"), (*) => true)
+
+			scriptMenu.Show( , , true)
+		}
 		else if (arguments[1] = "ManageSession") {
 			if editStartupProfiles(kEvent, "ProfileSave") {
 				profilesEditorGui.Block()
@@ -3083,6 +3287,7 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 			profilesEditorGui["profileSimulatorDropDown"].Enabled := true
 			profilesEditorGui["profileStartupEdit"].Enabled := true
 			profilesEditorGui["profileStartupButton"].Enabled := true
+			profilesEditorGui["profileStartupEditButton"].Enabled := true
 
 			profilesEditorGui["profileAutonomyDropDown"].Enabled := true
 
@@ -3133,6 +3338,7 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 			profilesEditorGui["profileStartupEdit"].Enabled := false
 			profilesEditorGui["profileStartupEdit"].Text := ""
 			profilesEditorGui["profileStartupButton"].Enabled := false
+			profilesEditorGui["profileStartupEditButton"].Enabled := false
 
 			profilesEditorGui["profileAutonomyDropDown"].Enabled := false
 			profilesEditorGui["profileAutonomyDropDown"].Choose(0)
@@ -3292,9 +3498,11 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 		profilesEditorGui.Add("Text", "x" . x0 . " yp+23 w120 h23 +0x200", translate("Simulator"))
 		profilesEditorGui.Add("DropDownList", "x" . x1 . " yp+1 w" . (392 - (x1 - x0)) . " vprofileSimulatorDropDown", concatenate([translate("None")], string2Values("|", getMultiMapValue(kSimulatorConfiguration, "Configuration", "Simulators", ""))))
 
-		profilesEditorGui.Add("Text", "x" . x0 . " yp+23 w120 h23 +0x200", translate("Command"))
-		profilesEditorGui.Add("Edit", "x" . x1 . " yp+1 w" . (392 - (x1 - x0 + 24)) . " vprofileStartupEdit")
-		profilesEditorGui.Add("Button", "x" . (x1 + (392 - (x1 - x0 + 23))) . " yp w23 h23 vprofileStartupButton", translate("...")).OnEvent("Click", editStartupProfiles.Bind(kEvent, "File"))
+		profilesEditorGui.Add("Text", "x" . x0 . " yp+23 w96 h23 +0x200", translate("Command"))
+		profilesEditorGui.Add("Edit", "x" . x1 . " yp+1 w" . (392 - (x1 - x0 + 48)) . " vprofileStartupEdit").OnEvent("Change", editStartupProfiles.Bind("Update State"))
+		profilesEditorGui.Add("Button", "x" . (x1 + (392 - (x1 - x0 + 47))) . " yp w23 h23 vprofileStartupButton", translate("...")).OnEvent("Click", editStartupProfiles.Bind(kEvent, "File"))
+		profilesEditorGui.Add("Button", "x" . (x1 + (392 - (x1 - x0 + 23))) . " yp w23 h23 vprofileStartupEditButton").OnEvent("Click", editStartupProfiles.Bind(kEvent, "Script"))
+		setButtonIcon(profilesEditorGui["profileStartupEditButton"], kIconsDirectory . "Pencil.ico", 1, "L4 T4 R4 B4")
 
 		settingsTab := profilesEditorGui.Add("Tab3", "x" . x0 . " yp+30 w392 h180 Section", collect(hasTeamServer ? ["Assistants", "Team", "Functions"] : ["Assistants", "Functions"], translate))
 

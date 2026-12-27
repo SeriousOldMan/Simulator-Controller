@@ -308,7 +308,7 @@ First you have to create an automation by pressing the "+" button. Then give it 
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Track%20Automation%203.JPG)
 
-Here you define, what should happen, when you arrive at this specific location on the track. You have two options:
+Here you define, what should happen, when you arrive at this specific location on the track. You several options:
 
 1. Hotkey(s)
 
@@ -337,6 +337,12 @@ Here you define, what should happen, when you arrive at this specific location o
 5. Audio
 
    Plays a sound file (WAV, MP3, ...) at the given point on the track.
+
+Click on the button with the small "Burger" symbol to open a menu with more options for the currently selected trigger type:
+
+1. You can open an editor in an external window, if the field is too small. In this case, all line feeds will be replaced with "|" or ";" when the editor is closed.
+2. As a special case you can also create a new [Lua](https://www.lua.org) script from the burger menu. The resulting action will look like "execute([filename])" where *[filename]* is the path to the *Lua* script file.
+3. You can also edit this script later on by using the corresponding command from the burger menu.
    
 You can reopen the action dialog anytime, by clicking again at the automation location. And you can move actions around whith the left mouse button pressed and you can delete an action by holding down the "Control" key, while clicking on it.
 

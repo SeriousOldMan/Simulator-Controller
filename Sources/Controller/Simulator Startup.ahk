@@ -2911,25 +2911,23 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 
 			editStartupProfiles("Update State")
 		}
-		else if (arguments[1] = "File") {
-			profilesEditorGui.Opt("+OwnDialogs")
-
-			OnMessage(0x44, translateSelectCancelButtons)
-			fileName := withBlockedWindows(FileSelect, 1, profilesEditorGui["profileStartupEdit"].Text
-													 , substituteVariables(translate("Select %name% executable...")
-																		 , {name: translate("Startup")})
-													 , translate("Executable") . " (*.*)")
-			OnMessage(0x44, translateSelectCancelButtons, 0)
-
-			if fileName
-				profilesEditorGui["profileStartupEdit"].Text := fileName
-		}
 		else if (arguments[1] = "Script") {
 			scriptMenu := Menu()
 
 			scriptMenu.Add(substituteVariables(translate("Select %name% executable...")
-											 , {name: translate("Startup")})
-						 , (*) => editStartupProfiles(kEvent, "File"))
+											 , {name: translate("Command")}), (*) {
+				profilesEditorGui.Opt("+OwnDialogs")
+
+				OnMessage(0x44, translateSelectCancelButtons)
+				fileName := withBlockedWindows(FileSelect, 1, profilesEditorGui["profileStartupEdit"].Text
+														 , substituteVariables(translate("Select %name% executable...")
+																			 , {name: translate("Command")})
+														 , "Executable (*.*)")
+				OnMessage(0x44, translateSelectCancelButtons, 0)
+
+				if fileName
+					profilesEditorGui["profileStartupEdit"].Text := fileName
+			})
 
 			scriptMenu.Add()
 

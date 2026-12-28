@@ -189,8 +189,6 @@ startupRaceEngineer() {
 						   , engineerRecognizer, engineerListener, engineerListenerBooster, engineerConversationBooster, engineerAgentBooster
 						   , engineerMuted, voiceServer)
 
-	RaceEngineer.Instance := engineer
-
 	SupportMenu.Insert("1&")
 
 	label := translate("Debug Rule System")

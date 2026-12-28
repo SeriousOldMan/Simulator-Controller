@@ -189,8 +189,6 @@ startupDrivingCoach() {
 						, coachRecognizer, coachListener, coachListenerBooster, coachConversationBooster, coachAgentBooster
 						, coachMuted, voiceServer)
 
-	DrivingCoach.Instance := coach
-
 	SupportMenu.Insert("1&")
 
 	label := translate("Debug Rule System")

@@ -189,8 +189,6 @@ startupRaceStrategist() {
 							   , strategistRecognizer, strategistListener, strategistListenerBooster, strategistConversationBooster, strategistAgentBooster
 							   , strategistMuted, voiceServer)
 
-	RaceStrategist.Instance := strategist
-
 	SupportMenu.Insert("1&")
 
 	label := translate("Debug Rule System")

@@ -189,8 +189,6 @@ startupRaceSpotter() {
 						 , spotterRecognizer, spotterListener, spotterListenerBooster, spotterConversationBooster, spotterAgentBooster
 						 , spotterMuted, voiceServer)
 
-	RaceSpotter.Instance := spotter
-
 	SupportMenu.Insert("1&")
 
 	label := translate("Debug Positions")

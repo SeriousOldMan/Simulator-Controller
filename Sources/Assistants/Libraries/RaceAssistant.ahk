@@ -5678,17 +5678,14 @@ speakAssistant(context, message, arguments*) {
 Assistant_Speak := speakAssistant
 
 raiseEvent(context, event, arguments*) {
-	local assistant, pid
+	local assistant
 
 	try {
 		if inList(kRaceAssistants, event) {
 			assistant := event
-			pid := ProcessExist(assistant . ".exe")
 
-			if pid {
-				messageSend(kProcMessage, assistant
-										, "handleEvent:" . values2String(";", normalizeArguments(arguments, true)*)
-										, pid)
+			if ProcessExist(assistant . ".exe") {
+				processCall(assistant, "raiseEvent", false, normalizeArguments(arguments, true)*)
 
 				return true
 			}
@@ -5714,17 +5711,14 @@ raiseEvent(context, event, arguments*) {
 Assistant_Raise := raiseEvent
 
 triggerAction(context, action, arguments*) {
-	local assistant, pid
+	local assistant
 
 	try {
 		if inList(kRaceAssistants, action) {
 			assistant := action
-			pid := ProcessExist(assistant . ".exe")
 
-			if pid {
-				messageSend(kProcMessage, assistant
-										, "triggerAction:" . values2String(";", normalizeArguments(arguments, true)*)
-										, pid)
+			if ProcessExist(assistant . ".exe") {
+				processCall(assistant, "triggerAction", false, normalizeArguments(arguments, true)*)
 
 				return true
 			}
@@ -5750,17 +5744,18 @@ triggerAction(context, action, arguments*) {
 Assistant_Trigger:= triggerAction
 
 ask(assistant, question, arguments*) {
-	local pid, command
+	local command
 
 	try {
 		if inList(kRaceAssistants, assistant) {
-			pid := ProcessExist(assistant . ".exe")
-
-			if pid {
+			if ProcessExist(assistant . ".exe") {
 				if (arguments.Length > 0)
 					command := arguments[1]
 
-				messageSend(kProcMessage, assistant, "ask:TEXT;" . question . (isSet(command) ? (";" . command) : ""), pid)
+				if isSet(command)
+					processCall(assistant, "ask", false, question, command)
+				else
+					processCall(assistant, "ask", false, question)
 
 				return true
 			}
@@ -5775,9 +5770,9 @@ ask(assistant, question, arguments*) {
 
 			if inList(kRaceAssistants, question) {
 				if (arguments.Length > 1)
-					processCall("Simulator Controller", "ask", arguments[1], arguments[2])
+					processCall(question, "ask", false, arguments[1], arguments[2])
 				else
-					processCall("Simulator Controller", "ask", arguments[1])
+					processCall(question, "ask", false, arguments[1])
 			}
 			else {
 				if (arguments.Length > 0)
@@ -5799,17 +5794,18 @@ ask(assistant, question, arguments*) {
 Assistant_Ask := ask
 
 command(assistant, grammar, arguments*) {
-	local pid, command
+	local command
 
 	try {
 		if inList(kRaceAssistants, assistant) {
-			pid := ProcessExist(assistant . ".exe")
-
-			if pid {
+			if ProcessExist(assistant . ".exe") {
 				if (arguments.Length > 0)
 					command := arguments[1]
 
-				messageSend(kProcMessage, assistant, "ask:" . grammar . (isSet(command) ? (";" . command) : ""), pid)
+				if isSet(command)
+					processCall(assistant, "command", false, grammar, command)
+				else
+					processCall(assistant, "command", false, grammar)
 
 				return true
 			}
@@ -5823,10 +5819,11 @@ command(assistant, grammar, arguments*) {
 				assistant := RaceAssistant.Instance
 
 			if inList(kRaceAssistants, grammar) {
+
 				if (arguments.Length > 1)
-					processCall("Simulator Controller", "command", arguments[1], arguments[2])
+					processCall(grammar, "command", false, arguments[1], arguments[2])
 				else
-					processCall("Simulator Controller", "command", arguments[1])
+					processCall(grammar, "command", false, arguments[1])
 			}
 			else {
 				if (arguments.Length > 0)

@@ -20,7 +20,7 @@
 ;;;                         Local Include Section                           ;;;
 ;;;-------------------------------------------------------------------------;;;
 
-#Include "..\Framework\Extensions\Task.ahk"
+#Include "Extensions\Task.ahk"
 
 
 ;;;-------------------------------------------------------------------------;;;
@@ -117,18 +117,22 @@ installTrayMenu(update := false) {
 	SupportMenu.Add(translate("Clear log files"), emptyLogsDirectory)
 	SupportMenu.Add(translate("Clear temporary files"), emptyTempDirectory)
 
+	SupportMenu.Add()
+
+	SupportMenu.Add(translate("Cancel"), (*) => true)
+
 	label := translate("Support")
 
-	if (update && gHasTrayMenu) {
-		oldLabel := translate("Support", gHasTrayMenu)
-
-		A_TrayMenu.Delete(oldLabel)
-		A_TrayMenu.Insert("1&", label, SupportMenu)
-	}
-	else {
+	if (update && gHasTrayMenu)
+		A_TrayMenu.Delete(translate("Support", gHasTrayMenu) . translate("...", gHasTrayMenu))
+	else
 		A_TrayMenu.Insert("1&")
-		A_TrayMenu.Insert("1&", label, SupportMenu)
-	}
+
+	A_TrayMenu.Insert("1&", label . translate("..."), (*) {
+		MouseMove(0, -250, , "R")
+
+		SupportMenu.Show( , , true)
+	})
 
 	gHasTrayMenu := getLanguage()
 }

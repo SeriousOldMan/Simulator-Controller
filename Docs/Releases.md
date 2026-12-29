@@ -52,8 +52,9 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
 
 #### Fixes
 
-  - Fixed a naming issue for "Setup Workbench" where the driver name for recorded telemetry is set to "John Doe".
+  - Fixed a naming issue for "Setup Workbench" where the driver name for recorded telemetry was set to "John Doe".
   - Added several missing translations for all languages.
+  - Added a workaround for the partially inactive tray menu of applications when screen scaling is active.
 
 #### Changes
 
@@ -86,7 +87,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
     - Assetto Corsa EVO (by @\|FuZzYyY\|)
 	  - Lamborghini Temerario
 	  - Ferrari Purosangue
-
+	    Mercedes-AMG A45 S 4MATIC+
 # Release history
 
 ## 7.4.1.0

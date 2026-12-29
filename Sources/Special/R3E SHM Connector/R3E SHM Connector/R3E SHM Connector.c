@@ -518,6 +518,15 @@ extern __declspec(dllexport) int __stdcall call(char* request, char* result, int
 				writeIntOption(result, "LapBestTime=", (long)(normalize(map_buffer->lap_time_best_self) * 1000), &pos);
 			else
 				writeIntOption(result, "LapBestTime=", (long)(normalize(map_buffer->lap_time_previous_self) * 1000), &pos);
+			
+			long sector1Time = (long)(normalize(map_buffer->sector_time_previous_self[0]) * 1000);
+			long sector2Time = (long)(normalize(map_buffer->sector_time_previous_self[1]) * 1000) - sector1Time;
+			long sector3Time = (long)(normalize(map_buffer->sector_time_previous_self[2]) * 1000) - sector1Time - sector2Time;
+
+			writeString(result, "LapLastSectorTimes=", &pos);
+			writeInt(result, sector1Time, &pos); writeString(result, ",", &pos);
+			writeInt(result, sector2Time, &pos); writeString(result, ",", &pos);
+			writeInt(result, sector3Time, &pos); writeLine(result, &pos);
 
 			writeIntOption(result, "Sector=", (long)normalize(map_buffer->track_sector == 0 ? 3 : map_buffer->track_sector), &pos);
 			

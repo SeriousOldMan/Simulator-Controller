@@ -288,6 +288,22 @@ namespace PMRUDPConnector
             sb.AppendFormat("LapValid={0}\n", playerState.LapValid ? "true" : "false");
             sb.AppendFormat("LapLastTime={0}\n", sampledLastLapTime > 0 ? I(sampledLastLapTime * 1000) : I(playerState.BestLapTime * 1000));
             sb.AppendFormat("LapBestTime={0}\n", I(playerState.BestLapTime * 1000));
+			
+			float lastLapTime;
+			float s1Time, s2Time, s3Time;
+			
+			lock (sectorLock)
+			{
+				lastLapTime = lastLapTimes[0];
+				
+				s1Time = lastLapSector1Times[0];
+				s2Time = lastLapSector2Times[0];
+				s3Time = lastLapSector3Times[0];
+			}
+			
+			if (lastLapTime > 0 && s1Time != 0 && s2Time != 0 && s3Time != 0)
+				sb.AppendFormat("LapLastSectorTimes={1},{2},{3}\n", I(s1Time * 1000), I(s2Time * 1000), I(s3Time * 1000));
+			
             sb.AppendFormat("Sector={0}\n", Math.Min(playerState.CurrentSector, 2) + 1);
 			sb.AppendFormat("Running={0}\n", F(participants[playerIndex].LapProgress));
             sb.AppendFormat("Laps={0}\n", Math.Max(0, playerState.CurrentLap - 1));

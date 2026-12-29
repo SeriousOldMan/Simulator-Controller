@@ -1,8 +1,8 @@
 ## Introduction
 
-Several applications of Simulator Controller, most notably the AI Race Assistants, exhibit a kind of *intelligence* in the sense, that they are able to understand a given situation or a set of information provided by the user and then they use a reasoning process to recommend an appropriate action or at least recommend a reasonable action. All applications have access to a custom build hybrid rule engine to implement these capabilities. This rule engine supplies forward chaining capabilities similar to the famous OPS5 as well as a first-order logic programming language very similar to Prolog. Both have access to a shared knowledge base and can work together on a given goal or task.
+Several applications of Simulator Controller, most notably the AI Race Assistants, exhibit a kind of *intelligence* in the sense, that they are able to understand a given situation or a set of information provided by the user and then they use a reasoning process to recommend an appropriate action or at least recommend a reasonable action. All applications have access to a custom build hybrid Rule Engine to implement these capabilities. This Rule Engine supplies forward chaining capabilities similar to the famous OPS5 as well as a first-order logic programming language very similar to Prolog. Both have access to a shared knowledge base and can work together on a given goal or task.
 
-The rule engine can handle thousands of rules and execute them efficiently. Forward chaining rules (also named productions) are arranged in a so called [Rete network](https://en.wikipedia.org/wiki/Rete_algorithm) so that only rules are considered for execution, for which the incoming facts in the condition part has been changed since the last execution. Efficient execution of the backward chaining rules (also called reductions) is secured by a compiler which creates a type of pseudo code which then can be efficiently executed incl. proper tail-recursion optimization.
+The Rule Engine can handle thousands of rules and execute them efficiently. Forward chaining rules (also named productions) are arranged in a so called [Rete network](https://en.wikipedia.org/wiki/Rete_algorithm) so that only rules are considered for execution, for which the incoming facts in the condition part has been changed since the last execution. Efficient execution of the backward chaining rules (also called reductions) is secured by a compiler which creates a type of pseudo code which then can be efficiently executed incl. proper tail-recursion optimization.
 
 Okay, enough tech babble. Before going more into the details, let's take a look at a concrete example.
 
@@ -40,7 +40,7 @@ The *updateFuelTarget* reduction rule actually consists of two rules. The first 
 
 ## Rule Engine
 
-As said in the introduction the rule engine stands on three different pillars, the knowledge base, a set of production rules and a set of reduction rules. Let's take a look at each of these.
+As said in the introduction the Rule Engine stands on three different pillars, the knowledge base, a set of production rules and a set of reduction rules. Let's take a look at each of these.
 
 ### Knowledge Base
 
@@ -58,7 +58,7 @@ A fact in the knowledgebase is identified by a name, which has the format of a s
 
 A fact always has a value, but a special value is used internally to represent an unbound fact. A special predicate **unbound?** can be used in conditions of production rules and also in reduction rules to test against unbound facts.
 
-WHen you are running one of the applications, which is using the rule engine, you can always take a look at the knowledge base, by choosing "Debug Knowledgebase" from the "Support" menu in the tray icon of that application. This will create a file named like the application process but with an extension ".knowledge", for example "Race Engineer.knowledge". This file contains a textual representation of the knowledge base and will be constantly update. This will slow down everything, of course.
+WHen you are running one of the applications, which is using the Rule Engine, you can always take a look at the knowledge base, by choosing "Debug Knowledgebase" from the "Support" menu in the tray icon of that application. This will create a file named like the application process but with an extension ".knowledge", for example "Race Engineer.knowledge". This file contains a textual representation of the knowledge base and will be constantly update. This will slow down everything, of course.
 
 ### Literals, expressions and terms
 
@@ -128,7 +128,7 @@ Rules are made up of expressions. Expressions are complex structures composed of
 	[1, 2, 3 | Foo]
 	grandFather(Peter, Paul)
   
-The different types of expressions are discussed below. In the implementation of the rule engine, expressions are not (yet) fully composable, i.e. elements of expressions cannot be of any type. This is also discussed below.
+The different types of expressions are discussed below. In the implementation of the Rule Engine, expressions are not (yet) fully composable, i.e. elements of expressions cannot be of any type. This is also discussed below.
 
 > ###### Good to know
 >
@@ -235,7 +235,7 @@ The left-hand side of a production rule is evaluated whenever the knowledge base
   
 	Example: {Prove: unbound?(!Driver.Name)}
 	
-	This is a special one. The condition is matched by invoking the given target in the reduction rule engine. Ultimately, this allows to define new types of conditions and even call the host programming language, as you will see below.
+	This is a special one. The condition is matched by invoking the given target in the reduction Rule Engine. Ultimately, this allows to define new types of conditions and even call the host programming language, as you will see below.
 	
   - Is Quantor
   
@@ -258,7 +258,7 @@ Once the condition of a production rule is matched, all actions on the right-han
 	  1. Knowledgebase - an instance of class *Knowledgebase* in the host language.
 	  2. RuleEngine - an instance of class *RuleEngine* in the host language.
 	
-	They can be used to access the internal state of the knowledge base and the current state of execution in the rule engine. It is even possible to invoke the rule engine recursively while processing the action.
+	They can be used to access the internal state of the knowledge base and the current state of execution in the Rule Engine. It is even possible to invoke the Rule Engine recursively while processing the action.
 	
 	If the name of the function contains at least one dot ("."), it specifies actually a method of an object. The part before the first dot must be an object in the global namespace. All other parts except the last one is treated as a property and the last one must specify a method of that last object. Example: *Singleton.Instance.myMethod*
 	
@@ -310,7 +310,7 @@ Once the condition of a production rule is matched, all actions on the right-han
 
 #### Order of execution
 
-When more rules are applicable for execution, i.e. their conditions are matched, they will be executed sequentially in the order they appeared in the source code (or in the order they have been created dynamically in the rule engine). Executing one rule may change the execution state of other rules, therefore the order is important.
+When more rules are applicable for execution, i.e. their conditions are matched, they will be executed sequentially in the order they appeared in the source code (or in the order they have been created dynamically in the Rule Engine). Executing one rule may change the execution state of other rules, therefore the order is important.
 
 Sometimes it is important, that a specific rule must be executed before all other rules or after a given set of rules. To keep track of this, all production rules have a priority (default is **0**). You can define the priority of a rule, by precedding the rule with a priority specifier. Example:
 
@@ -347,8 +347,8 @@ Although reduction rules can be seen as and even be used like functions in tradi
 
 And now comes the fancy part:
 
-  5. If more than one rule is available which matches a given goal, the rule engine will follow all alternative paths until the orignal goal has been proven, or no more alternative paths are available. If an alternative path is needed, the rule engine will go *back* in execution up to the point, where an alternative is available. This is called backtracking.
-  6. While following the path of alternatives the rule engine will create bindings for variables used in a *call*. This is called **unification** and is discussed in more detail below. On the other hand, if the rule execution has reached a dead end, but there are more alternatives available higher in the chain of execution, all variable bindings up to this point are undone and the execution continues with the alternative. Backtracking therefore does not only follow alternative path but also reverts all sideeffects created during execution of the first path.
+  5. If more than one rule is available which matches a given goal, the Rule Engine will follow all alternative paths until the orignal goal has been proven, or no more alternative paths are available. If an alternative path is needed, the Rule Engine will go *back* in execution up to the point, where an alternative is available. This is called backtracking.
+  6. While following the path of alternatives the Rule Engine will create bindings for variables used in a *call*. This is called **unification** and is discussed in more detail below. On the other hand, if the rule execution has reached a dead end, but there are more alternatives available higher in the chain of execution, all variable bindings up to this point are undone and the execution continues with the alternative. Backtracking therefore does not only follow alternative path but also reverts all sideeffects created during execution of the first path.
 
 I promised, it is weird. Let's have a look at a concrete implementation of the grandfather *problem*. Let's assume, we have the following rules: 
 
@@ -364,7 +364,7 @@ I promised, it is weird. Let's have a look at a concrete implementation of the g
 
 The *father* clauses define child / father relationships and the *mother* clauses do the same for mother relationships. So far so easy. The *grandfather* rule is equally easy. A person is the grandfather of another person, if he/she is the father of the mother or the father of that other person. Sounds straight-forward, right. And logic programming is like that, but finding the right way to break down complex questions into a set of more simple ones is not always as obvious as in this case.
 
-If you now *call* "grandfather(Peter, Paul)", the rule engine will tell you that this is *true*. Same will be for "grandfather(Peter, Willy)" and "grandfather(Peter, Frank)" will be considered *false*. But you can also ask "grandfather(?grandchild, ?grandfather)" which will give you all valid alternatives.
+If you now *call* "grandfather(Peter, Paul)", the Rule Engine will tell you that this is *true*. Same will be for "grandfather(Peter, Willy)" and "grandfather(Peter, Frank)" will be considered *false*. But you can also ask "grandfather(?grandchild, ?grandfather)" which will give you all valid alternatives.
 
 Nice and quite easy to understand, right? Let's move on to a more complex example:
 
@@ -386,13 +386,13 @@ These rules can concatenate and reverse lists. A list of elements is delimited b
 
 Can you figure out on your own now how **concat** works?
 
-The *reverse* rule can now be used in many different ways. Of course, you can *call* it with a given list and you will get the reversed list as result. But you can also *call* it with two lists, and the *call* will only succeed, if one is the reverse ot the other. Or you can *call* it with two unbound variables, and the rule engine will create an infinite stream of lists and their reversed counterparts with anonymous variables as elements. Funny, eh?
+The *reverse* rule can now be used in many different ways. Of course, you can *call* it with a given list and you will get the reversed list as result. But you can also *call* it with two lists, and the *call* will only succeed, if one is the reverse ot the other. Or you can *call* it with two unbound variables, and the Rule Engine will create an infinite stream of lists and their reversed counterparts with anonymous variables as elements. Funny, eh?
 
 By the way, reversing lists with the rules used above is not very efficient, but easy to explain. Therefore this example.
 
 #### Goals
 
-As introduced above, a goal in a reduction is a compound like "grandfather(?a, Paul)". When a goal is to be proven by the rule engine, all reduction rules with the same functor (i.e. same name) and the same arity (i.e. same number of arguments) are selected and then tested in the order of their definition. A rule is considered to be applicable when its head can be unified with the goal (see below). If this is the case, the rule engine will now try to prove all goals from the tail of the selected rule, in order to prove the original goal.
+As introduced above, a goal in a reduction is a compound like "grandfather(?a, Paul)". When a goal is to be proven by the Rule Engine, all reduction rules with the same functor (i.e. same name) and the same arity (i.e. same number of arguments) are selected and then tested in the order of their definition. A rule is considered to be applicable when its head can be unified with the goal (see below). If this is the case, the Rule Engine will now try to prove all goals from the tail of the selected rule, in order to prove the original goal.
 
 A goal can be as simple as
 
@@ -415,7 +415,7 @@ Let's come to the most important and also the most difficult to explain part of 
   - If one term is a composite term, the other term must either be an unbound variable or it must be a composite term itself and each part of both terms must be unifyable. If the other term is a variable, that variable is bound to the composite term.
   - Compound terms can only be unifed with other compound terms if functors and arity are the same.
   - Anonymous variables (expressed as a single question mark "?") unify with anything.
-  - When the rule engine goes back (aka backtracking) to search for an alternative solution, all bindings are undone.
+  - When the Rule Engine goes back (aka backtracking) to search for an alternative solution, all bindings are undone.
   
 Examples:
 
@@ -454,7 +454,7 @@ The first rule checks, whether the supplied lap number is invalid (less than 1).
 
 #### Builtin Predicates
 
-The rule engine has some builtin predicates which can be used when formulating rules. But they are also helpful to formulate more complex rules.
+The Rule Engine has some builtin predicates which can be used when formulating rules. But they are also helpful to formulate more complex rules.
 
   - option
   
@@ -524,7 +524,7 @@ The rule engine has some builtin predicates which can be used when formulating r
   
     Syntax: op(term1, term2)    or    term1 op term2
 	
-	Compares two terms according to the operator. Because the rule engine does not support constrain based unification (yet), both terms must be bound to comparable literals at the moment of execution.
+	Compares two terms according to the operator. Because the Rule Engine does not support constrain based unification (yet), both terms must be bound to comparable literals at the moment of execution.
 	
   - parse
   
@@ -575,14 +575,14 @@ The rule engine has some builtin predicates which can be used when formulating r
   
 	Syntax: call(function, arg1, ..., argN) or :function(arg1, ..., argN)
   
-    Using *call* (or the shortcut syntax shown above), you can invoke functions in the global name space of the host programming language. Beside all arguments, an implicit first argument is passed to the function. This is an instance of the *ChoicePoint* class of the rule engine. This object also contains the following two properties to make is symetrical to the *Call* action in production rules:
+    Using *call* (or the shortcut syntax shown above), you can invoke functions in the global name space of the host programming language. Beside all arguments, an implicit first argument is passed to the function. This is an instance of the *ChoicePoint* class of the Rule Engine. This object also contains the following two properties to make is symetrical to the *Call* action in production rules:
 	
 	  1. Knowledgebase - an instance of class *Knowledgebase* in the host language.
 	  2. RuleEngine - an instance of class *RuleEngine* in the host language.
 	
-	They can be used to access the internal state of the knowledge base and the current state of execution in the rule engine. It is even possible to invoke the rule engine recursively while processing the function.
+	They can be used to access the internal state of the knowledge base and the current state of execution in the Rule Engine. It is even possible to invoke the Rule Engine recursively while processing the function.
 	
-	*function* must return *true*, if the call succeeds and the next subgoal should be processed. If *function* returns *false*, it fails and the next alternative will be processed by the rule engine.
+	*function* must return *true*, if the call succeeds and the next subgoal should be processed. If *function* returns *false*, it fails and the next alternative will be processed by the Rule Engine.
 	
 	If the name of the function contains at least one dot ("."), it specifies actually a method of an object. The part before the first dot must be an object in the global namespace. All other parts except the last one is treated as a property and the last one must specify a method of that last object. Example: *Singleton.Instance.myMethod*
 	
@@ -596,11 +596,11 @@ The rule engine has some builtin predicates which can be used when formulating r
   
 	Syntax: call=(function, arg1, ..., argN, result) or :function=(arg1, ..., argN, result)
 	
-	Similar to *call*, but the last argument will be unified with the result value of the function call. In this case, the predicate always succeeds, even if the result value is *false*, unless the function call throws an error. In that case, the predicate fails and the next alternative will be processed by the rule engine.
+	Similar to *call*, but the last argument will be unified with the result value of the function call. In this case, the predicate always succeeds, even if the result value is *false*, unless the function call throws an error. In that case, the predicate fails and the next alternative will be processed by the Rule Engine.
 	
 	Several formats are supported for the *result*:
 	
-	- An instance of a subclass of *Term* of the rule engine class library
+	- An instance of a subclass of *Term* of the Rule Engine class library
 	- A string that can be parsed into an instance of a subclass of *Term*. Example: "father(Mary, Paul)"
 	- A simple literal value (number, string or boolean)
 	
@@ -630,7 +630,7 @@ The rule engine has some builtin predicates which can be used when formulating r
   
     Syntax: produce()
 	
-	This is a very special predicate. It interrupts the reduction rule execution and allows the rule engine to run all pending production rules. Since these can *call* reduction rules in their actions and also in their conditions, this results in a stack of active execution environments. When all applicable rules have been executed, the current rule continues with the next subgoal.
+	This is a very special predicate. It interrupts the reduction rule execution and allows the Rule Engine to run all pending production rules. Since these can *call* reduction rules in their actions and also in their conditions, this results in a stack of active execution environments. When all applicable rules have been executed, the current rule continues with the next subgoal.
 	
   - execute
   
@@ -728,11 +728,11 @@ This set of rules will let the Engineer warn you about cold tyres at the race st
 
 	http://simulator-controller.selfhost.co/Attachments/Cold%20Tyres.rules
 
-Last but not least, you can extend the reasoning process of a Race Assistant by connecting the rule engine to a GPT-based large language model, which will open up endless new possibilities. Please see [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#reasoning-booster) for more information.
+Last but not least, you can extend the reasoning process of a Race Assistant by connecting the Rule Engine to a GPT-based large language model, which will open up endless new possibilities. Please see [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#reasoning-booster) for more information.
 
 ## Execution of Scripts by the Rule Engine
 
-When the rule engine is run as part of an Assistant, the *Execute* action and the *execute* predicate as documented above supports the execution of [Lua](https://www.lua.org) scripts in addition to executable files which can be run by Windows itself. A script must use the extensions ".script" or ".lua" to be identified.
+When the Rule Engine is run as part of an Assistant, the *Execute* action and the *execute* predicate as documented above supports the execution of [Lua](https://www.lua.org) scripts in addition to executable files which can be run by Windows itself. A script must use the extensions ".script" or ".lua" to be identified.
 
 When this script is executed, the following global variables and functions are available:
 
@@ -772,7 +772,7 @@ When this script is executed, the following global variables and functions are a
 
    - rules.execute() or rules.produce()
    
-     Runs a full production cycle of the rule engine of the Assistant.
+     Runs a full production cycle of the Rule Engine of the Assistant.
 
 Additionally, the script can load any number of additional modules by using the builtin "require" function, either from external sources like the [LuaRocks](https://luarocks.org/) package maneger, or by using one of the predefined modules of Simulator Controller, that allow you to interface with the currently running simulation. See [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules) for an introduction and reference for these modules.
 

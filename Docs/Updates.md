@@ -664,7 +664,7 @@ This release introduces the integration for *Le Mans Ultimate*. This title is st
 
 ## Release 5.6.0
 
-Only relevant, if you have used strategy scenario validation rules: The capabilities of the rule engine for strategy scenario validation has been extended in the "Strategy Workbench". Tyre set information is now available for the first stint and also for each pitstop with a tyre change. To keep thiings tidy and clean, some rules have been renamed. You must adopt your own validation rules to reflect the new naming scheme. See the [revised documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Strategist#scenario-validation) for more information.
+Only relevant, if you have used strategy scenario validation rules: The capabilities of the Rule Engine for strategy scenario validation has been extended in the "Strategy Workbench". Tyre set information is now available for the first stint and also for each pitstop with a tyre change. To keep thiings tidy and clean, some rules have been renamed. You must adopt your own validation rules to reflect the new naming scheme. See the [revised documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Strategist#scenario-validation) for more information.
 
 ## Release 5.5.8
 
@@ -1406,7 +1406,7 @@ The last step is only required by the developers amongst you: If you are using a
 
 ## Release 2.1
 
-Although only a small step in the minor version number, Release 2.1 is by far the biggest release since the initial launch. It introduces the *AI Race Engineer*, an Artificial Intelligence, which supports you during a race. The AI Race Engineer, which I will name Jona from now on, uses the telemetry data supplied by a simulation game as a knowledge base for a hybrid rule engine. The rule engine can calculate the settings for the next pitstop, can recomend necessary tyre changes because of changing weather conditions, and it will take an eye on your lap times after you collected some damage. You can interact with Jona by natural voice, but the most import actions, like "Plan the next pitstop", can also be triggered by your controller hardware. For now, Jona is integrated with the ACC plugin for *Assetto Corsa Competizione*, but adopting it to a different simulation game is an easy task for an experienced developer.
+Although only a small step in the minor version number, Release 2.1 is by far the biggest release since the initial launch. It introduces the *AI Race Engineer*, an Artificial Intelligence, which supports you during a race. The AI Race Engineer, which I will name Jona from now on, uses the telemetry data supplied by a simulation game as a knowledge base for a hybrid Rule Engine. The Rule Engine can calculate the settings for the next pitstop, can recomend necessary tyre changes because of changing weather conditions, and it will take an eye on your lap times after you collected some damage. You can interact with Jona by natural voice, but the most import actions, like "Plan the next pitstop", can also be triggered by your controller hardware. For now, Jona is integrated with the ACC plugin for *Assetto Corsa Competizione*, but adopting it to a different simulation game is an easy task for an experienced developer.
 
 Using the handling of the Pitstop MFD introduced with Release 2.0 (see below), the setup of a pitstop in *Assetto Corsa Competizione* was never as easy as now. Just say: "Can you prepare the pitstop?" and Jona will take care of everything.
 

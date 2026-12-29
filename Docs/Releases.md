@@ -75,8 +75,9 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
     - A new [script module](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-actions) has been added for *Lua* scripts which provides a convenient use of all [controller action functions](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions).
 	- The *Function.Call* and *Controller.Call* functions have been deprecated and are substituted by a more general *process.call* function, which is exported by the [script module "environment"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-environment).
     - The "extern" function in *Lua* scripts now handle object notations like in *extern("RaceEngineer.Instance.planPitstop")*.
-  - [Experts] A few changes have been made to the predefined rule sets as well:
-    - The *Function.Call* and *Controller.Call* actions and predicates have been deprecated and are substituted by the general *Process.Call* (available both as action and predicate). 
+  - [Experts] A couple changes have been made to the predefined rule sets as well:
+    - The *Function.Call* and *Controller.Call* actions and predicates have been deprecated and are substituted by the general *Process.Call* (available both as action and predicate).
+  - [Experts] Several more functions, actions and predicates for scripts and rules now offer the to trigger the corresponding functionality in another Assistant. This together with additional changes in the upcoming releases will allow for a whole new level of collabarotion between the Assistants.
   - [Important] A new interprocess message type using shared memory is supported, which now is the default. It is much more efficient and does not use filesystem anymore. However, if you experience problems, you can go back to file based messaging using a [core setting](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings#message-settings).
   - [Important] A new version of the local LLM Runtime is available. If you are using the local runtime, please follow the instructions in the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-743).
   - [Internal] Updated all copyright notes to 2027.
@@ -655,7 +656,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   - The same suspension related issues will also be recognized by the Driving Coach, when *handling* information is enabled during conversation. You may have to include the new *suspension* instructions, though. See the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-713)
   - The filter in the telemetry based issue analyzer of "Setup Workbench" can now also decide between light, medium and heavy issues.
   - [Important] The default value for the setting ["Data: Update Frequency"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings#data-settings) has been reduced from 10 to 4 seconds. Reducing the data update frequency will increase the responsiveness of the Assistants. The change reflects the fact, that most users of Simulator Controller are now on the latest generation of gaming PCs. But if you are not that lucky and encounter problems, for example stutter or stalled Assistants, increase the value again in the "Session Database".
-  - [Developer] A few extensions to the internal rule engine:
+  - [Developer] A few extensions to the internal Rule Engine:
     - Objects (and properties) in the global namespace of the host programming language can be referenced using a literal. Example:
 	
 			#RaceEngineer.Instance.LastPitstop
@@ -834,8 +835,8 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   
 #### Changes
 
-  - Around 10 % performance improvement of the rule engine, which will reduce the CPU load of all Assistants a bit.
-  - [Developer] More useful extensions to the rule engine.
+  - Around 10 % performance improvement of the Rule Engine, which will reduce the CPU load of all Assistants a bit.
+  - [Developer] More useful extensions to the Rule Engine.
     - General expressions can now be used in the production rule predicate for list containment. Example:
   
 			{All: {Is: ?L1 = [1, 2]}, {Is: ?L2 = [3]},
@@ -844,11 +845,11 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
 			concat([], ?L, ?L)
 			concat([?H | ?T], ?L, [?H | ?R]) <= concat(?T, ?L, ?R)
 	- Fact names in *Set* and *Clear* actions of production rules can now also be represented by dotted variables.
-    - The rule engine supports a new call method for external functions, which does not pass the special first argument to this function. Using this method which is available for [actions in production rules](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine#actions) and also for [predicates in reduction rules](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine#builtin-predicates), any global function in the host programming language can be called.
-	- External functions called by the rule engine can now return values of any type supported by the rule engine. See the [extended documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine#builtin-predicates) for more information.
-	- External functions called by the rule engine can now actually be methods identified by a qualified name like *Singleton.Instance.myMethod*, as long as the name before the first dot identifies a valid object or class in the global name space.
+    - The Rule Engine supports a new call method for external functions, which does not pass the special first argument to this function. Using this method which is available for [actions in production rules](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine#actions) and also for [predicates in reduction rules](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine#builtin-predicates), any global function in the host programming language can be called.
+	- External functions called by the Rule Engine can now return values of any type supported by the Rule Engine. See the [extended documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine#builtin-predicates) for more information.
+	- External functions called by the Rule Engine can now actually be methods identified by a qualified name like *Singleton.Instance.myMethod*, as long as the name before the first dot identifies a valid object or class in the global name space.
 	- [Important] The behavior of the *ProveAll* action has changed in a way, which can brake current production rules that use the *ProveAll* action. You can now use *ProveAll* to create powerful loops in the action part of a reduction rule. Please see the [updated documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine#actions) for more information.
-	- *Rules* and *Terms* can now be serialized to and from JSON on the implementation level of the rule engine.
+	- *Rules* and *Terms* can now be serialized to and from JSON on the implementation level of the Rule Engine.
 	- The [documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine#literals) on using dotted names for *Variables* and *Facts* has been extended and clarified.
 
 ## 6.9.7.0
@@ -862,9 +863,9 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
 #### Changes
 
   - [Experts] Clarified the behavior of *Assistant.Property* and *Assistant.Call* in the [documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#managing-actions) for rules and scripts running in an Assistant process.
-  - [Experts] Added new predicates *Assistant.Call=* and *Assistant.Property=* for the rule engine running in an Assistant process as well as the equally named functions for the *Lua* script engine. They allow to acquire the return value of the called method or property.
-  - [Developer] Some very useful features have been added to the rule engine.
-    - Added support for foreign functions called by the rule engine to return a value, which then is unified with the last argument to the function call. See the [updated documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine#builtin-predicates) for more information.
+  - [Experts] Added new predicates *Assistant.Call=* and *Assistant.Property=* for the Rule Engine running in an Assistant process as well as the equally named functions for the *Lua* script engine. They allow to acquire the return value of the called method or property.
+  - [Developer] Some very useful features have been added to the Rule Engine.
+    - Added support for foreign functions called by the Rule Engine to return a value, which then is unified with the last argument to the function call. See the [updated documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine#builtin-predicates) for more information.
 	- Added support for using foreign function aliases (with or without return values) in production rule conditions and actions. Example:
 	
 			{Is: :foreignCall=(Foo, ?Result)} => (Set: CallResult = ?Result)
@@ -875,7 +876,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
     - The [*Set* and *Clear* actions of production rules](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine#actions) now accept pseudo object notation to compose fact names dynamically during runtime.
     - Added two new [builtin predicates "parse" and "print"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine#builtin-predicates) for reduction rules.
 	- Added two new [builtin predicates "productions" and "reductions"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine#builtin-predicates), which generate a list of all rules for the corresponding category.
-	- Added two new [builtin predicates "addRule" and "removeRule"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine#builtin-predicates) for the rule engine. Using these predicates, the rule engine is now capable of adding and removing rules during runtime, thereby supporting learning through feedback loops.
+	- Added two new [builtin predicates "addRule" and "removeRule"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine#builtin-predicates) for the Rule Engine. Using these predicates, the Rule Engine is now capable of adding and removing rules during runtime, thereby supporting learning through feedback loops.
   - [Internal] Migrated to AHK 2.1-alpha.30.
 
 ## 6.9.6.0

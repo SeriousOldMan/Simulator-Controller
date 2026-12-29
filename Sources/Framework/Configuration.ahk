@@ -352,8 +352,8 @@ class Application extends ConfigurationItem {
 class Function extends ConfigurationItem {
 	iLabel := false
 	iNumber := 0
-	iHotkeys := CaseInsenseMap()
-	iActions := CaseInsenseMap()
+	iHotkeys := CaseInsensitiveMap()
+	iActions := CaseInsensitiveMap()
 
 	Type {
 		Get {
@@ -405,10 +405,10 @@ class Function extends ConfigurationItem {
 				else if asText
 					return ""
 				else
-					return CaseInsenseMap()
+					return CaseInsensitiveMap()
 			}
 			else if asText {
-				result := CaseInsenseMap()
+				result := CaseInsensitiveMap()
 
 				for trigger, hotkeys in this.iHotkeys
 					result[trigger] := values2String(" | ", hotkeys*)
@@ -494,7 +494,7 @@ class Function extends ConfigurationItem {
 				}
 			}
 			else {
-				result := CaseInsenseMap()
+				result := CaseInsensitiveMap()
 
 				for trigger, actions in this.iActions {
 					callables := []
@@ -793,7 +793,7 @@ class Plugin extends ConfigurationItem {
 	iPlugin := ""
 	iIsActive := false
 	iSimulators := []
-	iArguments := CaseInsenseMap()
+	iArguments := CaseInsensitiveMap()
 
 	Name {
 		Get {
@@ -912,7 +912,7 @@ class Plugin extends ConfigurationItem {
 
 	computeArgments(arguments) {
 		local ignore, argument
-		local result := CaseInsenseMap()
+		local result := CaseInsensitiveMap()
 
 		for ignore, argument in string2Values(";", arguments)
 			if (Trim(argument) != "") {

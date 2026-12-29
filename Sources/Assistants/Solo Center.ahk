@@ -63,7 +63,7 @@ global kEvent := "Event"
 global kSessionReports := concatenate(kRaceReports, ["Running", "Pressures", "Temperatures", "Brakes", "Custom"])
 global kDetailReports := ["Run", "Lap", "Session", "Drivers"]
 
-global kSessionDataSchemas := CaseInsenseMap("Run.Data", ["Nr", "Lap", "Driver.Forname", "Driver.Surname", "Driver.Nickname", "Driver.ID"
+global kSessionDataSchemas := CaseInsensitiveMap("Run.Data", ["Nr", "Lap", "Driver.Forname", "Driver.Surname", "Driver.Nickname", "Driver.ID"
 													    , "Weather", "Tyre.Compound", "Tyre.Compound.Color", "Tyre.Set", "Tyre.Laps.Front.Left"
 														, "Lap.Time.Average", "Lap.Time.Best"
 														, "Fuel.Initial", "Fuel.Consumption", "Accidents"
@@ -203,10 +203,10 @@ class SoloCenter extends ConfigurationItem {
 	iUseLapsDatabase := false
 
 	iDrivers := []
-	iRuns := CaseInsenseWeakMap()
-	iLaps := CaseInsenseWeakMap()
+	iRuns := CaseInsensitiveWeakMap()
+	iLaps := CaseInsensitiveWeakMap()
 
-	iPitstops := CaseInsenseMap()
+	iPitstops := CaseInsensitiveMap()
 	iLastPitstopUpdate := false
 
 	iCurrentRun := false
@@ -432,7 +432,7 @@ class SoloCenter extends ConfigurationItem {
 		iSoloCenter := false
 		iLapsDatabase := false
 
-		iLaps := CaseInsenseWeakMap()
+		iLaps := CaseInsensitiveWeakMap()
 
 		SoloCenter {
 			Get {
@@ -624,7 +624,7 @@ class SoloCenter extends ConfigurationItem {
 	class SessionPressuresDatabase {
 		iDatabase := false
 
-		iLaps := CaseInsenseWeakMap()
+		iLaps := CaseInsensitiveWeakMap()
 
 		Database {
 			Get {
@@ -711,7 +711,7 @@ class SoloCenter extends ConfigurationItem {
 				tyreCompoundColor := "Black"
 
 			rows := this.Database.query("Tyres.Pressures.Distribution"
-									  , {Where: CaseInsenseMap("Weather", weather, "Temperature.Air", airTemperature, "Temperature.Track", trackTemperature
+									  , {Where: CaseInsensitiveMap("Weather", weather, "Temperature.Air", airTemperature, "Temperature.Track", trackTemperature
 															 , "Driver", driver, "Compound", tyreCompound, "Compound.Color", tyreCompoundColor
 															 , "Type", type, "Tyre", tyre, "Pressure", pressure)})
 
@@ -2041,7 +2041,7 @@ class SoloCenter extends ConfigurationItem {
 			driver := lap.Run.Driver.FullName
 
 			lapTime := lap.LapTime
-			sectorTimes := lap.SectorsTime
+			sectorTimes := lap.SectorTimes
 
 			if (!lapTime || isNull(lapTime))
 				lapTime := "-"
@@ -2405,7 +2405,7 @@ class SoloCenter extends ConfigurationItem {
 	}
 
 	getClasses(data) {
-		local classes := CaseInsenseMap()
+		local classes := CaseInsensitiveMap()
 		local class
 
 		loop getMultiMapValue(data, "Position Data", "Car.Count", 0) {
@@ -3022,13 +3022,13 @@ class SoloCenter extends ConfigurationItem {
 		this.iDrivers := []
 
 		if (full || (this.RunsListView.GetCount() != 1))
-			this.iRuns := CaseInsenseWeakMap()
+			this.iRuns := CaseInsensitiveWeakMap()
 
-		this.iLaps := CaseInsenseWeakMap()
+		this.iLaps := CaseInsensitiveWeakMap()
 
 		this.iRunning := Map()
 
-		this.iPitstops := CaseInsenseMap()
+		this.iPitstops := CaseInsensitiveMap()
 		this.iLastPitstopUpdate := false
 
 		this.iLastLap := false
@@ -3571,7 +3571,7 @@ class SoloCenter extends ConfigurationItem {
 		this.LapsListView.Modify(lap.Row, ((lap.State != "Valid") ? "-Check" : "Check")
 										, lap.Nr, lap.Run.Nr, translate(lap.Weather), translate(lap.Grip)
 										, lapTimeDisplayValue(lap.LapTime)
-										, values2String(", ", collect(lap.SectorsTime, lapTimeDisplayValue)*)
+										, values2String(", ", collect(lap.SectorTimes, lapTimeDisplayValue)*)
 										, displayNullValue(fuelConsumption), remainingFuel
 										, values2String(", ", pressures*)
 										, (lap.State != "Invalid") ? "" : translate("x"), lap.Accident ? translate("x") : "")
@@ -3732,10 +3732,10 @@ class SoloCenter extends ConfigurationItem {
 			loop sectorTimes.Length
 				sectorTimes[A_Index] := Round(sectorTimes[A_Index] / 1000, 2)
 
-			lap.SectorsTime := sectorTimes
+			lap.SectorTimes := sectorTimes
 		}
 		else
-			lap.SectorsTime := ["-"]
+			lap.SectorTimes := ["-"]
 
 		this.iWeather := lap.Weather
 		this.iAirTemperature := lap.AirTemperature
@@ -3904,7 +3904,7 @@ class SoloCenter extends ConfigurationItem {
 		local sessionStore := this.SessionStore
 		local prefix, driver, category, carIDs, carData, sectorTimes
 
-		carIDs := CaseInsenseWeakMap()
+		carIDs := CaseInsensitiveWeakMap()
 
 		loop getMultiMapValue(lap.Data, "Position Data", "Car.Count", 0)
 			carIDs[A_Index] := getMultiMapValue(lap.Data, "Position Data", "Car." . A_Index . ".ID")
@@ -4266,8 +4266,8 @@ class SoloCenter extends ConfigurationItem {
 		local hasData := false
 		local map, fuel, ignore, entry, index
 
-		fuelLaps := CaseInsenseMap()
-		tyreLaps := CaseInsenseMap()
+		fuelLaps := CaseInsensitiveMap()
+		tyreLaps := CaseInsensitiveMap()
 
 		lapsDB.setDrivers(this.Drivers ? ((this.Drivers.Length > 0) ? collect(this.Drivers, (d) => d.ID) : false) : false)
 
@@ -4318,11 +4318,11 @@ class SoloCenter extends ConfigurationItem {
 
 		this.analyzeData(this.Weather["Data"], this.TyreCompound["Data"], this.TyreCompoundColor["Data"], &fuelLaps, &tyreLaps)
 
-		availableFuelData := CaseInsenseMap()
-		availableTyreData := CaseInsenseMap()
+		availableFuelData := CaseInsensitiveMap()
+		availableTyreData := CaseInsensitiveMap()
 
 		for map, data in fuelLaps {
-			availableFuelData[map] := CaseInsenseMap()
+			availableFuelData[map] := CaseInsensitiveMap()
 
 			loop fuelSplits
 				availableFuelData[map][(A_Index - 1) * fSplit] := true
@@ -4336,7 +4336,7 @@ class SoloCenter extends ConfigurationItem {
 		}
 
 		loop fuelSplits {
-			data := CaseInsenseMap()
+			data := CaseInsensitiveMap()
 
 			loop tyreLapsSplits
 				data[(A_Index - 1) * tSplit] := true
@@ -5166,10 +5166,10 @@ class SoloCenter extends ConfigurationItem {
 	loadLaps() {
 		local ignore, lap, newLap, engineDamage, position, wear
 
-		this.iLaps := CaseInsenseWeakMap()
+		this.iLaps := CaseInsensitiveWeakMap()
 
 		for ignore, lap in this.SessionStore.Tables["Lap.Data"] {
-			newLap := {Nr: lap["Nr"], Run: lap["Run"], LapTime: lap["Lap.Time"], SectorsTime: lap["Sectors.Time"]
+			newLap := {Nr: lap["Nr"], Run: lap["Run"], LapTime: lap["Lap.Time"], SectorTimes: lap["Sectors.Time"]
 					 , Position: lap["Position"], Grip: lap["Grip"]
 					 , Map: lap["Map"], TC: lap["TC"], ABS: lap["ABS"], BB: lap["BB"], State: lap["Lap.State"]
 					 , Weather: lap["Weather"], AirTemperature: lap["Temperature.Air"], TrackTemperature: lap["Temperature.Track"]
@@ -5216,12 +5216,12 @@ class SoloCenter extends ConfigurationItem {
 			if isNull(newLap.Position)
 				newLap.Position := "-"
 
-			if isNull(newLap.SectorsTime)
-				newLap.SectorsTime := ["-"]
-			else if isObject(newLap.SectorsTime)
-				newLap.SectorsTime := collect(newLap.SectorsTime, displayNullValue)
+			if isNull(newLap.SectorTimes)
+				newLap.SectorTimes := ["-"]
+			else if isObject(newLap.SectorTimes)
+				newLap.SectorTimes := collect(newLap.SectorTimes, displayNullValue)
 			else
-				newLap.SectorsTime := collect(string2Values(",", newLap.SectorsTime), displayNullValue)
+				newLap.SectorTimes := collect(string2Values(",", newLap.SectorTimes), displayNullValue)
 
 			if isNull(newLap.FuelConsumption)
 				newLap.FuelConsumption := "-"
@@ -5244,7 +5244,7 @@ class SoloCenter extends ConfigurationItem {
 		local ignore, run, newRun, driver, laps, lap, runNr, runLap, airTemperatures, trackTemperatures
 		local currentRun, lastLap, remainingFuel, fuelConsumption
 
-		this.iRuns := CaseInsenseWeakMap()
+		this.iRuns := CaseInsensitiveWeakMap()
 
 		for ignore, run in this.SessionStore.Tables["Run.Data"] {
 			driver := this.createDriver({Forname: run["Driver.Forname"], Surname: run["Driver.Surname"], Nickname: run["Driver.Nickname"], ID: run["Driver.ID"]})
@@ -5391,7 +5391,7 @@ class SoloCenter extends ConfigurationItem {
 					this.LapsListView.Add((this.SessionExported || (lap.State != "Valid") || !isNumber(lap.LapTime)) ? "" : "Check"
 										, lap.Nr, lap.Run.Nr, translate(lap.Weather), translate(lap.Grip)
 										, lapTimeDisplayValue(lap.LapTime)
-										, values2String(", ", collect(lap.SectorsTime, lapTimeDisplayValue)*)
+										, values2String(", ", collect(lap.SectorTimes, lapTimeDisplayValue)*)
 										, displayNullValue(fuelConsumption), remainingFuel, "-, -, -, -"
 										, (lap.State != "Invalid") ? "" : translate("x"), lap.Accident ? translate("x") : "")
 				}
@@ -5743,7 +5743,7 @@ class SoloCenter extends ConfigurationItem {
 		laps := false
 
 		if (settingsLaps && (settingsLaps.Length > 0)) {
-			laps := CaseInsenseWeakMap()
+			laps := CaseInsensitiveWeakMap()
 
 			for ignore, lap in settingsLaps
 				laps[lap] := lap
@@ -6718,7 +6718,7 @@ class SoloCenter extends ConfigurationItem {
 			splitCompounds(lap.Compounds, &tyreCompound, &tyreCompoundColor)
 
 			for field, value in Map("Nr", lapNr, "Lap", lapNr, "Run", lap.Run.Nr, "Lap.Time", null(lap.LapTime)
-								  , "Sectors.Time", values2String(",", collect(lap.SectorsTime, null)*), "Position", null(lap.Position)
+								  , "Sectors.Time", values2String(",", collect(lap.SectorTimes, null)*), "Position", null(lap.Position)
 								  , "Damage", lap.Damage, "EngineDamage", lap.EngineDamage, "Accident", lap.Accident
 								  , "Fuel.Initial", null(lap.Run.FuelInitial), "Fuel.Consumption", null(lap.FuelConsumption)
 								  , "Fuel.Remaining", null(lap.FuelRemaining), "Lap.State", lap.State, "Lap.Valid", (lap.State != "Invalid")
@@ -7674,7 +7674,7 @@ class SoloCenter extends ConfigurationItem {
 			lapData.Push("<th class=`"th-std`">" . lap.Nr . "</th>")
 			mapData.Push("<td class=`"td-std`">" . lap.Map . "</td>")
 			lapTimeData.Push("<td class=`"td-std`">" . lapTimeDisplayValue(lap.LapTime) . "</td>")
-			sectorTimesData.Push("<td class=`"td-std`">" . values2String(", ", collect(lap.SectorsTime, lapTimeDisplayValue)*) . "</td>")
+			sectorTimesData.Push("<td class=`"td-std`">" . values2String(", ", collect(lap.SectorTimes, lapTimeDisplayValue)*) . "</td>")
 
 			fuelConsumption := lap.FuelConsumption
 
@@ -7875,7 +7875,7 @@ class SoloCenter extends ConfigurationItem {
 
 		if (lap.State != "Invalid") {
 			html .= ("<tr><td><b>" . translate("Lap Time:") . "</b></td><td>" . lapTimeDisplayValue(lap.LapTime) . "</td></tr>")
-			html .= ("<tr><td><b>" . translate("Sector Times:") . "</b></td><td>" . values2String(", ", collect(lap.SectorsTime, lapTimeDisplayValue)*) . "</td></tr>")
+			html .= ("<tr><td><b>" . translate("Sector Times:") . "</b></td><td>" . values2String(", ", collect(lap.SectorTimes, lapTimeDisplayValue)*) . "</td></tr>")
 		}
 		else {
 			html .= ("<tr><td><b>" . translate("Lap Time:") . "</b></td><td>-</td></tr>")
@@ -7913,7 +7913,7 @@ class SoloCenter extends ConfigurationItem {
 		local html := "<table class=`"table-std`">"
 		local labels := [translate("Leader"), translate("Standings (Ahead)"), translate("Standings (Behind)")
 					   , translate("Track (Ahead)"), translate("Track (Behind)")]
-		local rowIndices := CaseInsenseMap("Standings.Leader", 1, "Standings.Front", 2, "Standings.Ahead", 2, "Standings.Behind", 3
+		local rowIndices := CaseInsensitiveMap("Standings.Leader", 1, "Standings.Front", 2, "Standings.Ahead", 2, "Standings.Behind", 3
 										 , "Track.Front", 4, "Track.Ahead", 4, "Track.Behind", 5)
 		local lapsDB := this.LapsDatabase
 		local rows := [1, 2, 3, 4, 5]

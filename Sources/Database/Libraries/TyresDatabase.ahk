@@ -26,7 +26,7 @@
 ;;;                         Public Constant Section                         ;;;
 ;;;-------------------------------------------------------------------------;;;
 
-global kTyresSchemas := CaseInsenseMap("Tyres.Pressures", ["Weather", "Temperature.Air", "Temperature.Track"
+global kTyresSchemas := CaseInsensitiveMap("Tyres.Pressures", ["Weather", "Temperature.Air", "Temperature.Track"
 														 , "Compound", "Compound.Color"
 														 , "Tyre.Pressure.Cold.Front.Left", "Tyre.Pressure.Cold.Front.Right"
 														 , "Tyre.Pressure.Cold.Rear.Left", "Tyre.Pressure.Cold.Rear.Right"
@@ -97,7 +97,7 @@ class TyresDatabase extends SessionDatabase {
 			local key := (simulator . "." . car . "." . track . "." . weather . "." . this.UseCommunity)
 			local useCommunity
 
-			static cache := CaseInsenseMap()
+			static cache := CaseInsensitiveMap()
 
 			if cache.Has(key)
 				return cache[key]
@@ -119,7 +119,7 @@ class TyresDatabase extends SessionDatabase {
 			local key := (simulator . "." . car . "." . track . "." . weather . "." . this.UseCommunity)
 			local useCommunity
 
-			static cache := CaseInsenseMap()
+			static cache := CaseInsensitiveMap()
 
 			if cache.Has(key)
 				return cache[key]
@@ -223,7 +223,7 @@ class TyresDatabase extends SessionDatabase {
 
 		path := (this.getSimulatorCode(simulator) . "\" . car . "\" . track . "\")
 
-		conditions := CaseInsenseMap()
+		conditions := CaseInsensitiveMap()
 
 		database := this.requireDatabase(simulator, car, track)
 
@@ -389,10 +389,10 @@ class TyresDatabase extends SessionDatabase {
 
 			for ignore, airDelta in kTemperatureDeltas {
 				for ignore, trackDelta in kTemperatureDeltas {
-					distributions := CaseInsenseMap()
+					distributions := CaseInsensitiveMap()
 
 					for index, tyre in ["FL", "FR", "RL", "RR"]
-						distributions[tyre] := CaseInsenseMap()
+						distributions[tyre] := CaseInsensitiveMap()
 
 					this.getPressureDistributions(localTyresDatabase, weather, Round(airTemperature) + airDelta, Round(trackTemperature) + trackDelta
 											    , compound, compoundColor, distributions, driver*)
@@ -402,10 +402,10 @@ class TyresDatabase extends SessionDatabase {
 													, compound, compoundColor, distributions, false)
 
 					if (distributions["FL"].Count != 0) {
-						thePressures := CaseInsenseMap()
+						thePressures := CaseInsensitiveMap()
 
 						for index, tyre in ["FL", "FR", "RL", "RR"] {
-							thePressures[tyre] := CaseInsenseMap()
+							thePressures[tyre] := CaseInsensitiveMap()
 
 							tyrePressures := distributions[tyre]
 

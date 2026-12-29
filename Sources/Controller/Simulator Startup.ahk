@@ -1781,7 +1781,7 @@ loadStartupProfiles(target, fileName := false) {
 			tools.Push(tool)
 		}
 
-		profile := CaseInsenseMap("Name", name
+		profile := CaseInsensitiveMap("Name", name
 								, "Mode", hasTeamServer ? getMultiMapValue(settings, "Profiles", name . ".Mode", "Solo") : false
 								, "Tools", values2String(",", tools*)
 								, "Units", getMultiMapValue(settings, "Profiles", name . ".Units", false)
@@ -2235,12 +2235,12 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 
 	static serverURL, serverToken, teamName, theDriverName, sessionName, teamIdentifier, driverIdentifier, sessionIdentifier
 
-	static teams := CaseInsenseMap()
-	static drivers := CaseInsenseMap()
-	static sessions := CaseInsenseMap()
+	static teams := CaseInsensitiveMap()
+	static drivers := CaseInsensitiveMap()
+	static sessions := CaseInsensitiveMap()
 
 	parseObject(properties) {
-		local result := CaseInsenseMap()
+		local result := CaseInsensitiveMap()
 		local property
 
 		properties := StrReplace(properties, "`r", "")
@@ -2255,7 +2255,7 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 	}
 
 	loadTeams(connector) {
-		local teams := CaseInsenseMap()
+		local teams := CaseInsensitiveMap()
 		local identifiers, ignore, identifier, team
 
 		try {
@@ -2275,7 +2275,7 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 	}
 
 	loadDrivers(connector, team) {
-		local drivers := CaseInsenseMap()
+		local drivers := CaseInsensitiveMap()
 		local identifiers, ignore, identifier, driver
 
 		if team {
@@ -2297,7 +2297,7 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 	}
 
 	loadSessions(connector, team) {
-		local sessions := CaseInsenseMap()
+		local sessions := CaseInsensitiveMap()
 		local identifiers, ignore, identifier, session
 
 		if team {
@@ -2344,7 +2344,7 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 				tools.Push(tool)
 			}
 
-			profile := CaseInsenseMap("Name", name
+			profile := CaseInsensitiveMap("Name", name
 									, "Mode", (hasTeamServer ? getMultiMapValue(settings, "Profiles", name . ".Mode", "Solo") : "Solo")
 									, "Tools", values2String(",", tools*)
 									, "Units", getMultiMapValue(settings, "Profiles", name . ".Units", false)
@@ -2486,7 +2486,7 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 	newProfile() {
 		local index, function
 
-		profile := CaseInsenseMap("Name", "", "Mode", "Solo", "Tools", ""
+		profile := CaseInsensitiveMap("Name", "", "Mode", "Solo", "Tools", ""
 								, "Simulator", false, "Assistant.Autonomy", "Default"
 								, "Units", allUnits()[1], "Startup", false)
 
@@ -3042,7 +3042,7 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 							drivers := loadDrivers(connector, teamIdentifier)
 						}
 						catch Any as e {
-							drivers := CaseInsenseMap()
+							drivers := CaseInsensitiveMap()
 
 							exception := e
 						}
@@ -3050,7 +3050,7 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 					else {
 						teamName := ""
 						teamIdentifier := false
-						drivers := CaseInsenseMap()
+						drivers := CaseInsensitiveMap()
 					}
 
 					if ((drivers.Count > 0) && (profilesEditorGui["profileDriverDropDown"].Value != 0)
@@ -3082,7 +3082,7 @@ editStartupProfiles(launchPadOrCommand, arguments*) {
 						sessions := loadSessions(connector, teamIdentifier)
 					}
 					catch Any as e {
-						sessions := CaseInsenseMap()
+						sessions := CaseInsensitiveMap()
 
 						exception := e
 					}

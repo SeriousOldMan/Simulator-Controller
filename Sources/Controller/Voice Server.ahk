@@ -65,7 +65,7 @@ class VoiceServer extends ConfigurationItem {
 
 	iDebug := kDebugOff
 
-	iVoiceClients := CaseInsenseMap()
+	iVoiceClients := CaseInsensitiveMap()
 	iActiveVoiceClient := false
 
 	iActivationGrammars := []
@@ -142,7 +142,7 @@ class VoiceServer extends ConfigurationItem {
 		iActivationCallback := false
 		iDeactivationCallback := false
 		iSpeakingStatusCallback := false
-		iVoiceCommands := CaseInsenseMap()
+		iVoiceCommands := CaseInsensitiveMap()
 
 		class ClientSpeechSynthesizer extends SpeechSynthesizer {
 			iVoiceClient := false

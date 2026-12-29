@@ -77,7 +77,7 @@ class RF2Plugin extends Sector397Plugin {
 	}
 
 	getPitstopActions(&allActions, &selectActions) {
-		allActions := CaseInsenseMap("NoRefuel", "No Refuel", "Refuel", "Refuel"
+		allActions := CaseInsensitiveMap("NoRefuel", "No Refuel", "Refuel", "Refuel"
 								   , "TyreCompound", "Tyre Compound"
 								   , "TyreCompoundFront", "Tyre Compound Front", "TyreCompoundRear", "Tyre Compound Rear"
 								   , "TyreAllAround", "All Around"

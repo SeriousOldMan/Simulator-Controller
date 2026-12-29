@@ -129,7 +129,7 @@ This part of the framework define a couple of convenience collection classes to 
 ## CaseSenseMap ([Collections.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Framework/Collections.ahk))
 Defines a hash map, that uses case sensitive keys. Actually the standard of the builtin *Map* class, but the name of the class documments this property.
 
-## CaseInsenseMap ([Collections.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Framework/Collections.ahk))
+## CaseInsensitiveMap ([Collections.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Framework/Collections.ahk))
 Defines a hash map, that uses case insensitive keys, which was the dfault behavior of the object properties in AutoHotkey V1.
 
 ## WeakArray ([Collections.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Framework/Collections.ahk))
@@ -141,7 +141,7 @@ Returns a (case sensitive) hash map, which returns an empty string, rather than 
 ## CaseSenseWeakMap ([Collections.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Framework/Collections.ahk))
 Synonymous to *WeakMap*.
 
-## CaseInsenseWeakMap ([Collections.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Framework/Collections.ahk))
+## CaseInsensitiveWeakMap ([Collections.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Framework/Collections.ahk))
 Adds the case insensitive property to "WeakMap*.
 
 ***

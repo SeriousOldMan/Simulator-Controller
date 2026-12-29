@@ -67,7 +67,7 @@ class SpeechSynthesizer {
 	iPitch := 0
 	iVolume := 100
 
-	iCache := CaseInsenseMap()
+	iCache := CaseInsensitiveMap()
 	iCacheDirectory := false
 
 	static sElevenLabsSampleFrequency := false
@@ -1734,7 +1734,7 @@ class SpeechSynthesizer {
 	static correctENGrammar(text) {
 		local word, count
 
-		static numerals := CaseInsenseMap("lap", ["lap", "laps"]					; lap
+		static numerals := CaseInsensitiveMap("lap", ["lap", "laps"]					; lap
 										, "second", ["second", "seconds"]			; second
 										, "minute", ["minute", "minutes"]			; minute
 										, "position", ["position", "positions"]		; position
@@ -1770,7 +1770,7 @@ class SpeechSynthesizer {
 	static correctDEGrammar(text) {
 		local word, count
 
-		static numerals := CaseInsenseMap("runde", ["Runde", "Runden"]					; lap
+		static numerals := CaseInsensitiveMap("runde", ["Runde", "Runden"]					; lap
 										, "sekunde", ["Sekunde", "Sekunden"]			; second
 										, "minute", ["Minute", "Minuten"]				; minute
 										, "position", ["Position", "Positionen"]		; position

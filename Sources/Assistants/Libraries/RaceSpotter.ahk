@@ -134,8 +134,8 @@ class CarInfo {
 	iSectorTimes := [[], [], []]
 	iBestLapTime := false
 
-	iDeltas := CaseInsenseMap()
-	iLastDeltas := CaseInsenseMap()
+	iDeltas := CaseInsensitiveMap()
+	iLastDeltas := CaseInsensitiveMap()
 
 	iTrackAheadDelta := false
 	iTrackBehindDelta := false
@@ -435,8 +435,8 @@ class CarInfo {
 	}
 
 	reset(full := false) {
-		this.iDeltas := CaseInsenseMap()
-		this.iLastDeltas := CaseInsenseMap()
+		this.iDeltas := CaseInsensitiveMap()
+		this.iLastDeltas := CaseInsensitiveMap()
 
 		if full {
 			iLapTimes := []
@@ -582,8 +582,8 @@ class PositionInfo {
 	iBaseLap := false
 	iObserved := ""
 
-	iInitialLaps := CaseInsenseMap()
-	iInitialDeltas := CaseInsenseMap()
+	iInitialLaps := CaseInsensitiveMap()
+	iInitialDeltas := CaseInsensitiveMap()
 
 	iReported := false
 
@@ -828,8 +828,8 @@ class PositionInfo {
 			this.iBaseLap := this.Car.LastLap
 		}
 
-		this.iInitialLaps := CaseInsenseMap()
-		this.iInitialDeltas := CaseInsenseMap()
+		this.iInitialLaps := CaseInsensitiveMap()
+		this.iInitialDeltas := CaseInsensitiveMap()
 
 		if !full {
 			this.iInitialLaps[sector] := this.Car.LastLap
@@ -893,14 +893,14 @@ class RaceSpotter extends GridRaceAssistant {
 	iNextDriverUpdate := 0
 
 	iLastDeltaInformationLap := 0
-	iPositionInfos := CaseInsenseMap()
-	iTacticalAdvices := CaseInsenseMap()
-	iSessionInfos := CaseInsenseMap()
+	iPositionInfos := CaseInsensitiveMap()
+	iTacticalAdvices := CaseInsensitiveMap()
+	iSessionInfos := CaseInsensitiveMap()
 
 	iDriverCar := false
-	iOtherCars := CaseInsenseMap()
+	iOtherCars := CaseInsensitiveMap()
 	iAllCars := false
-	iPositions := CaseInsenseWeakMap()
+	iPositions := CaseInsensitiveWeakMap()
 
 	iFocusedCar := kUndefined
 
@@ -1461,7 +1461,7 @@ class RaceSpotter extends GridRaceAssistant {
 
 	updateCarInfos(lastLap, sector, positions) {
 		local knowledgeBase := this.KnowledgeBase
-		local activeCars := CaseInsenseMap()
+		local activeCars := CaseInsensitiveMap()
 		local driver, otherCars, car, carNr, cInfo, carLaps
 		local ignore, carID
 
@@ -2525,8 +2525,8 @@ class RaceSpotter extends GridRaceAssistant {
 		static nextPodiumWarning := false
 		static nextFightWarning := false
 
-		static fasterClasses := CaseInsenseMap()
-		static slowerClasses := CaseInsenseMap()
+		static fasterClasses := CaseInsensitiveMap()
+		static slowerClasses := CaseInsensitiveMap()
 
 		carsBehind := choose(this.getCarsBehind(), (c) => ((c.Class != class) && c.isFaster() && !slowerClasses.Has(c.Class)))
 
@@ -3955,7 +3955,7 @@ class RaceSpotter extends GridRaceAssistant {
 
 	initializeAnnouncements() {
 		local configuration := this.Configuration
-		local announcements := CaseInsenseMap()
+		local announcements := CaseInsensitiveMap()
 		local ignore, key, default
 
 		for ignore, key in ["TacticalAdvices", "SideProximity", "RearProximity", "YellowFlags", "BlueFlags"
@@ -3976,11 +3976,11 @@ class RaceSpotter extends GridRaceAssistant {
 	}
 
 	initializeTacticalAdvices(full := true) {
-		this.TacticalAdvices := CaseInsenseMap()
+		this.TacticalAdvices := CaseInsensitiveMap()
 	}
 
 	initializeSessionInfos(full := true) {
-		local sessionInfos := CaseInsenseMap()
+		local sessionInfos := CaseInsensitiveMap()
 		local key, value, ignore, candidate
 
 		static retainedInfos := ["StartSummary", "HalfTime", "BestLap", "BestSpeed"]
@@ -3997,8 +3997,8 @@ class RaceSpotter extends GridRaceAssistant {
 
 	initializeHistory(full := true) {
 		this.iDriverCar := false
-		this.OtherCars := CaseInsenseMap()
-		this.PositionInfos := CaseInsenseMap()
+		this.OtherCars := CaseInsensitiveMap()
+		this.PositionInfos := CaseInsensitiveMap()
 		this.iAllCars := false
 		this.iLastDeltaInformationLap := 0
 		this.iLastPenalty := false
@@ -4565,7 +4565,7 @@ class RaceSpotter extends GridRaceAssistant {
 		local count := getMultiMapValue(data, "Position Data", "Car.Count", 0)
 		local notAlone := (count > 1)
 		local carPositions := []
-		local positions := CaseInsenseWeakMap()
+		local positions := CaseInsensitiveWeakMap()
 		local trackAhead := false
 		local trackBehind := false
 		local standingsAhead := false
@@ -4577,7 +4577,7 @@ class RaceSpotter extends GridRaceAssistant {
 		local classes, class, carClassPositions, ignore, sectorTimes
 
 		if (driver && count) {
-			classes := CaseInsenseMap()
+			classes := CaseInsensitiveMap()
 			carClassPositions := []
 
 			loop count {

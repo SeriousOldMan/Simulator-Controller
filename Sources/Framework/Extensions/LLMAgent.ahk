@@ -103,7 +103,7 @@ class AgentBooster extends LLMBooster {
 			local instructions, ignore, instrLanguage, directory, key, value
 
 			if !this.iInstructions {
-				instructions := CaseInsenseMap()
+				instructions := CaseInsensitiveMap()
 
 				for ignore, directory in [kResourcesDirectory . "Instructions\", kUserHomeDirectory . "Instructions\"]
 					loop Files (directory . "Agent Booster.instructions.*") {

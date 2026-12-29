@@ -214,7 +214,7 @@ class WinHTTPRequest extends WinHttpRequest._Call {
     }
 
     static _Mime(extension) {
-        static mime := CaseInsenseMap("7z", "application/x-7z-compressed"
+        static mime := CaseInsensitiveMap("7z", "application/x-7z-compressed"
                                     , "gif", "image/gif"
                                     , "jpg", "image/jpeg"
                                     , "json", "application/json"

@@ -36,7 +36,7 @@ class ConfiguratorPanel extends ConfigurationItem {
 	iEditor := false
 	iWindow := false
 
-	iValues := CaseInsenseWeakMap()
+	iValues := CaseInsensitiveWeakMap()
 
 	Editor {
 		Get {

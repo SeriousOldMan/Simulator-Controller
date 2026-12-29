@@ -29,7 +29,7 @@ class GeneralStepWizard extends ControllerPreviewStepWizard {
 	iLaunchApplicationsListView := false
 
 	iModeSelectors := []
-	iLaunchApplications := CaseInsenseWeakMap()
+	iLaunchApplications := CaseInsensitiveWeakMap()
 
 	iPendingApplicationRegistration := false
 	iPendingFunctionRegistration := false
@@ -397,7 +397,7 @@ class GeneralStepWizard extends ControllerPreviewStepWizard {
 		this.iVoiceControlWidgets := []
 
 		this.iModeSelectors := []
-		this.iLaunchApplications := CaseInsenseWeakMap()
+		this.iLaunchApplications := CaseInsensitiveWeakMap()
 	}
 
 	showPage(page) {
@@ -547,7 +547,7 @@ class GeneralStepWizard extends ControllerPreviewStepWizard {
 		local application, function, row, column, ignore, section, application, descriptor
 
 		if load
-			this.iLaunchApplications := CaseInsenseWeakMap()
+			this.iLaunchApplications := CaseInsensitiveWeakMap()
 
 		this.iLaunchApplicationsListView.Delete()
 

@@ -165,7 +165,7 @@ requestShareSessionDatabaseConsent() {
 				if (getFileNames("Consent.*", kTranslationsDirectory).Length > 0)
 					result := consentDialog(id, consent)
 				else {
-					result := CaseInsenseMap()
+					result := CaseInsensitiveMap()
 
 					result["TyrePressures"] := "Retry"
 					result["TyreWears"] := "Retry"

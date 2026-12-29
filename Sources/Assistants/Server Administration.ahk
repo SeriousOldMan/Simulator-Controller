@@ -97,8 +97,8 @@ administrationEditor(configurationOrCommand, arguments*) {
 
 	static connector := false
 	static done := false
-	static accounts := CaseInsenseMap()
-	static tasks := CaseInsenseMap()
+	static accounts := CaseInsensitiveMap()
+	static tasks := CaseInsensitiveMap()
 	static account := false
 
 	static token := false
@@ -106,7 +106,7 @@ administrationEditor(configurationOrCommand, arguments*) {
 	static keepAliveTask := false
 
 	parseObject(properties) {
-		local result := CaseInsenseMap()
+		local result := CaseInsensitiveMap()
 		local property
 
 		properties := StrReplace(properties, "`r", "")
@@ -143,7 +143,7 @@ administrationEditor(configurationOrCommand, arguments*) {
 	}
 
 	loadAccounts(connector, listView) {
-		local accounts := CaseInsenseMap()
+		local accounts := CaseInsensitiveMap()
 		local ignore, identifier, account, index
 
 		listView.Delete()
@@ -376,7 +376,7 @@ administrationEditor(configurationOrCommand, arguments*) {
 			else if (arguments[1] = "TasksLoad") {
 				administrationEditor(kEvent, "TasksReset")
 
-				tasks := CaseInsenseMap()
+				tasks := CaseInsensitiveMap()
 
 				for ignore, identifier in string2Values(";", connector.GetAllTasks()) {
 					task := parseObject(connector.GetTask(identifier))

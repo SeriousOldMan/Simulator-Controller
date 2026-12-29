@@ -26,7 +26,7 @@ class ApplicationsStepWizard extends StepWizard {
 	saveToConfiguration(configuration) {
 		local wizard := this.SetupWizard
 		local definition := this.Definition
-		local groups := CaseInsenseMap()
+		local groups := CaseInsensitiveMap()
 		local simulators := []
 		local stdApplications := []
 		local ignore, applications, theApplication, descriptor, exePath, workingDirectory, hooks, group
@@ -349,7 +349,7 @@ class ApplicationsStepWizard extends StepWizard {
 		local wizard := this.SetupWizard
 		local column := ((page == 1) ? 1 : 2)
 		local listView := ((page == 1) ? this.iSimulatorsListView : this.iApplicationsListView)
-		local checked := CaseInsenseMap()
+		local checked := CaseInsensitiveMap()
 		local row := 0
 		local name
 

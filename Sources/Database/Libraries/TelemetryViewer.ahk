@@ -653,7 +653,7 @@ class TelemetryViewer {
 
 	iData := Cache(4)
 
-	iLayouts := CaseInsenseMap()
+	iLayouts := CaseInsensitiveMap()
 	iSelectedLayout := false
 
 	iTelemetryCache := Cache(2)
@@ -942,7 +942,7 @@ class TelemetryViewer {
 
 	loadLayouts() {
 		local configuration := readMultiMap(kUserConfigDirectory . "Telemetry.layouts")
-		local layouts := CaseInsenseMap()
+		local layouts := CaseInsensitiveMap()
 		local name, definition, ignore, button, clusterCount
 
 		if (configuration.Count > 0)
@@ -971,7 +971,7 @@ class TelemetryViewer {
 				}
 
 		if (layouts.Count = 0)
-			layouts := CaseInsenseMap(translate("Standard")
+			layouts := CaseInsensitiveMap(translate("Standard")
 									, {Name: translate("Standard")
 									 , WidthZoom: 100, HeightZoom: 100
 									 , Cluster: 1
@@ -2794,7 +2794,7 @@ class SuspensionInspector {
 					, "#b82e2e", "#316395", "#994499", "#22aa99", "#aaaa11", "#6633cc", "#e67300", "#8b0707"
 					, "#651067", "#329262", "#5574a6", "#3b3eac", "#b77322", "#16d620", "#b91383", "#f4359e"
 					, "#9c5935", "#a9c413", "#2a778d", "#668d1c", "#bea413", "#0c5922", "#743411"]
-	static WheelTypes := CaseInsenseMap("FrontLeft", "FL", "FrontRight", "FR"
+	static WheelTypes := CaseInsensitiveMap("FrontLeft", "FL", "FrontRight", "FR"
 									  , "RearLeft", "RL", "RearRight", "RR"
 									  , "Front Left", "FL", "Front Right", "FR"
 									  , "Rear Left", "RL", "Rear Right", "RR"
@@ -3366,7 +3366,7 @@ class SuspensionInspector {
 		local position, index, rowIndex, startIndex, endIndex, distance, lastDistance, startDistance, count, skip
 		local flLSCount, flHSCount, frLSCount, frHSCount, rlLSCount, rlHSCount, rrLSCount, rrHSCount
 
-		static valueTypes := CaseInsenseMap("Deflection", "mm", "Velocity", "mm/s", "Acceleration", "m/s²")
+		static valueTypes := CaseInsensitiveMap("Deflection", "mm", "Velocity", "mm/s", "Acceleration", "m/s²")
 		static drawerCache := Cache(10)
 
 		if drawerCache.Has(key) {

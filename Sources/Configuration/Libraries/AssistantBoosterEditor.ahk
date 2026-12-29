@@ -50,7 +50,7 @@ class AssistantBoosterEditor extends ConfiguratorPanel {
 
 	iBoosters := ["Speaker", "Listener", "Conversation", "Agent"]
 
-	iProviderConfigurations := CaseInsenseMap()
+	iProviderConfigurations := CaseInsensitiveMap()
 	iCurrentConversationProvider := false
 	iCurrentAgentProvider := false
 
@@ -427,7 +427,7 @@ class AssistantBoosterEditor extends ConfiguratorPanel {
 		local service, ignore, provider, setting, providerConfiguration
 		local serviceURL, serviceKey, model
 
-		static defaults := CaseInsenseWeakMap("ConversationServiceURL", false, "ConversationModel", ""
+		static defaults := CaseInsensitiveWeakMap("ConversationServiceURL", false, "ConversationModel", ""
 											, "ConversationMaxTokens", 2048
 											, "Speaker", true, "SpeakerTemperature", 0.5, "SpeakerProbability", 0.5
 											, "Listener", false, "ListenerMode", "Unknown", "ListenerTemperature", 0.5
@@ -444,7 +444,7 @@ class AssistantBoosterEditor extends ConfiguratorPanel {
 		this.iCurrentConversationProvider := (service ? string2Values("|", service)[1] : false)
 
 		for ignore, provider in this.Providers {
-			providerConfiguration := CaseInsenseMap()
+			providerConfiguration := CaseInsensitiveMap()
 
 			if (provider = this.iCurrentConversationProvider) {
 				providerConfiguration["Model"] := getMultiMapValue(configuration, "Conversation Booster", this.Assistant . ".Model", defaults["Model"])
@@ -524,7 +524,7 @@ class AssistantBoosterEditor extends ConfiguratorPanel {
 		this.iCurrentAgentProvider := (service ? string2Values("|", service)[1] : false)
 
 		for ignore, provider in concatenate(["Rules"], this.Providers) {
-			providerConfiguration := CaseInsenseMap()
+			providerConfiguration := CaseInsensitiveMap()
 
 			if (provider = this.iCurrentAgentProvider) {
 				providerConfiguration["Model"] := getMultiMapValue(configuration, "Agent Booster", this.Assistant . ".Model", defaults["Model"])
@@ -1305,7 +1305,7 @@ class CallbacksEditor {
 	iSelectedCallback := false
 	iSelectedParameter := false
 
-	iDeletedCallbacks := CaseInsenseMap()
+	iDeletedCallbacks := CaseInsensitiveMap()
 
 	class CallbacksEditorWindow extends Window {
 		iCallbacksEditor := false
@@ -2552,7 +2552,7 @@ class CallbacksEditor {
 		local callbacks := []
 		local active, disabled, ignore, type, callback, descriptor, parameters, theCallback, fileName, message, category
 
-		this.iDeletedCallbacks := CaseInsenseMap()
+		this.iDeletedCallbacks := CaseInsensitiveMap()
 
 		addMultiMapValues(configuration, readMultiMap(kUserHomeDirectory . "Actions\" . this.Assistant . extension))
 

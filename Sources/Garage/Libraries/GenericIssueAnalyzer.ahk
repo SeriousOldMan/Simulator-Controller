@@ -60,11 +60,11 @@ class GenericIssueAnalyzer extends IssueAnalyzer {
 	iWaterTemperature := [80, 90, 100]
 	iOilTemperature := [80, 90, 100]
 
-	iBottomOutThresholds := CaseInsenseMap("Light", 5, "Medium", 10, "Heavy", 15)
+	iBottomOutThresholds := CaseInsensitiveMap("Light", 5, "Medium", 10, "Heavy", 15)
 	iReleaseThreshold := 0.2
 	iBottomOutDuration := 30
 	iBottomOutGap := 100
-	iSamplerSettings := CaseInsenseMap("Samples", 2, "Deflection", 5, "Acceleration", 2)
+	iSamplerSettings := CaseInsensitiveMap("Samples", 2, "Deflection", 5, "Acceleration", 2)
 
 	iAcousticFeedback := true
 
@@ -410,7 +410,7 @@ class GenericIssueAnalyzer extends IssueAnalyzer {
 			if this.iIssueCollector
 				return (this.iLastHandling := this.iIssueCollector.Handling)
 			else if !this.iLastHandling {
-				this.iLastHandling := CaseInsenseMap()
+				this.iLastHandling := CaseInsensitiveMap()
 				this.iLastHandling.Default := []
 			}
 
@@ -427,7 +427,7 @@ class GenericIssueAnalyzer extends IssueAnalyzer {
 			if this.iIssueCollector
 				return (this.iLastSuspension := this.iIssueCollector.Suspension)
 			else if !this.iLastSuspension {
-				this.iLastSuspension := CaseInsenseMap()
+				this.iLastSuspension := CaseInsensitiveMap()
 				this.iLastSuspension.Default := []
 			}
 
@@ -631,8 +631,8 @@ class GenericIssueAnalyzer extends IssueAnalyzer {
 		if issues {
 			workbench := this.Workbench
 			characteristicLabels := getMultiMapValues(workbench.Definition, "Workbench.Characteristics.Labels")
-			severities := CaseInsenseMap("Light", 33, "Medium", 50, "Heavy", 66)
-			characteristics := CaseInsenseMap()
+			severities := CaseInsensitiveMap("Light", 33, "Medium", 50, "Heavy", 66)
+			characteristics := CaseInsensitiveMap()
 			maxFrequency := 0
 
 			workbench.clearCharacteristics()
@@ -793,7 +793,7 @@ class GenericIssueAnalyzer extends IssueAnalyzer {
 		local tyreOITemperatureDifferences := [[], [], [], []]
 		local waterTemperatures := []
 		local oilTemperatures := []
-		local issues := CaseInsenseMap()
+		local issues := CaseInsensitiveMap()
 
 		getTemperatures(category, temperatures) {
 			local ignore, sample
@@ -2285,8 +2285,8 @@ runCalibrator(commandOrAnalyzer, *) {
 	static analyzer := false
 	static state := "Start"
 
-	static cleanValues := CaseInsenseMap()
-	static overValues := CaseInsenseMap()
+	static cleanValues := CaseInsensitiveMap()
+	static overValues := CaseInsensitiveMap()
 
 	if (commandOrAnalyzer == kCancel) {
 		analyzer.stopIssueAnalyzer()
@@ -2330,8 +2330,8 @@ runCalibrator(commandOrAnalyzer, *) {
 		state := "Start"
 		result := false
 
-		cleanValues := CaseInsenseMap()
-		overValues := CaseInsenseMap()
+		cleanValues := CaseInsensitiveMap()
+		overValues := CaseInsensitiveMap()
 
 		calibratorGui := Window({Descriptor: "Setup Workbench.Calibrator", Options: "0x400000"})
 

@@ -24,10 +24,10 @@ class SimulatorsStepWizard extends ActionsStepWizard {
 	iSimulators := []
 	iCurrentSimulator := false
 
-	iSimulatorMFDKeys := CaseInsenseMap()
+	iSimulatorMFDKeys := CaseInsensitiveMap()
 	iControllerWidgets := []
 
-	iCachedActions := CaseInsenseMap()
+	iCachedActions := CaseInsensitiveMap()
 	iCachedSimulator := false
 
 	Pages {
@@ -240,9 +240,9 @@ class SimulatorsStepWizard extends ActionsStepWizard {
 	reset() {
 		super.reset()
 
-		this.iSimulatorMFDKeys := CaseInsenseMap()
+		this.iSimulatorMFDKeys := CaseInsensitiveMap()
 		this.iControllerWidgets := []
-		this.iCachedActions := CaseInsenseMap()
+		this.iCachedActions := CaseInsensitiveMap()
 		this.iCachedSimulator := false
 	}
 
@@ -300,7 +300,7 @@ class SimulatorsStepWizard extends ActionsStepWizard {
 			simulator := this.iCurrentSimulator
 
 		if (simulator != this.iCachedSimulator) {
-			this.iCachedActions := CaseInsenseMap()
+			this.iCachedActions := CaseInsensitiveMap()
 
 			this.iCachedSimulator := simulator
 		}
@@ -372,7 +372,7 @@ class SimulatorsStepWizard extends ActionsStepWizard {
 		local subAction, isInformationRequest, label, isToggle, isBinary, isDial, onLabel, offLabel
 
 		if load {
-			this.iCachedActions := CaseInsenseMap()
+			this.iCachedActions := CaseInsensitiveMap()
 
 			this.clearActionFunctions()
 		}
@@ -489,7 +489,7 @@ class SimulatorsStepWizard extends ActionsStepWizard {
 		local function, action, mode, modeFunctions, ignore
 
 		for ignore, mode in ["Pitstop", "Assistant"] {
-			modeFunctions := CaseInsenseMap()
+			modeFunctions := CaseInsensitiveMap()
 
 			for ignore, action in this.getActions(mode, simulator)
 				if wizard.simulatorActionAvailable(simulator, mode, action) {

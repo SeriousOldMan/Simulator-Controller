@@ -44,7 +44,7 @@ class AbstractTranslations {
 	Code := "EN"
 	Language := "English"
 
-	Translations := CaseInsenseMap()
+	Translations := CaseInsensitiveMap()
 
 	Errors := []
 

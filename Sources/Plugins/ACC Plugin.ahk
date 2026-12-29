@@ -265,7 +265,7 @@ class ACCPlugin extends RaceAssistantSimulatorPlugin {
 	}
 
 	getPitstopActions(&allActions, &selectActions) {
-		allActions := CaseInsenseMap("Strategy", "Strategy", "NoRefuel", "No Refuel", "Refuel", "Refuel"
+		allActions := CaseInsensitiveMap("Strategy", "Strategy", "NoRefuel", "No Refuel", "Refuel", "Refuel"
 								   , "TyreChange", "Change Tyres", "TyreSet", "Tyre Set"
 								   , "TyreCompound", "Tyre Compound", "TyreAllAround", "All Around"
 								   , "TyreFrontLeft", "Front Left", "TyreFrontRight", "Front Right", "TyreRearLeft", "Rear Left", "TyreRearRight", "Rear Right"
@@ -1825,7 +1825,7 @@ class ACCPlugin extends RaceAssistantSimulatorPlugin {
 										blister := Round(wearState["blister"], 2)
 										flatSpot := Round(wearState["flatSpot"], 2)
 
-										tyreStates.Push(CaseInsenseMap("Tyre", tyre, "Tread", tread, "Wear", wear
+										tyreStates.Push(CaseInsensitiveMap("Tyre", tyre, "Tread", tread, "Wear", wear
 																	 , "Grain", grain, "Blister", blister, "FlatSpot", flatSpot, "Marbles", marbles))
 									}
 

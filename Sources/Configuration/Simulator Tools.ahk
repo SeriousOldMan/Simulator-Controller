@@ -52,7 +52,7 @@
 global kToolsConfigurationFile := "Simulator Tools.ini"
 global kToolsTargetsFile := "Simulator Tools.targets"
 
-global kUpdateMessages := CaseInsenseMap("updateTranslations", "Updating translations to "
+global kUpdateMessages := CaseInsensitiveMap("updateTranslations", "Updating translations to "
 									   , "updatePluginLabels", "Updating plugin labels to "
 									   , "updateActionLabels", "Updating action labels to "
 									   , "updateActionIcons", "Updating action icons to "
@@ -91,10 +91,10 @@ global gSplashScreen := false
 
 global gTargetsCount := 0
 
-global gUpdateSettings := CaseInsenseWeakMap()
-global gCleanupSettings := CaseInsenseWeakMap()
-global gCopySettings := CaseInsenseWeakMap()
-global gBuildSettings := CaseInsenseWeakMap()
+global gUpdateSettings := CaseInsensitiveWeakMap()
+global gCleanupSettings := CaseInsensitiveWeakMap()
+global gCopySettings := CaseInsensitiveWeakMap()
+global gBuildSettings := CaseInsensitiveWeakMap()
 
 global gProgressCount := 0
 
@@ -1222,10 +1222,10 @@ readToolsConfiguration(&updateSettings, &cleanupSettings, &copySettings, &buildS
 	local updateConfiguration := readMultiMap(getFileName("UPDATES", kUserConfigDirectory))
 	local target, rule
 
-	updateSettings := CaseInsenseWeakMap()
-	cleanupSettings := CaseInsenseWeakMap()
-	copySettings := CaseInsenseWeakMap()
-	buildSettings := CaseInsenseWeakMap()
+	updateSettings := CaseInsensitiveWeakMap()
+	cleanupSettings := CaseInsensitiveWeakMap()
+	copySettings := CaseInsensitiveWeakMap()
+	buildSettings := CaseInsensitiveWeakMap()
 
 	for target, rule in getMultiMapValues(targets, "Update")
 		if !getMultiMapValue(updateConfiguration, "Processed", target, false)
@@ -2852,8 +2852,8 @@ updateConfigurationForV455() {
 }
 
 updateConfigurationForV452() {
-	local tempValues := CaseInsenseMap()
-	local newValues := CaseInsenseMap()
+	local tempValues := CaseInsensitiveMap()
+	local newValues := CaseInsensitiveMap()
 	local settings, key, value, found
 
 	updateConfigurationForV451()
@@ -4165,13 +4165,13 @@ startupSimulatorTools() {
 			updateOnly := true
 
 	if updateOnly {
-		gCleanupSettings := CaseInsenseMap()
-		gCopySettings := CaseInsenseMap()
-		gBuildSettings := CaseInsenseMap()
+		gCleanupSettings := CaseInsensitiveMap()
+		gCopySettings := CaseInsensitiveMap()
+		gBuildSettings := CaseInsensitiveMap()
 	}
 	else {
 		if !FileExist(kAHKDirectory)
-			gBuildSettings := CaseInsenseMap()
+			gBuildSettings := CaseInsensitiveMap()
 
 		if (!FileExist(getFileName(kToolsConfigurationFile, kUserConfigDirectory, kConfigDirectory)) || GetKeyState("Ctrl"))
 			if !editTargets()

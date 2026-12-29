@@ -720,7 +720,7 @@ class AssistantsStepWizard extends ActionsStepWizard {
 
 	saveAssistantActions(assistant) {
 		local wizard := this.SetupWizard
-		local functions := CaseInsenseMap()
+		local functions := CaseInsensitiveMap()
 		local function, ignore, action
 
 		for ignore, action in this.getActions()

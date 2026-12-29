@@ -186,7 +186,7 @@ class ACCUDPProvider {
 			catch Any as exception {
 				logError(exception, true)
 
-				accUdpConfig := CaseInsenseMap()
+				accUdpConfig := CaseInsensitiveMap()
 			}
 
 			try {

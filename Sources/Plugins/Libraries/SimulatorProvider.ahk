@@ -150,7 +150,7 @@ class SimulatorProvider {
 	__New(car, track) {
 		local key
 
-		static patternCache := CaseInsenseMap()
+		static patternCache := CaseInsensitiveMap()
 
 		car := SessionDatabase.getCarCode(this.Simulator, car)
 		track := SessionDatabase.getTrackCode(this.Simulator, track)
@@ -633,8 +633,8 @@ callSimulator(simulator, options := "", protocol?) {
 	local connector, curWorkingDir, buf, arguments, callOptions, theProtocols
 
 	static defaultProtocol := false
-	static protocols := CaseInsenseMap()
-	static connectors := CaseInsenseMap()
+	static protocols := CaseInsensitiveMap()
+	static connectors := CaseInsensitiveMap()
 	static dataIndex := 0
 
 	if !defaultProtocol {

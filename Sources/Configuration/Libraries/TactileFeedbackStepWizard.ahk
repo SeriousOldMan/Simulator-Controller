@@ -24,7 +24,7 @@ class TactileFeedbackStepWizard extends ActionsStepWizard {
 	iPedalEffectsList := false
 	iChassisEffectsList := false
 
-	iCachedActions := CaseInsenseMap()
+	iCachedActions := CaseInsensitiveMap()
 
 	Pages {
 		Get {
@@ -192,9 +192,9 @@ class TactileFeedbackStepWizard extends ActionsStepWizard {
 	reset() {
 		super.reset()
 
-		this.iPedalEffectsList := CaseInsenseMap()
-		this.iChassisEffectsList := CaseInsenseMap()
-		this.iCachedActions := CaseInsenseMap()
+		this.iPedalEffectsList := CaseInsensitiveMap()
+		this.iChassisEffectsList := CaseInsensitiveMap()
+		this.iCachedActions := CaseInsensitiveMap()
 	}
 
 	savePage(page) {
@@ -280,7 +280,7 @@ class TactileFeedbackStepWizard extends ActionsStepWizard {
 		local label, isBinary, onLabel, offLabel
 
 		if load {
-			this.iCachedActions := CaseInsenseMap()
+			this.iCachedActions := CaseInsensitiveMap()
 
 			this.clearActionFunctions()
 
@@ -400,7 +400,7 @@ class TactileFeedbackStepWizard extends ActionsStepWizard {
 		local function, action, ignore, mode, modeFunctions
 
 		for ignore, mode in this.getModes() {
-			modeFunctions := CaseInsenseMap()
+			modeFunctions := CaseInsensitiveMap()
 
 			for ignore, action in this.getActions(mode)
 				if wizard.moduleActionAvailable("Tactile Feedback", mode, action) {

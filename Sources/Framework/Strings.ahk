@@ -150,7 +150,7 @@ values2String(delimiter, values*) {
 }
 
 string2Map(elementSeparator, valueSeparator, text) {
-	local result := CaseInsenseMap()
+	local result := CaseInsensitiveMap()
 	local ignore, keyValue
 
 	for ignore, keyValue in string2Values(elementSeparator, text) {

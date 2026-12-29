@@ -48,7 +48,7 @@ class RaceAssistantPlugin extends ControllerPlugin {
 	static sDriverWasActive := false
 	static sInPit := false
 	static sFinish := false
-	static sSettings := CaseInsenseMap()
+	static sSettings := CaseInsensitiveMap()
 
 	static sTeamServer := kUndefined
 	static sTeamSession := false
@@ -56,7 +56,7 @@ class RaceAssistantPlugin extends ControllerPlugin {
 
 	static sSimulator := false
 
-	static sCollectData := CaseInsenseMap()
+	static sCollectData := CaseInsensitiveMap()
 
 	static sLanguageStats := false
 
@@ -1069,7 +1069,7 @@ class RaceAssistantPlugin extends ControllerPlugin {
 		}
 
 		if !RaceAssistantPlugin.sLanguageStats {
-			RaceAssistantPlugin.sLanguageStats := CaseInsenseMap()
+			RaceAssistantPlugin.sLanguageStats := CaseInsensitiveMap()
 
 			Task.startTask(() {
 				local usage := readMultiMap(kUserHomeDirectory . "Diagnostics\Usage.stat")

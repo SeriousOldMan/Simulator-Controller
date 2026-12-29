@@ -32,7 +32,7 @@ global kRaceStrategistPlugin := "Race Strategist"
 ;;;-------------------------------------------------------------------------;;;
 
 class RaceStrategistPlugin extends RaceAssistantPlugin {
-	static kLapDataSchemas := CaseInsenseMap("Telemetry", ["Lap", "Simulator", "Car", "Track", "Weather", "Temperature.Air", "Temperature.Track"
+	static kLapDataSchemas := CaseInsensitiveMap("Telemetry", ["Lap", "Simulator", "Car", "Track", "Weather", "Temperature.Air", "Temperature.Track"
 														 , "Fuel.Consumption", "Fuel.Remaining", "LapTime", "Pitstop", "Map", "TC", "ABS"
 														 , "Compound", "Compound.Color", "Tyre.Laps", "Pressures", "Temperatures", "Wear", "State"
 														 , "Engine.Temperature.Water", "Engine.Temperature.Oil", "BB"])

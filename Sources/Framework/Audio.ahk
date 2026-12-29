@@ -70,7 +70,7 @@ getAudioSettings(name, type := "Output", default := false) {
 
 	if requireAudioConfiguration() {
 		if (!settings || (lastModTime != gAudioConfigurationModTime))
-			settings := CaseInsenseMap()
+			settings := CaseInsensitiveMap()
 
 		simulator := (gAudioConfigurationMode ? gAudioConfigurationMode[1] : false)
 		session := (gAudioConfigurationMode ? gAudioConfigurationMode[2] : false)

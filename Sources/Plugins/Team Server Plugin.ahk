@@ -44,7 +44,7 @@ class TeamServerPlugin extends ControllerPlugin {
 	iConnection := false
 	iLastMessage := ""
 
-	iState := CaseInsenseMap()
+	iState := CaseInsensitiveMap()
 
 	iSimulator := false
 	iCar := false
@@ -58,7 +58,7 @@ class TeamServerPlugin extends ControllerPlugin {
 	iSession := false
 	iSessionName := ""
 
-	iCachedObjects := CaseInsenseMap()
+	iCachedObjects := CaseInsensitiveMap()
 
 	iDriverForname := false
 	iDriverSurname := false
@@ -67,7 +67,7 @@ class TeamServerPlugin extends ControllerPlugin {
 	iTeamServerEnabled := false
 
 	iSessionActive := false
-	iLapData := CaseInsenseMap("Telemetry", CaseInsenseMap(), "Positions", CaseInsenseMap())
+	iLapData := CaseInsensitiveMap("Telemetry", CaseInsensitiveMap(), "Positions", CaseInsensitiveMap())
 
 	iTelemetryCollector := false
 	iTelemetryDirectory := false
@@ -677,7 +677,7 @@ class TeamServerPlugin extends ControllerPlugin {
 	}
 
 	parseObject(properties) {
-		local result := CaseInsenseMap()
+		local result := CaseInsensitiveMap()
 		local property
 
 		properties := StrReplace(properties, "`r", "")
@@ -738,7 +738,7 @@ class TeamServerPlugin extends ControllerPlugin {
 		this.setSession(team, driver, session)
 
 		this.LastMessage := ""
-		this.iCachedObjects := CaseInsenseMap()
+		this.iCachedObjects := CaseInsensitiveMap()
 
 		this.keepAlive()
 
@@ -775,7 +775,7 @@ class TeamServerPlugin extends ControllerPlugin {
 
 			this.LastMessage := ""
 
-			this.iCachedObjects := CaseInsenseMap()
+			this.iCachedObjects := CaseInsensitiveMap()
 
 			this.keepAlive()
 		}
@@ -871,7 +871,7 @@ class TeamServerPlugin extends ControllerPlugin {
 				logMessage(kLogDebug, "Starting team session: " . car . ", " . track)
 
 			try {
-				this.iLapData := CaseInsenseMap("Telemetry", CaseInsenseMap(), "Positions", CaseInsenseMap())
+				this.iLapData := CaseInsensitiveMap("Telemetry", CaseInsensitiveMap(), "Positions", CaseInsensitiveMap())
 				this.iSimulator := simulator
 				this.iCar := car
 				this.iTrack := track
@@ -946,7 +946,7 @@ class TeamServerPlugin extends ControllerPlugin {
 			}
 		}
 
-		this.iLapData := CaseInsenseMap("Telemetry", CaseInsenseMap(), "Positions", CaseInsenseMap())
+		this.iLapData := CaseInsensitiveMap("Telemetry", CaseInsensitiveMap(), "Positions", CaseInsensitiveMap())
 		this.iSessionActive := false
 		this.iSimulator := false
 		this.iCar := false
@@ -969,7 +969,7 @@ class TeamServerPlugin extends ControllerPlugin {
 					if (isDebug() && isLogLevel(kLogDebug))
 						logMessage(kLogDebug, "Joining team session: " . car . ", " . track)
 
-					this.iLapData := CaseInsenseMap("Telemetry", CaseInsenseMap(), "Positions", CaseInsenseMap())
+					this.iLapData := CaseInsensitiveMap("Telemetry", CaseInsensitiveMap(), "Positions", CaseInsensitiveMap())
 					this.iSessionActive := true
 					this.iSimulator := simulator
 					this.iCar := car
@@ -1002,7 +1002,7 @@ class TeamServerPlugin extends ControllerPlugin {
 			this.finishSession()
 		}
 		else {
-			this.iLapData := CaseInsenseMap("Telemetry", CaseInsenseMap(), "Positions", CaseInsenseMap())
+			this.iLapData := CaseInsensitiveMap("Telemetry", CaseInsensitiveMap(), "Positions", CaseInsensitiveMap())
 			this.iSessionActive := false
 			this.iSimulator := false
 			this.iCar := false
@@ -1443,7 +1443,7 @@ class TeamServerPlugin extends ControllerPlugin {
 	}
 
 	startupTelemetryCollector(provider, directory := false) {
-		local loadedLaps := CaseInsenseMap()
+		local loadedLaps := CaseInsensitiveMap()
 
 		updateTelemetry() {
 			local newLaps := []

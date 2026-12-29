@@ -64,7 +64,7 @@ global kEvent := "Event"
 global kSessionReports := concatenate(["Track"], kRaceReports, ["Pressures", "Temperatures", "Brakes", "Custom"])
 global kDetailReports := ["Plan", "Stint", "Lap", "Session", "Drivers", "Strategy", "Pitstop", "Pitstops", "Setups"]
 
-global kSessionDataSchemas := CaseInsenseMap("Stint.Data", ["Nr", "Lap", "Driver.Forname", "Driver.Surname", "Driver.Nickname"
+global kSessionDataSchemas := CaseInsensitiveMap("Stint.Data", ["Nr", "Lap", "Driver.Forname", "Driver.Surname", "Driver.Nickname"
 														  , "Weather", "Compound", "Lap.Time.Average", "Lap.Time.Best", "Fuel.Consumption", "Accidents"
 														  , "Position.Start", "Position.End", "Time.Start", "Driver.ID", "Penalties", "Time.End", "TyreSet"]
 										   , "Driver.Data", ["Forname", "Surname", "Nickname", "Nr", "ID"]
@@ -227,9 +227,9 @@ class TeamCenter extends ConfigurationItem {
 	iServerURL := ""
 	iServerToken := TeamCenter.kInvalidToken
 
-	iTeams := CaseInsenseMap()
-	iSessions := CaseInsenseMap()
-	iSessionDrivers := CaseInsenseMap()
+	iTeams := CaseInsensitiveMap()
+	iSessions := CaseInsensitiveMap()
+	iSessionDrivers := CaseInsensitiveMap()
 	iTeamDrivers := []
 
 	iTeamIdentifier := false
@@ -276,10 +276,10 @@ class TeamCenter extends ConfigurationItem {
 	iUseTraffic := false
 
 	iDrivers := []
-	iStints := CaseInsenseWeakMap()
-	iLaps := CaseInsenseWeakMap()
+	iStints := CaseInsensitiveWeakMap()
+	iLaps := CaseInsensitiveWeakMap()
 
-	iPitstops := CaseInsenseMap()
+	iPitstops := CaseInsensitiveMap()
 	iLastPitstopUpdate := false
 
 	iPendingPitstop := false
@@ -796,7 +796,7 @@ class TeamCenter extends ConfigurationItem {
 				tyreCompoundColor := "Black"
 
 			rows := this.Database.query("Tyres.Pressures.Distribution"
-									  , {Where: CaseInsenseMap("Weather", weather, "Temperature.Air", airTemperature, "Temperature.Track", trackTemperature
+									  , {Where: CaseInsensitiveMap("Weather", weather, "Temperature.Air", airTemperature, "Temperature.Track", trackTemperature
 															 , "Driver", driver, "Compound", tyreCompound, "Compound.Color", tyreCompoundColor
 															 , "Type", type, "Tyre", tyre, "Pressure", pressure)})
 
@@ -2990,7 +2990,7 @@ class TeamCenter extends ConfigurationItem {
 			session := this.SelectedSession[true]
 		}
 		else {
-			drivers := CaseInsenseMap()
+			drivers := CaseInsensitiveMap()
 
 			for ignore, driver in this.Drivers
 				drivers[driverName(driver.Forname, driver.Surname, driver.Nickname)] := false
@@ -3049,7 +3049,7 @@ class TeamCenter extends ConfigurationItem {
 			driver := lap.Stint.Driver.FullName
 
 			lapTime := lap.LapTime
-			sectorTimes := lap.SectorsTime
+			sectorTimes := lap.SectorTimes
 
 			if (!lapTime || isNull(lapTime))
 				lapTime := "-"
@@ -3181,7 +3181,7 @@ class TeamCenter extends ConfigurationItem {
 	}
 
 	getClasses(data) {
-		local classes := CaseInsenseMap()
+		local classes := CaseInsensitiveMap()
 		local class
 
 		loop getMultiMapValue(data, "Position Data", "Car.Count", 0) {
@@ -3932,7 +3932,7 @@ class TeamCenter extends ConfigurationItem {
 	}
 
 	getPlanDrivers() {
-		local drivers := CaseInsenseWeakMap()
+		local drivers := CaseInsensitiveWeakMap()
 		local stint, driver
 
 		loop this.PlanListView.GetCount() {
@@ -4013,7 +4013,7 @@ class TeamCenter extends ConfigurationItem {
 
 			this.iSelectedPlanStint := false
 
-			pitstops := CaseInsenseWeakMap()
+			pitstops := CaseInsensitiveWeakMap()
 			numStints := 1
 
 			for ignore, pitstop in this.Strategy.Pitstops {
@@ -4543,7 +4543,7 @@ class TeamCenter extends ConfigurationItem {
 
 		this.saveSetups()
 
-		for ignore, candidate in this.SessionStore.query("Setups.Data", {Where: CaseInsenseMap("Driver", driver.FullName
+		for ignore, candidate in this.SessionStore.query("Setups.Data", {Where: CaseInsensitiveMap("Driver", driver.FullName
 																							 , "Tyre.Compound", compound, "Tyre.Compound.Color", compoundColor)})
 			if setup {
 				sWeatherIndex := inList(kWeatherConditions, setup["Weather"])
@@ -4564,7 +4564,7 @@ class TeamCenter extends ConfigurationItem {
 	driverSetups(driver, weather, compound, compoundColor) {
 		this.saveSetups()
 
-		return this.SessionStore.query("Setups.Data", {Where: CaseInsenseMap("Driver", driver.FullName, "Weather", weather
+		return this.SessionStore.query("Setups.Data", {Where: CaseInsensitiveMap("Driver", driver.FullName, "Weather", weather
 																		   , "Tyre.Compound", compound, "Tyre.Compound.Color", compoundColor)})
 	}
 
@@ -6487,8 +6487,8 @@ class TeamCenter extends ConfigurationItem {
 		local lastLap := this.LastLap
 		local targetLap := targetPitstop.Lap + 1
 		local pitstopWindow := this.Window["variationWindowEdit"].Text
-		local pitstops := CaseInsenseMap()
-		local carStatistics := CaseInsenseMap()
+		local pitstops := CaseInsensitiveMap()
+		local carStatistics := CaseInsensitiveMap()
 		local positions, startLap, endLap, avgLapTime, driver, stintLength, formationLap, postRaceLap
 		local fuelCapacity, safetyFuel, pitstopDelta, pitstopFuelService, pitstopTyreService, pitstopServiceOrder
 		local lastPositions, lastRunnings, count, laps, consideredLaps, curLap, carPositions, nextRunnings
@@ -6563,7 +6563,7 @@ class TeamCenter extends ConfigurationItem {
 									+ getMultiMapValue(positions, "Position Data", "Car." . A_Index . ".Lap.Running", 0))
 				}
 
-				laps := CaseInsenseWeakMap()
+				laps := CaseInsensitiveWeakMap()
 
 				consideredLaps := []
 
@@ -6821,10 +6821,10 @@ class TeamCenter extends ConfigurationItem {
 		this.iTeamDriversVersion := false
 
 		this.iDrivers := []
-		this.iStints := CaseInsenseWeakMap()
-		this.iLaps := CaseInsenseWeakMap()
+		this.iStints := CaseInsensitiveWeakMap()
+		this.iLaps := CaseInsensitiveWeakMap()
 
-		this.iPitstops := CaseInsenseMap()
+		this.iPitstops := CaseInsensitiveMap()
 		this.iLastPitstopUpdate := false
 
 		this.iPendingPitstop := false
@@ -7185,7 +7185,7 @@ class TeamCenter extends ConfigurationItem {
 			else
 				lap.Laptime := Round(getMultiMapValue(data, "Stint Data", "LapLastTime") / 1000, 1)
 
-			lap.SectorsTime := ["-"]
+			lap.SectorTimes := ["-"]
 
 			lap.RemainingSessionTime := getMultiMapValue(data, "Session Data", "SessionTimeRemaining")
 			lap.RemainingDriverTime := getMultiMapValue(data, "Stint Data", "DriverTimeRemaining", "-")
@@ -7272,10 +7272,10 @@ class TeamCenter extends ConfigurationItem {
 					loop sectorTimes.Length
 						sectorTimes[A_Index] := Round(sectorTimes[A_Index] / 1000, 2)
 
-					lap.SectorsTime := sectorTimes
+					lap.SectorTimes := sectorTimes
 				}
 				else
-					lap.SectorsTime := ["-"]
+					lap.SectorTimes := ["-"]
 
 				this.updatePitstopState(lap, data)
 
@@ -7587,7 +7587,7 @@ class TeamCenter extends ConfigurationItem {
 
 						this.LapsListView.Add("", lap.Nr, stint.Nr, stint.Driver.FullName, lap.Position, translate(lap.Weather), translate(lap.Grip)
 												, lapTimeDisplayValue(lap.Laptime)
-												, values2String(", ", collect(lap.SectorsTime, lapTimeDisplayValue)*)
+												, values2String(", ", collect(lap.SectorTimes, lapTimeDisplayValue)*)
 												, displayNullValue(fuelConsumption), remainingFuel, "-, -, -, -"
 												, (lap.State != "Invalid") ? "" : translate("x"), lap.Accident ? translate("x") : "", penalty)
 
@@ -10121,10 +10121,10 @@ class TeamCenter extends ConfigurationItem {
 	loadLaps() {
 		local ignore, lap, newLap, engineDamage, position, wear
 
-		this.iLaps := CaseInsenseWeakMap()
+		this.iLaps := CaseInsensitiveWeakMap()
 
 		for ignore, lap in this.SessionStore.Tables["Lap.Data"] {
-			newLap := {Nr: lap["Nr"], Row: false, Stint: lap["Stint"], Laptime: lap["Lap.Time"], SectorsTime: lap["Sectors.Time"]
+			newLap := {Nr: lap["Nr"], Row: false, Stint: lap["Stint"], Laptime: lap["Lap.Time"], SectorTimes: lap["Sectors.Time"]
 					 , State: lap["Lap.State"], Valid: lap["Lap.Valid"]
 					 , Position: lap["Position"], Grip: lap["Grip"]
 					 , Map: lap["Map"], TC: lap["TC"], ABS: lap["ABS"], BB: lap["BB"]
@@ -10169,12 +10169,12 @@ class TeamCenter extends ConfigurationItem {
 			if isNull(newLap.Position)
 				newLap.Position := "-"
 
-			if isNull(newLap.SectorsTime)
-				newLap.SectorsTime := ["-"]
-			else if isObject(newLap.SectorsTime)
-				newLap.SectorsTime := collect(newLap.SectorsTime, displayNullValue)
+			if isNull(newLap.SectorTimes)
+				newLap.SectorTimes := ["-"]
+			else if isObject(newLap.SectorTimes)
+				newLap.SectorTimes := collect(newLap.SectorTimes, displayNullValue)
 			else
-				newLap.SectorsTime := collect(string2Values(",", newLap.SectorsTime), displayNullValue)
+				newLap.SectorTimes := collect(string2Values(",", newLap.SectorTimes), displayNullValue)
 
 			if isNull(newLap.FuelConsumption)
 				newLap.FuelConsumption := "-"
@@ -10203,7 +10203,7 @@ class TeamCenter extends ConfigurationItem {
 		local ignore, stint, newStint, driver, laps, lap, stintNr, stintLap, airTemperatures, trackTemperatures
 		local currentStint, lastLap, remainingFuel, fuelConsumption, penalty
 
-		this.iStints := CaseInsenseWeakMap()
+		this.iStints := CaseInsensitiveWeakMap()
 
 		for ignore, stint in this.SessionStore.Tables["Stint.Data"] {
 			driver := this.createDriver({Forname: stint["Driver.Forname"], Surname: stint["Driver.Surname"], Nickname: stint["Driver.Nickname"], ID: stint["Driver.ID"]})
@@ -10347,7 +10347,7 @@ class TeamCenter extends ConfigurationItem {
 
 					this.LapsListView.Add("", lap.Nr, lap.Stint.Nr, lap.Stint.Driver.FullName, lap.Position, translate(lap.Weather), translate(lap.Grip)
 											, lapTimeDisplayValue(lap.Laptime)
-											, values2String(", ", collect(lap.SectorsTime, lapTimeDisplayValue)*)
+											, values2String(", ", collect(lap.SectorTimes, lapTimeDisplayValue)*)
 											, displayNullValue(fuelConsumption), remainingFuel, "-, -, -, -"
 											, (lap.State != "Invalid") ? "" : translate("x"), lap.Accident ? translate("x") : "", penalty)
 				}
@@ -10361,7 +10361,7 @@ class TeamCenter extends ConfigurationItem {
 	loadPitstopState(state) {
 		local carID, pitstops
 
-		this.iPitstops := CaseInsenseMap()
+		this.iPitstops := CaseInsensitiveMap()
 
 		loop getMultiMapValue(state, "Pitstop State", "Pitstop.Count", 0) {
 			carID := getMultiMapValue(state, "Pitstop State", "Pitstop." . A_Index . ".ID")
@@ -10869,7 +10869,7 @@ class TeamCenter extends ConfigurationItem {
 			laps := false
 
 			if (settingsLaps && (settingsLaps.Length > 0)) {
-				laps := CaseInsenseWeakMap()
+				laps := CaseInsensitiveWeakMap()
 
 				for ignore, lap in settingsLaps
 					laps[lap] := lap
@@ -11275,7 +11275,7 @@ class TeamCenter extends ConfigurationItem {
 						brushCar := Gdip_BrushCreateSolid(0xff000000)
 						brushGray := Gdip_BrushCreateSolid(0xffBBBBBB)
 
-						carIndices := CaseInsenseWeakMap()
+						carIndices := CaseInsensitiveWeakMap()
 
 						if positions {
 							loop getMultiMapValue(positions, "Position Data", "Car.Count", 0)
@@ -11935,7 +11935,7 @@ class TeamCenter extends ConfigurationItem {
 
 				if ((pressuresTable.Length >= newLap) && (tyresTable.Length >= newLap)) {
 					lapData := Database.Row("Nr", newLap, "Lap", newLap, "Stint", lap.Stint.Nr, "Lap.Time", null(lap.Laptime)
-										  , "Sectors.Time", values2String(",", collect(lap.SectorsTime, null)*)
+										  , "Sectors.Time", values2String(",", collect(lap.SectorTimes, null)*)
 										  , "Lap.State", lap.State, "Lap.Valid", (lap.State != "Invalid"), "Position", null(lap.Position)
 										  , "Damage", lap.Damage, "EngineDamage", lap.EngineDamage, "Accident", lap.Accident, "Penalty", lap.Penalty
 										  , "Fuel.Consumption", null(lap.FuelConsumption), "Fuel.Remaining", null(lap.FuelRemaining)
@@ -12155,7 +12155,7 @@ class TeamCenter extends ConfigurationItem {
 						if (positions && (positions != "")) {
 							positions := parseMultiMap(positions)
 
-							carIDs := CaseInsenseWeakMap()
+							carIDs := CaseInsensitiveWeakMap()
 
 							loop getMultiMapValue(positions, "Position Data", "Car.Count", 0)
 								carIDs[A_Index] := getMultiMapValue(positions, "Position Data", "Car." . A_Index . ".ID")
@@ -12547,7 +12547,7 @@ class TeamCenter extends ConfigurationItem {
 			lapData.Push("<th class=`"th-std`">" . lap.Nr . "</th>")
 			mapData.Push("<td class=`"td-std`">" . lap.Map . "</td>")
 			lapTimeData.Push("<td class=`"td-std`">" . lapTimeDisplayValue(lap.Laptime) . "</td>")
-			sectorTimesData.Push("<td class=`"td-std`">" . values2String(", ", collect(lap.SectorsTime, lapTimeDisplayValue)*) . "</td>")
+			sectorTimesData.Push("<td class=`"td-std`">" . values2String(", ", collect(lap.SectorTimes, lapTimeDisplayValue)*) . "</td>")
 
 			fuelConsumption := lap.FuelConsumption
 
@@ -12791,7 +12791,7 @@ class TeamCenter extends ConfigurationItem {
 
 		if (lap.State != "Invalid") {
 			html .= ("<tr><td><b>" . translate("Lap Time:") . "</b></td><td>" . lapTimeDisplayValue(lap.LapTime) . "</td></tr>")
-			html .= ("<tr><td><b>" . translate("Sector Times:") . "</b></td><td>" . values2String(", ", collect(lap.SectorsTime, lapTimeDisplayValue)*) . "</td></tr>")
+			html .= ("<tr><td><b>" . translate("Sector Times:") . "</b></td><td>" . values2String(", ", collect(lap.SectorTimes, lapTimeDisplayValue)*) . "</td></tr>")
 		}
 		else {
 			html .= ("<tr><td><b>" . translate("Lap Time:") . "</b></td><td>-</td></tr>")
@@ -12841,7 +12841,7 @@ class TeamCenter extends ConfigurationItem {
 		local html := "<table class=`"table-std`">"
 		local labels := [translate("Leader"), translate("Standings (Ahead)"), translate("Standings (Behind)")
 					   , translate("Track (Ahead)"), translate("Track (Behind)")]
-		local rowIndices := CaseInsenseMap("Standings.Leader", 1, "Standings.Front", 2, "Standings.Ahead", 2, "Standings.Behind", 3
+		local rowIndices := CaseInsensitiveMap("Standings.Leader", 1, "Standings.Front", 2, "Standings.Ahead", 2, "Standings.Behind", 3
 										 , "Track.Front", 4, "Track.Ahead", 4, "Track.Behind", 5)
 		local lapsDB := this.LapsDatabase
 		local rows := [1, 2, 3, 4, 5]
@@ -13247,7 +13247,7 @@ class TeamCenter extends ConfigurationItem {
 		local hasBlister := false
 		local hasFlatSpot := false
 		local updateCompounds := false
-		local tyres := CaseInsenseWeakMap()
+		local tyres := CaseInsensitiveWeakMap()
 		local ignore, tyreData, tyre, key, wear, tread, grain, blister, flatSpot
 		local lastDriver, lastFuel, lastTyreCompounds, lastTyreCompoundColors, lastTyreSet, lastTyrePressures
 
@@ -14855,7 +14855,7 @@ parseObject(properties) {
 }
 
 loadTeams(connector) {
-	local teams := CaseInsenseMap()
+	local teams := CaseInsensitiveMap()
 	local ignore, identifier, team
 
 	try {
@@ -14873,7 +14873,7 @@ loadTeams(connector) {
 }
 
 loadSessions(connector, team) {
-	local sessions := CaseInsenseMap()
+	local sessions := CaseInsensitiveMap()
 	local ignore, identifier, session
 
 	if team
@@ -14892,7 +14892,7 @@ loadSessions(connector, team) {
 }
 
 loadDrivers(connector, team) {
-	local drivers := CaseInsenseMap()
+	local drivers := CaseInsensitiveMap()
 	local ignore, identifier, driver
 
 	if team

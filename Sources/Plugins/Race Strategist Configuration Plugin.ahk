@@ -16,7 +16,7 @@
 
 class RaceStrategistConfigurator extends ConfiguratorPanel {
 	iSimulators := []
-	iSimulatorConfigurations := CaseInsenseMap()
+	iSimulatorConfigurations := CaseInsensitiveMap()
 	iCurrentSimulator := false
 
 	Simulators {
@@ -191,7 +191,7 @@ class RaceStrategistConfigurator extends ConfiguratorPanel {
 			this.iSimulators := this.getSimulators()
 
 		for ignore, simulator in this.Simulators {
-			simulatorConfiguration := CaseInsenseMap()
+			simulatorConfiguration := CaseInsensitiveMap()
 
 			simulatorConfiguration["LearningLaps"] := getMultiMapValue(configuration, "Race Strategist Analysis", simulator . ".LearningLaps", 1)
 			simulatorConfiguration["ConsideredHistoryLaps"] := getMultiMapValue(configuration, "Race Strategist Analysis", simulator . ".ConsideredHistoryLaps", 5)

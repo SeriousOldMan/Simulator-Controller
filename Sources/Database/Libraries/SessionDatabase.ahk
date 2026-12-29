@@ -44,7 +44,7 @@ global kWetRaceSetup := "WR"
 
 global kSetupTypes := [kDryQualificationSetup, kDryRaceSetup, kWetQualificationSetup, kWetRaceSetup]
 
-global kSessionSchemas := CaseInsenseMap("Drivers", ["ID", "Forname", "Surname", "Nickname", "Identifier", "Synchronized"])
+global kSessionSchemas := CaseInsensitiveMap("Drivers", ["ID", "Forname", "Surname", "Nickname", "Identifier", "Synchronized"])
 
 
 ;;;-------------------------------------------------------------------------;;;
@@ -55,17 +55,17 @@ class SessionDatabase extends ConfigurationItem {
 	static sConfiguration := false
 	static sControllerState := false
 
-	static sCarData := CaseInsenseMap()
-	static sTrackData := CaseInsenseMap()
-	static sTyreData := CaseInsenseMap()
+	static sCarData := CaseInsensitiveMap()
+	static sTrackData := CaseInsensitiveMap()
+	static sTyreData := CaseInsensitiveMap()
 
 	static sID := false
 
-	static sConnectors := CaseInsenseMap()
-	static sServerURLs := CaseInsenseMap()
-	static sServerTokens := CaseInsenseMap()
+	static sConnectors := CaseInsensitiveMap()
+	static sServerURLs := CaseInsensitiveMap()
+	static sServerTokens := CaseInsensitiveMap()
 
-	static sConnected := CaseInsenseMap()
+	static sConnected := CaseInsensitiveMap()
 
 	static sSynchronizers := []
 
@@ -95,7 +95,7 @@ class SessionDatabase extends ConfigurationItem {
 			static simulatorCodes := false
 
 			if !simulatorCodes {
-				simulatorCodes := CaseInsenseMap()
+				simulatorCodes := CaseInsensitiveMap()
 
 				for code, class in SimulatorProvider.SimulatorProviders
 					simulatorCodes[class.Simulator] := code
@@ -274,7 +274,7 @@ class SessionDatabase extends ConfigurationItem {
 
 	static Connectors {
 		Get {
-			local result := CaseInsenseMap()
+			local result := CaseInsensitiveMap()
 			local connector, identifier, serverURL
 
 			for identifier, serverURL in stringToMap("|", "->", getMultiMapValue(SessionDatabase.sConfiguration, "Team Server", "Server.URL", ""), "Standard") {
@@ -487,9 +487,9 @@ class SessionDatabase extends ConfigurationItem {
 	}
 
 	static reloadConfiguration() {
-		SessionDatabase.sConnectors := CaseInsenseMap()
-		SessionDatabase.sServerURLs := CaseInsenseMap()
-		SessionDatabase.sServerTokens := CaseInsenseMap()
+		SessionDatabase.sConnectors := CaseInsensitiveMap()
+		SessionDatabase.sServerURLs := CaseInsensitiveMap()
+		SessionDatabase.sServerTokens := CaseInsensitiveMap()
 
 		SessionDatabase.sConfiguration := readMultiMap(kUserConfigDirectory . "Session Database.ini")
 	}
@@ -601,7 +601,7 @@ class SessionDatabase extends ConfigurationItem {
 	static registerDriver(simulator, id, name) {
 		local sessionDB, forname, surname, nickname, key
 
-		static knownDrivers := CaseInsenseMap()
+		static knownDrivers := CaseInsensitiveMap()
 
 		if (simulator && id && name && (InStr(name, "John Doe") != 1)) {
 			name := StrReplace(StrReplace(StrReplace(name, ";", ","), "`n", A_Space), "|", "-")
@@ -668,9 +668,9 @@ class SessionDatabase extends ConfigurationItem {
 				configuration := readMultiMap(kUserConfigDirectory . "PROFILE")
 
 				if hasMultiMapValues(configuration, "Roles")
-					roles := toMap(getMultiMapValues(configuration, "Roles"), CaseInsenseMap)
+					roles := toMap(getMultiMapValues(configuration, "Roles"), CaseInsensitiveMap)
 				else {
-					roles := CaseInsenseMap()
+					roles := CaseInsensitiveMap()
 
 					do(["Conversation", "Driver", "Creator"], (type) {
 						if getMultiMapValue(configuration, "User", type, false)
@@ -679,7 +679,7 @@ class SessionDatabase extends ConfigurationItem {
 				}
 			}
 			else
-				roles := CaseInsenseMap()
+				roles := CaseInsensitiveMap()
 
 		return roles.Clone()
 	}
@@ -755,7 +755,7 @@ class SessionDatabase extends ConfigurationItem {
 		local key := (simulator . "." . id)
 		local drivers, ignore, driver
 
-		static cache := CaseInsenseMap()
+		static cache := CaseInsensitiveMap()
 
 		if cache.Has(key)
 			return cache[key]
@@ -1361,7 +1361,7 @@ class SessionDatabase extends ConfigurationItem {
 		local value
 
 		static settingsDB := false
-		static values := CaseInsenseMap()
+		static values := CaseInsensitiveMap()
 
 		if values.Has(key)
 			return values[key]
@@ -1517,8 +1517,8 @@ class SessionDatabase extends ConfigurationItem {
 		local code, cache, key, compounds, data, cds, nms, ignore, compound, candidate
 
 		static settingsDB := false
-		static sNames := CaseInsenseMap()
-		static sCodes := CaseInsenseMap()
+		static sNames := CaseInsensitiveMap()
+		static sCodes := CaseInsensitiveMap()
 
 		car := SessionDatabase.getCarCode(simulator, car)
 
@@ -2050,7 +2050,7 @@ class SessionDatabase extends ConfigurationItem {
 		importFromCSV(&info) {
 			local iRacing := (SessionDatabase.getSimulatorName(simulator) = "iRacing")
 			local steerLock := this.getCarSteerLock(simulator, car, track)
-			local channels := CaseInsenseMap()
+			local channels := CaseInsensitiveMap()
 			local time := 0
 			local trackFile, trackData, index, column, entry, line, index
 
@@ -2777,7 +2777,7 @@ class SessionDatabase extends ConfigurationItem {
 		track := this.getTrackCode(simulator, track)
 
 		if userSetups {
-			userSetups := CaseInsenseMap()
+			userSetups := CaseInsensitiveMap()
 
 			for ignore, type in kSetupTypes {
 				setups := []
@@ -2794,7 +2794,7 @@ class SessionDatabase extends ConfigurationItem {
 		}
 
 		if communitySetups {
-			communitySetups := CaseInsenseMap()
+			communitySetups := CaseInsensitiveMap()
 
 			for ignore, type in kSetupTypes {
 				setups := []
@@ -3339,7 +3339,7 @@ class SessionDatabase extends ConfigurationItem {
 ;;;-------------------------------------------------------------------------;;;
 
 stringToMap(elementSeparator, valueSeparator, text, default := "Standard") {
-	local result := CaseInsenseMap()
+	local result := CaseInsensitiveMap()
 	local ignore, keyValue
 
 	for ignore, keyValue in string2Values(elementSeparator, text) {
@@ -3629,7 +3629,7 @@ synchronizeDatabase(command := false) {
 ;;;-------------------------------------------------------------------------;;;
 
 parseData(properties) {
-	local result := CaseInsenseMap()
+	local result := CaseInsensitiveMap()
 	local property
 
 	properties := StrReplace(properties, "`r", "")

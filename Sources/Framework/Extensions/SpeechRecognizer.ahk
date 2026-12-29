@@ -208,7 +208,7 @@ class SpeechRecognizer {
 	iServerURL := ""
 	iAPIKey := ""
 
-	iChoices := CaseInsenseMap()
+	iChoices := CaseInsensitiveMap()
 
 	iMode := "Grammar"
 
@@ -216,8 +216,8 @@ class SpeechRecognizer {
 
 	iCapturedAudioFile := false
 
-	_grammarCallbacks := CaseInsenseMap()
-	_grammars := CaseInsenseMap()
+	_grammarCallbacks := CaseInsensitiveMap()
+	_grammars := CaseInsensitiveMap()
 
 	_recognitionHandlers := []
 

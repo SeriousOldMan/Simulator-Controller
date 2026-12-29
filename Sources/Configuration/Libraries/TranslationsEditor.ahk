@@ -493,7 +493,7 @@ class TranslationsList extends ConfigurationItemList {
 			if (msgResult = translate("Yes")) {
 				this.iChanged := false
 
-				translations := CaseInsenseMap()
+				translations := CaseInsensitiveMap()
 
 				this.iLanguageCode := this.Control["isoCodeEdit"].Text
 

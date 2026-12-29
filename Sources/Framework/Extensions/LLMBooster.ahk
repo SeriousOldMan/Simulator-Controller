@@ -30,7 +30,7 @@
 ;;;-------------------------------------------------------------------------;;;
 
 class LLMBooster extends ConfigurationItem {
-	iOptions := CaseInsenseMap()
+	iOptions := CaseInsensitiveMap()
 
 	iConnector := false
 	iAnswerProcessor := false
@@ -218,7 +218,7 @@ class ConversationBooster extends LLMBooster {
 			local instructions, ignore, instrLanguage, directory, key, value
 
 			if !this.iInstructions {
-				instructions := CaseInsenseMap()
+				instructions := CaseInsensitiveMap()
 
 				for ignore, directory in [kResourcesDirectory . "Instructions\", kUserHomeDirectory . "Instructions\"]
 					loop Files (directory . "Conversation Booster.instructions.*") {
@@ -474,8 +474,8 @@ class SpeechBooster extends ConversationBooster {
 class RecognitionBooster extends ConversationBooster {
 	iCompiler := SpeechRecognizer("Compiler")
 
-	iChoices := CaseInsenseMap()
-	iGrammars := CaseInsenseMap()
+	iChoices := CaseInsensitiveMap()
+	iGrammars := CaseInsensitiveMap()
 
 	iCommands := false
 

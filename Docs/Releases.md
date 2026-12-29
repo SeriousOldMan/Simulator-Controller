@@ -80,6 +80,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
     - The *Function.Call* and *Controller.Call* actions and predicates have been deprecated and are substituted by the general *Process.Call* (available both as action and predicate). 
   - [Important] A new interprocess message type using shared memory is supported, which now is the default. It is much more efficient and does not use filesystem anymore. However, if you experience problems, you can go back to file based messaging using a [core setting](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings#message-settings).
   - [Important] A new version of the local LLM Runtime is available. If you are using the local runtime, please follow the instructions in the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-743).
+  - [Developer] *CaseInsenseMap* has been renamed to *CaseInsensitiveMap* and *CaseInsenseWeakMap* has been renamed to *CaseInsensitiveWeakMap*
   - [Internal] Updated all copyright notes to 2027.
   - [Internal] Migrated to AHK 2.1-alpha.41.
   - New car models for "Setup Workbench":
@@ -87,6 +88,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
 	  - Lamborghini Temerario
 	  - Ferrari Purosangue
 	    Mercedes-AMG A45 S 4MATIC+
+		
 # Release history
 
 ## 7.4.1.0

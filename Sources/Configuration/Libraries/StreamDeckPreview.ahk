@@ -34,7 +34,7 @@ class StreamDeckPreview extends ControllerPreview {
 	static kPlusHeight := 205
 
 	static kTopMargin := 50
-	static kLeftMargin := CaseInsenseMap("Mini", 38, "Standard", 44, "XL", 44, "Plus", 44)
+	static kLeftMargin := CaseInsensitiveMap("Mini", 38, "Standard", 44, "XL", 44, "Plus", 44)
 
 	static kButtonWidth := 50
 	static kButtonHeight := 50
@@ -44,9 +44,9 @@ class StreamDeckPreview extends ControllerPreview {
 
 	iSize := "Standard"
 
-	iButtons := CaseInsenseMap()
-	iLabels := CaseInsenseMap()
-	iIcons := CaseInsenseMap()
+	iButtons := CaseInsensitiveMap()
+	iLabels := CaseInsensitiveMap()
+	iIcons := CaseInsensitiveMap()
 
 	Type {
 		Get {
@@ -108,7 +108,7 @@ class StreamDeckPreview extends ControllerPreview {
 		loop this.Rows {
 			row := A_Index
 
-			this.iButtons[row] := CaseInsenseMap()
+			this.iButtons[row] := CaseInsensitiveMap()
 
 			loop this.Columns {
 				column := A_Index
@@ -154,8 +154,8 @@ class StreamDeckPreview extends ControllerPreview {
 		streamDeckGui.SetFont("cWhite")
 
 		loop this.Rows {
-			this.iLabels[A_Index] := CaseInsenseMap()
-			this.iIcons[A_Index] := CaseInsenseMap()
+			this.iLabels[A_Index] := CaseInsensitiveMap()
+			this.iIcons[A_Index] := CaseInsensitiveMap()
 
 			row := A_Index
 

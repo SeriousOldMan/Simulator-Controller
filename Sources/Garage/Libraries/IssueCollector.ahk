@@ -483,7 +483,7 @@ class IssueCollector {
 	}
 
 	static createHandling(issues) {
-		local handling := CaseInsenseMap()
+		local handling := CaseInsensitiveMap()
 		local ignore, type, speed, severity, where, frequency, key
 
 		handling.Default := []
@@ -508,7 +508,7 @@ class IssueCollector {
 	}
 
 	static createSuspension(issues) {
-		local suspension := CaseInsenseMap()
+		local suspension := CaseInsensitiveMap()
 		local ignore, type, severity, where, frequency, key
 
 		suspension.Default := []
@@ -542,7 +542,7 @@ class IssueCollector {
 	}
 
 	getHandling() {
-		local handling := CaseInsenseMap()
+		local handling := CaseInsensitiveMap()
 		local dataFile := this.iDataFile
 		local tries, data, ignore, type, speed, where, value
 
@@ -579,7 +579,7 @@ class IssueCollector {
 	}
 
 	getSuspension() {
-		local suspension := CaseInsenseMap()
+		local suspension := CaseInsensitiveMap()
 		local dataFile := this.iDataFile
 		local tries, data, ignore, type, where, value
 

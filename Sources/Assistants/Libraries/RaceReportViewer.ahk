@@ -39,7 +39,7 @@ class RaceReportViewer extends RaceReportReader {
 	iChartViewer := false
 	iInfoViewer := false
 
-	iSettings := CaseInsenseMap()
+	iSettings := CaseInsensitiveMap()
 
 	Window {
 		Get {
@@ -164,7 +164,7 @@ class RaceReportViewer extends RaceReportReader {
 				infoText .= ("<tr><td>" . translate("My Car: ") . "</td><td>" . translate("#") . getMultiMapValue(raceData, "Cars", "Car." . getMultiMapValue(raceData, "Cars", "Driver") . ".Nr", "-") . "</td></tr>")
 				infoText .= "<tr/>"
 
-				conditions := CaseInsenseMap()
+				conditions := CaseInsensitiveMap()
 
 				for descriptor, info in getMultiMapValues(raceData, "Laps") {
 					descriptor := ConfigurationItem.splitDescriptor(descriptor)
@@ -283,7 +283,7 @@ class RaceReportViewer extends RaceReportReader {
 	showOverviewReport() {
 		local drawChartFunction := "function drawChart() {`nvar data = new google.visualization.DataTable();`n"
 		local report := this.Report
-		local classes := CaseInsenseMap()
+		local classes := CaseInsensitiveMap()
 		local invalids := 0
 		local maxDigits := 0
 		local raceData, drivers, categories, driver, category, positions, times, cars, carsCount, lapsCount, simulator, car
@@ -445,7 +445,7 @@ class RaceReportViewer extends RaceReportReader {
 				hasClasses := ((classes.Count > 1) || (this.getReportClasses(raceData, true).Length > 1))
 
 			if hasClasses {
-				classResults := CaseInsenseMap()
+				classResults := CaseInsensitiveMap()
 
 				for ignore, class in classes {
 					bubbleSort(&class, comparePositions)
@@ -831,7 +831,7 @@ class RaceReportViewer extends RaceReportReader {
 			selectedCars := this.getReportCars(raceData)
 
 			laps := this.getReportLaps(raceData)
-			driverTimes := CaseInsenseMap()
+			driverTimes := CaseInsensitiveMap()
 
 			for ignore, lap in laps {
 				lapTimes := []
@@ -904,7 +904,7 @@ class RaceReportViewer extends RaceReportReader {
 			selectedCars := this.getReportCars(raceData)
 
 			laps := this.getReportLaps(raceData)
-			driverTimes := CaseInsenseMap()
+			driverTimes := CaseInsensitiveMap()
 
 			allTimes := []
 
@@ -1075,7 +1075,7 @@ class RaceReportViewer extends RaceReportReader {
 			laps := this.getReportLaps(raceData)
 			lapTimes := []
 
-			driverTimes := CaseInsenseMap()
+			driverTimes := CaseInsensitiveMap()
 			length := 20000
 
 			for ignore, car in selectedCars
@@ -1197,7 +1197,7 @@ class RaceReportViewer extends RaceReportReader {
 			laps := this.getReportLaps(raceData)
 			lapTimes := []
 
-			driverTimes := CaseInsenseMap()
+			driverTimes := CaseInsensitiveMap()
 			length := 20000
 
 			for ignore, car in selectedCars
@@ -1442,7 +1442,7 @@ editReportSettings(raceReport, report := false, availableOptions := false) {
 		local laps, valid, ignore, lap, startLap, endLap
 
 		if (operation = "Validate") {
-			laps := CaseInsenseMap()
+			laps := CaseInsensitiveMap()
 			valid := true
 
 			for ignore, lap in string2Values(";", value)
@@ -1768,13 +1768,13 @@ editReportSettings(raceReport, report := false, availableOptions := false) {
 		until result
 
 		if (result = kOk) {
-			result := CaseInsenseMap()
+			result := CaseInsensitiveMap()
 
 			if inList(options, "Laps") {
 				if allLapsRadio.Value
 					result["Laps"] := true
 				else {
-					laps := CaseInsenseMap()
+					laps := CaseInsensitiveMap()
 					valid := true
 
 					for ignore, lap in string2Values(";", rangeLapsEdit.Text)
@@ -1842,7 +1842,7 @@ editReportSettings(raceReport, report := false, availableOptions := false) {
 
 			if (inList(options, "Drivers") || inList(options, "Cars")) {
 				allDrivers := raceReport.getReportDrivers(raceData, drivers)
-				selectedDrivers := CaseInsenseWeakMap()
+				selectedDrivers := CaseInsensitiveWeakMap()
 
 				simulator := getMultiMapValue(raceData, "Session", "Simulator")
 

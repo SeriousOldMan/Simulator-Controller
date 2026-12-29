@@ -26,8 +26,8 @@
 class BasicStepWizard extends StepWizard {
 	iSimulatorsListView := false
 
-	iAssistants := CaseInsenseMap()
-	iKeys := CaseInsenseMap()
+	iAssistants := CaseInsensitiveMap()
+	iKeys := CaseInsensitiveMap()
 
 	iSynthesizerEditor := false
 
@@ -1039,7 +1039,7 @@ class BasicStepWizard extends StepWizard {
 	updateSelectedSimulators() {
 		local wizard := this.SetupWizard
 		local listView := this.iSimulatorsListView
-		local checked := CaseInsenseMap()
+		local checked := CaseInsensitiveMap()
 		local row := 0
 		local name
 

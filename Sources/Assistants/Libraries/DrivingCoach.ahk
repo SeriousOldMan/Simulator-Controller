@@ -42,7 +42,7 @@ class DrivingCoach extends GridRaceAssistant {
 
 	iTemplates := false
 
-	iInstructions := CaseInsenseWeakMap()
+	iInstructions := CaseInsensitiveWeakMap()
 
 	iLaps := Map()
 	iLapsHistory := 0
@@ -74,8 +74,8 @@ class DrivingCoach extends GridRaceAssistant {
 	iRaceMotivation := false
 
 	iStarted := false
-	iAvailableTelemetry := CaseInsenseMap()
-	iInstructionHints := CaseInsenseMap()
+	iAvailableTelemetry := CaseInsensitiveMap()
+	iInstructionHints := CaseInsensitiveMap()
 
 	iTelemetryAnalyzer := false
 	iTelemetryCollector := false
@@ -93,7 +93,7 @@ class DrivingCoach extends GridRaceAssistant {
 	iReleaseCommand := false
 	iCountdownOne := false
 	iCountdownTwo := false
-	iBrakeHints := CaseInsenseMap()
+	iBrakeHints := CaseInsensitiveMap()
 
 	class CoachVoiceManager extends RaceAssistant.RaceVoiceManager {
 	}
@@ -144,7 +144,7 @@ class DrivingCoach extends GridRaceAssistant {
 			local templates, fileName, code, ignore
 
 			if !this.iTemplates {
-				templates := CaseInsenseMap()
+				templates := CaseInsensitiveMap()
 
 				for code, ignore in availableLanguages("Grammars") {
 					fileName := getFileName("Driving Coach.instructions." . code, kResourcesDirectory . "Instructions\")
@@ -1581,7 +1581,7 @@ class DrivingCoach extends GridRaceAssistant {
 		if isDebug()
 			logMessage(kLogDebug, "Telemetry collection stopped...")
 
-		this.iAvailableTelemetry := CaseInsenseMap()
+		this.iAvailableTelemetry := CaseInsensitiveMap()
 		this.iStarted := false
 
 		setMultiMapValue(state, "Coaching", "Active", false)
@@ -2263,7 +2263,7 @@ class DrivingCoach extends GridRaceAssistant {
 				else if (index = 2)
 					writeFollowUp("Reference", section)
 
-			this.iInstructionHints := CaseInsenseMap()
+			this.iInstructionHints := CaseInsensitiveMap()
 
 			knowledgeBase.addFact("Performance.Analyze", true)
 
@@ -2370,7 +2370,7 @@ class DrivingCoach extends GridRaceAssistant {
 
 			this.iTelemetryCollector.startup()
 
-			loadedLaps := CaseInsenseMap()
+			loadedLaps := CaseInsensitiveMap()
 
 			this.iCollectorTask := PeriodicTask(updateTelemetry, 10000, kLowPriority)
 
@@ -3287,7 +3287,7 @@ class DrivingCoach extends GridRaceAssistant {
 	updateLaps(lapNumber, data) {
 		local knowledgeBase := this.KnowledgeBase
 		local driver := knowledgeBase.getValue("Driver.Car", false)
-		local standingsData := CaseInsenseWeakMap()
+		local standingsData := CaseInsensitiveWeakMap()
 		local standings := []
 		local keys, ignore, car, carData, sectorTimes
 

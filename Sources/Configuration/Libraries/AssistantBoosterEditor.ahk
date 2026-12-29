@@ -1881,6 +1881,7 @@ class CallbacksEditor {
 			this.Control["callbackConfirmationDropDown"].Choose(0)
 
 			this.ScriptEditor.Visible := true
+			this.setScript("Rules", "", true)
 			this.CallableField[1].Visible := false
 			this.CallableField[2].Visible := false
 			this.Control["callbackNameEdit"].Opt("+ReadOnly")

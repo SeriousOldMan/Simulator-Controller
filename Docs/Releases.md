@@ -79,7 +79,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
     - The "extern" function in *Lua* scripts now handle object notations like in *extern("RaceEngineer.Instance.planPitstop")*.
   - [Experts] A few changes have been made to the predefined rule sets as well:
     - The *Function.Call* and *Controller.Call* actions and predicates have been deprecated and are substituted by the general *Process.Call* (available both as action and predicate). 
-  - [Important] A new interprocess message type using shared memory is supported, which now is the default. It is much more efficient and does not use filesystem anymore. However, if you experience problems, you can go back to file based messaging using a [core setting](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings#message-settings).
+  - [Important] A new interprocess message type using shared memory is supported, which now is the default. It is much more efficient and does not use filesystem anymore. However, the old file based messaging is still active, cause the new one still need some more testing. But you can use a [core setting](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings#message-settings), if you want to give the new one a try.
   - [Important] A new version of the local LLM Runtime is available. If you are using the local runtime, please follow the instructions in the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-743).
   - [Developer] *CaseInsenseMap* has been renamed to *CaseInsensitiveMap* and *CaseInsenseWeakMap* has been renamed to *CaseInsensitiveWeakMap*
   - [Internal] Updated all copyright notes to 2027.

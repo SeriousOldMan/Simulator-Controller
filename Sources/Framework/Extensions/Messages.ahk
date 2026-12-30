@@ -33,7 +33,7 @@ global kProcMessage := [kPipeMessage, kFileMessage, kSHMMessage][inList(["Pipe",
 																	  , getMultiMapValue(readMultiMap(getFileName("Core Settings.ini"
 																												, kUserConfigDirectory
 																												, kConfigDirectory))
-																					   , "Messages", "Type", "SHM"))]
+																					   , "Messages", "Type", "File"))]
 
 
 ;;;-------------------------------------------------------------------------;;;

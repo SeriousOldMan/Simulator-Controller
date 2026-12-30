@@ -347,4 +347,4 @@ The list of ideas in the [backlog](https://github.com/SeriousOldMan/Simulator-Co
 
 This software is provided as is. You are free to use it for any purpose and modify it to your needs, as long as you do not use it for any commercial purposes.
 
-(2026) Creative Commons - BY-NC-SA - by Oliver Juwig (TheBigO)
+(2027) Creative Commons - BY-NC-SA - by Oliver Juwig (TheBigO)

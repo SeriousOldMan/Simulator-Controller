@@ -175,7 +175,7 @@ class GridButtonBox extends ButtonBox {
 		height += ((rowHeights.Length - 1) * this.RowMargin) + GridButtonBox.kHeaderHeight + this.BottomMargin
 		width += ((columnWidths.Length - 1) * this.ColumnMargin) + (2 * this.SidesMargin)
 
-		buttonBoxGui := Window({Options: "-0x800000"})
+		buttonBoxGui := Window({Options: "-0x800000"}, translate(this.Name))
 
 		buttonBoxGui.Add("Picture", "x-10 y-10", kButtonBoxImagesDirectory . "Photorealistic\CF Background.png")
 

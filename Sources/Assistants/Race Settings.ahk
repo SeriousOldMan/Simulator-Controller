@@ -234,9 +234,9 @@ editRaceSettings(&settingsOrCommand, arguments*) {
 	static serverURL, serverToken, teamName, theDriverName, sessionName
 	static teamIdentifier, driverIdentifier, sessionIdentifier
 
-	static teams := CaseInsenseMap()
-	static drivers := CaseInsenseMap()
-	static sessions := CaseInsenseMap()
+	static teams := CaseInsensitiveMap()
+	static drivers := CaseInsensitiveMap()
+	static sessions := CaseInsensitiveMap()
 
 	static remoteSimulator := (FileExist(kUserConfigDirectory . "Simulator.remote")
 								  ? FileRead(kUserConfigDirectory . "Simulator.remote")
@@ -395,7 +395,7 @@ editRaceSettings(&settingsOrCommand, arguments*) {
 	}
 
 	parseObject(properties) {
-		local result := CaseInsenseMap()
+		local result := CaseInsensitiveMap()
 		local property
 
 		properties := StrReplace(properties, "`r", "")
@@ -410,7 +410,7 @@ editRaceSettings(&settingsOrCommand, arguments*) {
 	}
 
 	loadTeams(connector) {
-		local teams := CaseInsenseMap()
+		local teams := CaseInsensitiveMap()
 		local identifiers, ignore, identifier, team
 
 		try {
@@ -430,7 +430,7 @@ editRaceSettings(&settingsOrCommand, arguments*) {
 	}
 
 	loadDrivers(connector, team) {
-		local drivers := CaseInsenseMap()
+		local drivers := CaseInsensitiveMap()
 		local identifiers, ignore, identifier, driver
 
 		if team {
@@ -452,7 +452,7 @@ editRaceSettings(&settingsOrCommand, arguments*) {
 	}
 
 	loadSessions(connector, team) {
-		local sessions := CaseInsenseMap()
+		local sessions := CaseInsensitiveMap()
 		local identifiers, ignore, identifier, session
 
 		if team {
@@ -1554,7 +1554,7 @@ editRaceSettings(&settingsOrCommand, arguments*) {
 						drivers := loadDrivers(connector, teamIdentifier)
 					}
 					catch Any as e {
-						drivers := CaseInsenseMap()
+						drivers := CaseInsensitiveMap()
 
 						exception := e
 					}
@@ -1562,7 +1562,7 @@ editRaceSettings(&settingsOrCommand, arguments*) {
 				else {
 					teamName := ""
 					teamIdentifier := false
-					drivers := CaseInsenseMap()
+					drivers := CaseInsensitiveMap()
 				}
 
 				names := getKeys(drivers)
@@ -1588,7 +1588,7 @@ editRaceSettings(&settingsOrCommand, arguments*) {
 					sessions := loadSessions(connector, teamIdentifier)
 				}
 				catch Any as e {
-					sessions := CaseInsenseMap()
+					sessions := CaseInsensitiveMap()
 
 					exception := e
 				}

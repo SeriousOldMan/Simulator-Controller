@@ -4105,7 +4105,7 @@ class StrategyWorkbench extends ConfigurationItem {
 	}
 
 	getFixedPitstops() {
-		local fixedPitstops := CaseInsenseMap()
+		local fixedPitstops := CaseInsensitiveMap()
 		local fixedPitstop, lap, refuel, tyreChange
 
 		if this.FixedPitstops

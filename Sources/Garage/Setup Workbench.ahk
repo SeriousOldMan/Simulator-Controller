@@ -153,7 +153,7 @@ class Logbook {
 			if (descriptor.Length > 1)
 				payload := descriptor[2]
 
-			properties := CaseInsenseMap()
+			properties := CaseInsensitiveMap()
 
 			for ignore, line in string2Values("`n", descriptor[1])
 				if (Trim(line) != "") {
@@ -821,7 +821,7 @@ class SetupWorkbench extends ConfigurationItem {
 	iSettings := []
 
 	iSelectedCharacteristics := []
-	iSelectedCharacteristicsWidgets := CaseInsenseMap()
+	iSelectedCharacteristicsWidgets := CaseInsensitiveMap()
 
 	iSettingsViewer := false
 
@@ -3012,7 +3012,7 @@ class SetupWorkbench extends ConfigurationItem {
 
 	chooseCharacteristic() {
 		local simulators := getKeys(getMultiMapValues(getControllerState(), "Simulators"))
-		local dynamicMenus := CaseInsenseMap()
+		local dynamicMenus := CaseInsensitiveMap()
 		local characteristicLabels, menuIndex, groups, translatedGroups, ignore, group, definition, option
 		local groupMenu, groupEmpty, groupOption, optionMenu, optionEmpty, label, characteristic
 		local characteristicsMenu, groupMenu
@@ -3026,7 +3026,7 @@ class SetupWorkbench extends ConfigurationItem {
 			menuIndex := 1
 
 			groups := getMultiMapValues(this.Definition, "Workbench.Characteristics")
-			translatedGroups := CaseInsenseMap()
+			translatedGroups := CaseInsensitiveMap()
 
 			for group, definition in groups
 				translatedGroups[characteristicLabels[group]] := group
@@ -3280,7 +3280,7 @@ class Setup {
 	iOriginalSetup := ""
 	iModifiedSetup := ""
 
-	iEnabledSettings := CaseInsenseMap()
+	iEnabledSettings := CaseInsensitiveMap()
 
 	Editor {
 		Get {
@@ -3348,7 +3348,7 @@ class Setup {
 				this.iEnabledSettings.Delete(setting)
 		}
 		else
-			this.iEnabledSettings := CaseInsenseMap()
+			this.iEnabledSettings := CaseInsensitiveMap()
 	}
 }
 
@@ -4169,7 +4169,7 @@ class SetupEditor extends ConfigurationItem {
 
 	iComparator := false
 
-	iSettings := CaseInsenseMap()
+	iSettings := CaseInsensitiveMap()
 	iSettingsListView := false
 
 	iClosed := false
@@ -4569,7 +4569,7 @@ class SetupEditor extends ConfigurationItem {
 
 		this.SettingsListView.Delete()
 
-		this.Settings := CaseInsenseMap()
+		this.Settings := CaseInsensitiveMap()
 
 		setup.disable(false)
 
@@ -4746,7 +4746,7 @@ class SetupEditor extends ConfigurationItem {
 
 	applyRecommendations(percentage) {
 		local knowledgeBase := this.Workbench.KnowledgeBase
-		local settings := CaseInsenseMap()
+		local settings := CaseInsensitiveMap()
 		local theMin := 1
 		local ignore, setting, delta, increment
 
@@ -4902,7 +4902,7 @@ class SetupComparator extends ConfigurationItem {
 
 	iSettingsListView := false
 
-	iSettings := CaseInsenseMap()
+	iSettings := CaseInsensitiveMap()
 
 	iClosed := false
 
@@ -5192,7 +5192,7 @@ class SetupComparator extends ConfigurationItem {
 
 		this.SettingsListView.Delete()
 
-		this.Settings := CaseInsenseMap()
+		this.Settings := CaseInsensitiveMap()
 
 		for ignore, setting in this.Workbench.Settings {
 			handler := this.Editor.createSettingHandler(setting)
@@ -6304,14 +6304,14 @@ class SetupEngineer extends ConfigurationItem {
 	iAnalysis := false
 	iContent := ""
 
-	iOptions := CaseInsenseMap()
+	iOptions := CaseInsensitiveMap()
 
 	iConnector := false
 	iConnectionState := "Active"
 
 	iTemplates := false
 
-	iInstructions := CaseInsenseWeakMap()
+	iInstructions := CaseInsensitiveWeakMap()
 
 	iMode := "Analysis"
 
@@ -6439,7 +6439,7 @@ class SetupEngineer extends ConfigurationItem {
 			local templates, fileName, code, ignore
 
 			if !this.iTemplates {
-				templates := CaseInsenseMap()
+				templates := CaseInsensitiveMap()
 
 				for code, ignore in availableLanguages() {
 					fileName := getFileName("Setup Workbench.instructions." . code, kResourcesDirectory . "Instructions\")
@@ -7377,7 +7377,7 @@ class WorkbenchSettingsEditor extends ConfiguratorPanel {
 
 	iWindow := false
 
-	iProviderConfigurations := CaseInsenseMap()
+	iProviderConfigurations := CaseInsensitiveMap()
 	iCurrentProvider := false
 
 	iInstructions := newMultiMap()
@@ -7432,7 +7432,7 @@ class WorkbenchSettingsEditor extends ConfiguratorPanel {
 			local templates, fileName, code, ignore
 
 			if !this.iTemplates {
-				templates := CaseInsenseMap()
+				templates := CaseInsensitiveMap()
 
 				for code, ignore in availableLanguages() {
 					fileName := getFileName("Setup Workbench.instructions." . code, kResourcesDirectory . "Instructions\")
@@ -7772,7 +7772,7 @@ class WorkbenchSettingsEditor extends ConfiguratorPanel {
 		local service, ignore, provider, setting, providerConfiguration
 		local serviceURL, serviceKey, model
 
-		static defaults := CaseInsenseWeakMap("ServiceURL", false, "Model", "", "MaxTokens", 8192
+		static defaults := CaseInsensitiveWeakMap("ServiceURL", false, "Model", "", "MaxTokens", 8192
 											, "Temperature", 0.5, "GPULayers", 0)
 
 		super.loadFromConfiguration(configuration)
@@ -7789,7 +7789,7 @@ class WorkbenchSettingsEditor extends ConfiguratorPanel {
 			this.iCurrentProvider := string2Values("|", service)[1]
 
 		for ignore, provider in this.Providers {
-			providerConfiguration := CaseInsenseMap()
+			providerConfiguration := CaseInsensitiveMap()
 
 			for ignore, setting in ["ServiceURL", "ServiceKey", "Model", "MaxTokens"]
 				providerConfiguration[setting] := getMultiMapValue(configuration, "Setup Engineer Service", provider . "." . setting, defaults[setting])

@@ -55,7 +55,7 @@ global kClose := "Close"
 global kStateFiles := concatenate(["Simulator Controller", "Database Synchronizer", "Track Mapper"]
 								, kRaceAssistants, collect(kRaceAssistants, (a) => (a . " Session")))
 
-global kStateIcons := CaseInsenseMap("Disabled", kIconsDirectory . "Black.ico"
+global kStateIcons := CaseInsensitiveMap("Disabled", kIconsDirectory . "Black.ico"
 								   , "Passive", kIconsDirectory . "Gray.ico"
 								   , "Active", kIconsDirectory . "Green.ico"
 								   , "Warning", kIconsDirectory . "Yellow.ico"
@@ -401,7 +401,7 @@ systemMonitor(command := false, arguments*) {
 
 	static provider := false
 
-	static infoWidgets := CaseInsenseMap("Session", createSessionWidget,
+	static infoWidgets := CaseInsensitiveMap("Session", createSessionWidget,
 										 "Duration", createDurationWidget,
 										 "Conditions", createConditionsWidget,
 										 "Stint", createStintWidget,
@@ -1137,7 +1137,7 @@ systemMonitor(command := false, arguments*) {
 						html .= ("<tr><th class=`"th-std th-left`">" . translate("Fuel") . "</th><td class=`"td-wdg`" colspan=`"2`">" . displayValue("Float", convertUnit("Volume", getMultiMapValue(sessionState, "Pitstop", "Planned.Refuel"))) . "</td></tr>")
 
 					if (tyreService = "Wheel") {
-						tyreCompounds := CaseInsenseMap()
+						tyreCompounds := CaseInsensitiveMap()
 						fragment := ""
 
 						for index, tyre in ["FrontLeft", "FrontRight", "RearLeft", "RearRight"] {
@@ -1179,7 +1179,7 @@ systemMonitor(command := false, arguments*) {
 						}
 					}
 					else if (tyreService = "Axle") {
-						tyreCompounds := CaseInsenseMap()
+						tyreCompounds := CaseInsensitiveMap()
 						fragment := ""
 
 						for index, axle in ["Front", "Rear"] {
@@ -1274,7 +1274,7 @@ systemMonitor(command := false, arguments*) {
 						html .= ("<tr><th class=`"th-std th-left`">" . translate("Fuel") . "</th><td class=`"td-wdg`" colspan=`"2`">" . displayValue("Float", convertUnit("Volume", getMultiMapValue(sessionState, "Pitstop", "Target.Fuel.Amount"))) . "</td></tr>")
 
 					if (tyreService = "Wheel") {
-						tyreCompounds := CaseInsenseMap()
+						tyreCompounds := CaseInsensitiveMap()
 						fragment := ""
 
 						for index, tyre in ["FrontLeft", "FrontRight", "RearLeft", "RearRight"] {
@@ -1316,7 +1316,7 @@ systemMonitor(command := false, arguments*) {
 						}
 					}
 					else if (tyreService = "Axle") {
-						tyreCompounds := CaseInsenseMap()
+						tyreCompounds := CaseInsensitiveMap()
 						fragment := ""
 
 						for index, axle in ["Front", "Rear"] {
@@ -1736,7 +1736,7 @@ systemMonitor(command := false, arguments*) {
 		sessionState.Value := icon
 
 		if ((state != "Unknown") && (state != "Disabled")) {
-			state := CaseInsenseMap()
+			state := CaseInsensitiveMap()
 
 			for ignore, property in string2Values(";", getMultiMapValue(controllerState, "Team Server", "Properties")) {
 				property := StrSplit(property, ":", " `t", 2)
@@ -1944,7 +1944,7 @@ systemMonitor(command := false, arguments*) {
 	}
 
 	if !stateIcons
-		stateIcons := CaseInsenseMap()
+		stateIcons := CaseInsensitiveMap()
 
 	if !stateIconsList {
 		stateIconsList := IL_Create(kStateIcons.Count)
@@ -2109,7 +2109,7 @@ systemMonitor(command := false, arguments*) {
 				serverState.Value := icon
 
 				if ((state != "Unknown") && (state != "Disabled")) {
-					state := CaseInsenseMap()
+					state := CaseInsensitiveMap()
 
 					for ignore, property in string2Values(";", getMultiMapValue(controllerState, "Team Server", "Properties")) {
 						property := StrSplit(property, ":", " `t", 2)
@@ -2485,7 +2485,7 @@ clearOrphaneStateFiles() {
 	static excludedFiles := []
 
 	if !stateFiles {
-		stateFiles := CaseInsenseMap()
+		stateFiles := CaseInsensitiveMap()
 
 		for ignore, assistant in kRaceAssistants
 			excludedFiles.Push(kTempDirectory . assistant . ".state")

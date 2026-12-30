@@ -23,7 +23,7 @@
 ;;;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -;;;
 
 class DrivingCoachConfigurator extends ConfiguratorPanel {
-	iProviderConfigurations := CaseInsenseMap()
+	iProviderConfigurations := CaseInsensitiveMap()
 	iCurrentProvider := false
 
 	iTemplates := false
@@ -56,7 +56,7 @@ class DrivingCoachConfigurator extends ConfiguratorPanel {
 			local templates, fileName, code, ignore
 
 			if !this.iTemplates {
-				templates := CaseInsenseMap()
+				templates := CaseInsensitiveMap()
 
 				for code, ignore in availableLanguages("Grammars") {
 					fileName := getFileName("Driving Coach.instructions." . code, kResourcesDirectory . "Instructions\")
@@ -462,7 +462,7 @@ class DrivingCoachConfigurator extends ConfiguratorPanel {
 		local service, ignore, provider, setting, providerConfiguration
 		local serviceURL, serviceKey, model
 
-		static defaults := CaseInsenseWeakMap("ServiceURL", false, "Model", "", "MaxTokens", 2048
+		static defaults := CaseInsensitiveWeakMap("ServiceURL", false, "Model", "", "MaxTokens", 2048
 											, "MaxHistory", 5, "Temperature", 0.5, "Confirmation", true
 											, "GPULayers", 0)
 
@@ -478,7 +478,7 @@ class DrivingCoachConfigurator extends ConfiguratorPanel {
 			this.iCurrentProvider := string2Values("|", service)[1]
 
 		for ignore, provider in this.Providers {
-			providerConfiguration := CaseInsenseMap()
+			providerConfiguration := CaseInsensitiveMap()
 
 			for ignore, setting in ["ServiceURL", "ServiceKey", "Model", "MaxTokens"]
 				providerConfiguration[setting] := getMultiMapValue(configuration, "Driving Coach Service", provider . "." . setting, defaults[setting])

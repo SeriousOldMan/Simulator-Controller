@@ -1332,7 +1332,7 @@ class Telemetry {
 }
 
 class TelemetryAnalyzer {
-	static WheelTypes := CaseInsenseMap("FrontLeft", "FL", "FrontRight", "FR"
+	static WheelTypes := CaseInsensitiveMap("FrontLeft", "FL", "FrontRight", "FR"
 									  , "RearLeft", "RL", "RearRight", "RR"
 									  , "Front Left", "FL", "Front Right", "FR"
 									  , "Rear Left", "RL", "Rear Right", "RR"
@@ -1860,7 +1860,7 @@ class TelemetryAnalyzer {
 	}
 
 	createTelemetrySchema() {
-		local schema := CaseInsenseMap()
+		local schema := CaseInsensitiveMap()
 		local ignore, channel
 
 		for ignore, channel in kTelemetryChannels

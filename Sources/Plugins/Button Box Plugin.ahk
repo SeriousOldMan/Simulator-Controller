@@ -42,7 +42,7 @@ class GridButtonBox extends ButtonBox {
 	iBottomMargin := GridButtonBox.kBottomMargin
 
 	iRowDefinitions := []
-	iControls := CaseInsenseMap()
+	iControls := CaseInsensitiveMap()
 
 	Descriptor {
 		Get {

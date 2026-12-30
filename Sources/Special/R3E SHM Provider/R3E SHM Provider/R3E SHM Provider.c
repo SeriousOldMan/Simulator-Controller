@@ -447,6 +447,12 @@ int main(int argc, char* argv[])
 			else
 				wprintf_s(L"LapBestTime=%ld\n", (long)(normalize(map_buffer->lap_time_previous_self) * 1000));
 
+			long sector1Time = (long)(normalize(map_buffer->sector_time_previous_self[0]) * 1000);
+			long sector2Time = (long)(normalize(map_buffer->sector_time_previous_self[1]) * 1000) - sector1Time;
+			long sector3Time = (long)(normalize(map_buffer->sector_time_previous_self[2]) * 1000) - sector1Time - sector2Time;
+
+			wprintf_s(L"LapLastSectorTimes=%ld,%ld,%ld\n", sector1Time, sector2Time, sector3Time);
+			
 			wprintf_s(L"Sector=%ld\n", (long)normalize(map_buffer->track_sector == 0 ? 3 : map_buffer->track_sector));
 			wprintf_s(L"Running=%f\n", (float)map_buffer->lap_distance_fraction);
 			wprintf_s(L"Laps=%ld\n", (long)normalize(map_buffer->completed_laps));

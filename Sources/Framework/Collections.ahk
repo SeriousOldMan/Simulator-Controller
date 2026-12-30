@@ -86,7 +86,7 @@ class WeakMap extends Map {
 
 global CaseSenseMap := Map
 
-class CaseInsenseMap extends Map {
+class CaseInsensitiveMap extends Map {
 	__New(arguments*) {
 		this.CaseSense := false
 
@@ -96,7 +96,7 @@ class CaseInsenseMap extends Map {
 
 global CaseSenseWeakMap := WeakMap
 
-class CaseInsenseWeakMap extends WeakMap {
+class CaseInsensitiveWeakMap extends WeakMap {
 	__New(arguments*) {
 		this.CaseSense := false
 

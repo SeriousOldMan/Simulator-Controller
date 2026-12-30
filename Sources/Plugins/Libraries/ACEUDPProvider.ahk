@@ -189,7 +189,7 @@ class ACEUDPProvider {
 			catch Any as exception {
 				logError(exception, true)
 
-				ACEUdpConfig := CaseInsenseMap()
+				ACEUdpConfig := CaseInsensitiveMap()
 			}
 
 			try {

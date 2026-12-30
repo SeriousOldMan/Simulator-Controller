@@ -112,7 +112,7 @@ class R3EPlugin extends RaceAssistantSimulatorPlugin {
 	}
 
 	getPitstopActions(&allActions, &selectActions) {
-		allActions := CaseInsenseMap("Strategy", "Strategy", "NoRefuel", "No Refuel", "Refuel", "Refuel"
+		allActions := CaseInsensitiveMap("Strategy", "Strategy", "NoRefuel", "No Refuel", "Refuel", "Refuel"
 								   , "TyreChange", "Tyre Change"
 								   , "TyreChangeFront", "Tyre Change Front", "TyreChangeRear", "Tyre Change Rear"
 								   , "TyreCompound", "Tyre Compound"

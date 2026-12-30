@@ -744,7 +744,7 @@ class RaceReports extends ConfigurationItem {
 
 	loadRace(raceNr) {
 		if (raceNr != this.SelectedRace) {
-			this.Settings := CaseInsenseMap()
+			this.Settings := CaseInsensitiveMap()
 
 			if raceNr {
 				this.Control["reportsDropDown"].Enabled := true

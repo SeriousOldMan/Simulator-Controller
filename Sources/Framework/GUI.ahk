@@ -37,7 +37,7 @@
 
 global kScreenResolution := 96
 
-global kSystemColors := CaseInsenseMap("ButtonTextColor", 18, "NormalTextColor", 8, "LinkTextColor", 26
+global kSystemColors := CaseInsensitiveMap("ButtonTextColor", 18, "NormalTextColor", 8, "LinkTextColor", 26
 									 , "HighlightTextColor", 14, "HighlightBackColor", 13, "DisabledTextColor", 17
 									 , "ControlBackColor", 15, "WinBackColor", 5)
 
@@ -1234,7 +1234,7 @@ class LightTheme extends Theme {
 }
 
 class DarkTheme extends Theme {
-	static sDarkColors := CaseInsenseMap("Background", "2B2B2B", "AltBackground", "2F2F2F", "Controls", "404040"
+	static sDarkColors := CaseInsensitiveMap("Background", "2B2B2B", "AltBackground", "2F2F2F", "Controls", "404040"
 									   , "Font", "D0D0D0", "DsbldFont", "808080", "PssvFont", "505050")
 	static sTextBackgroundBrush := DllCall("gdi32\CreateSolidBrush", "UInt", Integer("0x" . DarkTheme.sDarkColors["Background"]), "Ptr")
 
@@ -1790,7 +1790,7 @@ class Window extends Gui {
 											  , "Windows", "ConstrainWindow", true)
 	static sConstrainControls := getMultiMapValue(readMultiMap(getFileName("Core Settings.ini", kUserConfigDirectory, kConfigDirectory))
 												, "Windows", "ConstrainControls", true)
-	static sCustomControlTypes := CaseInsenseMap()
+	static sCustomControlTypes := CaseInsensitiveMap()
 
 	iTheme := false
 

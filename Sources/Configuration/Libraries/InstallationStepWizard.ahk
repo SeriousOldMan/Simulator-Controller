@@ -14,8 +14,8 @@
 ;;;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -;;;
 
 class InstallationStepWizard extends StepWizard {
-	iPages := CaseInsenseMap()
-	iSoftwareLocators := CaseInsenseMap()
+	iPages := CaseInsensitiveMap()
+	iSoftwareLocators := CaseInsensitiveMap()
 
 	Pages {
 		Get {
@@ -115,7 +115,7 @@ class InstallationStepWizard extends StepWizard {
 			this.iSoftwareLocators[software] := (locatable ? [widget3, widget4] : [widget3])
 
 			if !this.iPages.Has(page)
-				this.iPages[page] := CaseInsenseMap()
+				this.iPages[page] := CaseInsensitiveMap()
 
 			this.iPages[page][software] := (locatable ? [widget3, widget4] : [widget3])
 
@@ -137,8 +137,8 @@ class InstallationStepWizard extends StepWizard {
 	reset() {
 		super.reset()
 
-		this.iPages := CaseInsenseMap()
-		this.iSoftwareLocators := CaseInsenseMap()
+		this.iPages := CaseInsensitiveMap()
+		this.iSoftwareLocators := CaseInsensitiveMap()
 	}
 
 	installSoftware(software) {

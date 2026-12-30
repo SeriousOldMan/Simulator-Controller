@@ -202,7 +202,7 @@ class StrategySimulation {
 	}
 
 	static scenarioCoefficient(cfs, value, step) {
-		static coefficients := CaseInsenseMap("ResultMajor", 		[-0.81, -0.31, 0, 0.31, 0.81]
+		static coefficients := CaseInsensitiveMap("ResultMajor", 		[-0.81, -0.31, 0, 0.31, 0.81]
 											, "ResultMinor",		[-0.13, 0, 0.13]
 											, "FuelMax",			[-0.34, -0.22, 0, 0.22, 0.34]
 											, "TyreSetsCount", 		[-0.46, -0.18, 0, 0.18, 0.46]
@@ -995,7 +995,7 @@ class VariationSimulation extends StrategySimulation {
 		initialFuelSteps := initialFuel / 5
 		refuelSteps := 1
 
-		scenarios := CaseInsenseMap()
+		scenarios := CaseInsensitiveMap()
 		variation := 1
 
 		if (tyreCompoundVariation > 0) {
@@ -1363,7 +1363,7 @@ class TrafficSimulation extends StrategySimulation {
 		initialFuelSteps := initialFuel / 5
 		refuelSteps := 1
 
-		scenarios := CaseInsenseMap()
+		scenarios := CaseInsensitiveMap()
 		variation := 0
 
 		first := true
@@ -1574,7 +1574,7 @@ class Strategy extends ConfigurationItem {
 	iTyreCompoundColor := "Black"
 	iTyreSet := false
 
-	iAvailableTyreSets := CaseInsenseMap()
+	iAvailableTyreSets := CaseInsensitiveMap()
 
 	iTyrePressureFL := 26.5
 	iTyrePressureFR := 26.5
@@ -1616,7 +1616,7 @@ class Strategy extends ConfigurationItem {
 	iRefuelVariation := 0
 	iTyreUsageVariation := 0
 	iTyreCompoundVariation := 0
-	iTyreCompoundLife := CaseInsenseMap()
+	iTyreCompoundLife := CaseInsensitiveMap()
 
 	iFirstStintWeight := 0
 	iLastStintWeight := 0
@@ -3089,7 +3089,7 @@ class Strategy extends ConfigurationItem {
 		this.iLastStintWeight := descriptor["Settings"]["LastStintWeight"]
 
 		if descriptor["Settings"].Has("FixedPitstops") {
-			fixedPitstops := CaseInsenseMap()
+			fixedPitstops := CaseInsensitiveMap()
 
 			for ignore, pitstop in descriptor["Settings"]["FixedPitstops"] {
 				fixedPitstop := {Lap: pitstop["Lap"], Compound: pitstop["TyreCompound"]}
@@ -3273,7 +3273,7 @@ class Strategy extends ConfigurationItem {
 		count := getMultiMapValue(configuration, "Fixed", "Count", false)
 
 		if count {
-			fixedPitstops := CaseInsenseMap()
+			fixedPitstops := CaseInsensitiveMap()
 
 			loop count {
 				fixedPitstop := {Lap: getMultiMapValue(configuration, "Fixed", "Lap." . A_Index)
@@ -3563,7 +3563,7 @@ class Strategy extends ConfigurationItem {
 	initializeTyreSets() {
 		local tyreCompound := this.TyreCompound
 		local tyreSets := this.TyreSets
-		local availableTyreSets := CaseInsenseMap()
+		local availableTyreSets := CaseInsensitiveMap()
 		local tyreCompoundColors, ignore, compoundColor, descriptor, count
 
 		if (tyreSets.Length == 0) {

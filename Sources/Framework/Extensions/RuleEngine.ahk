@@ -2432,7 +2432,7 @@ class Nil extends Term {
 ;;; Class                    Variables                                      ;;;
 ;;;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -;;;
 
-class Variables extends CaseInsenseMap {
+class Variables extends CaseInsensitiveMap {
 	iKnowledgeBase := false
 
 	KnowledgeBase {
@@ -2761,7 +2761,7 @@ class ReductionRule extends Rule {
 		local ignore, theTerm
 
 		if this.iHasVariables {
-			variables := CaseInsenseMap()
+			variables := CaseInsensitiveMap()
 			terms := []
 
 			for ignore, theTerm in this.Tail
@@ -2794,7 +2794,7 @@ class ResultSet {
 	iChoicePoint := false
 	iExhausted := false
 
-	iBindings := CaseInsenseMap()
+	iBindings := CaseInsensitiveMap()
 
 	KnowledgeBase {
 		Get {
@@ -4038,8 +4038,8 @@ class KnowledgeBase {
 
 class Facts {
 	iRuleEngine := false
-	iFacts := CaseInsenseMap()
-	iObservers := CaseInsenseMap()
+	iFacts := CaseInsensitiveMap()
+	iObservers := CaseInsensitiveMap()
 	iGeneration := 0
 
 	RuleEngine {
@@ -4054,7 +4054,7 @@ class Facts {
 		}
 
 		Set {
-			return (this.iFacts := toMap(value, CaseInsenseMap))
+			return (this.iFacts := toMap(value, CaseInsensitiveMap))
 		}
 	}
 
@@ -4298,11 +4298,11 @@ class FactRules {
 class Rules {
 	iRuleEngine := false
 	iProductions := false
-	iReductions := CaseInsenseMap()
+	iReductions := CaseInsensitiveMap()
 	iIncludes := []
 	iGeneration := 1
 
-	iProductionRules := CaseInsenseMap()
+	iProductionRules := CaseInsensitiveMap()
 
 	class Production {
 		iNext := false
@@ -6200,7 +6200,7 @@ class Parser {
 
 	__New(compiler, variables := kNotInitialized) {
 		this.iCompiler := compiler
-		this.iVariables := ((variables = kNotInitialized) ? CaseInsenseMap() : variables)
+		this.iVariables := ((variables = kNotInitialized) ? CaseInsensitiveMap() : variables)
 	}
 
 	getVariable(name) {
@@ -6365,7 +6365,7 @@ class ConditionParser extends Parser {
 	}
 
 	parseExpressionRule(conditions, start) {
-		local variables := CaseInsenseMap()
+		local variables := CaseInsensitiveMap()
 		local term := this.Compiler.createTermParser(conditions[2], variables).parse(conditions[2])
 
 		return ReductionRule(Struct("expression", collect(getKeys(variables), (v) => Variable(v))), [term])
@@ -6489,7 +6489,7 @@ class ActionParser extends Parser {
 	}
 
 	parseLetRule(expressions) {
-		local variables := CaseInsenseMap()
+		local variables := CaseInsensitiveMap()
 		local term := this.Compiler.createTermParser(expressions[2], variables).parse(expressions[2])
 
 		return ReductionRule(Struct("expression", collect(getKeys(variables), (v) => Variable(v))), [term])

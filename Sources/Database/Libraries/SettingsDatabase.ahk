@@ -24,7 +24,7 @@
 ;;;                         Public Constant Section                         ;;;
 ;;;-------------------------------------------------------------------------;;;
 
-global kSettingsSchemas := CaseInsenseMap("Settings", ["Owner", "Car", "Track", "Weather", "Section", "Key", "Value", "Mode"])
+global kSettingsSchemas := CaseInsensitiveMap("Settings", ["Owner", "Car", "Track", "Weather", "Section", "Key", "Value", "Mode"])
 
 
 ;;;-------------------------------------------------------------------------;;;
@@ -59,7 +59,7 @@ class SettingsDatabase extends SessionDatabase {
 			track := this.getTrackCode(simulator, track)
 
 		if userSettings {
-			result := CaseInsenseMap()
+			result := CaseInsensitiveMap()
 
 			readSettings(this, simulator, result, id, true, false, "*", "*", "*", "*")
 
@@ -89,7 +89,7 @@ class SettingsDatabase extends SessionDatabase {
 		}
 
 		if communitySettings {
-			result := CaseInsenseMap()
+			result := CaseInsensitiveMap()
 
 			readSettings(this, simulator, result, id, false, true, "*", "*", "*", "*")
 
@@ -189,7 +189,7 @@ class SettingsDatabase extends SessionDatabase {
 	}
 
 	readSettings(simulator, car, track, mode, weather, inherited := true, community := kUndefined) {
-		local result := CaseInsenseMap()
+		local result := CaseInsensitiveMap()
 		local id := this.ID
 		local settings := []
 		local ignore, setting
@@ -580,7 +580,7 @@ readSettings(database, simulator, settings, owner, user, community, car, track, 
 
 	filtered := []
 
-	visited := CaseInsenseMap()
+	visited := CaseInsensitiveMap()
 
 	for ignore, row in reverse(result) {
 		key := (row["Section"] . "." . row["Key"])
@@ -597,7 +597,7 @@ readSettings(database, simulator, settings, owner, user, community, car, track, 
 }
 
 loadSettings(database, simulator, settings, owner, user, community, car, track, mode, weather) {
-	local values := CaseInsenseMap()
+	local values := CaseInsensitiveMap()
 	local ignore, setting
 
 	readSettings(database, simulator, values, owner, user, community, car, track, mode, weather)

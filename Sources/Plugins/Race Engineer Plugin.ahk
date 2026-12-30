@@ -27,7 +27,7 @@ global kRaceEngineerPlugin := "Race Engineer"
 ;;;-------------------------------------------------------------------------;;;
 
 class RaceEngineerPlugin extends RaceAssistantPlugin {
-	static kLapDataSchemas := CaseInsenseMap("Pressures", ["Lap", "Simulator", "Car", "Track", "Weather", "Temperature.Air", "Temperature.Track"
+	static kLapDataSchemas := CaseInsensitiveMap("Pressures", ["Lap", "Simulator", "Car", "Track", "Weather", "Temperature.Air", "Temperature.Track"
 														 , "Compound", "Compound.Color", "Pressures.Cold", "Pressures.Hot", "Pressures.Losses"])
 
 	iPitstopPending := false

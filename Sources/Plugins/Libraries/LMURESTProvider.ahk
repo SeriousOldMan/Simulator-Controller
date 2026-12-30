@@ -25,9 +25,9 @@ class LMURESTProvider extends Sector397RESTProvider {
 																   , kUserConfigDirectory, kConfigDirectory))
 										  , "Simulator.Le Mans Ultimate", "Timeout", 1000)
 
-	static sWheelTypes := CaseInsenseMap("All", "FL", "FL", "FL", "FR", "FR", "RL", "RL", "RR", "RR"
+	static sWheelTypes := CaseInsensitiveMap("All", "FL", "FL", "FL", "FR", "FR", "RL", "RL", "RR", "RR"
 									   , "Front Left", "FL", "Front Right", "FR", "Rear Left", "RL", "Rear Right", "RR")
-	static sBrakeTypes := CaseInsenseMap("FL", "frontLeft", "FR", "frontRight", "RL", "rearLeft", "RR", "rearRight"
+	static sBrakeTypes := CaseInsensitiveMap("FL", "frontLeft", "FR", "frontRight", "RL", "rearLeft", "RR", "rearRight"
 									   , "Front Left", "frontLeft", "Front Right", "frontRight"
 									   , "Rear Left", "rearLeft", "Rear Right", "rearRight")
 
@@ -51,7 +51,7 @@ class LMURESTProvider extends Sector397RESTProvider {
 	}
 
 	class PitstopData extends LMURESTProvider.LMURESTData {
-		iCachedObjects := CaseInsenseMap()
+		iCachedObjects := CaseInsensitiveMap()
 
 		GETURL {
 			Get {
@@ -216,7 +216,7 @@ class LMURESTProvider extends Sector397RESTProvider {
 		reload() {
 			super.reload()
 
-			this.iCachedObjects := CaseInsenseMap()
+			this.iCachedObjects := CaseInsensitiveMap()
 		}
 
 		getRefuelLevel() {
@@ -1222,7 +1222,7 @@ class LMURESTProvider extends Sector397RESTProvider {
 
 		class TeamData extends LMURESTProvider.LMURESTData {
 			iTeamSession := kUndefined
-			iCachedTeams := CaseInsenseMap()
+			iCachedTeams := CaseInsensitiveMap()
 
 			GETURL {
 				Get {
@@ -1434,7 +1434,7 @@ class LMURESTProvider extends Sector397RESTProvider {
 	class DriversData extends LMURESTProvider.LMURESTData {
 		static sCachedData := false
 
-		iCachedCars := CaseInsenseMap()
+		iCachedCars := CaseInsensitiveMap()
 
 		GETURL {
 			Get {
@@ -1461,7 +1461,7 @@ class LMURESTProvider extends Sector397RESTProvider {
 			/*
 			LMURestProvider.DriversData.sCachedData := false
 
-			this.iCachedCars := CaseInsenseMap()
+			this.iCachedCars := CaseInsensitiveMap()
 			*/
 
 			super.reload()
@@ -1554,10 +1554,10 @@ class LMURESTProvider extends Sector397RESTProvider {
 	class GridData extends LMURESTProvider.LMURESTData {
 		static sCarData := false
 
-		iCachedCars := CaseInsenseMap()
+		iCachedCars := CaseInsensitiveMap()
 
 		class CarData extends LMURESTProvider.LMURESTData {
-			iCachedCars := CaseInsenseMap()
+			iCachedCars := CaseInsensitiveMap()
 
 			GETURL {
 				Get {
@@ -1643,7 +1643,7 @@ class LMURESTProvider extends Sector397RESTProvider {
 		}
 
 		reload() {
-			this.iCachedCars := CaseInsenseMap()
+			this.iCachedCars := CaseInsensitiveMap()
 
 			super.reload()
 		}

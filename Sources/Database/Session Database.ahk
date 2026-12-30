@@ -57,7 +57,7 @@ global kOk := "Ok"
 global kCancel := "Cancel"
 global kClose := "Close"
 
-global kSetupNames := CaseInsenseMap("DQ", "Qualifying (Dry)", "DR", "Race (Dry)", "WQ", "Qualifying (Wet)", "WR", "Race (Wet)")
+global kSetupNames := CaseInsensitiveMap("DQ", "Qualifying (Dry)", "DR", "Race (Dry)", "WQ", "Qualifying (Wet)", "WR", "Race (Wet)")
 
 global kModuleDocumentations := Map("Settings", "https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#settings"
 								  , "Data", "https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#administration"
@@ -113,7 +113,7 @@ class SessionDatabaseEditor extends ConfigurationItem {
 	iTyreCompound := false
 	iTyreCompoundColor := false
 
-	iAvailableModules := CaseInsenseMap("Settings", false, "Setups", false, "Pressures", false)
+	iAvailableModules := CaseInsensitiveMap("Settings", false, "Setups", false, "Pressures", false)
 	iSelectedModule := false
 
 	iSelectedSetupType := false
@@ -4954,8 +4954,8 @@ class SessionDatabaseEditor extends ConfigurationItem {
 
 			row := this.AdministrationListView.GetNext(0, "C")
 
-			drivers := CaseInsenseMap()
-			schemas := CaseInsenseMap()
+			drivers := CaseInsensitiveMap()
+			schemas := CaseInsensitiveMap()
 			progress := 0
 
 			while row {
@@ -5154,7 +5154,7 @@ class SessionDatabaseEditor extends ConfigurationItem {
 				window.Block()
 			}
 
-			schemas := CaseInsenseMap()
+			schemas := CaseInsensitiveMap()
 
 			schemas["Electronics"] := kLapsSchemas["Electronics"]
 			schemas["Tyres"] := kLapsSchemas["Tyres"]
@@ -5562,7 +5562,7 @@ class SessionDatabaseEditor extends ConfigurationItem {
 									if (telemetries > 0)
 										this.AdministrationListView.Add("", translate("Telemetries"), (carName . " / " . trackName), "-", telemetries)
 
-									sessions := CaseInsenseMap()
+									sessions := CaseInsensitiveMap()
 
 									loop Files, kDatabaseDirectory . "User\" . simulator . "\" . car . "\" . track . "\Team Sessions\*.team", "F" {
 										driver := getMultiMapValue(readMultiMap(A_LoopFileFullPath), "Creator", "ID")
@@ -8169,7 +8169,7 @@ selectImportData(sessionDatabaseEditorOrCommand, directory := false, owner := fa
 
 		info := readMultiMap(directory . "\Export.info")
 
-		drivers := CaseInsenseMap()
+		drivers := CaseInsensitiveMap()
 
 		drivers["-"] := false
 
@@ -8243,7 +8243,7 @@ selectImportData(sessionDatabaseEditorOrCommand, directory := false, owner := fa
 							importListView.Add("Check", translate("Pressures"), (carName . " / " . trackName), driverName, number)
 					}
 
-					sessions := CaseInsenseMap()
+					sessions := CaseInsensitiveMap()
 
 					loop Files, sourceDirectory . "\Team Sessions\*.team", "F" {
 						driver := getMultiMapValue(readMultiMap(A_LoopFileFullPath), "Creator", "ID")
@@ -8343,7 +8343,7 @@ selectImportData(sessionDatabaseEditorOrCommand, directory := false, owner := fa
 		if (result = kOk) {
 			row := 0
 
-			selection := CaseInsenseMap()
+			selection := CaseInsensitiveMap()
 
 			while (row := importListView.GetNext(row, "C")) {
 				type := importListView.GetText(row, 1)
@@ -8896,9 +8896,9 @@ editSettings(editorOrCommand, arguments*) {
 		if currentConnection
 			editSettings("SaveConnection")
 
-		serverURLs := CaseInsenseMap()
-		serverTokens := CaseInsenseMap()
-		groups := CaseInsenseMap()
+		serverURLs := CaseInsensitiveMap()
+		serverTokens := CaseInsensitiveMap()
+		groups := CaseInsensitiveMap()
 
 		for ignore, connection in connections {
 			serverURLs[connection[1]] := connection[2]
@@ -8998,7 +8998,7 @@ editSettings(editorOrCommand, arguments*) {
 	else if (editorOrCommand = "Rebuild") {
 		configuration := readMultiMap(kUserConfigDirectory . "Session Database.ini")
 
-		setMultiMapValue(configuration, "Team Server", "Synchronization", mapToString("|", "->", CaseInsenseMap()))
+		setMultiMapValue(configuration, "Team Server", "Synchronization", mapToString("|", "->", CaseInsensitiveMap()))
 
 		writeMultiMap(kUserConfigDirectory . "Session Database.ini", configuration)
 	}
@@ -9501,13 +9501,13 @@ editSettings(editorOrCommand, arguments*) {
 					setMultiMapValue(configuration, "Share", "Lap Telemetries", shareTelemetriesCheck.Value)
 
 					if changed {
-						setMultiMapValue(configuration, "Team Server", "Synchronization", mapToString("|", "->", CaseInsenseMap()))
+						setMultiMapValue(configuration, "Team Server", "Synchronization", mapToString("|", "->", CaseInsensitiveMap()))
 
 						setMultiMapValue(configuration, "Database", "Path", normalizeDirectoryPath(databaseLocationEdit.Text) . "\")
 
-						serverURLs := CaseInsenseMap()
-						serverTokens := CaseInsenseMap()
-						groups := CaseInsenseMap()
+						serverURLs := CaseInsensitiveMap()
+						serverTokens := CaseInsensitiveMap()
+						groups := CaseInsensitiveMap()
 
 						for ignore, connection in connections {
 							serverURLs[connection[1]] := connection[2]

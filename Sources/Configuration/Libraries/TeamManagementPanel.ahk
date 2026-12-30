@@ -24,13 +24,13 @@ class TeamManagementPanel extends ConfiguratorPanel {
 	iToken := false
 	iInitialized := false
 
-	iTeams := CaseInsenseMap()
+	iTeams := CaseInsensitiveMap()
 	iSelectedTeam := false
 
-	iDrivers := CaseInsenseMap()
+	iDrivers := CaseInsensitiveMap()
 	iSelectedDriver := false
 
-	iSessions := CaseInsenseMap()
+	iSessions := CaseInsensitiveMap()
 	iSelectedSession := false
 
 	iKeepAliveTask := false
@@ -731,7 +731,7 @@ class TeamManagementPanel extends ConfiguratorPanel {
 		local connector := this.Connector
 		local identifiers, ignore, identifier, team, teams, name
 
-		this.iTeams := CaseInsenseMap()
+		this.iTeams := CaseInsensitiveMap()
 
 		if this.Token {
 			try {
@@ -770,7 +770,7 @@ class TeamManagementPanel extends ConfiguratorPanel {
 		local connector := this.Connector
 		local identifiers, ignore, identifier, drivers, driver, name
 
-		this.iDrivers := CaseInsenseMap()
+		this.iDrivers := CaseInsensitiveMap()
 
 		if this.SelectedTeam {
 			try {
@@ -812,7 +812,7 @@ class TeamManagementPanel extends ConfiguratorPanel {
 		local connector := this.Connector
 		local identifiers, ignore, identifier, session, sessions, infos, name, stints, laps
 
-		this.iSessions := CaseInsenseMap()
+		this.iSessions := CaseInsensitiveMap()
 
 		if this.SelectedTeam {
 			try {

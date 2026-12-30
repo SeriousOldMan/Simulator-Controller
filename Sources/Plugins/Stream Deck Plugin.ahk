@@ -47,19 +47,19 @@ class StreamDeck extends FunctionController {
 	iColumns := false
 
 	iFunctions := []
-	iLabels := CaseInsenseMap()
-	iIcons := CaseInsenseMap()
-	iModes := CaseInsenseMap()
+	iLabels := CaseInsensitiveMap()
+	iIcons := CaseInsensitiveMap()
+	iModes := CaseInsensitiveMap()
 
 	iConnector := false
 
-	iActions := CaseInsenseMap()
+	iActions := CaseInsensitiveMap()
 
-	iFunctionTitles := CaseInsenseMap()
-	iFunctionImages := CaseInsenseMap()
+	iFunctionTitles := CaseInsensitiveMap()
+	iFunctionImages := CaseInsensitiveMap()
 
-	iChangedFunctionTitles := CaseInsenseMap()
-	iChangedFunctionImages := CaseInsenseMap()
+	iChangedFunctionTitles := CaseInsensitiveMap()
+	iChangedFunctionImages := CaseInsensitiveMap()
 
 	iRefreshActive := false
 	iPendingUpdates := []
@@ -219,7 +219,7 @@ class StreamDeck extends FunctionController {
 		super.loadFromConfiguration(configuration)
 
 		if !StreamDeck.sModes {
-			StreamDeck.sModes := CaseInsenseMap()
+			StreamDeck.sModes := CaseInsensitiveMap()
 
 			loop {
 				special := getMultiMapValue(configuration, "Icons", "*.Icon.Mode." . A_Index, kUndefined)
@@ -548,8 +548,8 @@ class StreamDeck extends FunctionController {
 						}
 					}
 
-				this.iChangedFunctionTitles := CaseInsenseMap()
-				this.iChangedFunctionImages := CaseInsenseMap()
+				this.iChangedFunctionTitles := CaseInsensitiveMap()
+				this.iChangedFunctionImages := CaseInsensitiveMap()
 			}
 			finally {
 				this.iRefreshActive := false

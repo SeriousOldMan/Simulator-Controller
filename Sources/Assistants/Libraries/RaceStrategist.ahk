@@ -1927,7 +1927,7 @@ class RaceStrategist extends GridRaceAssistant {
 		local facts, compound, tyreLife, tyreCompound, tyreCompoundColor
 
 		facts := combine(super.readSettings(simulator, car, track, &settings)
-					   , CaseInsenseMap("Session.Settings.Standings.Extrapolation.Laps", getMultiMapValue(settings, "Strategy Settings"
+					   , CaseInsensitiveMap("Session.Settings.Standings.Extrapolation.Laps", getMultiMapValue(settings, "Strategy Settings"
 																												  , "Extrapolation.Laps", 3)
 									  , "Session.Settings.Standings.Extrapolation.Overtake.Delta", Round(getMultiMapValue(settings
 																													    , "Strategy Settings"
@@ -3129,7 +3129,7 @@ class RaceStrategist extends GridRaceAssistant {
 
 				lastPitstop := knowledgeBase.getValue("Pitstop.Last", false)
 
-				for fact, value in this.loadStrategy(newStrategy, CaseInsenseMap()
+				for fact, value in this.loadStrategy(newStrategy, CaseInsensitiveMap()
 												   , knowledgeBase.getValue("Lap", false)
 												   , lastPitstop, lastPitstop ? knowledgeBase.getValue("Pitstop." . lastPitstop . ".Lap") : false)
 					knowledgeBase.setFact(fact, value)
@@ -3716,8 +3716,8 @@ class RaceStrategist extends GridRaceAssistant {
 		local targetLap := targetPitstop.Lap
 		local knowledgeBase := this.KnowledgeBase
 		local pitstopWindow := knowledgeBase.getValue("Session.Settings.Pitstop.Strategy.Window.Considered")
-		local pitstops := CaseInsenseMap()
-		local carStatistics := CaseInsenseMap()
+		local pitstops := CaseInsensitiveMap()
+		local carStatistics := CaseInsensitiveMap()
 		local goal, resultSet
 		local startLap, endLap, avgLapTime, driver, stintLength, formationLap, postRaceLap
 		local fuelCapacity, safetyFuel, pitstopDelta, pitstopFuelService, pitstopTyreService, pitstopServiceOrder
@@ -3812,7 +3812,7 @@ class RaceStrategist extends GridRaceAssistant {
 			}
 		}
 
-		laps := CaseInsenseWeakMap()
+		laps := CaseInsensitiveWeakMap()
 
 		loop (endLap - startLap) {
 			curLap := A_Index
@@ -4895,7 +4895,7 @@ class RaceStrategist extends GridRaceAssistant {
 	}
 
 	updateRaceInfo(raceData) {
-		local raceInfo := CaseInsenseMap()
+		local raceInfo := CaseInsensitiveMap()
 		local grid := []
 		local classes := []
 		local categories := []
@@ -4917,7 +4917,7 @@ class RaceStrategist extends GridRaceAssistant {
 		else if this.RaceInfo
 			raceInfo["Slots"] := this.RaceInfo["Slots"]
 		else
-			slots := CaseInsenseMap()
+			slots := CaseInsensitiveMap()
 
 		loop raceInfo["Cars"] {
 			carNr := getMultiMapValue(raceData, "Cars", "Car." . A_Index . ".Nr", "-")
@@ -5228,7 +5228,7 @@ class RaceStrategist extends GridRaceAssistant {
 					carCount := raceInfo["Cars"]
 			}
 			else
-				raceInfo := CaseInsenseMap()
+				raceInfo := CaseInsensitiveMap()
 
 			times := []
 			positions := []

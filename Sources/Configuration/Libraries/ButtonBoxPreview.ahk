@@ -39,8 +39,8 @@ class ButtonBoxPreview extends ControllerPreview {
 
 	iRowDefinitions := []
 
-	iFunctions := CaseInsenseMap()
-	iLabels := CaseInsenseMap()
+	iFunctions := CaseInsensitiveMap()
+	iLabels := CaseInsensitiveMap()
 
 	Type {
 		Get {
@@ -177,7 +177,7 @@ class ButtonBoxPreview extends ControllerPreview {
 					function := ConfigurationItem.descriptor(function, number)
 
 					if !this.iFunctions.Has(row)
-						this.iFunctions[row] := CaseInsenseMap()
+						this.iFunctions[row] := CaseInsensitiveMap()
 
 					this.iFunctions[row][column] := function
 
@@ -197,7 +197,7 @@ class ButtonBoxPreview extends ControllerPreview {
 						label.OnEvent("Click", controlClick.Bind(buttonBoxGui))
 
 						if !this.iLabels.Has(row)
-							this.iLabels[row] := CaseInsenseMap()
+							this.iLabels[row] := CaseInsensitiveMap()
 
 						this.iLabels[row][column] := [labelName, label]
 					}

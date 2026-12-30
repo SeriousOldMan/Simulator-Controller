@@ -52,8 +52,9 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
 
 #### Fixes
 
-  - Fixed a naming issue for "Setup Workbench" where the driver name for recorded telemetry is set to "John Doe".
+  - Fixed a naming issue for "Setup Workbench" where the driver name for recorded telemetry was set to "John Doe".
   - Added several missing translations for all languages.
+  - Added a workaround for the partially inactive tray menu of applications when screen scaling is active.
 
 #### Changes
 
@@ -67,7 +68,8 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   - [Experts] The *Lua* integration as script engine has been updated and extended. Some of the changes may require a change in your scripts, so read the following carefully.
     - All module names in the *Lua* [script modules](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules) are now in lowercase to comply with *Lua* naming conventions.
     - Many names for objects and functions in the *Lua* [script modules](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules) have also changed to comply with *Lua* naming conventions. However, the old names are still supported for backward compatibility, but are deprecated and may be removed in a future version.
-	- The global script variable "Answer" used in in [LLM answer filters](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#answer-filter) us now also in lowercase. As before the uppercase variable is still available, but deprecated.
+	- The global script variable "Answer" used in [LLM answer filters](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#answer-filter) is now also in lowercase. As before the uppercase variable is still available, but deprecated.
+	- The global script variable "Arguments" used in all *Lua* scripts started by the [execute controller action](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions#trigger-actions) is in lowercase as well. The uppercase variable is still available, but deprecated.
 	- Several builtins for the [strategy validation script](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Strategy-Workbench#script-based-validation) supported by the "Strategy Workbench" have changed as well. And also the old names are supported here for backward compatibility, but are deprecated.
     - The topics in the [script module "assistants"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-assistants) for *Lua* scripts has changed. The *old* topics are still available, but are deprecated and may be removed in a future version.
     - The functions "Assistant.RaiseEvent" and "Assistant.TriggerAction" have been renamed to "assistant.raise" and "assistant.trigger" in the [script module "assistants"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-assistants) for *Lua* scripts. You should change your scripts if you are using this module, because the *old* names are deprecated and may be removed in a future version.
@@ -80,13 +82,15 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   - [Experts] Several more functions, actions and predicates for scripts and rules now offer the to trigger the corresponding functionality in another Assistant. This together with additional changes in the upcoming releases will allow for a whole new level of collabarotion between the Assistants.
   - [Important] A new interprocess message type using shared memory is supported, which now is the default. It is much more efficient and does not use filesystem anymore. However, if you experience problems, you can go back to file based messaging using a [core setting](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings#message-settings).
   - [Important] A new version of the local LLM Runtime is available. If you are using the local runtime, please follow the instructions in the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-743).
+  - [Developer] *CaseInsenseMap* has been renamed to *CaseInsensitiveMap* and *CaseInsenseWeakMap* has been renamed to *CaseInsensitiveWeakMap*
   - [Internal] Updated all copyright notes to 2027.
   - [Internal] Migrated to AHK 2.1-alpha.41.
   - New car models for "Setup Workbench":
     - Assetto Corsa EVO (by @\|FuZzYyY\|)
 	  - Lamborghini Temerario
 	  - Ferrari Purosangue
-
+	    Mercedes-AMG A45 S 4MATIC+
+		
 # Release history
 
 ## 7.4.1.0

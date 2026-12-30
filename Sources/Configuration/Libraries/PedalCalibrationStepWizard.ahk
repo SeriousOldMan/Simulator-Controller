@@ -22,7 +22,7 @@
 
 class PedalCalibrationStepWizard extends ActionsStepWizard {
 	iCachedActions := false
-	iPedalsCheck := CaseInsenseMap()
+	iPedalsCheck := CaseInsensitiveMap()
 
 	Pages {
 		Get {
@@ -157,7 +157,7 @@ class PedalCalibrationStepWizard extends ActionsStepWizard {
 		super.reset()
 
 		this.iCachedActions := false
-		this.iPedalsCheck := CaseInsenseMap()
+		this.iPedalsCheck := CaseInsensitiveMap()
 	}
 
 	savePage(page) {
@@ -304,7 +304,7 @@ class PedalCalibrationStepWizard extends ActionsStepWizard {
 
 	saveActions() {
 		local wizard := this.SetupWizard
-		local modeFunctions := CaseInsenseMap()
+		local modeFunctions := CaseInsensitiveMap()
 		local function, ignore, action
 
 		for ignore, action in this.getActions() {

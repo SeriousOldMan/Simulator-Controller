@@ -32,7 +32,7 @@
 
 class Translator {
 	static sLanguages := false
-	static sLanguageLookup := CaseInsenseMap()
+	static sLanguageLookup := CaseInsensitiveMap()
 
 	iService := "Google"
 
@@ -46,7 +46,7 @@ class Translator {
 	iTargetLanguage := "Dutch"
 	iTargetLanguageCode := "nl"
 
-	iCache := CaseInsenseMap()
+	iCache := CaseInsensitiveMap()
 
 	static Languages {
 		Get {
@@ -234,7 +234,7 @@ class Translator {
 	}
 
 	static initializeLanguages() {
-		local languages := CaseInsenseMap()
+		local languages := CaseInsensitiveMap()
 		local identifier, language, ignore, fileName
 
 		if !this.sLanguages {

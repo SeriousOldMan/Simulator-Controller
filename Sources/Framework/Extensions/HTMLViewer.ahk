@@ -21,7 +21,7 @@
 ;;;                        Private Constant Section                         ;;;
 ;;;-------------------------------------------------------------------------;;;
 
-global kExplorerVersions := CaseInsenseMap("Simulator Setup", 10)
+global kExplorerVersions := CaseInsensitiveMap("Simulator Setup", 10)
 
 kExplorerVersions.Default := 11
 kHTMLViewer := "IE11"

@@ -476,7 +476,7 @@ availableLanguages(target := "UI", &scopes?) {
 	}
 
 	if !translations {
-		translations := CaseInsenseMap("en.UI", "English")
+		translations := CaseInsensitiveMap("en.UI", "English")
 
 		for ignore, fileName in getFileNames("Translations.*", kUserTranslationsDirectory, kTranslationsDirectory) {
 			SplitPath(fileName, , , &languageCode)
@@ -488,7 +488,7 @@ availableLanguages(target := "UI", &scopes?) {
 		}
 	}
 
-	sTranslations := CaseInsenseMap()
+	sTranslations := CaseInsensitiveMap()
 
 	if (target = "Scopes") {
 		for scope, language in translations {
@@ -514,7 +514,7 @@ availableLanguages(target := "UI", &scopes?) {
 readTranslations(targetLanguageCode, withUserTranslations := true, fromEditor := false) {
 	local fileNames := []
 	local fileName := (kTranslationsDirectory . "Translations." . targetLanguageCode)
-	local translations := CaseInsenseMap()
+	local translations := CaseInsensitiveMap()
 	local section := false
 	local translation, ignore, enString, missingTranslations, inconsistentTranslations
 
@@ -528,7 +528,7 @@ readTranslations(targetLanguageCode, withUserTranslations := true, fromEditor :=
 		if FileExist(fileName)
 			fileNames.Push(fileName)
 
-		originals := CaseInsenseMap()
+		originals := CaseInsensitiveMap()
 
 		for ignore, fileName in fileNames
 			loop Read, fileName {
@@ -560,7 +560,7 @@ readTranslations(targetLanguageCode, withUserTranslations := true, fromEditor :=
 	}
 
 	if isDebug() {
-		inconsistentTranslations := CaseInsenseMap()
+		inconsistentTranslations := CaseInsensitiveMap()
 
 		for ignore, fileName in fileNames
 			loop Read, fileName {
@@ -585,7 +585,7 @@ readTranslations(targetLanguageCode, withUserTranslations := true, fromEditor :=
 			}
 
 		if (isDebug() && (targetLanguageCode != "en")) {
-			missingTranslations := CaseInsenseMap()
+			missingTranslations := CaseInsensitiveMap()
 
 			for enString, ignore in readOriginals()
 				if !translations.Has(enString)
@@ -644,7 +644,7 @@ writeTranslations(languageCode, languageName, translations) {
 	}
 
 	if hasValues {
-		temp := CaseInsenseMap()
+		temp := CaseInsensitiveMap()
 
 		for key, value in translations
 			if (!stdTranslations.Has(key) || (stdTranslations[key] != value))
@@ -687,7 +687,7 @@ translate(string, targetLanguageCode := false) {
 
 	static currentLanguageCode := "en"
 	static translations := false
-	static cachedTranslations := CaseInsenseMap()
+	static cachedTranslations := CaseInsensitiveMap()
 
 	if (targetLanguageCode && (targetLanguageCode = "en"))
 		return string
@@ -712,7 +712,7 @@ translate(string, targetLanguageCode := false) {
 		if (gTargetLanguageCode != currentLanguageCode) {
 			currentLanguageCode := gTargetLanguageCode
 
-			cachedTranslations := CaseInsenseMap()
+			cachedTranslations := CaseInsensitiveMap()
 
 			translations := readTranslations(currentLanguageCode)
 		}

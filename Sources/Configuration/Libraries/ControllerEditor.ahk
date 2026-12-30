@@ -20,7 +20,7 @@
 ;;;                         Public Constants Section                        ;;;
 ;;;-------------------------------------------------------------------------;;;
 
-global kControlTypes := CaseInsenseMap(k1WayToggleType, "1-way Toggle", k2WayToggleType, "2-way Toggle", kButtonType, "Button", kDialType, "Rotary", kCustomType, "Custom")
+global kControlTypes := CaseInsensitiveMap(k1WayToggleType, "1-way Toggle", k2WayToggleType, "2-way Toggle", kButtonType, "Button", kDialType, "Rotary", kCustomType, "Custom")
 
 
 ;;;-------------------------------------------------------------------------;;;
@@ -32,7 +32,7 @@ global kControlTypes := CaseInsenseMap(k1WayToggleType, "1-way Toggle", k2WayTog
 ;;;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -;;;
 
 class ControllerEditor extends ConfiguratorPanel {
-	static sPreviewCenters := CaseInsenseMap()
+	static sPreviewCenters := CaseInsensitiveMap()
 
 	iControlsList := false
 	iLabelsList := false
@@ -535,7 +535,7 @@ class ControlsList extends ConfigurationItemList {
 	}
 
 	getControls() {
-		local controls := CaseInsenseMap()
+		local controls := CaseInsensitiveMap()
 		local ignore, control
 
 		if this.AutoSave {
@@ -677,7 +677,7 @@ class LabelsList extends ConfigurationItemList {
 	}
 
 	getLabels() {
-		local labels := CaseInsenseMap()
+		local labels := CaseInsensitiveMap()
 		local ignore, label
 
 		if this.AutoSave {
@@ -858,7 +858,7 @@ class LayoutsList extends ConfigurationItemList {
 	}
 
 	loadFromConfiguration(configuration) {
-		local layouts := CaseInsenseMap()
+		local layouts := CaseInsensitiveMap()
 		local descriptor, definition, name, rowMargin, columnMargin, sidesMargin, bottomMargin, items
 
 		super.loadFromConfiguration(configuration)
@@ -868,7 +868,7 @@ class LayoutsList extends ConfigurationItemList {
 			name := descriptor[1]
 
 			if !layouts.Has(name) {
-				layouts[name] := CaseInsenseWeakMap()
+				layouts[name] := CaseInsensitiveWeakMap()
 				layouts[name].Default := ""
 			}
 
@@ -897,7 +897,7 @@ class LayoutsList extends ConfigurationItemList {
 			name := descriptor[1]
 
 			if !layouts.Has(name) {
-				layouts[name] := CaseInsenseWeakMap()
+				layouts[name] := CaseInsensitiveWeakMap()
 				layouts[name].Default := ""
 			}
 
@@ -1121,7 +1121,7 @@ class LayoutsList extends ConfigurationItemList {
 	clearEditor() {
 		local margins := [ButtonBoxPreview.kRowMargin, ButtonBoxPreview.kColumnMargin, ButtonBoxPreview.kSidesMargin, ButtonBoxPreview.kBottomMargin]
 
-		this.loadEditor(Array("", CaseInsenseMap("Type", "Button Box", "Visible", true, "Grid", "1x1", "Margins", margins)))
+		this.loadEditor(Array("", CaseInsensitiveMap("Type", "Button Box", "Visible", true, "Grid", "1x1", "Margins", margins)))
 	}
 
 	buildItemFromEditor(isNew := false) {
@@ -1162,12 +1162,12 @@ class LayoutsList extends ConfigurationItemList {
 				this.iRowDefinitions[this.Control["layoutRowDropDown"].Value] := this.Control["layoutRowEdit"].Text
 
 			if (["Button Box", "Stream Deck"][this.Control["layoutTypeDropDown"].Value] = "Button Box")
-				layout := CaseInsenseWeakMap("Type", "Button Box", "Grid", this.Control["layoutRowsEdit"].Text . " x " . this.Control["layoutColumnsEdit"].Text
+				layout := CaseInsensitiveWeakMap("Type", "Button Box", "Grid", this.Control["layoutRowsEdit"].Text . " x " . this.Control["layoutColumnsEdit"].Text
 										   , "Visible", this.Control["layoutVisibleCheck"].Value
 										   , "Margins", Array(this.Control["layoutRowMarginEdit"].Text, this.Control["layoutColumnMarginEdit"].Text
 															, this.Control["layoutSidesMarginEdit"].Text, this.Control["layoutBottomMarginEdit"].Text))
 			else
-				layout := CaseInsenseWeakMap("Type", "Stream Deck", "Grid", this.Control["layoutRowsEdit"].Text . " x " . this.Control["layoutColumnsEdit"].Text, "Visible", false)
+				layout := CaseInsensitiveWeakMap("Type", "Stream Deck", "Grid", this.Control["layoutRowsEdit"].Text . " x " . this.Control["layoutColumnsEdit"].Text, "Visible", false)
 
 			loop this.iRowDefinitions.Length
 				layout[A_Index] := this.iRowDefinitions[A_Index]
@@ -1190,7 +1190,7 @@ class LayoutsList extends ConfigurationItemList {
 		grid := (this.Control["layoutRowsEdit"].Text . "x" . this.Control["layoutColumnsEdit"].Text)
 
 		this.loadEditor(Array(this.Control["layoutNameEdit"].Text
-					  , CaseInsenseMap("Type", ["Button Box", "Stream Deck"][this.Control["layoutTypeDropDown"].Value]
+					  , CaseInsensitiveMap("Type", ["Button Box", "Stream Deck"][this.Control["layoutTypeDropDown"].Value]
 									 , "Visible", (this.Control["layoutTypeDropDown"].Value = 1) ? true : false
 									 , "Grid", grid, "Margins", margins)))
 
@@ -1490,7 +1490,7 @@ class LayoutsList extends ConfigurationItemList {
 ;;;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -;;;
 
 class ControllerPreview extends ConfigurationItem {
-	static sControllerPreviews := CaseInsenseMap()
+	static sControllerPreviews := CaseInsensitiveMap()
 
 	iPreviewManager := false
 	iName := ""

@@ -25,7 +25,7 @@
 ;;;                    Public Variable Declaration Section                  ;;;
 ;;;-------------------------------------------------------------------------;;;
 
-global kLapsSchemas := CaseInsenseMap("Electronics", ["Weather", "Temperature.Air", "Temperature.Track", "Tyre.Compound", "Tyre.Compound.Color"
+global kLapsSchemas := CaseInsensitiveMap("Electronics", ["Weather", "Temperature.Air", "Temperature.Track", "Tyre.Compound", "Tyre.Compound.Color"
 													, "Fuel.Remaining", "Fuel.Consumption", "Lap.Time", "Map", "TC", "ABS", "Driver"
 													, "Identifier", "Synchronized", "BB"]
 									, "Tyres", ["Weather", "Temperature.Air", "Temperature.Track", "Tyre.Compound", "Tyre.Compound.Color"
@@ -261,7 +261,7 @@ class LapsDatabase extends SessionDatabase {
 		local tyreWears := []
 		local ignore, wear, tyre, tyreLaps
 
-		static tyreIndex := CaseInsenseMap("Front.Left", 1, "Front.Right", 2, "Rear.Left", 3, "Rear.Right", 4)
+		static tyreIndex := CaseInsensitiveMap("Front.Left", 1, "Front.Right", 2, "Rear.Left", 3, "Rear.Right", 4)
 
 		if !isObject(tyres)
 			tyres := [tyres]
@@ -580,7 +580,7 @@ class LapsDatabase extends SessionDatabase {
 ;;;-------------------------------------------------------------------------;;;
 
 countValues(groupedColumn, countColumn, rows) {
-	local values := CaseInsenseMap()
+	local values := CaseInsensitiveMap()
 	local result := []
 	local ignore, row, value, count, entry
 
@@ -594,7 +594,7 @@ countValues(groupedColumn, countColumn, rows) {
 	}
 
 	for value, count in values {
-		entry := CaseInsenseMap()
+		entry := CaseInsensitiveMap()
 
 		entry[groupedColumn] := value
 		entry[countColumn] := count

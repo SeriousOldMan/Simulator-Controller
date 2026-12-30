@@ -157,7 +157,7 @@ class AssistantEvent extends AgentEvent {
 	}
 
 	createTrigger(event, phrase, arguments) {
-		local variables := CaseInsenseMap("event", event)
+		local variables := CaseInsensitiveMap("event", event)
 		local index, parameter
 
 		for index, parameter in this.Parameters
@@ -242,7 +242,7 @@ class RuleEvent extends AssistantEvent {
 
 class RaceAssistant extends ConfigurationItem {
 	iDebug := kDebugOff
-	iOptions := CaseInsenseMap()
+	iOptions := CaseInsensitiveMap()
 
 	iAssistantType := ""
 	iSettings := newMultiMap()
@@ -251,7 +251,7 @@ class RaceAssistant extends ConfigurationItem {
 	iConversationBooster := false
 	iAgentBooster := false
 
-	iAnnouncements := CaseInsenseMap()
+	iAnnouncements := CaseInsensitiveMap()
 
 	iAutonomy := "Custom"
 
@@ -316,7 +316,7 @@ class RaceAssistant extends ConfigurationItem {
 		}
 	}
 
-	class VariablesMap extends CaseInsenseWeakMap {
+	class VariablesMap extends CaseInsensitiveWeakMap {
 		has(*) {
 			return true
 		}
@@ -1194,7 +1194,7 @@ class RaceAssistant extends ConfigurationItem {
 			this.iLearningLaps := values.LearningLaps
 
 		if values.HasProp("Announcements")
-			this.iAnnouncements := toMap(values.Announcements, CaseInsenseMap)
+			this.iAnnouncements := toMap(values.Announcements, CaseInsensitiveMap)
 	}
 
 	updateSessionValues(values) {
@@ -2090,7 +2090,7 @@ class RaceAssistant extends ConfigurationItem {
 			if !numberFragmentsLookup {
 				fragments := this.getSpeaker().Fragments
 
-				numberFragmentsLookup := CaseInsenseMap()
+				numberFragmentsLookup := CaseInsensitiveMap()
 
 				for index, fragment in ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"]
 					numberFragmentsLookup[fragment] := index - 1
@@ -2522,7 +2522,7 @@ class RaceAssistant extends ConfigurationItem {
 		this.Provider.supportsTyreManagement(&mixedCompounds)
 		this.Provider.supportsPitstop( , &tyreService)
 
-		return CaseInsenseMap("Session.Simulator", simulator
+		return CaseInsensitiveMap("Session.Simulator", simulator
 							, "Session.Car", car
 							, "Session.Track", track
 							, "Session.Settings.Assistant.Language", this.VoiceManager.Language
@@ -2576,7 +2576,7 @@ class RaceAssistant extends ConfigurationItem {
 		this.updateSessionValues({Simulator: this.SettingsDatabase.getSimulatorName(simulator), Car: car, Track: track})
 
 		return combine(this.readSettings(simulator, car, track, &settings)
-					 , CaseInsenseMap("Session.Type", this.Session
+					 , CaseInsensitiveMap("Session.Type", this.Session
 									, "Session.Mode", getMultiMapValue(data, "Session Data", "Mode", "Solo")
 									, "Session.Track.Type", getMultiMapValue(settings, ("Simulator." . simulatorName), "Track.Type", "Circuit")
 									, "Session.Track.Length", getMultiMapValue(data, "Track Data", "Length", 0)
@@ -3502,7 +3502,7 @@ class GridRaceAssistant extends RaceAssistant {
 	iOverallGridPosition := false
 	iClassGridPosition := false
 
-	iPitstops := CaseInsenseMap()
+	iPitstops := CaseInsensitiveMap()
 	iLastPitstopUpdate := false
 
 	iNormalizedRunnings := []
@@ -3600,7 +3600,7 @@ class GridRaceAssistant extends RaceAssistant {
 			this.initializeNormalizedRunnings()
 
 		if (values.HasProp("Session") && (values.Session == kSessionFinished)) {
-			this.iPitstops := CaseInsenseMap()
+			this.iPitstops := CaseInsensitiveMap()
 			this.iLastPitstopUpdate := false
 		}
 	}
@@ -3711,7 +3711,7 @@ class GridRaceAssistant extends RaceAssistant {
 		local knowledgeBase := this.KnowledgeBase
 		local knowledge := super.getKnowledge(type, options)
 		local driver := (knowledgeBase ? knowledgeBase.getValue("Driver.Car", false) : false)
-		local standingsData := CaseInsenseWeakMap()
+		local standingsData := CaseInsensitiveWeakMap()
 		local standings := []
 		local lengthUnit := ((type != "Agent") ? (A_Space . getUnit("Length")) : " Meters")
 		local volumeUnit := ((type != "Agent") ? (A_Space . getUnit("Volume")) : " Liters")
@@ -4657,7 +4657,7 @@ class GridRaceAssistant extends RaceAssistant {
 
 		super.loadSessionState(state)
 
-		this.iPitstops := CaseInsenseMap()
+		this.iPitstops := CaseInsensitiveMap()
 
 		loop getMultiMapValue(state, "Pitstop State", "Pitstop.Count", 0) {
 			carID := getMultiMapValue(state, "Pitstop State", "Pitstop." . A_Index . ".ID")
@@ -4779,7 +4779,7 @@ class GridRaceAssistant extends RaceAssistant {
 		static lastKnowledgeBase := false
 
 		if (data || !lastKnowledgeBase || (lastKnowledgeBase != knowledgeBase) || !classes) {
-			classes := CaseInsenseMap()
+			classes := CaseInsensitiveMap()
 
 			loop (data ? getMultiMapValue(data, "Position Data", "Car.Count", 0) : (knowledgeBase ? knowledgeBase.getValue("Car.Count") : 0))
 				if (data || knowledgeBase.getValue("Car." . A_Index . ".Car", false)) {
@@ -5869,7 +5869,7 @@ matchFragment(words, fragment) {
 createTools(assistant, type, target := false, categories := ["Custom", "Builtin"], chime := true, names := false) {
 	local configuration := readMultiMap(kResourcesDirectory . "Actions\" . assistant.AssistantType . ".actions")
 	local tools := []
-	local loadedRules := CaseInsenseMap()
+	local loadedRules := CaseInsensitiveMap()
 	local activationIndex := 1
 	local ignore, action, definition, parameters, parameter, enumeration, handler, enoughData, confirm, required
 
@@ -6231,8 +6231,8 @@ createTools(assistant, type, target := false, categories := ["Custom", "Builtin"
 			if !loadedRules.Has(ruleFileName) {
 				rules := FileRead(getFileName(ruleFileName, kUserHomeDirectory . "Actions\", kResourcesDirectory . "Actions\"))
 
-				variables := CaseInsenseMap("activation", "__" . action . ".A")
-				names := CaseInsenseMap()
+				variables := CaseInsensitiveMap("activation", "__" . action . ".A")
+				names := CaseInsensitiveMap()
 
 				for ignore, parameter in parameters
 					try {

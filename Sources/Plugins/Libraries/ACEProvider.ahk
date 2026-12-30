@@ -20,7 +20,7 @@
 class ACEProvider extends SimulatorProvider {
 	static sCarData := false
 
-	iCarMetaData := CaseInsenseMap()
+	iCarMetaData := CaseInsensitiveMap()
 
 	iUDPProvider := false
 

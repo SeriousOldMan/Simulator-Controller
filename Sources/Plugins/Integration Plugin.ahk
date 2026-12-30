@@ -35,11 +35,11 @@ class IntegrationPlugin extends ControllerPlugin {
 	iAssistantsStateTask := false
 
 	iLanguage := "EN"
-	iUnits := CaseInsenseMap("Pressure", "PSI"
+	iUnits := CaseInsensitiveMap("Pressure", "PSI"
 						   , "Temperature", "Celsius"
 						   , "Volume", "Liter"
 						   , "Speed", "km/h")
-	iFormats := CaseInsenseMap("Time", "[H:]M:S.##")
+	iFormats := CaseInsensitiveMap("Time", "[H:]M:S.##")
 
 	DrivingCoach {
 		Get {
@@ -919,7 +919,7 @@ class IntegrationPlugin extends ControllerPlugin {
 
 		if ((state != "Unknown") && (state != "Disabled"))
 			try {
-				state := CaseInsenseMap()
+				state := CaseInsensitiveMap()
 
 				for ignore, property in string2Values(";", getMultiMapValue(controllerState, "Team Server", "Properties")) {
 					property := StrSplit(property, ":", " `t", 2)

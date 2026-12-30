@@ -86,7 +86,7 @@ class PCARS2Plugin extends RaceAssistantSimulatorPlugin {
 	}
 
 	getPitstopActions(&allActions, &selectActions) {
-		allActions := CaseInsenseMap("NoRefuel", "NoRefuel", "Refuel", "Refuel", "TyreCompound", "Tyre Compound"
+		allActions := CaseInsensitiveMap("NoRefuel", "NoRefuel", "Refuel", "Refuel", "TyreCompound", "Tyre Compound"
 								   , "BodyworkRepair", "Repair Bodywork", "SuspensionRepair", "Repair Suspension")
 		selectActions := []
 	}

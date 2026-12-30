@@ -541,7 +541,7 @@ class TactileFeedbackPlugin extends ControllerPlugin {
 	}
 
 	updateTrayLabel(label, enabled, callback) {
-		static hasTrayMenu := CaseInsenseMap()
+		static hasTrayMenu := CaseInsensitiveMap()
 		static first := true
 
 		label := StrReplace(StrReplace(label, "`n", A_Space), "`r", "")

@@ -25,12 +25,12 @@
 
 class Database {
 	iDirectory := false
-	iSchemas := CaseInsenseMap()
-	iTables := CaseInsenseMap()
-	iFiles := CaseInsenseMap()
-	iTableChanged := CaseInsenseMap()
+	iSchemas := CaseInsensitiveMap()
+	iTables := CaseInsensitiveMap()
+	iFiles := CaseInsensitiveMap()
+	iTableChanged := CaseInsensitiveMap()
 
-	class Row extends CaseInsenseMap {
+	class Row extends CaseInsensitiveMap {
 		__New(arguments*) {
 			this.Default := kNull
 
@@ -166,7 +166,7 @@ class Database {
 	__New(directory, schemas) {
 		this.iDirectory := (normalizeDirectoryPath(directory) . "\")
 
-		this.iSchemas := toMap(schemas, CaseInsenseMap)
+		this.iSchemas := toMap(schemas, CaseInsensitiveMap)
 	}
 
 	static encode(value) {
@@ -405,7 +405,7 @@ class Database {
 
 		query := query.Clone()
 
-		where := (isInstance(query.Where, Map) ? query.Where.Clone() : toMap(query.Where, CaseInsenseMap))
+		where := (isInstance(query.Where, Map) ? query.Where.Clone() : toMap(query.Where, CaseInsensitiveMap))
 
 		query.Where := where
 
@@ -572,7 +572,7 @@ constraintColumns(constraints, row) {
 }
 
 groupRows(groupedByColumns, groupedColumns, rows) {
-	local values := CaseInsenseMap()
+	local values := CaseInsensitiveMap()
 	local function, ignore, row, column, key, result, group, groupedRows, columnValues
 	local resultRow, valueColumn, resultColumn, columnDescriptor
 

@@ -56,7 +56,7 @@ class JSON {
 			is_array := (obj is Array)
 
 			if i := InStr("{[", ch) { ; start new object / map?
-				val := (i = 1) ? CaseInsenseMap() : Array()	; ahk v2
+				val := (i = 1) ? CaseInsensitiveMap() : Array()	; ahk v2
 
 				is_array ? obj.Push(val) : obj[key] := val
 				stack.InsertAt(1,val)

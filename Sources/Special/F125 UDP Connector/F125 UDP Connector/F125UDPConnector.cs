@@ -421,6 +421,22 @@ namespace F125UDPConnector
             else
                 sb.AppendFormat("LapBestTime={0}\n", L(playerLap.LastLapTimeInMS));
 
+			var ld = lapData.LapDataArr[playerIdx];
+			if (playerHistory != null && ld.CurrentLapNum >= 2)
+			{
+				int lastLapIdx = ld.CurrentLapNum - 2;
+				if (lastLapIdx >= 0 && lastLapIdx < playerHistory.NumLaps)
+				{
+					var lapHist = playerHistory.LapHistories[lastLapIdx];
+					long s1 = lapHist.Sector1TimeMinutes * 60000 + lapHist.Sector1TimeInMS;
+					long s2 = lapHist.Sector2TimeMinutes * 60000 + lapHist.Sector2TimeInMS;
+					long s3 = lapHist.Sector3TimeMinutes * 60000 + lapHist.Sector3TimeInMS;
+
+					if (s1 > 0 && s2 > 0 && s3 > 0)
+						sb.AppendFormat("LapLastSectorTimes={1},{2},{3}\n", L(s1), L(s2), L(s3));
+				}
+			}
+
             int lap;
 
             if (playerLap.ResultStatus >= 3)

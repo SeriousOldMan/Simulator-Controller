@@ -356,7 +356,7 @@ class SplashScreensList extends ConfigurationItemList {
 
 	loadFromConfiguration(configuration) {
 		local definition := getMultiMapValues(configuration, "Splash Screens")
-		local splashScreens := CaseInsenseMap()
+		local splashScreens := CaseInsensitiveMap()
 		local descriptor, value, splashScreen, type, media, duration, songFile, builtin
 
 		super.loadFromConfiguration(configuration)

@@ -264,7 +264,7 @@ class ControllerList extends ConfigurationItemList {
 ;;;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -;;;
 
 class FunctionsList extends ConfigurationItemList {
-	iFunctions := CaseInsenseMap()
+	iFunctions := CaseInsensitiveMap()
 
 	Functions[key?] {
 		Get {

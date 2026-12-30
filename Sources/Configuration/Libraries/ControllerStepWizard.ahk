@@ -93,7 +93,7 @@ class ControllerStepWizard extends StepWizard {
 				}
 			}
 
-			controls := CaseInsenseWeakMap()
+			controls := CaseInsensitiveWeakMap()
 			buttonBoxControllers := []
 
 			for control, descriptor in getMultiMapValues(buttonBoxConfiguration, "Controls")
@@ -370,7 +370,7 @@ class ControllerStepWizard extends StepWizard {
 	}
 
 	controllerFunctions(buttonBoxConfiguration, streamDeckConfiguration) {
-		local controls := CaseInsenseWeakMap()
+		local controls := CaseInsensitiveWeakMap()
 		local functions := []
 		local function, control, descriptor, controller, definition, ignore
 
@@ -407,8 +407,8 @@ class ControllerStepWizard extends StepWizard {
 	}
 
 	conflictingFunctions(buttonBoxConfiguration) {
-		local controls := CaseInsenseWeakMap()
-		local functions := CaseInsenseWeakMap()
+		local controls := CaseInsensitiveWeakMap()
+		local functions := CaseInsensitiveWeakMap()
 		local conflict := false
 		local function, control, descriptor, controller, definition, ignore
 
@@ -444,7 +444,7 @@ class ControllerStepWizard extends StepWizard {
 	}
 
 	conflictingTriggers(buttonBoxConfiguration) {
-		local triggers := CaseInsenseWeakMap()
+		local triggers := CaseInsensitiveWeakMap()
 		local conflict := false
 		local function, functionTriggers, ignore, trigger
 
@@ -463,7 +463,7 @@ class ControllerStepWizard extends StepWizard {
 
 	loadFunctions(buttonBoxConfiguration, streamDeckConfiguration, load := false) {
 		local wizard := this.SetupWizard
-		local controls := CaseInsenseWeakMap()
+		local controls := CaseInsensitiveWeakMap()
 		local lastController := false
 		local function, ignore, control, descriptor, first, conflict, trigger, triggers
 		local functionConflicts, triggerConflicts, controller, definition, functionTriggers
@@ -472,7 +472,7 @@ class ControllerStepWizard extends StepWizard {
 			controls[control] := string2Values(";", descriptor, false, WeakArray)[1]
 
 		if (load || !this.iFunctionTriggers)
-			this.iFunctionTriggers := CaseInsenseMap()
+			this.iFunctionTriggers := CaseInsensitiveMap()
 
 		this.iFunctionsListView.Delete()
 
@@ -749,7 +749,7 @@ class ControllerStepWizard extends StepWizard {
 ;;;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -;;;
 
 class ControllerPreviewStepWizard extends StepWizard {
-	static sControllerPreviewCenters := CaseInsenseMap()
+	static sControllerPreviewCenters := CaseInsensitiveMap()
 
 	iControllerPreviews := []
 	iControllerPreviewCenterY := 0
@@ -926,12 +926,12 @@ class ActionsStepWizard extends ControllerPreviewStepWizard {
 	iActionsListHeader := []
 	iActionsListView := false
 
-	iModes := CaseInsenseMap()
-	iActions := CaseInsenseMap()
-	iDescriptors := CaseInsenseMap()
-	iLabels := CaseInsenseMap()
-	iFunctions := CaseInsenseMap()
-	iArguments := CaseInsenseMap()
+	iModes := CaseInsensitiveMap()
+	iActions := CaseInsensitiveMap()
+	iDescriptors := CaseInsensitiveMap()
+	iLabels := CaseInsensitiveMap()
+	iFunctions := CaseInsensitiveMap()
+	iArguments := CaseInsensitiveMap()
 
 	class ActionsButtonBoxPreview extends ButtonBoxPreview {
 		iModeDropDown := false
@@ -1204,10 +1204,10 @@ class ActionsStepWizard extends ControllerPreviewStepWizard {
 	}
 
 	clearActions() {
-		this.iModes := CaseInsenseMap()
-		this.iActions := CaseInsenseMap()
-		this.iDescriptors := CaseInsenseMap()
-		this.iLabels := CaseInsenseMap()
+		this.iModes := CaseInsensitiveMap()
+		this.iActions := CaseInsensitiveMap()
+		this.iDescriptors := CaseInsensitiveMap()
+		this.iLabels := CaseInsensitiveMap()
 	}
 
 	setActionFunction(mode, action, functionDescriptor) {
@@ -1231,7 +1231,7 @@ class ActionsStepWizard extends ControllerPreviewStepWizard {
 		}
 
 		if !this.iFunctions.Has(mode)
-			this.iFunctions[mode] := CaseInsenseMap()
+			this.iFunctions[mode] := CaseInsensitiveMap()
 
 		this.iFunctions[mode][action] := functionDescriptor
 	}
@@ -1270,7 +1270,7 @@ class ActionsStepWizard extends ControllerPreviewStepWizard {
 	}
 
 	clearActionFunctions() {
-		this.iFunctions := CaseInsenseMap()
+		this.iFunctions := CaseInsensitiveMap()
 	}
 
 	setActionArgument(row, argument) {
@@ -1285,7 +1285,7 @@ class ActionsStepWizard extends ControllerPreviewStepWizard {
 	}
 
 	clearActionArguments() {
-		this.iArguments := CaseInsenseMap()
+		this.iArguments := CaseInsensitiveMap()
 	}
 
 	createControllerPreview(type, controller, configuration) {

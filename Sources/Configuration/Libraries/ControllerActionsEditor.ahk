@@ -38,10 +38,10 @@ class ControllerActionsEditor extends ConfiguratorPanel {
 
 	iActionsList := false
 
-	iChanged := CaseInsenseMap()
+	iChanged := CaseInsensitiveMap()
 
-	iActionLabels := CaseInsenseMap()
-	iActionIcons := CaseInsenseMap()
+	iActionLabels := CaseInsensitiveMap()
+	iActionIcons := CaseInsensitiveMap()
 
 	class ActionsWindow extends Window {
 		iEditor := false
@@ -483,7 +483,7 @@ class PluginActionsList extends ConfigurationItemList {
 	}
 
 	loadPluginActions(plugin) {
-		local actions := CaseInsenseMap()
+		local actions := CaseInsensitiveMap()
 		local action, theAction, label, trigger, icon, items, ignore
 
 		for theAction, label in getMultiMapValues(this.Editor.ActionLabels, plugin) {

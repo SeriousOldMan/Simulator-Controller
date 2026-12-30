@@ -41,7 +41,7 @@ class ACPlugin extends RaceAssistantSimulatorPlugin {
 
 	iPitstopAutoClose := false
 
-	iCarMetaData := CaseInsenseMap()
+	iCarMetaData := CaseInsensitiveMap()
 
 	static sCarData := false
 
@@ -102,7 +102,7 @@ class ACPlugin extends RaceAssistantSimulatorPlugin {
 	}
 
 	getPitstopActions(&allActions, &selectActions) {
-		allActions := CaseInsenseMap("Strategy", "Strategy", "NoRefuel", "No Refuel", "Refuel", "Refuel"
+		allActions := CaseInsensitiveMap("Strategy", "Strategy", "NoRefuel", "No Refuel", "Refuel", "Refuel"
 								   , "TyreCompound", "Tyre Compound", "TyreAllAround", "All Around"
 								   , "TyreFrontLeft", "Front Left", "TyreFrontRight", "Front Right"
 								   , "TyreRearLeft", "Rear Left", "TyreRearRight", "Rear Right"

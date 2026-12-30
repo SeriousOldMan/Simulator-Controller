@@ -141,18 +141,18 @@ class SetupWizard extends ConfiguratorPanel {
 	iSettingsOpen := false
 	iResult := false
 
-	iStepWizards := CaseInsenseMap()
+	iStepWizards := CaseInsensitiveMap()
 	iWizards := []
 
 	iDefinition := false
 	iKnowledgeBase := false
 
-	iSetupLevels := CaseInsenseMap()
+	iSetupLevels := CaseInsensitiveMap()
 	iSetupLevel := "Basic"
 
 	iCount := 0
 
-	iSteps := CaseInsenseWeakMap()
+	iSteps := CaseInsensitiveWeakMap()
 	iStep := 0
 	iPage := 0
 
@@ -161,7 +161,7 @@ class SetupWizard extends ConfiguratorPanel {
 	iPresets := false
 	iInitialize := false
 
-	iCachedActions := CaseInsenseMap()
+	iCachedActions := CaseInsensitiveMap()
 
 	iHTMLResizer := false
 
@@ -344,7 +344,7 @@ class SetupWizard extends ConfiguratorPanel {
 		Set {
 			local ignore, level
 
-			this.iSetupLevels := CaseInsenseMap()
+			this.iSetupLevels := CaseInsensitiveMap()
 
 			if value
 				for ignore, level in string2Values(",", getMultiMapValue(value, "Setup", "Steps.Levels", ""))
@@ -492,7 +492,7 @@ class SetupWizard extends ConfiguratorPanel {
 
 		this.iKnowledgeBase := this.createKnowledgeBase()
 
-		this.iSteps := CaseInsenseWeakMap()
+		this.iSteps := CaseInsensitiveWeakMap()
 		this.iStep := 0
 		this.iPage := 0
 
@@ -1600,7 +1600,7 @@ class SetupWizard extends ConfiguratorPanel {
 
 	selectModule(module, selected, update := true) {
 		if (this.isModuleSelected(module) != (selected != false)) {
-			this.iCachedActions := CaseInsenseMap()
+			this.iCachedActions := CaseInsensitiveMap()
 
 			this.KnowledgeBase.setFact("Module." . module . ".Selected", selected != false)
 
@@ -2596,7 +2596,7 @@ class StepWizard extends ConfiguratorPanel {
 	iStep := false
 	iDefinition := false
 
-	iWidgets := CaseInsenseMap()
+	iWidgets := CaseInsensitiveMap()
 
 	SetupWizard {
 		Get {
@@ -2637,7 +2637,7 @@ class StepWizard extends ConfiguratorPanel {
 	}
 
 	loadDefinition(definition, stepDefinition) {
-		local rules := CaseInsenseWeakMap()
+		local rules := CaseInsensitiveWeakMap()
 		local count := 0
 		local descriptor, rule, index
 
@@ -2717,7 +2717,7 @@ class StepWizard extends ConfiguratorPanel {
 	}
 
 	reset() {
-		this.iWidgets := CaseInsenseMap()
+		this.iWidgets := CaseInsensitiveMap()
 	}
 
 	show() {
@@ -3463,7 +3463,7 @@ standardApplication(definition, categories, executable) {
 getSteamIDs() {
 	local libraryPaths := []
 	local pos := 1
-	local steamIDs := CaseInsenseMap()
+	local steamIDs := CaseInsensitiveMap()
 	local steamPath, vdfPath, vdfContent, acfContent, match, path, ignore, library, appsFolder
 	local idMatch, nameMatch
 

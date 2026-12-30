@@ -81,7 +81,7 @@ class TyreWearEvent extends EngineerEvent {
 		static wheels := false
 
 		if !wheels {
-			wheels := CaseInsenseMap("FL", "front left", "FR", "front right"
+			wheels := CaseInsensitiveMap("FL", "front left", "FR", "front right"
 								   , "RL", "rear left", "RR", "rear right")
 
 			wheels.Default := "worst"
@@ -103,7 +103,7 @@ class BrakeWearEvent extends EngineerEvent {
 		static wheels := false
 
 		if !wheels {
-			wheels := CaseInsenseMap("FL", "front left", "FR", "front right"
+			wheels := CaseInsensitiveMap("FL", "front left", "FR", "front right"
 								   , "RL", "rear left", "RR", "rear right")
 
 			wheels.Default := "worst"
@@ -195,7 +195,7 @@ class NoTimeLossEvent extends EngineerEvent {
 
 class PressureLossEvent extends EngineerEvent {
 	createTrigger(event, phrase, arguments) {
-		static tyres := CaseInsenseMap("FL", "front left", "FR", "front right", "RL", "rear left", "RR", "rear right")
+		static tyres := CaseInsensitiveMap("FL", "front left", "FR", "front right", "RL", "rear left", "RR", "rear right")
 
 		return ("The " . tyres[arguments[1]] . " (" . arguments[1] . ") tyre has lost pressure by " . Round(arguments[2], 1) . " PSI.")
 	}
@@ -2032,7 +2032,7 @@ class RaceEngineer extends RaceAssistant {
 		}
 		else {
 			if !tyreTypeFragments
-				tyreTypeFragments := CaseInsenseMap("FL", fragments["FrontLeft"], "FR", fragments["FrontRight"]
+				tyreTypeFragments := CaseInsensitiveMap("FL", fragments["FrontLeft"], "FR", fragments["FrontRight"]
 												  , "RL", fragments["RearLeft"], "RR", fragments["RearRight"])
 
 			tyreType := false
@@ -2839,7 +2839,7 @@ class RaceEngineer extends RaceAssistant {
 	readSettings(simulator, car, track, &settings) {
 		local simulatorName := this.SettingsDatabase.getSimulatorName(simulator)
 		local section := ("Simulator." . simulatorName)
-		local defaults := CaseInsenseMap()
+		local defaults := CaseInsensitiveMap()
 		local bodyworkDuration, suspensionDuration, engineDuration
 		local bodyworkRepair, suspensionRepair, engineRepair
 		local bodyworkThreshold, suspensionThreshold, engineThreshold
@@ -2880,7 +2880,7 @@ class RaceEngineer extends RaceAssistant {
 			tyreService := "Full"
 
 		facts := combine(super.readSettings(simulator, car, track, &settings)
-					   , CaseInsenseMap("Session.Settings.Pitstop.Service.Refuel", getMultiMapValue(settings, section, "Pitstop.Service.Refuel", true)
+					   , CaseInsensitiveMap("Session.Settings.Pitstop.Service.Refuel", getMultiMapValue(settings, section, "Pitstop.Service.Refuel", true)
 									  , "Session.Settings.Pitstop.Service.Tyres", tyreService
 									  , "Session.Settings.Pitstop.Service.Brakes", getMultiMapValue(settings, section, "Pitstop.Service.Brakes", true)
 									  , "Session.Settings.Pitstop.Service.Repairs", getMultiMapValue(settings, section, "Pitstop.Service.Repairs", true)
@@ -5386,7 +5386,7 @@ class RaceEngineer extends RaceAssistant {
 		local knowledgeBase := this.KnowledgeBase
 		local speaker
 
-		static wheels := CaseInsenseMap("FL", "FrontLeft", "FR", "FrontRight"
+		static wheels := CaseInsensitiveMap("FL", "FrontLeft", "FR", "FrontRight"
 								      , "RL", "RearLeft", "RR", "RearRight")
 
 		if !inList(["FL", "FR", "RL", "RR"], tyre)
@@ -5438,7 +5438,7 @@ class RaceEngineer extends RaceAssistant {
 		local knowledgeBase := this.KnowledgeBase
 		local speaker
 
-		static wheels := CaseInsenseMap("FL", "FrontLeft", "FR", "FrontRight"
+		static wheels := CaseInsensitiveMap("FL", "FrontLeft", "FR", "FrontRight"
 								      , "RL", "RearLeft", "RR", "RearRight")
 
 		if !inList(["FL", "FR", "RL", "RR"], brake)
@@ -5571,7 +5571,7 @@ class RaceEngineer extends RaceAssistant {
 		local knowledgeBase := this.KnowledgeBase
 		local speaker, fragments
 
-		static tyreLookup := CaseInsenseMap("FL", "FrontLeft", "FR", "FrontRight", "RL", "RearLeft", "RR", "RearRight"
+		static tyreLookup := CaseInsensitiveMap("FL", "FrontLeft", "FR", "FrontRight", "RL", "RearLeft", "RR", "RearRight"
 										  , "FrontLeft", "FrontLeft", "FrontRRight", "FrontRight"
 										  , "RearLeft", "RearLeft", "RearRightR", "RearRight")
 

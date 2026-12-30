@@ -36,7 +36,7 @@ global kBuildConfiguration := "Production"
 ;;;                        Private Variable Section                         ;;;
 ;;;-------------------------------------------------------------------------;;;
 
-global vFuelWarnings := CaseInsenseMap()
+global vFuelWarnings := CaseInsensitiveMap()
 
 global vSuspensionDamage := kNotInitialized
 global vBodyworkDamage := kNotInitialized
@@ -45,7 +45,7 @@ global vDamageRepair := kNotInitialized
 global vDamageLapDelta := kNotInitialized
 global vDamageStintLaps := kNotInitialized
 
-global vCompletedActions := CaseInsenseMap()
+global vCompletedActions := CaseInsensitiveMap()
 
 global vPitstopFuel := kNotInitialized
 global vPitstopTyreCompound := kNotInitialized
@@ -294,7 +294,7 @@ class FuelReporting extends Assert {
 
 		engineer := TestRaceEngineer(kSimulatorConfiguration, readMultiMap(kSourcesDirectory . "Tests\Test Data\Race 1\Race Engineer.settings"), false, false, false, false)
 
-		vFuelWarnings := CaseInsenseMap()
+		vFuelWarnings := CaseInsensitiveMap()
 
 		loop {
 			data := readMultiMap(kSourcesDirectory . "Tests\Test Data\Race 1\Lap " . A_Index . ".data")
@@ -322,7 +322,7 @@ class FuelReporting extends Assert {
 
 		engineer := TestRaceEngineer(kSimulatorConfiguration, readMultiMap(kSourcesDirectory . "Tests\Test Data\Race 1\Race Engineer.settings"), false, false, false, false)
 
-		vFuelWarnings := CaseInsenseMap()
+		vFuelWarnings := CaseInsensitiveMap()
 
 		loop {
 			data := readMultiMap(kSourcesDirectory . "Tests\Test Data\Race 1\Lap " . A_Index . ".data")
@@ -652,7 +652,7 @@ class PitstopHandling extends Assert {
 
 		engineer := TestRaceEngineer(kSimulatorConfiguration, readMultiMap(kSourcesDirectory . "Tests\Test Data\Race 1\Race Engineer.settings"), TestPitStopHandler(), false, false, false)
 
-		vCompletedActions := CaseInsenseMap()
+		vCompletedActions := CaseInsensitiveMap()
 
 		loop {
 			data := readMultiMap(kSourcesDirectory . "Tests\Test Data\Race 1\Lap " . A_Index . ".data")
@@ -702,7 +702,7 @@ class PitstopHandling extends Assert {
 
 		engineer := TestRaceEngineer(kSimulatorConfiguration, readMultiMap(kSourcesDirectory . "Tests\Test Data\Race 1\Race Engineer.settings"), TestPitStopHandler(), false, false, false)
 
-		vCompletedActions := CaseInsenseMap()
+		vCompletedActions := CaseInsensitiveMap()
 
 		loop {
 			data := readMultiMap(kSourcesDirectory . "Tests\Test Data\Race 1\Lap " . A_Index . ".data")
@@ -752,7 +752,7 @@ class PitstopHandling extends Assert {
 
 		engineer := TestRaceEngineer(kSimulatorConfiguration, readMultiMap(kSourcesDirectory . "Tests\Test Data\Race 1\Race Engineer.settings"), TestPitStopHandler(), false, false, false)
 
-		vCompletedActions := CaseInsenseMap()
+		vCompletedActions := CaseInsensitiveMap()
 
 		loop {
 			data := readMultiMap(kSourcesDirectory . "Tests\Test Data\Race 1\Lap " . A_Index . ".data")
@@ -807,7 +807,7 @@ class PitstopHandling extends Assert {
 
 		engineer := TestRaceEngineer(kSimulatorConfiguration, readMultiMap(kSourcesDirectory . "Tests\Test Data\Race 1\Race Engineer.settings"), TestPitStopHandler(), false, false, false)
 
-		vCompletedActions := CaseInsenseMap()
+		vCompletedActions := CaseInsensitiveMap()
 
 		vPitstopFuel := kNotInitialized
 		vPitstopTyreCompound := kNotInitialized
@@ -874,7 +874,7 @@ class PitstopHandling extends Assert {
 
 		engineer := TestRaceEngineer(kSimulatorConfiguration, readMultiMap(kSourcesDirectory . "Tests\Test Data\Race 1\Race Engineer.settings"), TestPitStopHandler(), false, false, false)
 
-		vCompletedActions := CaseInsenseMap()
+		vCompletedActions := CaseInsensitiveMap()
 
 		vPitstopFuel := kNotInitialized
 		vPitstopTyreCompound := kNotInitialized
@@ -941,7 +941,7 @@ class PitstopHandling extends Assert {
 
 		engineer := TestRaceEngineer(kSimulatorConfiguration, readMultiMap(kSourcesDirectory . "Tests\Test Data\Race 1\Race Engineer.settings"), TestPitStopHandler(), false, false, false)
 
-		vCompletedActions := CaseInsenseMap()
+		vCompletedActions := CaseInsensitiveMap()
 
 		loop {
 			data := readMultiMap(kSourcesDirectory . "Tests\Test Data\Race 1\Lap " . A_Index . ".data")
@@ -988,7 +988,7 @@ class PitstopHandling extends Assert {
 				}
 
 				if (A_Index = 7) {
-					vFuelWarnings := CaseInsenseMap()
+					vFuelWarnings := CaseInsensitiveMap()
 
 					vSuspensionDamage := kNotInitialized
 					vBodyworkDamage := kNotInitialized
@@ -1019,7 +1019,7 @@ class PitstopHandling extends Assert {
 
 		engineer := TestRaceEngineer(kSimulatorConfiguration, readMultiMap(kSourcesDirectory . "Tests\Test Data\Race 1\Race Engineer.settings"), TestPitStopHandler(), false, false, false)
 
-		vCompletedActions := CaseInsenseMap()
+		vCompletedActions := CaseInsensitiveMap()
 
 		loop {
 			data := readMultiMap(kSourcesDirectory . "Tests\Test Data\Race 1\Lap " . A_Index . ".data")

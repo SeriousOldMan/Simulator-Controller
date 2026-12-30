@@ -25,7 +25,7 @@ class MotionFeedbackStepWizard extends ActionsStepWizard {
 
 	iDisabledWidgets := []
 
-	iCachedActions := CaseInsenseMap()
+	iCachedActions := CaseInsensitiveMap()
 
 	Pages {
 		Get {
@@ -243,7 +243,7 @@ class MotionFeedbackStepWizard extends ActionsStepWizard {
 
 		this.iMotionEffectsList := false
 		this.iDisabledWidgets := []
-		this.iCachedActions := CaseInsenseMap()
+		this.iCachedActions := CaseInsensitiveMap()
 	}
 
 	showPage(page) {
@@ -459,7 +459,7 @@ class MotionFeedbackStepWizard extends ActionsStepWizard {
 		local ignore, mode, first, arguments, label, isBinary, state, intensity
 
 		if load {
-			this.iCachedActions := CaseInsenseMap()
+			this.iCachedActions := CaseInsensitiveMap()
 
 			this.clearActionFunctions()
 			this.clearActionArguments()
@@ -564,7 +564,7 @@ class MotionFeedbackStepWizard extends ActionsStepWizard {
 		local function, action, ignore, mode, modeFunctions, modeArguments, arguments
 
 		for ignore, mode in this.getModes() {
-			modeFunctions := CaseInsenseMap()
+			modeFunctions := CaseInsensitiveMap()
 
 			for ignore, action in this.getActions(mode)
 				if wizard.moduleActionAvailable("Motion Feedback", mode, action) {
@@ -576,7 +576,7 @@ class MotionFeedbackStepWizard extends ActionsStepWizard {
 
 			wizard.setModuleActionFunctions("Motion Feedback", mode, modeFunctions)
 
-			modeArguments := CaseInsenseMap()
+			modeArguments := CaseInsensitiveMap()
 
 			for ignore, action in this.getActions(mode)
 				if wizard.moduleActionAvailable("Motion Feedback", mode, action) {

@@ -16,7 +16,7 @@
 
 class RaceEngineerConfigurator extends ConfiguratorPanel {
 	iSimulators := []
-	iSimulatorConfigurations := CaseInsenseMap()
+	iSimulatorConfigurations := CaseInsensitiveMap()
 	iCurrentSimulator := false
 
 	Simulators {
@@ -169,7 +169,7 @@ class RaceEngineerConfigurator extends ConfiguratorPanel {
 			this.iSimulators := this.getSimulators()
 
 		for ignore, simulator in this.Simulators {
-			simulatorConfiguration := CaseInsenseMap()
+			simulatorConfiguration := CaseInsensitiveMap()
 
 			simulatorConfiguration["LoadSettings"] := getMultiMapValue(configuration, "Race Assistant Startup", simulator . ".LoadSettings", getMultiMapValue(configuration, "Race Engineer Startup", simulator . ".LoadSettings", "SettingsDatabase"))
 

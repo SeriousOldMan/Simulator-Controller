@@ -151,7 +151,7 @@ class GuiFunctionController extends FunctionController {
 	iWindowWidth := 0
 	iWindowHeight := 0
 
-	iControlLabels := CaseInsenseMap()
+	iControlLabels := CaseInsensitiveMap()
 
 	iIsVisible := false
 	iIsPositioned := false
@@ -475,17 +475,17 @@ class SimulatorController extends ConfigurationItem {
 
 	iSettings := false
 
-	iPlugins := CaseInsenseMap()
-	iFunctions := CaseInsenseMap()
+	iPlugins := CaseInsensitiveMap()
+	iFunctions := CaseInsensitiveMap()
 	iFunctionController := []
 
 	iModes := []
 	iActiveModes := []
 
-	iFunctionActions := CaseInsenseMap()
+	iFunctionActions := CaseInsensitiveMap()
 
 	iVoiceServer := false
-	iVoiceCommands := CaseInsenseMap()
+	iVoiceCommands := CaseInsensitiveMap()
 	iChatHandler := false
 
 	iLastEvent := A_TickCount
@@ -963,7 +963,7 @@ class SimulatorController extends ConfigurationItem {
 		command := StrReplace(command, ";", ",")
 
 		if !registeredCommands
-			registeredCommands := CaseInsenseMap()
+			registeredCommands := CaseInsensitiveMap()
 
 		if this.iVoiceCommands.Has(command)
 			return this.iVoiceCommands[command]
@@ -1394,7 +1394,7 @@ class SimulatorController extends ConfigurationItem {
 	}
 
 	writeControllerState(fromTask := false) {
-		local plugins := CaseInsenseMap()
+		local plugins := CaseInsensitiveMap()
 		local controller, configuration, ignore, thePlugin, fnController
 
 		configuration := newMultiMap()
@@ -1450,8 +1450,8 @@ class ControllerFunction {
 	iController := false
 	iFunction := false
 
-	iEnabledActions := CaseInsenseMap()
-	iCachedActions := CaseInsenseMap()
+	iEnabledActions := CaseInsensitiveMap()
+	iCachedActions := CaseInsensitiveMap()
 
 	Controller {
 		Get {

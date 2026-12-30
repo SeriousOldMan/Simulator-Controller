@@ -594,7 +594,7 @@ editSettings(&settingsOrCommand, owner := false, withContinue := false, fromSetu
 
 		popupPosition := getSetting("General", "Popup Position", "Bottom")
 
-		lastPositions := CaseInsenseMap()
+		lastPositions := CaseInsensitiveMap()
 
 		for descriptor, value in getMultiMapValues(settingsOrCommand, "Button Box")
 			if InStr(descriptor, ".Position.")

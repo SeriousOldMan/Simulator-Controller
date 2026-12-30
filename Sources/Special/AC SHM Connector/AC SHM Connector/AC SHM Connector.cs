@@ -632,6 +632,15 @@ namespace SHMConnector
                 strWriter.WriteLine("LapLastTime=" + graphics.iLastTime);
                 strWriter.WriteLine("LapBestTime=" + graphics.iBestTime);
 
+				if (cars.numVehicles > 0) {
+					int sector1Time = lastSector1Times[0];
+					int sector2Time = lastSector2Times[0];
+					int sector3Time = lastSector3Times[0];
+
+					if (sector1Time > 0 && sector2Time > 0 && sector3Time > 0)
+						strWriter.WriteLine("LapLastSectorTimes=" + sector1Time + "," + sector2Time + "," + sector3Time);
+				}
+							
                 if (graphics.Flag == AC_FLAG_TYPE.AC_PENALTY_FLAG)
                     strWriter.WriteLine("Penalty=true");
 

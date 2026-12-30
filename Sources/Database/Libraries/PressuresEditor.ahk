@@ -403,7 +403,7 @@ class PressuresEditor {
 	}
 
 	loadPressures(compound, compoundColor, airTemperature := false, trackTemperature := false) {
-		local tyres := CaseInsenseMap("FL", translate("Front Left"), "FR", translate("Front Right")
+		local tyres := CaseInsensitiveMap("FL", translate("Front Left"), "FR", translate("Front Right")
 									, "RL", translate("Rear Left"), "RR", translate("Rear Right"))
 		local pressures := []
 		local ignore, row, lastTyre
@@ -443,8 +443,8 @@ class PressuresEditor {
 
 	savePressures() {
 		local pressuresDB := this.PressuresDatabase
-		local pressures := CaseInsenseMap()
-		local tyres := CaseInsenseMap()
+		local pressures := CaseInsensitiveMap()
+		local tyres := CaseInsensitiveMap()
 		local airTemperature := this.SelectedTemperatures[1]
 		local trackTemperature := this.SelectedTemperatures[2]
 		local tyre, pressure, count, lastTyre, oldPressure
@@ -469,7 +469,7 @@ class PressuresEditor {
 
 			pressures[lastTyre . "." . pressure] := true
 
-			prototype := CaseInsenseMap("Weather", this.SelectedWeather, "Driver", this.SessionDatabase.SessionDatabase.ID
+			prototype := CaseInsensitiveMap("Weather", this.SelectedWeather, "Driver", this.SessionDatabase.SessionDatabase.ID
 									  , "Compound", compound, "Compound.Color", compoundColor, "Tyre", lastTyre, "Type", "Cold"
 									  , "Temperature.Air", airTemperature, "Temperature.Track", trackTemperature
 									  , "Pressure", pressure)
@@ -565,7 +565,7 @@ class PressuresEditor {
 
 	updateStatistics() {
 		local drawChartFunction := "function drawChart() {`nvar array = [`n"
-		local tyreData := CaseInsenseMap()
+		local tyreData := CaseInsensitiveMap()
 		local tyreDatas := []
 		local lastTyre := false
 		local ignore, index, tyre, pressure, count, maxCount, text

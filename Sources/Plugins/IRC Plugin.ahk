@@ -60,7 +60,7 @@ class IRCPlugin extends RaceAssistantSimulatorPlugin {
 	}
 
 	getPitstopActions(&allActions, &selectActions) {
-		allActions := CaseInsenseMap("NoRefuel", "No Refuel", "Refuel", "Refuel"
+		allActions := CaseInsensitiveMap("NoRefuel", "No Refuel", "Refuel", "Refuel"
 								   , "TyreChange", "Tyre Change"
 								   , "TyreChangeFrontLeft", "Tyre Change Front Left"
 								   , "TyreChangeFrontRight", "Tyre Change Front Right"

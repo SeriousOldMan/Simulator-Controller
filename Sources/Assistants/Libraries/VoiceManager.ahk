@@ -74,7 +74,7 @@ class VoiceManager extends ConfigurationItem {
 	iRecognizerMode := "Grammar"
 
 	iVoiceServer := false
-	iGrammars := CaseInsenseMap()
+	iGrammars := CaseInsensitiveMap()
 
 	iPushToTalk := false
 	iPushToTalkMode := "Hold"
@@ -89,8 +89,8 @@ class VoiceManager extends ConfigurationItem {
 
 	class RemoteSpeaker {
 		iVoiceManager := false
-		iFragments := CaseInsenseWeakMap()
-		iPhrases := CaseInsenseMap()
+		iFragments := CaseInsensitiveWeakMap()
+		iPhrases := CaseInsensitiveMap()
 
 		iSpeaker := false
 
@@ -100,7 +100,7 @@ class VoiceManager extends ConfigurationItem {
 		iIsTalking := false
 		iText := ""
 		iFocus := false
-		iOptions := CaseInsenseMap()
+		iOptions := CaseInsensitiveMap()
 
 		VoiceManager {
 			Get {
@@ -144,7 +144,7 @@ class VoiceManager extends ConfigurationItem {
 
 		__New(voiceManager, synthesizer, speaker, originalLanguage, translatedLanguage, fragments, phrases) {
 			this.iVoiceManager := voiceManager
-			this.iFragments := toMap(fragments, CaseInsenseWeakMap)
+			this.iFragments := toMap(fragments, CaseInsensitiveWeakMap)
 			this.iFragments.Default := ""
 			this.iPhrases := phrases
 
@@ -172,7 +172,7 @@ class VoiceManager extends ConfigurationItem {
 				this.iText := ""
 				this.iFocus := false
 				this.iIsTalking := false
-				this.iOptions := CaseInsenseMap()
+				this.iOptions := CaseInsensitiveMap()
 
 				if (StrLen(Trim(text)) > 0)
 					this.speak(text, focus, false, (options.Count > 0) ? options : false)
@@ -265,15 +265,15 @@ class VoiceManager extends ConfigurationItem {
 
 	class LocalSpeaker extends SpeechSynthesizer {
 		iVoiceManager := false
-		iFragments := CaseInsenseWeakMap()
-		iPhrases := CaseInsenseMap()
+		iFragments := CaseInsensitiveWeakMap()
+		iPhrases := CaseInsensitiveMap()
 
 		iBooster := false
 
 		iIsTalking := false
 		iText := ""
 		iFocus := false
-		iOptions := CaseInsenseMap()
+		iOptions := CaseInsensitiveMap()
 
 		Routing {
 			Get {
@@ -365,7 +365,7 @@ class VoiceManager extends ConfigurationItem {
 				this.iText := ""
 				this.iFocus := false
 				this.iIsTalking := false
-				this.iOptions := CaseInsenseMap()
+				this.iOptions := CaseInsensitiveMap()
 
 				if (StrLen(Trim(text)) > 0)
 					return this.speak(text, focus, false, (options.Count > 0) ? options : false)
@@ -1445,7 +1445,7 @@ class VoiceManager extends ConfigurationItem {
 	}
 
 	buildFragments(language) {
-		local fragments := CaseInsenseWeakMap()
+		local fragments := CaseInsensitiveWeakMap()
 		local grammars := this.getGrammars(language)
 		local fragment, word
 
@@ -1465,7 +1465,7 @@ class VoiceManager extends ConfigurationItem {
 	}
 
 	buildPhrases(language, section := "Speaker Phrases") {
-		local phrases := CaseInsenseMap()
+		local phrases := CaseInsensitiveMap()
 		local grammars := this.getGrammars(language)
 		local key, value
 

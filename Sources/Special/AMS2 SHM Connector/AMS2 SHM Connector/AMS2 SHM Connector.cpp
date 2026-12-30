@@ -431,6 +431,11 @@ extern "C" __declspec(dllexport) int __stdcall call(char* request, char* result,
 		else
 			printLine(&output, "LapBestTime=", (long)(normalize(localCopy->mLastLapTime) * 1000));
 
+		print(&output, "LapLastSectorTimes=");
+		print(&output, (long)(localCopy->mCurrentSector1Times[localCopy->mViewedParticipantIndex] * 1000)); print(&output, ",");
+		print(&output, (long)(localCopy->mCurrentSector2Times[localCopy->mViewedParticipantIndex] * 1000)); print(&output, ",");
+		print(&output, (long)(localCopy->mCurrentSector3Times[localCopy->mViewedParticipantIndex] * 1000)); printLine(&output);
+
 		printLine(&output, "Sector=", (long)normalize(localCopy->mParticipantInfo[localCopy->mViewedParticipantIndex].mCurrentSector + 1));
 		printLine(&output, "Running=", (long)normalize(localCopy->mParticipantInfo[localCopy->mViewedParticipantIndex].mCurrentLapDistance / localCopy->mTrackLength));
 		printLine(&output, "Laps=", (long)normalize(localCopy->mParticipantInfo[localCopy->mViewedParticipantIndex].mLapsCompleted));

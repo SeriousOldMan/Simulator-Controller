@@ -1056,7 +1056,7 @@ class LLMConnector {
 	}
 
 	class LLMRuntimeConnector extends LLMConnector {
-		static sRuntimes := CaseInsenseMap()
+		static sRuntimes := CaseInsensitiveMap()
 
 		iRuntime := false
 

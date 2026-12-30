@@ -164,7 +164,7 @@ class RaceReportReader {
 		local tPositions := true
 		local tCategories := driverCategories
 		local tTimes := true
-		local classes := CaseInsenseMap()
+		local classes := CaseInsensitiveMap()
 		local driver, category, forname, surname, nickname, position, carClass
 
 		comparePositions(c1, c2) {
@@ -632,7 +632,7 @@ correctEmptyValues(table, default := kUndefined) {
 }
 
 correctLapTimes(times) {
-	local lastLapTimes := CaseInsenseMap()
+	local lastLapTimes := CaseInsensitiveMap()
 	local line, lapTime
 
 	loop times.Length {

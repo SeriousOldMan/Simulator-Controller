@@ -489,7 +489,7 @@ class SimulatorPlugin extends ControllerPlugin {
 	}
 
 	getPitstopActions(&allActions, &selectActions) {
-		allActions := CaseInsenseMap()
+		allActions := CaseInsensitiveMap()
 
 		selectActions := []
 	}
@@ -693,7 +693,7 @@ class SimulatorPlugin extends ControllerPlugin {
 	}
 
 	getPitstopAllOptionValues() {
-		local options := CaseInsenseMap()
+		local options := CaseInsensitiveMap()
 		local tyreSet, refuelService, tyreService, brakeService, repairService
 
 		if this.supportsPitstop(&refuelService, &tyreService, &brakeService, &repairService) {

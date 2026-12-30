@@ -66,7 +66,7 @@ The "session" module for the integrated script engine defines three global objec
 
 > ###### Important
 >
-> This module is only available for scripts running in an Assistant process, either called by the rule engine or as an action in a *Conversation* or *Reasoning* booster.
+> This module is only available for scripts running in an Assistant process, either called by the Rule Engine or as an action in a *Conversation* or *Reasoning* booster.
 
 ### Topics
 
@@ -148,7 +148,7 @@ The topic "rules" allow you to interact with the knowledge base of a given Race 
 | Function      | Arguments                                  | Description |
 |---------------|--------------------------------------------|-------------|
 | set_value     | assistant, fact, value  | Changes the *value* for the given *fact* in the knowledge base of the specified *assistant*. |
-| produce / execute | assistant  | Triggers an execution of the rule engine of the specified *assistant*. *produce* and *execute* are synonymous. |
+| produce / execute | assistant  | Triggers an execution of the Rule Engine of the specified *assistant*. *produce* and *execute* are synonymous. |
 
 ## Module *actions*
 

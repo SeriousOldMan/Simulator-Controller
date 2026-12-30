@@ -676,11 +676,11 @@ This section will give you some background information about the inner workings 
 
 The most important part of Jona, beside the natural language interface, which has been described above, is the [Rule Engine](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine) and the knowledge base, the rules work with. The major part of the knowledge base consists of a history of past events, which is used by the rules to give Jona a kind of memory and allows the bot to interact in a context-sensitive manner. The history is also used by the rules to infere future trends, for example, a projection of target tyre pressures for long stints in an evening session, when the air and track temperatures are falling. Past and future weather trend information will be integrated as well, when they are available. Jona is able to recommend whether a repair of a damage be worth of for the next pitstop by calculating the historic impact of the damage on your lap time, and so on. Not all of this has been implemented completely in the alpha version of Jona, but the genetics are all there.
 
-Below you will find a short introduction to the rule engine and the knowledge base for a general understanding. For a complete documentation targeted at developers, see [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine).
+Below you will find a short introduction to the Rule Engine and the knowledge base for a general understanding. For a complete documentation targeted at developers, see [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine).
 
 ### The Rule Engine
 
-The rule engine used for Jona and the other Assistants implements support for a hybrid approach, which means, that rules can produce new knowledge from given knowledge, called forward chaining, or rules can be used to prove a hypothesis by reducing it to more and more simple questions until all those question has been answered or no more possibilities are available, which means, that the hypothesis is considered to be false. This is called backward chaining and the most prominent representative for this kind of logical computation is the programming language Prolog.
+The Rule Engine used for Jona and the other Assistants implements support for a hybrid approach, which means, that rules can produce new knowledge from given knowledge, called forward chaining, or rules can be used to prove a hypothesis by reducing it to more and more simple questions until all those question has been answered or no more possibilities are available, which means, that the hypothesis is considered to be false. This is called backward chaining and the most prominent representative for this kind of logical computation is the programming language Prolog.
 
 Forward chaining rules (aka Productions) look like this:
 
@@ -711,7 +711,7 @@ A backward chaining rule (aka Reduction) is typically used for calculations and 
 	
 In this quite complex example, the rule *updateRemainingLaps* calculates the number of laps, which remains with the current amount of fuel. Or, as an alternative route, it might consider the remaining stint time of the current driver or the remaining time of the session. The result is then updated in the memory as the different *Lap.Remaining....* facts, which might trigger other rules. One of these rules might then invoke *lowFuelWarning*, the second part of the example above. This rule calls the external function *lowFuelWarning*, if necessary, which in the end let Jona call you and tell you, that you are running out of fuel. As you can see by the first instance of the rule *lowFuelWarning*, this call is only issued, when the current lap (*?lap*) is not a lap, where the driver has pitted.
 
-You can find the rules of Jona in the file *Race Engineer.rules* which resides in the *Resources\Rules* folder in the installation folder of Simulator Controller. As always, you are able to overwrite this file by placing a (modified) copy in the *Simulator Controller\Rules* folder in your user *Documents* folder. This might be or might not be a good idea, depending on your programming skills in logical languages. As said, there is a complete developer reference available for the integrated rule engine in a [separate chapter](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine).
+You can find the rules of Jona in the file *Race Engineer.rules* which resides in the *Resources\Rules* folder in the installation folder of Simulator Controller. As always, you are able to overwrite this file by placing a (modified) copy in the *Simulator Controller\Rules* folder in your user *Documents* folder. This might be or might not be a good idea, depending on your programming skills in logical languages. As said, there is a complete developer reference available for the integrated Rule Engine in a [separate chapter](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine).
 
 ### Interaction States
 
@@ -729,7 +729,7 @@ You can trigger the first two states, as long as logical for the given situation
 
 ### Jonas Memory
 
-The content of the knowledge base of Jona or the facts, as these are called in the world of rule engines, can be divided into three categories:
+The content of the knowledge base of Jona or the facts, as these are called in the world of Rule Engines, can be divided into three categories:
 
   - *Historical information:* Here, all recent laps and pitstops are memorized to build a base of historic data for trend anlysis.
   - *Derived future predictions:* In this category fall the state information described above, for example the projected settings for the next pitstop.

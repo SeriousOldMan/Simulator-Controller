@@ -122,7 +122,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
 #### Fixes
 
   - Fixed a bug in "Simulator Setup" which prevented changing #Tokens and the instructions of an Assistant Booster for the second time.
-  - [Internal] Fixed a rare bug in the rule engine, where a full production cycle returned an empty result.
+  - [Internal] Fixed a rare bug in the Rule Engine, where a full production cycle returned an empty result.
   
 #### Changes
 
@@ -130,8 +130,8 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   - Cars that are in the entry list, but do not participate in the session, will now be shown as "DNS" in various reports.
   - Technical informations like steer lock and steer ratio have been added by @inthebagbud UK for all *Automobilista 2* cars. This information is used by the "Setup Workbench".
   - [Important] A new version of the local LLM Runtime is available. If you are using the local runtime, please follow the instructions in the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-684).
-  - [Experts] A new fact "Session.Settings.Assistant.Language" in the rule engine knowledge base specifies the configured language of the current Race Assistant, so that your own scripts can use this knowledge when using "Assistant.Speak", for example.
-  - [Experts] When running a *Lua* script for an Assistant, for example in a *Reasoning* booster, you can now use the special function *Rules.Produce()* to run a full cycle of the rule engine.
+  - [Experts] A new fact "Session.Settings.Assistant.Language" in the Rule Engine knowledge base specifies the configured language of the current Race Assistant, so that your own scripts can use this knowledge when using "Assistant.Speak", for example.
+  - [Experts] When running a *Lua* script for an Assistant, for example in a *Reasoning* booster, you can now use the special function *Rules.Produce()* to run a full cycle of the Rule Engine.
   - [Experts] The *Lua* script function "Assistant.Call" now returns the result of the method call to the caller.
   - [Experts] New *Lua* script function "Assistant.Property" allows you to access any property of the current Race Assistant instance.
 
@@ -153,8 +153,8 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
 
   - Correct lap times and sector times for the last lap are now available for *Project Motor Racing*. The solution, which was created by @Awesome-XV, is an approximation with a 20 Hz resolution, since the data is not available in a useful format in the API. Please note, that the method only works when using the *Connector* data acquisition method, which actually is the default. If you have changed the *Simulator/Data Provider* setting in the core settings, you may reconsider it.
   - The optional *Team Server* which you can host and operate on your for team session with your mate, as well as the optional *Whisper Server* which can be used to run a Whisper voice recognition system on a separate PC, are no longer part of the standard distribution package to safe some space. Rather they are now downloadable components which can be installed on the "Presets" page of "Simulator Setup".
-  - [Experts] The rule engine of the Race Assistants is now enabled in the first lap as well. This will allow for additional processing in the first lap using a *Reasoning* booster. See [the custom event for cold tyre warnings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#managing-events) for an example on how to utilize that.
-  - [Experts] Enabling "Debug Rules" in the tray menu of any Assistant enables tracing in the rule engine.
+  - [Experts] The Rule Engine of the Race Assistants is now enabled in the first lap as well. This will allow for additional processing in the first lap using a *Reasoning* booster. See [the custom event for cold tyre warnings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#managing-events) for an example on how to utilize that.
+  - [Experts] Enabling "Debug Rules" in the tray menu of any Assistant enables tracing in the Rule Engine.
   - New car models for "Setup Workbench":
     - Automobilista 2 (by @inthebagbud UK; no setup editor support)
       - Aston Martin DBR9, Aston Martin Vantage GT3 Evo, Audi R8 LMS GT3 evo II
@@ -326,7 +326,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   - The urgency of low fuel and low energy warnings of the Race Engineer has been reduced, if more than one lap can still be run on the remaining fuel/energy.
   - Information about the current setting of the brake balance is now available for most simulators.
     - The current setting will be available as "BB" series in many reports in all applications of Simulator Controller.
-    - [Experts] This information is provided to the rule engine and is also available in *Lua* scripts, for example to automate changes of the brake balance.
+    - [Experts] This information is provided to the Rule Engine and is also available in *Lua* scripts, for example to automate changes of the brake balance.
   - It is now possible to display all known cars and all known tracks in the "Session Database" and not only the ones, that had been used so far. Use the extended [settings dialog](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#settings-1) to choose your preference.
   - [Experts] Additional meta data can now be supplied for cars in the [configuration files](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Setup-Workbench#introducing-a-new-car). This meta data includes the *Steer Lock*, *Steer Ratio*, *Wheelbase* and *TrackWidth* of a given car and will be used in the "Setup Workbench" issue analyzer as default values. Alternatively, this information can also be provided in the [car definition file](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Setup-Workbench#introducing-new-car-specifications) for the "Setup Workbench".
   - [Internal] Extended usage statistics with information about used speech technologies.
@@ -565,7 +565,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   - The Spotter now informs about the current track grip additionally to the current and upcoming weather at the start of a session.
   - Sounds used by the acoustic feedback of the issue analyzer in the "Setup Workbench" can now be customized.
   - Increased the number of corners, that the Coach can handle during on-track coaching from 30 to 128.
-  - [Developer] Foreign function calls in the rule engine can also be written like *:function(a1, a2, ...)* rather than *call(function, a1, a2, ...)*.
+  - [Developer] Foreign function calls in the Rule Engine can also be written like *:function(a1, a2, ...)* rather than *call(function, a1, a2, ...)*.
   - [Internal] Refactored the simulator provider processes for the Spotter and the Coach.
 
 Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-665), if you have configured a *Reasoning* booster for the Race Engineer.
@@ -688,7 +688,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   - The number of usable laps per tyre compound is now included in the knowledge for the LLM for the Race Engineer and the Race Strategist. Either the active strategy or the active race rules from "Race Settings" are used. If these are not activated, the value of the [setting "Pitstop: Tyre Compound Usage"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings) from the "Session Database" is used.
   - The Race Strategist now tries several times to create a strategy based on active race rules as configured in "Race Settings" before giving up in lap 10.
   - The value of the stint timer is now included in the LLM knowledge for the Race Strategist.
-  - The *Reasoning* booster for the Race Strategist supports a new [event for strategy simulation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#race-strategist). Together with the also new counterpart action "Strategy Update", this event, if enabled, will route the request to simulate a strategy and possibly updating the existing strategy to the LLM together with all available data about the session and car state, as well as a complete description of the currently active strategy. The LLM, acting as a LAM (aka large action model) in this case, may come up with a better strategy than the internal rule engine. But please note, that strategy simulation is the most thinkable complex reasoning task and running a strategy simulation therefore requires a very capable reasoning model like GPT-5 or Claude Sonnet 4.5. And even with these models, the request fails in some cases.
+  - The *Reasoning* booster for the Race Strategist supports a new [event for strategy simulation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#race-strategist). Together with the also new counterpart action "Strategy Update", this event, if enabled, will route the request to simulate a strategy and possibly updating the existing strategy to the LLM together with all available data about the session and car state, as well as a complete description of the currently active strategy. The LLM, acting as a LAM (aka large action model) in this case, may come up with a better strategy than the internal Rule Engine. But please note, that strategy simulation is the most thinkable complex reasoning task and running a strategy simulation therefore requires a very capable reasoning model like GPT-5 or Claude Sonnet 4.5. And even with these models, the request fails in some cases.
   - The ELMS LMP2 car is now identified as "Oreca 07 ELMS" to distinguish it from the normal "Oreca 07" car in *Le Mans Ultimate*. If you already have recorded some data with this splendid fast car, take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-660).
   - The editor for Controller Automation is now resizeable.
   - The editor for LLM instructions is now resizeable.
@@ -745,14 +745,14 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
     - This version of the API now exports information about the current state and selections of the Pitstop MFD. Therefore the image recognition method has been disabled and the small search images are no longer needed. If you still want to use the image recognition method for whatever reason, use the new setting ["Pitstop: Image Search"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings) in the "Session Database" for *RaceRoom Racing Experience*.
 	- Information about the remaining virtual energy is supported for all applications when running a hypercar.
   - Thanks to a contribution of @EightOfFour, time based races are now supported from *Assetto Corsa*.
-  - A new [event for pitstop planning](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#race-engineer) has been defined for the Race Engineer for the *Reasoning* booster. This event, if enabled, will route the request to plan an upcoming pitstop to the LLM together with all available data about the session and car state. The LLM, acting as a LAM (aka large action model) in this case, may come up with a better pitstop plan, especially for tyre changes, than the internal rule engine. But this depends on the capabilities of the configured LLM, so be careful and enable this event at your own risk. Make sure to use a high end thinking model for the *Reasoning* booster, if you want to give this a try.
+  - A new [event for pitstop planning](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#race-engineer) has been defined for the Race Engineer for the *Reasoning* booster. This event, if enabled, will route the request to plan an upcoming pitstop to the LLM together with all available data about the session and car state. The LLM, acting as a LAM (aka large action model) in this case, may come up with a better pitstop plan, especially for tyre changes, than the internal Rule Engine. But this depends on the capabilities of the configured LLM, so be careful and enable this event at your own risk. Make sure to use a high end thinking model for the *Reasoning* booster, if you want to give this a try.
     - Please note, that this approach will not be used in all cases, for example, if the request was created remotely in the "Team Center".
     - A new [keyboard modifier](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Keyboard-Modifiers) let you inspect and modify the internal instructions for the Race Engineer, when holding down the Control key while clicking on the "Instructions..." button of the *Reasoning* booster.
-  - The *Reasoning* booster for the Race Strategist supports a new [event for pitstop recommendation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#race-strategist). Together with the also new counterpart action "Pitstop Recommend", this event, if enabled, will route the request to recommend the lap for an upcoming pitstop to the LLM together with all available data about the session and car state. The LLM, acting as a LAM (aka large action model) in this case, may come up with a better lap for a pitstop with regards to undercut or overcut chances than the internal rule engine. But this depends on the capabilities of the configured LLM, so be careful and enable this event at your own risk. Make sure to use a high end thinking model for the *Reasoning* booster, if you want to give this a try.
+  - The *Reasoning* booster for the Race Strategist supports a new [event for pitstop recommendation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#race-strategist). Together with the also new counterpart action "Pitstop Recommend", this event, if enabled, will route the request to recommend the lap for an upcoming pitstop to the LLM together with all available data about the session and car state. The LLM, acting as a LAM (aka large action model) in this case, may come up with a better lap for a pitstop with regards to undercut or overcut chances than the internal Rule Engine. But this depends on the capabilities of the configured LLM, so be careful and enable this event at your own risk. Make sure to use a high end thinking model for the *Reasoning* booster, if you want to give this a try.
     - A new [keyboard modifier](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Keyboard-Modifiers) let you inspect and modify the internal instructions for the Race Engineer, when holding down the Control key while clicking on the "Instructions..." button of the *Reasoning* booster.
   - OpenAIs new high end model family *GPT 5* is now supported. *GPT 5* is the perfect candidate for the new LAM-based pitstop planning method mentioned above. From now on, I recommend *GPT 5 mini* as the best model in terms of price / performance ratio when you are using OpenAI. *GPT 5 mini* even masters the pitstop planning mentioned above quite well, but the precision of *GPT 5* is much better, of course.
   - [Experts] A new [core setting "GPT" -> "ExplainReasoning"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings#development-settings) asks a connected LLM to provide an explanation of its thoughts and conclusions, whenever an action in the *Conversation* and/or *Reasoning* booster is invoked. Whether the LLM will indeed provide an explanation depends on its capabilities. The explanation will be written to the transcript in the *Logs* directory.
-  - [Experts] A new [core setting "Rules" -> "TraceLevel"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings#development-settings) let you enable special trace output for the integrated rule engine, that will be written to the standard log file.
+  - [Experts] A new [core setting "Rules" -> "TraceLevel"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings#development-settings) let you enable special trace output for the integrated Rule Engine, that will be written to the standard log file.
   - New and updated car models for "Setup Workbench":
     - Le Mans Ultimate
       - Ligier JS P325
@@ -1985,7 +1985,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   5. Replaced all buttons labeled Add/Delete/Save with buttons with graphical icons.
   6. Export of telemetry data is no longer possible for practice sessions, which has been saved to the session database.
   7. Many updates for the French translation.
-  8. [Internal] Improved resilience of rule engine against defective foreign functions.
+  8. [Internal] Improved resilience of Rule Engine against defective foreign functions.
 
 ## 5.8.3.1-release 08/09/24
   1. Fixed a critical bug when sessions are saved to the session database.
@@ -2095,7 +2095,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   14. The automated update procedure now asks before a non-release version is installed.
   15. [Internal] Implemented a postprocessor for the compiler which compresses the binary files. The applications are much smaller now.
   16. [Internal] Migrated to AHK 2.1-alpha.14 (needed for dark color scheme).
-  17. [Developer] A new class library (*LLMAgent*) supports a full recursive round-trip between the rule engine and an associated LLM. Using this architecture, fully autonomous agents can be configured.
+  17. [Developer] A new class library (*LLMAgent*) supports a full recursive round-trip between the Rule Engine and an associated LLM. Using this architecture, fully autonomous agents can be configured.
   18. [Developer] A new class library (*CodeEditor*) integrates the "SciTex" editor with an easy to use programming interface.
 
 ## 5.7.9.0-release 07/05/24
@@ -3329,7 +3329,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   7. Renamed "Setup Advisor" to ["Setup Workbench"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Setup-Workbench).
   8. Allow multiple Setup Editor windows to be opened at the same time in "Setup Workbench"
   9. Renamed plugin argument "openSetupAdvisor" to ["openSetupWorkbench"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-race-engineer) for all Race Assistant plugins.
-  10. Big performance improvements in the rule engine.
+  10. Big performance improvements in the Rule Engine.
   11. Fixed Spotter for reporting a penalty in ACC after actually clearing the penalty.
   12. Optimized collaboration between Strategist and Engineer for planned or recommended pitstops.
   13. Introduced support for the new Stream Deck Plus Layout.
@@ -4862,7 +4862,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   3. Introduction of the **alpha** version of Jona, the AI based AI Race Engineer. See the [documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Engineer) for a comprehensive overview of Jona.
   4. A new plugin "Pedal Calibration" allows you to dial in different calibration curves for your high end pedals (Heusinkveld) directly from the Button Box. An adoption to a different pedal vendor is possible without much effort.
   5. A lot of new stuff for developers:
-     - A hybrid rule engine, which supports production rules like OPS5 and reduction rules like in Prolog. The rules are fully integrated with the AutoHotkey scripting language, thereby creating a rich, hybrid programming environment
+     - A hybrid Rule Engine, which supports production rules like OPS5 and reduction rules like in Prolog. The rules are fully integrated with the AutoHotkey scripting language, thereby creating a rich, hybrid programming environment
 	 - A unit testing framework
 	 - A speech generator class library
 	 - A speech recognition class library
@@ -4874,7 +4874,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   1. Bugfixes, as always
   2. Documentation updates, as always
   3. Additional voice support for select driver in pitstop settings
-  4. First version of the hybrid rule engine, which will be used to implement the AI based Race Engineer
+  4. First version of the hybrid Rule Engine, which will be used to implement the AI based Race Engineer
 
 ## 2.0.2-release 01/10/21
 

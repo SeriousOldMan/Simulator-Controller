@@ -41,7 +41,7 @@ Built on top of the Task Manager, the Message Manager handles the communcation b
 |----------|---------|---------|-------------|
 | Messages | Schedule | 200 | The number of milliseconds to wait between each run of the message scheduler, which sends messages to and receives messages from other processes of Simulator Controller. |
 |          | Dispatch | 100 | All received messages are placed in a queue for processing. This setting defines the number of milliseconds to let other activities run between each message processing. |
-|          | Type     | SHM | Several message types are supported: "Pipe", "File" and "SHM", with "File" the most reliable, but slow method. "Pipe" is the fastest, because no polling is needed, by there is a small possibility for deadlocks. Default is "SHM" (aka shared memory). |
+|          | Type     | File | Several message types are supported: "Pipe", "File" and "SHM", with "File" the most reliable, but slow method. "Pipe" is the fastest, because no polling is needed, by there is a small possibility for deadlocks. Default is still "File", but will be "SHM" (aka shared memory) after some more testing.. |
 |          | MaxSize  | 8192 | The maximum number of bytes a message may contain. Longer messages may be dropped. |
 
 ### Development Settings
@@ -63,7 +63,7 @@ Following are special debug settings that enable verbosity and diagnostic output
 | Category | Setting | Default | Description |
 |----------|---------|---------|-------------|
 | Strategy | Protocol | False | If *True*, the Strategist protocols the history of strategies and also his communication with the Race Engineer in the directory %homePath%\Documents\Simulator Controller\Temp\Race Strategist\Strategy. |
-| Rules    | TraceLevel | Off | This setting lets you enable special trace output for the integrated rule engine. Allowed values are *Off*, *Lite*, *Medium*, *Full*. Trace output will be written to the standard log file. Please note, that any tracing will slow things down considerably and with *Full*, you will be bring the system to halt. |
+| Rules    | TraceLevel | Off | This setting lets you enable special trace output for the integrated Rule Engine. Allowed values are *Off*, *Lite*, *Medium*, *Full*. Trace output will be written to the standard log file. Please note, that any tracing will slow things down considerably and with *Full*, you will be bring the system to halt. |
 | Booster  | ExplainReasoning | False | If *True*, a connected LLM is asked to provide an explanation of its thoughts and conclusions, whenever an action in the *Conversation* and/or *Reasoning* booster is invoked. Whether the LLM will indeed provide an explanation depends on its capabilities. The explanation will be written to the transcript in the *Logs* directory. Please note, that this setting defaults to *True*, when running in debug mode. |
 | Windows  | Designer | *depending on configuration* | If *True*, all controls in a window will show a small thin border, which helps in positioning during development. Default is *False* for a production (release) configuration and *True* for a development configuration. |
 

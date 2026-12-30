@@ -650,9 +650,9 @@ Last, but not least, and only for the experienced user: Functions can be overloa
 
 ##### Hotkeys
 
-The central concept to connect to your hardware controller or to other external trigger is a *Hotkey*. A hotkey is a concept of the Windows operating system, whereby a combination of several keys on the keyboard, mouse or other controlling device might trigger a predefined action. The AutoHotkey language defines a special syntax to define hotkeys. You will find a comprehensive guide to this syntax. You will find a comprehensive discussion of the hotkey syntax incl. a list of all available hotkeys in a [dedicated chapter](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Hotkeys).
+The central concept to connect to your hardware controller or to other external trigger is a *Hotkey*. A hotkey is a concept of the Windows operating system, whereby a combination of several keys on the keyboard, mouse or other controlling device might trigger a predefined action. The AutoHotkey language defines a special syntax to define hotkeys. You will find a comprehensive discussion of the hotkey syntax incl. a list of all available hotkeys in a [dedicated chapter](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Hotkeys).
 
-Beside using the standard Hotkey syntax of AutoHotkey, you can use a special *Hotkey* syntax supplied by Simulator Controller to configure a voice command as described above, as long as you configured voice control at all. Please see the [tab *Voice Control*](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-voice-control) above for more information on voice control. Here are some examples:
+Beside using the standard hotkey syntax of AutoHotkey, you can use a special *Hotkey* syntax supplied by Simulator Controller to configure a voice command as described above, as long as you have configured voice control at all. Please see the [tab *Voice Control*](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-voice-control) above for more information on voice control. Here are some examples:
 
 | Example | Description |
 | ------ | ------ |

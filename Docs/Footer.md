@@ -1,1 +1,1 @@
-Simulator Controller - 2026 by Oliver Juwig (TheBigO), Creative Commons - BY-NC-SA
+Simulator Controller - 2027 by Oliver Juwig (TheBigO), Creative Commons - BY-NC-SA

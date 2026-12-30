@@ -167,7 +167,7 @@ This validation script implements pitstop rules used in Formula 1 races at some 
 
 ###### Builtin Predicates
 
-Although the logical predicates in *Prolog* look like function calls, the semantics are very different. First, as you can see in the "Formula 1" example above, an unlimited set of alternatives can be defined for a give predicate. These alternatives are called rules. And variables, which are identified by a leading question mark, can be used bi-directional. This is called unification, where a variable is bound to the value, which must be used to satisfy the logical constraints imposed by a given rule. If you want to learn rule programming, please read the documentation about the [rule engine](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine).
+Although the logical predicates in *Prolog* look like function calls, the semantics are very different. First, as you can see in the "Formula 1" example above, an unlimited set of alternatives can be defined for a give predicate. These alternatives are called rules. And variables, which are identified by a leading question mark, can be used bi-directional. This is called unification, where a variable is bound to the value, which must be used to satisfy the logical constraints imposed by a given rule. If you want to learn rule programming, please read the documentation about the [Rule Engine](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine).
 
 That said, let's take a look at the builtin predicates:
 

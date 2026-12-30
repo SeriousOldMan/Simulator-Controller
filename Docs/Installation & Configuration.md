@@ -526,7 +526,7 @@ Last, but not least, if you have installed [SoX](http://sox.sourceforge.net/), i
 >
 > Additionally to this default configuration, you can specify the spoken and recognized language and the voice for each Race Assistant individually using plugin parameters (see the configuration documentation of [Jona](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-race-engineer) or [Cato](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-race-strategist) or [Elisa](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Spotter) for more details). Choosing different voices will be helpful to better recognize who is currently talking.
 
-With the last option, you have to configure a *Push-To-Talk* function for voice recognition, which will greatly enhance the voice recognition quality and will avoid almost all false positives, if you are not in a very quite environment. The argument to be entered in the field is a key code as defined in the AutoHotkey [key list](https://www.autohotkey.com/docs/KeyList.htm). For example, "LControl" defines the left control key on the keyboard, whereas "4Joy2" defines the second button on your 4th connected hardware controller.
+With the last option, you have to configure a *Push-To-Talk* function for voice recognition, which will greatly enhance the voice recognition quality and will avoid almost all false positives, if you are not in a very quite environment. The argument to be entered in the field is a key code as defined in the AutoHotkey [key list](https://www.autohotkey.com/docs/v2/KeyList.htm). For example, "LControl" defines the left control key on the keyboard, whereas "4Joy2" defines the second button on your 4th connected hardware controller.
 Using the second entry field *Activation* you can supply a keyword or a complete phrase to focus the voice recognition framework to the commands you defined as voice commands for the controller itself, normally using [controller actions](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-controller). The recognition language for this activation command will always be the one chosen by the language dropdown menu above. Language translation is supported, but then you have to define all voice commands in English, because this is the base language for all translated languages. For more information on how to use multiple voice *communication partners*, see the [corresponding documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#voice-commands).
 
 > ###### Good to know
@@ -650,31 +650,14 @@ Last, but not least, and only for the experienced user: Functions can be overloa
 
 ##### Hotkeys
 
-The central concept to connect to your hardware controller or to other external trigger is a *Hotkey*. A hotkey is a concept of the Windows operating system, whereby a combination of several keys on the keyboard, mouse or other controlling device might trigger a predefined action. The AutoHotkey language defines a special syntax to define hotkeys. You will find a comprehensive guide to this syntax and all available keys in the [documentation](https://www.autohotkey.com/docs/Hotkeys.htm) of AutoHotkey. For example the string <^<!F1 defines a hotkey for function key one (F1), which must be pressed together with the left (<) Control (^) and left (<) Alt (!) key to be triggered. Beside hotkeys for the keyboard or mouse events, AutoHotkey provide a definition for hotkeys for external controllers. For example, 2Joy7 defines the seventh button on the second controller connected to the PC.
-
-Below you will find a brief and incomplete overview over the possible hotkeys, to help you to understand the hotkeys found in the sample configuration file. Please take a look at the complete [documentation](https://www.autohotkey.com/docs/Hotkeys.htm) of AutoHotkey for further information.
-
-| Symbol | Description |
-| ------ | ------ |
-| ^ | A modifier that represents the CTRL key. |
-| ! | A modifier that represents the ALT key. |
-| + | A modifier that represents the SHIFT key. |
-| # | A modifier that represents the WIN key. Not a good idea to consume them, but they can still be used in the "trigger" controller action function. |
-| < | A modifier for all keys that restrict it to be on the left side of the keyboard. |
-| > | A modifier for all keys that restrict it to be on the right side of the keyboard. |
-| A - Z | A normal alphabetical key on the keyboard. |
-| F1 - Fn | A function key on the keyboard, if avilable. |
-| Numpad0 - Numpad9 | A numpad key on the keyboard, if avilable. These will only be send, if NumLock is activated on the keyboard. |
-| LMouse, RMouse | The left and the right mouse button. |
-| {X}Joy{Y}| The y-th button on the x-th connected joystick or general hardware controller. Example: "2Joy7". You can use the [Trigger Detector Tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#trigger-detector-tool) to find out, which button codes your connected controller actually use. Please note, that only the first 16 USB controller devices are identified using the format "{X}Joy{Y}". See next hotkey... |
-| {X}HID{Y}| All connected USB devices with controller numbers above 16 must be identified by these type of hotkeys. The [Trigger Detector Tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#trigger-detector-tool) works here as well. See [below](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#controllers-beyond-the-first-16-devices) for more information. Please note, that you can also use this hotkey type for controllers with numbers lower than 17, but this is not recommended due to performance reasons. |
+The central concept to connect to your hardware controller or to other external trigger is a *Hotkey*. A hotkey is a concept of the Windows operating system, whereby a combination of several keys on the keyboard, mouse or other controlling device might trigger a predefined action. The AutoHotkey language defines a special syntax to define hotkeys. You will find a comprehensive guide to this syntax. You will find a comprehensive discussion of the hotkey syntax incl. a list of all available hotkeys in a [dedicated chapter](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Hotkeys).
 
 Beside using the standard Hotkey syntax of AutoHotkey, you can use a special *Hotkey* syntax supplied by Simulator Controller to configure a voice command as described above, as long as you configured voice control at all. Please see the [tab *Voice Control*](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-voice-control) above for more information on voice control. Here are some examples:
 
 | Example | Description |
 | ------ | ------ |
-| ?Next mode | This voice *hotkey* will most likely be used to switch the mode on the controller. You simply have to say: "Next Mode". |
-| ?{Please} activate motion | This voice *hotkey* can be used for a function that activates the rig motion. You can say: "Please activate motion", but the "please" is optional, so "Activate motion" will work as well. |
+| ?Next mode | This voice *Hotkey* will most likely be used to switch the mode on the controller. You simply have to say: "Next Mode". |
+| ?{Please} activate motion | This voice *Hotkey* can be used for a function that activates the rig motion. You can say: "Please activate motion", but the "please" is optional, so "Activate motion" will work as well. |
 
 > ###### Good to know
 >

@@ -7,7 +7,7 @@
 #### Fixes
 
   - Fixed another set of issues related to the breaking change in the *iRacing* API. These issues prevented the "Solo Center" to start correctly. Furthermore many data items like driver names, track names and car names showed a **"** in their text.
-  - Fixed a bug that prevented the logbook entry to be created correctly when using the Issue Analyzer von "Setup Workbench".
+  - Fixed a bug that prevented the logbook entry to be created correctly when using the Issue Analyzer of "Setup Workbench".
 
 ## 7.4.2.1
 
@@ -62,6 +62,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   - The selected track automation can be saved to a file and can be uploaded to a different car on the same track or can be passed to a team mate, or...
   - You can now control which telemetry data is displayed in the Telemetry Viewer while driving using the settings dialog of the Telemetry Viewer.
   - Additional data for sector times and weather is now recorded for telemetry in the "Setup Workbench".
+  - A new documentation chapter for [hotkeys](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Hotkeys) has beed added.
   - [Experts] A [script editor for Lua](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-controller) has been integrated for controller function actions. This will make using *Lua* scripts for controller actions much more convinient.
   - [Experts] The same script editor is available for [track automation actions](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Spotter#track-automation).
   - [Experts] And you can now specify a script, command file or an application to be executed as part of the startup process defined by a [Startup Profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles). A script editor for *Lua* is also available. 
@@ -88,7 +89,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
     - Assetto Corsa EVO (by @\|FuZzYyY\|)
 	  - Lamborghini Temerario
 	  - Ferrari Purosangue
-	    Mercedes-AMG A45 S 4MATIC+
+	  - Mercedes-AMG A45 S 4MATIC+
 		
 # Release history
 

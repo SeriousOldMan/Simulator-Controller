@@ -89,7 +89,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
     - Assetto Corsa EVO (by @\|FuZzYyY\|)
 	  - Lamborghini Temerario
 	  - Ferrari Purosangue
-	    Mercedes-AMG A45 S 4MATIC+
+	  - Mercedes-AMG A45 S 4MATIC+
 		
 # Release history
 

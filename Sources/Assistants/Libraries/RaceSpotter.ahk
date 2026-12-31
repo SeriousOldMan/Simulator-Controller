@@ -900,7 +900,7 @@ class RaceSpotter extends GridRaceAssistant {
 	iDriverCar := false
 	iOtherCars := CaseInsensitiveMap()
 	iAllCars := false
-	iPositions := CaseInsensitiveWeakMap()
+	iPositions := CaseInsensitiveDefaultMap()
 
 	iFocusedCar := kUndefined
 
@@ -4565,7 +4565,7 @@ class RaceSpotter extends GridRaceAssistant {
 		local count := getMultiMapValue(data, "Position Data", "Car.Count", 0)
 		local notAlone := (count > 1)
 		local carPositions := []
-		local positions := CaseInsensitiveWeakMap()
+		local positions := CaseInsensitiveDefaultMap()
 		local trackAhead := false
 		local trackBehind := false
 		local standingsAhead := false

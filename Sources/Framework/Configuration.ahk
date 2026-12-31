@@ -70,7 +70,7 @@ class ConfigurationItem {
 	}
 
 	static splitDescriptor(descriptor) {
-		return toArray(StrSplit(descriptor, "."), WeakArray)
+		return toArray(StrSplit(descriptor, "."), DefaultArray)
 	}
 
 	splitDescriptor(descriptor) {

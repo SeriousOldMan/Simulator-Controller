@@ -6311,7 +6311,7 @@ class SetupEngineer extends ConfigurationItem {
 
 	iTemplates := false
 
-	iInstructions := CaseInsensitiveWeakMap()
+	iInstructions := CaseInsensitiveDefaultMap()
 
 	iMode := "Analysis"
 
@@ -7772,7 +7772,7 @@ class WorkbenchSettingsEditor extends ConfiguratorPanel {
 		local service, ignore, provider, setting, providerConfiguration
 		local serviceURL, serviceKey, model
 
-		static defaults := CaseInsensitiveWeakMap("ServiceURL", false, "Model", "", "MaxTokens", 8192
+		static defaults := CaseInsensitiveDefaultMap("ServiceURL", false, "Model", "", "MaxTokens", 8192
 											, "Temperature", 0.5, "GPULayers", 0)
 
 		super.loadFromConfiguration(configuration)

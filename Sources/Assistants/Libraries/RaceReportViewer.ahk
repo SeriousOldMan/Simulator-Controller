@@ -1842,7 +1842,7 @@ editReportSettings(raceReport, report := false, availableOptions := false) {
 
 			if (inList(options, "Drivers") || inList(options, "Cars")) {
 				allDrivers := raceReport.getReportDrivers(raceData, drivers)
-				selectedDrivers := CaseInsensitiveWeakMap()
+				selectedDrivers := CaseInsensitiveDefaultMap()
 
 				simulator := getMultiMapValue(raceData, "Session", "Simulator")
 

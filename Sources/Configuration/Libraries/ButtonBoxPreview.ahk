@@ -249,7 +249,7 @@ class ButtonBoxPreview extends ControllerPreview {
 		this.Columns := layout[2]
 
 		loop this.Rows
-			rows.Push(string2Values(";", getMultiMapValue(configuration, "Layouts", ConfigurationItem.descriptor(this.Name, A_Index), ""), false, WeakArray))
+			rows.Push(string2Values(";", getMultiMapValue(configuration, "Layouts", ConfigurationItem.descriptor(this.Name, A_Index), ""), false, DefaultArray))
 
 		this.iRowDefinitions := rows
 	}

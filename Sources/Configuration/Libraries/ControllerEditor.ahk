@@ -697,7 +697,7 @@ class LabelsList extends ConfigurationItemList {
 ;;;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -;;;
 
 class LayoutsList extends ConfigurationItemList {
-	iRowDefinitions := WeakArray()
+	iRowDefinitions := DefaultArray()
 	iSelectedRow := false
 
 	iStreamDeckConfiguration := false
@@ -868,7 +868,7 @@ class LayoutsList extends ConfigurationItemList {
 			name := descriptor[1]
 
 			if !layouts.Has(name) {
-				layouts[name] := CaseInsensitiveWeakMap()
+				layouts[name] := CaseInsensitiveDefaultMap()
 				layouts[name].Default := ""
 			}
 
@@ -897,7 +897,7 @@ class LayoutsList extends ConfigurationItemList {
 			name := descriptor[1]
 
 			if !layouts.Has(name) {
-				layouts[name] := CaseInsensitiveWeakMap()
+				layouts[name] := CaseInsensitiveDefaultMap()
 				layouts[name].Default := ""
 			}
 
@@ -1062,7 +1062,7 @@ class LayoutsList extends ConfigurationItemList {
 		}
 
 		choices := []
-		rows := WeakArray()
+		rows := DefaultArray()
 
 		loop
 			if item[2].Has(A_Index) {
@@ -1162,12 +1162,12 @@ class LayoutsList extends ConfigurationItemList {
 				this.iRowDefinitions[this.Control["layoutRowDropDown"].Value] := this.Control["layoutRowEdit"].Text
 
 			if (["Button Box", "Stream Deck"][this.Control["layoutTypeDropDown"].Value] = "Button Box")
-				layout := CaseInsensitiveWeakMap("Type", "Button Box", "Grid", this.Control["layoutRowsEdit"].Text . " x " . this.Control["layoutColumnsEdit"].Text
+				layout := CaseInsensitiveDefaultMap("Type", "Button Box", "Grid", this.Control["layoutRowsEdit"].Text . " x " . this.Control["layoutColumnsEdit"].Text
 										   , "Visible", this.Control["layoutVisibleCheck"].Value
 										   , "Margins", Array(this.Control["layoutRowMarginEdit"].Text, this.Control["layoutColumnMarginEdit"].Text
 															, this.Control["layoutSidesMarginEdit"].Text, this.Control["layoutBottomMarginEdit"].Text))
 			else
-				layout := CaseInsensitiveWeakMap("Type", "Stream Deck", "Grid", this.Control["layoutRowsEdit"].Text . " x " . this.Control["layoutColumnsEdit"].Text, "Visible", false)
+				layout := CaseInsensitiveDefaultMap("Type", "Stream Deck", "Grid", this.Control["layoutRowsEdit"].Text . " x " . this.Control["layoutColumnsEdit"].Text, "Visible", false)
 
 			loop this.iRowDefinitions.Length
 				layout[A_Index] := this.iRowDefinitions[A_Index]

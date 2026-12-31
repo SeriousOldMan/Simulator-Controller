@@ -20,7 +20,7 @@
 ;;;                    Public Classes Declaration Section                   ;;;
 ;;;-------------------------------------------------------------------------;;;
 
-class MultiMap extends CaseInsensitiveWeakMap {
+class MultiMap extends CaseInsensitiveDefaultMap {
 	static read(multiMapFile) {
 		return readMultiMap(multiMapFile)
 	}
@@ -90,7 +90,7 @@ class MultiMap extends CaseInsensitiveWeakMap {
 	}
 }
 
-class SectionMap extends CaseInsensitiveWeakMap {
+class SectionMap extends CaseInsensitiveDefaultMap {
 }
 
 

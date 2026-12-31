@@ -190,7 +190,7 @@ class SoloCenter extends ConfigurationItem {
 	iAvailableTyreCompounds := [normalizeCompound("Dry")]
 	iTyreCompounds := [normalizeCompound("Dry")]
 
-	iUsedTyreSets := WeakMap()
+	iUsedTyreSets := DefaultMap()
 
 	iTyreCompound := "Dry"
 	iTyreCompoundColor := "Back"
@@ -203,8 +203,8 @@ class SoloCenter extends ConfigurationItem {
 	iUseLapsDatabase := false
 
 	iDrivers := []
-	iRuns := CaseInsensitiveWeakMap()
-	iLaps := CaseInsensitiveWeakMap()
+	iRuns := CaseInsensitiveDefaultMap()
+	iLaps := CaseInsensitiveDefaultMap()
 
 	iPitstops := CaseInsensitiveMap()
 	iLastPitstopUpdate := false
@@ -432,7 +432,7 @@ class SoloCenter extends ConfigurationItem {
 		iSoloCenter := false
 		iLapsDatabase := false
 
-		iLaps := CaseInsensitiveWeakMap()
+		iLaps := CaseInsensitiveDefaultMap()
 
 		SoloCenter {
 			Get {
@@ -624,7 +624,7 @@ class SoloCenter extends ConfigurationItem {
 	class SessionPressuresDatabase {
 		iDatabase := false
 
-		iLaps := CaseInsensitiveWeakMap()
+		iLaps := CaseInsensitiveDefaultMap()
 
 		Database {
 			Get {
@@ -2995,7 +2995,7 @@ class SoloCenter extends ConfigurationItem {
 
 		this.iAvailableTyreCompounds := [normalizeCompound("Dry")]
 		this.iTyreCompounds := [normalizeCompound("Dry")]
-		this.iUsedTyreSets := WeakMap()
+		this.iUsedTyreSets := DefaultMap()
 
 		if (full || this.LastLap || (this.RunsListView.GetCount() != 1))
 			this.RunsListView.Delete()
@@ -3022,9 +3022,9 @@ class SoloCenter extends ConfigurationItem {
 		this.iDrivers := []
 
 		if (full || (this.RunsListView.GetCount() != 1))
-			this.iRuns := CaseInsensitiveWeakMap()
+			this.iRuns := CaseInsensitiveDefaultMap()
 
-		this.iLaps := CaseInsensitiveWeakMap()
+		this.iLaps := CaseInsensitiveDefaultMap()
 
 		this.iRunning := Map()
 
@@ -3904,7 +3904,7 @@ class SoloCenter extends ConfigurationItem {
 		local sessionStore := this.SessionStore
 		local prefix, driver, category, carIDs, carData, sectorTimes
 
-		carIDs := CaseInsensitiveWeakMap()
+		carIDs := CaseInsensitiveDefaultMap()
 
 		loop getMultiMapValue(lap.Data, "Position Data", "Car.Count", 0)
 			carIDs[A_Index] := getMultiMapValue(lap.Data, "Position Data", "Car." . A_Index . ".ID")
@@ -5166,7 +5166,7 @@ class SoloCenter extends ConfigurationItem {
 	loadLaps() {
 		local ignore, lap, newLap, engineDamage, position, wear
 
-		this.iLaps := CaseInsensitiveWeakMap()
+		this.iLaps := CaseInsensitiveDefaultMap()
 
 		for ignore, lap in this.SessionStore.Tables["Lap.Data"] {
 			newLap := {Nr: lap["Nr"], Run: lap["Run"], LapTime: lap["Lap.Time"], SectorTimes: lap["Sectors.Time"]
@@ -5244,7 +5244,7 @@ class SoloCenter extends ConfigurationItem {
 		local ignore, run, newRun, driver, laps, lap, runNr, runLap, airTemperatures, trackTemperatures
 		local currentRun, lastLap, remainingFuel, fuelConsumption
 
-		this.iRuns := CaseInsensitiveWeakMap()
+		this.iRuns := CaseInsensitiveDefaultMap()
 
 		for ignore, run in this.SessionStore.Tables["Run.Data"] {
 			driver := this.createDriver({Forname: run["Driver.Forname"], Surname: run["Driver.Surname"], Nickname: run["Driver.Nickname"], ID: run["Driver.ID"]})
@@ -5743,7 +5743,7 @@ class SoloCenter extends ConfigurationItem {
 		laps := false
 
 		if (settingsLaps && (settingsLaps.Length > 0)) {
-			laps := CaseInsensitiveWeakMap()
+			laps := CaseInsensitiveDefaultMap()
 
 			for ignore, lap in settingsLaps
 				laps[lap] := lap

@@ -427,7 +427,7 @@ class AssistantBoosterEditor extends ConfiguratorPanel {
 		local service, ignore, provider, setting, providerConfiguration
 		local serviceURL, serviceKey, model
 
-		static defaults := CaseInsensitiveWeakMap("ConversationServiceURL", false, "ConversationModel", ""
+		static defaults := CaseInsensitiveDefaultMap("ConversationServiceURL", false, "ConversationModel", ""
 											, "ConversationMaxTokens", 2048
 											, "Speaker", true, "SpeakerTemperature", 0.5, "SpeakerProbability", 0.5
 											, "Listener", false, "ListenerMode", "Unknown", "ListenerTemperature", 0.5

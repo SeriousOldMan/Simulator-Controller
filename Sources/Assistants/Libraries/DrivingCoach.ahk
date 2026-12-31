@@ -42,7 +42,7 @@ class DrivingCoach extends GridRaceAssistant {
 
 	iTemplates := false
 
-	iInstructions := CaseInsensitiveWeakMap()
+	iInstructions := CaseInsensitiveDefaultMap()
 
 	iLaps := Map()
 	iLapsHistory := 0
@@ -3287,7 +3287,7 @@ class DrivingCoach extends GridRaceAssistant {
 	updateLaps(lapNumber, data) {
 		local knowledgeBase := this.KnowledgeBase
 		local driver := knowledgeBase.getValue("Driver.Car", false)
-		local standingsData := CaseInsensitiveWeakMap()
+		local standingsData := CaseInsensitiveDefaultMap()
 		local standings := []
 		local keys, ignore, car, carData, sectorTimes
 

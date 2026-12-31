@@ -316,7 +316,7 @@ class RaceAssistant extends ConfigurationItem {
 		}
 	}
 
-	class VariablesMap extends CaseInsensitiveWeakMap {
+	class VariablesMap extends CaseInsensitiveDefaultMap {
 		has(*) {
 			return true
 		}
@@ -3711,7 +3711,7 @@ class GridRaceAssistant extends RaceAssistant {
 		local knowledgeBase := this.KnowledgeBase
 		local knowledge := super.getKnowledge(type, options)
 		local driver := (knowledgeBase ? knowledgeBase.getValue("Driver.Car", false) : false)
-		local standingsData := CaseInsensitiveWeakMap()
+		local standingsData := CaseInsensitiveDefaultMap()
 		local standings := []
 		local lengthUnit := ((type != "Agent") ? (A_Space . getUnit("Length")) : " Meters")
 		local volumeUnit := ((type != "Agent") ? (A_Space . getUnit("Volume")) : " Liters")

@@ -19,7 +19,7 @@
 ;;;                    Public Classes Declaration Section                   ;;;
 ;;;-------------------------------------------------------------------------;;;
 
-class WeakArray extends Array {
+class DefaultArray extends Array {
 	__New(arguments*) {
 		this.Default := ""
 
@@ -36,7 +36,7 @@ class WeakArray extends Array {
 	}
 }
 
-class WeakMap extends Map {
+class DefaultMap extends Map {
 	__New(arguments*) {
 		this.Default := ""
 
@@ -94,9 +94,9 @@ class CaseInsensitiveMap extends Map {
 	}
 }
 
-global CaseSensitiveWeakMap := WeakMap
+global CaseSensitiveDefaultMap := DefaultMap
 
-class CaseInsensitiveWeakMap extends WeakMap {
+class CaseInsensitiveDefaultMap extends DefaultMap {
 	__New(arguments*) {
 		this.CaseSense := false
 

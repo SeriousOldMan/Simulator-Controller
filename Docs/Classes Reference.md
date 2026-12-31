@@ -132,17 +132,17 @@ Defines a hash map, that uses case sensitive keys. Actually the standard of the 
 ## CaseInsensitiveMap ([Collections.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Framework/Collections.ahk))
 Defines a hash map, that uses case insensitive keys, which was the dfault behavior of the object properties in AutoHotkey V1.
 
-## WeakArray ([Collections.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Framework/Collections.ahk))
+## DefaultArray ([Collections.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Framework/Collections.ahk))
 Implements an array which returns an empty string, rather than throwing an error, when a non-existent index is accessed.
 
-## WeakMap ([Collections.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Framework/Collections.ahk))
+## DefaultMap ([Collections.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Framework/Collections.ahk))
 Returns a (case sensitive) hash map, which returns an empty string, rather than throwing an error, when a non-existent key is used. Beside that, integers and strings containing integers are considered as similar, when used as keys.
 
-## CaseSensitiveWeakMap ([Collections.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Framework/Collections.ahk))
-Synonymous to *WeakMap*.
+## CaseSensitiveDefaultMap ([Collections.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Framework/Collections.ahk))
+Synonymous to *DefaultMap*.
 
-## CaseInsensitiveWeakMap ([Collections.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Framework/Collections.ahk))
-Adds the case insensitive property to "WeakMap*.
+## CaseInsensitiveDefaultMap ([Collections.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Framework/Collections.ahk))
+Adds the case insensitive property to "DefaultMap*.
 
 ***
 

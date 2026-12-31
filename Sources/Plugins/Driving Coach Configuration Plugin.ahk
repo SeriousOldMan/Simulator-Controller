@@ -462,7 +462,7 @@ class DrivingCoachConfigurator extends ConfiguratorPanel {
 		local service, ignore, provider, setting, providerConfiguration
 		local serviceURL, serviceKey, model
 
-		static defaults := CaseInsensitiveWeakMap("ServiceURL", false, "Model", "", "MaxTokens", 2048
+		static defaults := CaseInsensitiveDefaultMap("ServiceURL", false, "Model", "", "MaxTokens", 2048
 											, "MaxHistory", 5, "Temperature", 0.5, "Confirmation", true
 											, "GPULayers", 0)
 

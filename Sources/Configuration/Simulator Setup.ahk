@@ -152,7 +152,7 @@ class SetupWizard extends ConfiguratorPanel {
 
 	iCount := 0
 
-	iSteps := CaseInsensitiveWeakMap()
+	iSteps := CaseInsensitiveDefaultMap()
 	iStep := 0
 	iPage := 0
 
@@ -492,7 +492,7 @@ class SetupWizard extends ConfiguratorPanel {
 
 		this.iKnowledgeBase := this.createKnowledgeBase()
 
-		this.iSteps := CaseInsensitiveWeakMap()
+		this.iSteps := CaseInsensitiveDefaultMap()
 		this.iStep := 0
 		this.iPage := 0
 
@@ -2637,7 +2637,7 @@ class StepWizard extends ConfiguratorPanel {
 	}
 
 	loadDefinition(definition, stepDefinition) {
-		local rules := CaseInsensitiveWeakMap()
+		local rules := CaseInsensitiveDefaultMap()
 		local count := 0
 		local descriptor, rule, index
 

@@ -39,7 +39,7 @@
   - [Experts] Several more functions, actions and predicates for scripts and rules now offer the to trigger the corresponding functionality in another Assistant. This together with additional changes in the upcoming releases will allow for a whole new level of collabarotion between the Assistants.
   - [Important] A new interprocess message type using shared memory is supported, which now is the default. It is much more efficient and does not use filesystem anymore. However, the old file based messaging is still active, cause the new one needs some more testing. But you can use a [core setting](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings#message-settings), if you want to give it a try.
   - [Important] A new version of the local LLM Runtime is available. If you are using the local runtime, please follow the instructions in the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-743).
-  - [Developer] *CaseInsenseMap* has been renamed to *CaseInsensitiveMap* and *CaseInsenseWeakMap* has been renamed to *CaseInsensitiveWeakMap*
+  - [Developer] *CaseInsenseMap* has been renamed to *CaseInsensitiveMap* and *CaseInsenseDefaultMap* has been renamed to *CaseInsensitiveDefaultMap*
   - [Internal] Updated all copyright notes to 2027.
   - [Internal] Migrated to AHK 2.1-alpha.41.
   - New car models for "Setup Workbench":

@@ -93,11 +93,11 @@ class ControllerStepWizard extends StepWizard {
 				}
 			}
 
-			controls := CaseInsensitiveWeakMap()
+			controls := CaseInsensitiveDefaultMap()
 			buttonBoxControllers := []
 
 			for control, descriptor in getMultiMapValues(buttonBoxConfiguration, "Controls")
-				controls[control] := string2Values(";", descriptor, false, WeakArray)[1]
+				controls[control] := string2Values(";", descriptor, false, DefaultArray)[1]
 
 			for controller, definition in getMultiMapValues(buttonBoxConfiguration, "Layouts") {
 				controller := ConfigurationItem.splitDescriptor(controller)
@@ -109,7 +109,7 @@ class ControllerStepWizard extends StepWizard {
 						buttonBoxControllers.Push(controller)
 
 					for ignore, control in string2Values(";", definition) {
-						control := string2Values(",", control, false, WeakArray)[1]
+						control := string2Values(",", control, false, DefaultArray)[1]
 
 						if (control != "") {
 							control:= ConfigurationItem.splitDescriptor(control)
@@ -370,19 +370,19 @@ class ControllerStepWizard extends StepWizard {
 	}
 
 	controllerFunctions(buttonBoxConfiguration, streamDeckConfiguration) {
-		local controls := CaseInsensitiveWeakMap()
+		local controls := CaseInsensitiveDefaultMap()
 		local functions := []
 		local function, control, descriptor, controller, definition, ignore
 
 		for control, descriptor in getMultiMapValues(buttonBoxConfiguration, "Controls")
-			controls[control] := string2Values(";", descriptor, false, WeakArray)[1]
+			controls[control] := string2Values(";", descriptor, false, DefaultArray)[1]
 
 		for controller, definition in getMultiMapValues(buttonBoxConfiguration, "Layouts") {
 			controller := ConfigurationItem.splitDescriptor(controller)
 
 			if ((controller[2] != "Layout") && (controller[2] != "Visible"))
 				for ignore, function in string2Values(";", definition) {
-					function := string2Values(",", function, false, WeakArray)[1]
+					function := string2Values(",", function, false, DefaultArray)[1]
 					function := ConfigurationItem.splitDescriptor(function)
 					function := ConfigurationItem.descriptor(controls[function[1]], function[2])
 
@@ -407,13 +407,13 @@ class ControllerStepWizard extends StepWizard {
 	}
 
 	conflictingFunctions(buttonBoxConfiguration) {
-		local controls := CaseInsensitiveWeakMap()
-		local functions := CaseInsensitiveWeakMap()
+		local controls := CaseInsensitiveDefaultMap()
+		local functions := CaseInsensitiveDefaultMap()
 		local conflict := false
 		local function, control, descriptor, controller, definition, ignore
 
 		for control, descriptor in getMultiMapValues(buttonBoxConfiguration, "Controls")
-			controls[control] := string2Values(";", descriptor, false, WeakArray)[1]
+			controls[control] := string2Values(";", descriptor, false, DefaultArray)[1]
 
 		for controller, definition in getMultiMapValues(buttonBoxConfiguration, "Layouts") {
 			controller := ConfigurationItem.splitDescriptor(controller)
@@ -422,7 +422,7 @@ class ControllerStepWizard extends StepWizard {
 				controller := controller[1]
 
 				for ignore, function in string2Values(";", definition) {
-					function := string2Values(",", function, false, WeakArray)[1]
+					function := string2Values(",", function, false, DefaultArray)[1]
 
 					if (function && (function != "")) {
 						function := ConfigurationItem.splitDescriptor(function)
@@ -444,7 +444,7 @@ class ControllerStepWizard extends StepWizard {
 	}
 
 	conflictingTriggers(buttonBoxConfiguration) {
-		local triggers := CaseInsensitiveWeakMap()
+		local triggers := CaseInsensitiveDefaultMap()
 		local conflict := false
 		local function, functionTriggers, ignore, trigger
 
@@ -463,13 +463,13 @@ class ControllerStepWizard extends StepWizard {
 
 	loadFunctions(buttonBoxConfiguration, streamDeckConfiguration, load := false) {
 		local wizard := this.SetupWizard
-		local controls := CaseInsensitiveWeakMap()
+		local controls := CaseInsensitiveDefaultMap()
 		local lastController := false
 		local function, ignore, control, descriptor, first, conflict, trigger, triggers
 		local functionConflicts, triggerConflicts, controller, definition, functionTriggers
 
 		for control, descriptor in getMultiMapValues(buttonBoxConfiguration, "Controls")
-			controls[control] := string2Values(";", descriptor, false, WeakArray)[1]
+			controls[control] := string2Values(";", descriptor, false, DefaultArray)[1]
 
 		if (load || !this.iFunctionTriggers)
 			this.iFunctionTriggers := CaseInsensitiveMap()
@@ -486,7 +486,7 @@ class ControllerStepWizard extends StepWizard {
 				controller := controller[1]
 
 				for ignore, control in string2Values(";", definition) {
-					control := string2Values(",", control, false, WeakArray)[1]
+					control := string2Values(",", control, false, DefaultArray)[1]
 
 					if (control != "") {
 						control := ConfigurationItem.splitDescriptor(control)

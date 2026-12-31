@@ -3812,7 +3812,7 @@ class RaceStrategist extends GridRaceAssistant {
 			}
 		}
 
-		laps := CaseInsensitiveWeakMap()
+		laps := CaseInsensitiveDefaultMap()
 
 		loop (endLap - startLap) {
 			curLap := A_Index

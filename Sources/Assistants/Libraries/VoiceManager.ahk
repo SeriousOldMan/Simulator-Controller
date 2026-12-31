@@ -89,7 +89,7 @@ class VoiceManager extends ConfigurationItem {
 
 	class RemoteSpeaker {
 		iVoiceManager := false
-		iFragments := CaseInsensitiveWeakMap()
+		iFragments := CaseInsensitiveDefaultMap()
 		iPhrases := CaseInsensitiveMap()
 
 		iSpeaker := false
@@ -144,7 +144,7 @@ class VoiceManager extends ConfigurationItem {
 
 		__New(voiceManager, synthesizer, speaker, originalLanguage, translatedLanguage, fragments, phrases) {
 			this.iVoiceManager := voiceManager
-			this.iFragments := toMap(fragments, CaseInsensitiveWeakMap)
+			this.iFragments := toMap(fragments, CaseInsensitiveDefaultMap)
 			this.iFragments.Default := ""
 			this.iPhrases := phrases
 
@@ -265,7 +265,7 @@ class VoiceManager extends ConfigurationItem {
 
 	class LocalSpeaker extends SpeechSynthesizer {
 		iVoiceManager := false
-		iFragments := CaseInsensitiveWeakMap()
+		iFragments := CaseInsensitiveDefaultMap()
 		iPhrases := CaseInsensitiveMap()
 
 		iBooster := false
@@ -1445,7 +1445,7 @@ class VoiceManager extends ConfigurationItem {
 	}
 
 	buildFragments(language) {
-		local fragments := CaseInsensitiveWeakMap()
+		local fragments := CaseInsensitiveDefaultMap()
 		local grammars := this.getGrammars(language)
 		local fragment, word
 

@@ -276,8 +276,8 @@ class TeamCenter extends ConfigurationItem {
 	iUseTraffic := false
 
 	iDrivers := []
-	iStints := CaseInsensitiveWeakMap()
-	iLaps := CaseInsensitiveWeakMap()
+	iStints := CaseInsensitiveDefaultMap()
+	iLaps := CaseInsensitiveDefaultMap()
 
 	iPitstops := CaseInsensitiveMap()
 	iLastPitstopUpdate := false
@@ -3932,7 +3932,7 @@ class TeamCenter extends ConfigurationItem {
 	}
 
 	getPlanDrivers() {
-		local drivers := CaseInsensitiveWeakMap()
+		local drivers := CaseInsensitiveDefaultMap()
 		local stint, driver
 
 		loop this.PlanListView.GetCount() {
@@ -4013,7 +4013,7 @@ class TeamCenter extends ConfigurationItem {
 
 			this.iSelectedPlanStint := false
 
-			pitstops := CaseInsensitiveWeakMap()
+			pitstops := CaseInsensitiveDefaultMap()
 			numStints := 1
 
 			for ignore, pitstop in this.Strategy.Pitstops {
@@ -6563,7 +6563,7 @@ class TeamCenter extends ConfigurationItem {
 									+ getMultiMapValue(positions, "Position Data", "Car." . A_Index . ".Lap.Running", 0))
 				}
 
-				laps := CaseInsensitiveWeakMap()
+				laps := CaseInsensitiveDefaultMap()
 
 				consideredLaps := []
 
@@ -6821,8 +6821,8 @@ class TeamCenter extends ConfigurationItem {
 		this.iTeamDriversVersion := false
 
 		this.iDrivers := []
-		this.iStints := CaseInsensitiveWeakMap()
-		this.iLaps := CaseInsensitiveWeakMap()
+		this.iStints := CaseInsensitiveDefaultMap()
+		this.iLaps := CaseInsensitiveDefaultMap()
 
 		this.iPitstops := CaseInsensitiveMap()
 		this.iLastPitstopUpdate := false
@@ -10121,7 +10121,7 @@ class TeamCenter extends ConfigurationItem {
 	loadLaps() {
 		local ignore, lap, newLap, engineDamage, position, wear
 
-		this.iLaps := CaseInsensitiveWeakMap()
+		this.iLaps := CaseInsensitiveDefaultMap()
 
 		for ignore, lap in this.SessionStore.Tables["Lap.Data"] {
 			newLap := {Nr: lap["Nr"], Row: false, Stint: lap["Stint"], Laptime: lap["Lap.Time"], SectorTimes: lap["Sectors.Time"]
@@ -10203,7 +10203,7 @@ class TeamCenter extends ConfigurationItem {
 		local ignore, stint, newStint, driver, laps, lap, stintNr, stintLap, airTemperatures, trackTemperatures
 		local currentStint, lastLap, remainingFuel, fuelConsumption, penalty
 
-		this.iStints := CaseInsensitiveWeakMap()
+		this.iStints := CaseInsensitiveDefaultMap()
 
 		for ignore, stint in this.SessionStore.Tables["Stint.Data"] {
 			driver := this.createDriver({Forname: stint["Driver.Forname"], Surname: stint["Driver.Surname"], Nickname: stint["Driver.Nickname"], ID: stint["Driver.ID"]})
@@ -10869,7 +10869,7 @@ class TeamCenter extends ConfigurationItem {
 			laps := false
 
 			if (settingsLaps && (settingsLaps.Length > 0)) {
-				laps := CaseInsensitiveWeakMap()
+				laps := CaseInsensitiveDefaultMap()
 
 				for ignore, lap in settingsLaps
 					laps[lap] := lap
@@ -11275,7 +11275,7 @@ class TeamCenter extends ConfigurationItem {
 						brushCar := Gdip_BrushCreateSolid(0xff000000)
 						brushGray := Gdip_BrushCreateSolid(0xffBBBBBB)
 
-						carIndices := CaseInsensitiveWeakMap()
+						carIndices := CaseInsensitiveDefaultMap()
 
 						if positions {
 							loop getMultiMapValue(positions, "Position Data", "Car.Count", 0)
@@ -12155,7 +12155,7 @@ class TeamCenter extends ConfigurationItem {
 						if (positions && (positions != "")) {
 							positions := parseMultiMap(positions)
 
-							carIDs := CaseInsensitiveWeakMap()
+							carIDs := CaseInsensitiveDefaultMap()
 
 							loop getMultiMapValue(positions, "Position Data", "Car.Count", 0)
 								carIDs[A_Index] := getMultiMapValue(positions, "Position Data", "Car." . A_Index . ".ID")
@@ -13247,7 +13247,7 @@ class TeamCenter extends ConfigurationItem {
 		local hasBlister := false
 		local hasFlatSpot := false
 		local updateCompounds := false
-		local tyres := CaseInsensitiveWeakMap()
+		local tyres := CaseInsensitiveDefaultMap()
 		local ignore, tyreData, tyre, key, wear, tread, grain, blister, flatSpot
 		local lastDriver, lastFuel, lastTyreCompounds, lastTyreCompoundColors, lastTyreSet, lastTyrePressures
 

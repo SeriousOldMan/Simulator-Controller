@@ -91,10 +91,10 @@ global gSplashScreen := false
 
 global gTargetsCount := 0
 
-global gUpdateSettings := CaseInsensitiveWeakMap()
-global gCleanupSettings := CaseInsensitiveWeakMap()
-global gCopySettings := CaseInsensitiveWeakMap()
-global gBuildSettings := CaseInsensitiveWeakMap()
+global gUpdateSettings := CaseInsensitiveDefaultMap()
+global gCleanupSettings := CaseInsensitiveDefaultMap()
+global gCopySettings := CaseInsensitiveDefaultMap()
+global gBuildSettings := CaseInsensitiveDefaultMap()
 
 global gProgressCount := 0
 
@@ -1222,10 +1222,10 @@ readToolsConfiguration(&updateSettings, &cleanupSettings, &copySettings, &buildS
 	local updateConfiguration := readMultiMap(getFileName("UPDATES", kUserConfigDirectory))
 	local target, rule
 
-	updateSettings := CaseInsensitiveWeakMap()
-	cleanupSettings := CaseInsensitiveWeakMap()
-	copySettings := CaseInsensitiveWeakMap()
-	buildSettings := CaseInsensitiveWeakMap()
+	updateSettings := CaseInsensitiveDefaultMap()
+	cleanupSettings := CaseInsensitiveDefaultMap()
+	copySettings := CaseInsensitiveDefaultMap()
+	buildSettings := CaseInsensitiveDefaultMap()
 
 	for target, rule in getMultiMapValues(targets, "Update")
 		if !getMultiMapValue(updateConfiguration, "Processed", target, false)

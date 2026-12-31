@@ -1,0 +1,44 @@
+-------------------------------------------------------------------------------
+---   Modular Simulator Controller System - Runtime Module                  ---
+---                                                                         ---
+---   Author:     Oliver Juwig (TheBigO)                                    ---
+---   License:    (2027) Creative Commons - BY-NC-SA                        ---
+-------------------------------------------------------------------------------
+
+-------------------------------------------------------------------------------
+---                        Public Topics Section                            ---
+-------------------------------------------------------------------------------
+
+-------------------------------------------------------------------------------
+---                             Simulator                                   ---
+-------------------------------------------------------------------------------
+
+persistent = {}
+if process == nil then
+	process = {}
+end
+
+
+-------------------------------------------------------------------------------
+---                             Functions                                   ---
+-------------------------------------------------------------------------------
+
+persistent.get = extern("envGetGlobal")
+persistent.set = extern("envSetGlobal")
+
+if process.call == nil then
+	process.call = function(process, name, ...)
+		local arguments = table.pack(...)
+		
+		return extern("processCall")(process, name, table.unpack(arguments))
+	end
+end
+
+-------------------------------------------------------------------------------
+---                           Backward compatibilty                         ---
+-------------------------------------------------------------------------------
+
+Environment = {}
+
+Environment.Get = environment.get
+Environment.Set = environment.set

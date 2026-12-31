@@ -1,5 +1,5 @@
 -------------------------------------------------------------------------------
----   Modular Simulator Controller System - Environment Module              ---
+---   Modular Simulator Controller System - Runtime Module                  ---
 ---                                                                         ---
 ---   Author:     Oliver Juwig (TheBigO)                                    ---
 ---   License:    (2027) Creative Commons - BY-NC-SA                        ---
@@ -13,7 +13,7 @@
 ---                             Simulator                                   ---
 -------------------------------------------------------------------------------
 
-environment = {}
+persistent = {}
 if process == nil then
 	process = {}
 end
@@ -23,8 +23,8 @@ end
 ---                             Functions                                   ---
 -------------------------------------------------------------------------------
 
-environment.get = extern("envGetGlobal")
-environment.set = extern("envSetGlobal")
+persistent.get = extern("envGetGlobal")
+persistent.set = extern("envSetGlobal")
 
 if process.call == nil then
 	process.call = function(process, name, ...)

@@ -6,7 +6,7 @@ Hotkeys represent a single or a combination of several triggers on an input devi
 
 Following you will find a summary of the concepts and usage of hotkeys and a list of the most commonly used key names. However, full documentation for the concept of hotkeys and how to use them can be found [here](https://www.autohotkey.com/docs/v2/Hotkeys.htm) and [here](https://www.autohotkey.com/docs/v2/KeyList.htm) is a list of all the key names used for special keys on the keyboard as well as for buttons on controller devices.
 
-### Hotkeys nd modifiers
+### Hotkeys and modifiers
 
 The following table shows the most common hotkeys and related modifiers, you can use to connect functions of Simulator Controller to your hardware controllers.
 
@@ -29,7 +29,7 @@ Modifiers can be used together with any hotkey. For example, the string <^<!F1 d
 
 > ###### Important
 >
-> The hotkey definition syntax shown in the table above is valid when defining hotkeys to connect functions of Simulator Controller to a external hardware controller, see [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-controller). It can also be used to send keyboard commands to an application like the active simulator, but when symbolic key names like *Enter*, *F5*, and so on are used, the syntax is a bit different as shown below.
+> The hotkey definition syntax shown in the table above is valid when defining hotkeys to connect functions of Simulator Controller to a external hardware controller (see [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-controller)). It can also be used to send keyboard commands to an application like the active simulator, but when symbolic key names like *Enter*, *F5*, and so on are used, the syntax is a bit different as shown below.
 
 ### Symbolic hotkeys
 

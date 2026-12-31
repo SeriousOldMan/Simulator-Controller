@@ -22,7 +22,7 @@ Additionally, the execution environment includes the special function *extern* w
 
 After the module references below, several examples are provided which demonstrate some of the provided functionality.
 
-## Module *environment*
+## Module *runtime*
 
 This module provides global state for scripts that are running in the same process. This state is persistent as long as the current process is alive. Additionally, a simple form of interprocess communication is available.
 
@@ -30,9 +30,9 @@ This module provides global state for scripts that are running in the same proce
 
 Two topics are defined which are described below.
 
-#### environment
+#### persistent
 
-The topic *environment* defines the following functions:
+The topic *persistent* provides a persistent memory. The content of the memory is preserved between invocations of the script, as long as the host process, for example an Assistant, does not terminate.
 
 | Function | Arguments                      | Description |
 |----------|--------------------------------|-------------|
@@ -297,7 +297,7 @@ And here comes an example how to use a *Lua* script as an action for a button on
 	--              2. When called with a preset number as argument, this preset gets activated.
 	
 	require("simulator")
-	require("environment")
+	require("runtime")
 	require("actions")
 
 	local HOTKEY_BB_UP     = ","
@@ -311,7 +311,7 @@ And here comes an example how to use a *Lua* script as an action for a button on
 	if #Arguments > 0 then
 		PRESET = arguments[1]
 	else
-		PRESET = environment.get("Brake Balance", 1) + 1
+		PRESET = persistent.get("Brake Balance", 1) + 1
 
 		if PRESET > #PRESETS then
 			PRESET = 1
@@ -358,4 +358,4 @@ And here comes an example how to use a *Lua* script as an action for a button on
 		end
 	until nil
 
-	environment.set("Brake Balance", PRESET)
+	persistent.set("Brake Balance", PRESET)

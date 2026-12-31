@@ -84,7 +84,7 @@ class WeakMap extends Map {
 	}
 }
 
-global CaseSenseMap := Map
+global CaseSensitiveMap := Map
 
 class CaseInsensitiveMap extends Map {
 	__New(arguments*) {
@@ -94,7 +94,7 @@ class CaseInsensitiveMap extends Map {
 	}
 }
 
-global CaseSenseWeakMap := WeakMap
+global CaseSensitiveWeakMap := WeakMap
 
 class CaseInsensitiveWeakMap extends WeakMap {
 	__New(arguments*) {

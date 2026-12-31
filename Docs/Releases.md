@@ -1,54 +1,8 @@
 # Latest stable release
 
-## 7.4.2.2
-
-#### Date: 12/22/26
-
-#### Fixes
-
-  - Fixed another set of issues related to the breaking change in the *iRacing* API. These issues prevented the "Solo Center" to start correctly. Furthermore many data items like driver names, track names and car names showed a **"** in their text.
-  - Fixed a bug that prevented the logbook entry to be created correctly when using the Issue Analyzer of "Setup Workbench".
-
-## 7.4.2.1
-
-#### Date: 12/21/26
-
-#### Fixes
-
-  - Fixed several bugs related to car and track names reported by simulators (especially *iRacing*) which cannot be used as file and directory names and provoke operating system exceptions. Saving of sessions in "Solo Center" and "Team Center" were affected.
-  
-## 7.4.2.0
-
-#### Date: 12/18/26
-
-#### Fixes
-
-  - Fixed the meta data for the Genesis GMR-001 in *Le Mans Ultimate*, which was formerly named "GMR001" by the simulator. If you already have driven this car and collected some data, take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-742).
-  - Fixed the startup sequence in "Simulator Startup", when no units had been defined so far.
-
-#### Changes
-
-  - You can now define different names for the *Conversation*, *Driver* and *Data* roles in the [user profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#changing-your-name).
-  - When saving a lap telemetry, that was recorded with the "Solo Canter" or "Team Center", the suggested name now follows the [naming conventions from the documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#naming-conventions).
-  - [Startup profiles](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles) can now be reordered.
-  - Support has been added for the Yandex V3 speech synthesis API. See the [updated documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#yandex) for more information.
-  - [Internal] Extended the special character filter for car and track names provided by the simulators, which are used as folder names and part of file paths.
-
-Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-742) if you have used the Genesis GMR-001 already.
-
-> ###### Important
->
-> Since the last Windows patch day, several user see the following error in the logs:
->
-> *Unexpected exception encountered in #1 at line 14695: (123) The filename, directory name, or volume label syntax is incorrect.*
->
-> The problem seems to heal itself by a restart, but will come back randomly. The release of today contains special logging which will give me more information about the cause of this problem. Therefore, if you encounter this problem, let me know and send me a ZIP of the log files.
-
-# Upcoming release
-
 ## 7.4.3.0
 
-#### Date: 01/01/27 (planned)
+#### Date: 01/01/27
 
 #### Fixes
 
@@ -93,8 +47,56 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
 	  - Lamborghini Temerario
 	  - Ferrari Purosangue
 	  - Mercedes-AMG A45 S 4MATIC+
-		
+
+# Upcoming release
+
+Not yet planned...
+
 # Release history
+
+## 7.4.2.2
+
+#### Date: 12/22/26
+
+#### Fixes
+
+  - Fixed another set of issues related to the breaking change in the *iRacing* API. These issues prevented the "Solo Center" to start correctly. Furthermore many data items like driver names, track names and car names showed a **"** in their text.
+  - Fixed a bug that prevented the logbook entry to be created correctly when using the Issue Analyzer of "Setup Workbench".
+
+## 7.4.2.1
+
+#### Date: 12/21/26
+
+#### Fixes
+
+  - Fixed several bugs related to car and track names reported by simulators (especially *iRacing*) which cannot be used as file and directory names and provoke operating system exceptions. Saving of sessions in "Solo Center" and "Team Center" were affected.
+  
+## 7.4.2.0
+
+#### Date: 12/18/26
+
+#### Fixes
+
+  - Fixed the meta data for the Genesis GMR-001 in *Le Mans Ultimate*, which was formerly named "GMR001" by the simulator. If you already have driven this car and collected some data, take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-742).
+  - Fixed the startup sequence in "Simulator Startup", when no units had been defined so far.
+
+#### Changes
+
+  - You can now define different names for the *Conversation*, *Driver* and *Data* roles in the [user profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#changing-your-name).
+  - When saving a lap telemetry, that was recorded with the "Solo Canter" or "Team Center", the suggested name now follows the [naming conventions from the documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#naming-conventions).
+  - [Startup profiles](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles) can now be reordered.
+  - Support has been added for the Yandex V3 speech synthesis API. See the [updated documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#yandex) for more information.
+  - [Internal] Extended the special character filter for car and track names provided by the simulators, which are used as folder names and part of file paths.
+
+Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-742) if you have used the Genesis GMR-001 already.
+
+> ###### Important
+>
+> Since the last Windows patch day, several user see the following error in the logs:
+>
+> *Unexpected exception encountered in #1 at line 14695: (123) The filename, directory name, or volume label syntax is incorrect.*
+>
+> The problem seems to heal itself by a restart, but will come back randomly. The release of today contains special logging which will give me more information about the cause of this problem. Therefore, if you encounter this problem, let me know and send me a ZIP of the log files.
 
 ## 7.4.1.0
 

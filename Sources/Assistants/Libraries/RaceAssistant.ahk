@@ -310,6 +310,8 @@ class RaceAssistant extends ConfigurationItem {
 
 	iCollectSessionKnowledge := false
 
+	iReplies := CaseInsensitiveMap()
+
 	class RulesBooster extends AgentBooster {
 		trigger(event, trigger, goal := false, options := false) {
 			return false
@@ -599,6 +601,13 @@ class RaceAssistant extends ConfigurationItem {
 							return Integer(0)
 						})
 						scriptSetGlobal(context, "__Assistant_Command")
+						scriptPushValue(context, (c) {
+							if inList(kRaceAssistants, scriptGetString(c))
+								return query(scriptGetArguments(c)*)
+							else
+								return query(this.RaceAssistant, scriptGetArguments(c)*)
+						})
+						scriptSetGlobal(context, "__Assistant_Query")
 						scriptPushValue(context, (c) {
 							if inList(kRaceAssistants, scriptGetString(c))
 								speakAssistant(scriptGetArguments(c)*)
@@ -1869,6 +1878,67 @@ class RaceAssistant extends ConfigurationItem {
 
 			this.handleVoiceCommand(grammar, words)
 		}
+	}
+
+	query(question, instructions := "") {
+		local data, options
+
+		if this.ConversationBooster {
+			data := this.getKnowledge("Conversation")
+
+			options := Map("Variables", {assistant: this.AssistantType, name: this.VoiceManager.Name
+									   , knowledge: (data.Count > 0) ? StrReplace(JSON.print(data
+																						   , isDebug() ? "  " : "")
+																				, "%", "\%")
+																	 : "{}"})
+
+			if (Trim(instructions) != "")
+				options["Instructions"] := instructions
+
+			return this.ConversationBooster.ask(question, options)
+		}
+		else
+			return false
+	}
+
+	returnReply(id, result) {
+		this.iReplies[id] := result
+	}
+
+	registerReplyAction(id, action, timeout := false) {
+		local result
+
+		if timeout
+			timeout := (A_TickCount + (timeout * 1000))
+
+		Task.startTask(() {
+			if this.waitForReply(id, &result, 50)
+				this.triggerAction(action, result)
+			else if (!timeout || (A_TickCount < timeout))
+				return Task.CurrentTask
+		}, 500, kNormalPriority)
+	}
+
+	waitForReply(id, &result, timeout := false) {
+		if timeout
+			timeout := (A_TickCount + (timeout * 1000))
+
+		loop {
+			if this.iReplies.Has(id) {
+				result := this.iReplies[id]
+
+				this.iReplies.Delete(id)
+
+				return true
+			}
+
+			Sleep(100)
+
+			if (timeout && (A_TickCount > timeout))
+				break
+		}
+
+		return false
 	}
 
 	timeRecognized(words) {
@@ -5844,10 +5914,64 @@ command(assistant, grammar, arguments*) {
 
 Assistant_Command := command
 
+query(assistant, question, instructions := "", replyAction := false, timeout := false, arguments*) {
+	local id := createGuid()
+	local result
+
+	try {
+		if inList(kRaceAssistants, assistant) {
+			if ProcessExist(assistant . ".exe") {
+				processCall(assistant, "callQuery", question, instructions, id, RaceAssistant.Instance.AssistantTye)
+
+				if replyAction {
+					RaceAssistant.Instance.registerReplyAction(id, replyAction, timeout)
+
+					return true
+				}
+				else if RaceAssistant.Instance.waitForReply(id, &result, timeout)
+					return result
+				else
+					return false
+			}
+			else
+				return false
+		}
+		else {
+			if inList(kRaceAssistants, question) {
+				assistant := question
+				question := instructions
+				replyAction := timeout
+				timeout := ((arguments.Length > 0) ? arguments[1] : false)
+
+				return query(assistant, question, instructions, replyAction, timeout)
+			}
+			else {
+				if assistant
+					assistant := (isInstance(assistant, RaceAssistant) ? assistant : assistant.KnowledgeBase.RaceAssistant)
+				else
+					assistant := RaceAssistant.Instance
+
+				return assistant.query(question, instructions)
+			}
+		}
+	}
+	catch Any as exception {
+		logError(exception, true)
+
+		return false
+	}
+}
+
+Assistant_Query := query
+
 
 ;;;-------------------------------------------------------------------------;;;
 ;;;                   Private Function Declaration Section                  ;;;
 ;;;-------------------------------------------------------------------------;;;
+
+callQuery(question, instructions, id, caller) {
+	processCall(caller, "RaceAssistant.Instance.returnReply", id, assistant.query(question, instructions))
+}
 
 matchFragment(words, fragment) {
 	local score := 0
@@ -6139,6 +6263,13 @@ createTools(assistant, type, target := false, categories := ["Custom", "Builtin"
 					return Integer(0)
 				})
 				scriptSetGlobal(context, "__Assistant_Command")
+				scriptPushValue(context, (c) {
+					if inList(kRaceAssistants, scriptGetString(c))
+						return query(scriptGetArguments(c)*)
+					else
+						return query(assistant, scriptGetArguments(c)*)
+				})
+				scriptSetGlobal(context, "__Assistant_Query")
 				scriptPushValue(context, (c) {
 					if inList(kRaceAssistants, scriptGetString(c))
 						speakAssistant(scriptGetArguments(c)*)

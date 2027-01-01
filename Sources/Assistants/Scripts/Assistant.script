@@ -21,6 +21,7 @@ rules = {}
 assistant.speak = __Assistant_Speak
 assistant.ask = __Assistant_Ask
 assistant.command = __Assistant_Command
+assistant.query = __Assistant_Query
 assistant.call = __Assistant_Call
 assistant.property = __Assistant_Property
 assistant.raise = __Assistant_Raise

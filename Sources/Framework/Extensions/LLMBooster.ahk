@@ -696,6 +696,7 @@ class ChatBooster extends ConversationBooster {
 
 	ask(question, options := false) {
 		local variables := false
+		local instructions := []
 		local doTalk, code, language, instruction, variables, calls
 
 		printCall(call) {
@@ -729,6 +730,12 @@ class ChatBooster extends ConversationBooster {
 
 				if options.Has("Language")
 					code := options["Language"]
+
+				if options.Has("Instructions")
+					if isObject(options["Instructions"])
+						instructions := options["Instructions"]
+					else
+						instructions := [options["Instructions"]]
 			}
 
 			if doTalk {
@@ -745,12 +752,15 @@ class ChatBooster extends ConversationBooster {
 
 					instruction := this.Instructions[code]
 
-					answer := this.Connector.Ask(question, [substituteVariables(getMultiMapValue(instruction
+					instructions := collect(instructions, (i) => substituteVariables(i, variables))
+
+					answer := this.Connector.Ask(question, Array(substituteVariables(getMultiMapValue(instruction
 																							   , "Conversation.Instructions", "Character")
-																			  , variables)
-														  , substituteVariables(getMultiMapValue(instruction
-																							   , "Conversation.Instructions", "Knowledge")
-																			  , variables)]
+																				   , variables)
+															   , substituteVariables(getMultiMapValue(instruction
+																								   , "Conversation.Instructions", "Knowledge")
+																				   , variables)
+															   , instructions*)
 											   , false, &calls := [])
 
 					if (answer && (answer != true))
@@ -765,7 +775,7 @@ class ChatBooster extends ConversationBooster {
 						return false
 				}
 				catch Any as exception {
-					logError(exception, true)
+					logError(exception,s true)
 
 					return false
 				}

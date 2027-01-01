@@ -604,19 +604,20 @@ class StrategySimulation {
 		lapTime := this.getAvgLapTime(stintLaps, ecuMap, fuelAmount, currentConsumption
 									, weather, tyreCompound, tyreCompoundColor, 0, avgLapTime)
 
-		this.createStints(strategy, initialStint, initialLap, initialStintTime, initialSessionTime, initialTyreSet, initialTyreLaps
-						, startFuelAmount, initialFuelVariation, refuelVariation, fuelAmount
-						, stintLaps, tyreLapsVariation, ecuMap, currentConsumption, lapTime)
-
-		return strategy
+		if this.createStints(strategy, initialStint, initialLap, initialStintTime, initialSessionTime, initialTyreSet, initialTyreLaps
+						   , startFuelAmount, initialFuelVariation, refuelVariation, fuelAmount
+						   , stintLaps, tyreLapsVariation, ecuMap, currentConsumption, lapTime)
+			return strategy
+		else
+			return false
 	}
 
 	createStints(strategy, initialStint, initialLap, initialStintTime, initialSessionTime, initialTyreSet, initialTyreLaps
 			   , startFuelAmount, startFuelVariation, startRefuelVariation, fuelAmount
 			   , stintLaps, tyreLapsVariation, ecuMap, consumption, lapTime) {
-		strategy.createStints(initialStint, initialLap, initialStintTime, initialSessionTime, initialTyreSet, initialTyreLaps
-							, startFuelAmount, startFuelVariation, startRefuelVariation, fuelAmount
-							, stintLaps, tyreLapsVariation, ecuMap, consumption, lapTime)
+		return strategy.createStints(initialStint, initialLap, initialStintTime, initialSessionTime, initialTyreSet, initialTyreLaps
+								   , startFuelAmount, startFuelVariation, startRefuelVariation, fuelAmount
+								   , stintLaps, tyreLapsVariation, ecuMap, consumption, lapTime)
 	}
 
 	optimizeScenarios(scenarios, verbose, &progress) {
@@ -969,7 +970,7 @@ class VariationSimulation extends StrategySimulation {
 		local consumptionRound, initialFuelRound, refuelRound, tyreUsageRound, tyreCompoundVariationRound, tyreLapsVariation
 		local message, stintLaps, name, driverID, driverName
 		local ignore, mapData, scenarioMap, scenarioFuelConsumption, scenarioAvgLapTime
-		local candidate, targetTyreCompound, targetTyreCompoundColor
+		local strategy, candidate, targetTyreCompound, targetTyreCompoundColor
 
 		this.getStrategySettings(&simulator, &car, &track, &weather, &airTemperature, &trackTemperature
 							   , &sessionType, &sessionLength, &additionalLaps
@@ -1060,7 +1061,7 @@ class VariationSimulation extends StrategySimulation {
 								this.setFixedLapTime(avgLapTime)
 
 								try {
-									scenarios[name . translate(":") . variation]
+									strategy
 										:= this.createScenarioStrategy(name
 																	 , initialStint, initialLap, initialStintTime, initialSessionTime
 																	 , initialTyreSet, initialTyreLaps, tyreLapsVariation
@@ -1068,6 +1069,9 @@ class VariationSimulation extends StrategySimulation {
 																	 , ecuMap, fuelConsumption, consumption
 																	 , initialFuelAmount, initialFuelRound * 5, refuel, fuelCapacity
 																	 , weather, tyreCompound, tyreCompoundColor)
+
+									if strategy
+										scenarios[name . translate(":") . variation] := strategy
 								}
 								finally {
 									this.setFixedLapTime(false)
@@ -1100,7 +1104,7 @@ class VariationSimulation extends StrategySimulation {
 
 									name := (translate("Telemetry - Map ") . scenarioMap)
 
-									scenarios[name . translate(":") . variation]
+									strategy
 										:= this.createScenarioStrategy(name
 																	 , initialStint, initialLap, initialStintTime, initialSessionTime
 																	 , initialTyreSet, initialTyreLaps, tyreLapsVariation
@@ -1108,6 +1112,9 @@ class VariationSimulation extends StrategySimulation {
 																	 , scenarioMap, scenarioFuelConsumption, consumption
 																	 , initialFuelAmount, initialFuelRound * 5, refuel, fuelCapacity
 																	 , weather, tyreCompound, tyreCompoundColor)
+
+									if strategy
+										scenarios[name . translate(":") . variation] := strategy
 
 									if verbose
 										progress += 1
@@ -1326,7 +1333,7 @@ class TrafficSimulation extends StrategySimulation {
 		local consumptionRound, initialFuelRound, refuelRound, tyreUsageRound, tyreCompoundVariationRound
 		local message, stintLaps, name, driverID, driverName, strategy, currentConsumption
 		local ignore, mapData, scenarioMap, scenarioFuelConsumption, scenarioAvgLapTime
-		local candidate, targetTyreCompound, targetTyreCompoundColor
+		local strategy, candidate, targetTyreCompound, targetTyreCompoundColor
 
 		this.getStrategySettings(&simulator, &car, &track, &weather, &airTemperature, &trackTemperature
 							   , &sessionType, &sessionLength, &additionalLaps
@@ -1443,7 +1450,7 @@ class TrafficSimulation extends StrategySimulation {
 									this.setFixedLapTime(avgLapTime)
 
 									try {
-										scenarios[name . translate(":") . variation]
+										strategy
 											:= this.createScenarioStrategy(name
 																		 , initialStint, initialLap, initialStintTime, initialSessionTime
 																		 , initialTyreSet, initialTyreLaps, tyreLapsVariation
@@ -1451,6 +1458,9 @@ class TrafficSimulation extends StrategySimulation {
 																		 , ecuMap, fuelConsumption, consumption
 																		 , initialFuelAmount, initialFuelRound * 5, refuel, fuelCapacity
 																		 , weather, tyreCompound, tyreCompoundColor)
+
+										if strategy
+											scenarios[name . translate(":") . variation] := strategy
 									}
 									finally {
 										this.setFixedLapTime(false)
@@ -1487,7 +1497,7 @@ class TrafficSimulation extends StrategySimulation {
 
 										name := (translate("Telemetry - Map ") . scenarioMap)
 
-										scenarios[name . translate(":") . variation]
+										strategy
 											:= this.createScenarioStrategy(name
 																		 , initialStint, initialLap, initialStintTime, initialSessionTime
 																		 , initialTyreSet, initialTyreLaps, tyreLapsVariation
@@ -1495,6 +1505,9 @@ class TrafficSimulation extends StrategySimulation {
 																		 , scenarioMap, scenarioFuelConsumption, consumption
 																		 , initialFuelAmount, initialFuelRound * 5, refuel, fuelCapacity
 																		 , weather, tyreCompound, tyreCompoundColor)
+
+										if strategy
+											scenarios[name . translate(":") . variation] := strategy
 
 										if verbose
 											progress += 1
@@ -4301,8 +4314,12 @@ class Strategy extends ConfigurationItem {
 				}
 			}
 
-			if (pitstopLap = lastPitstopLap)
-				break
+			if (pitstopLap = lastPitstopLap) {
+				if (this.RemainingSessionTime[true] > 0)
+					return false
+				else
+					break
+			}
 			else
 				lastPitstopLap := pitstopLap
 
@@ -4468,6 +4485,8 @@ class Strategy extends ConfigurationItem {
 
 		for ignore, pitstop in lastPitstops
 			pitstop.dispose()
+
+		return true
 	}
 
 	adjustLastPitstop(superfluousLaps, allowDelete) {

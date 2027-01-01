@@ -79,7 +79,7 @@ Also called automatically from *Add*. *rule* can consist of multiple resize acti
 
 Examples:
 
-  - X:Move(0.33) - The control is move to the right by 1/3 of the increase of the window site.
+  - X:Move(0.33) - The control is moved to the right by 1/3 of the increase of the window site.
   - W:Grow - The control grows in width by the amount the window has grown horizontally.
   - V:Center - The control is centered vertically in the window area.
 

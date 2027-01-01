@@ -21,6 +21,11 @@ Assistant.Command(?p1) <= Call(command, ?p1)
 Assistant.Command(?p1, ?p2) <= Call(command, ?p1, ?p2)
 Assistant.Command(?p1, ?p2, ?p3) <= Call(command, ?p1, ?p2, ?p3)
 
+Assistant.Query=(?p1, ?result) <= Call=(query, ?p1, ?result)
+Assistant.Query=(?p1, ?p2, ?result) <= Call=(query, ?p1, ?p2, ?result)
+Assistant.Query=(?p1, ?p2, ?p3, ?result) <= Call=(query, ?p1, ?p2, ?p3, ?result)
+Assistant.Query=(?p1, ?p2, ?p3, ?p4, ?result) <= Call=(query, ?p1, ?p2, ?p3, ?p4, ?result)
+
 Assistant.Call(?function) <= Call(callAssistant, ?function)
 Assistant.Call(?function, ?p1) <= Call(callAssistant, ?function, ?p1)
 Assistant.Call(?function, ?p1, ?p2) <= Call(callAssistant, ?function, ?p1, ?p2)

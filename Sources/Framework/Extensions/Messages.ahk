@@ -308,13 +308,13 @@ class MessageManager extends PeriodicTask {
 
 		pid := ProcessExist()
 
+		if !receiver
+			receiver := SharedBuffer("Local\SimulatorControllerSHMFile" . pid, true, MessageManager.kSHMSize)
+
 		mtx := Mutex("Local\SimulatorControllerSHMLock" . pid)
 
 		if mtx.lock()
 			try {
-				if !receiver
-					receiver := SharedBuffer("Local\SimulatorControllerSHMFile" . pid, true, MessageManager.kSHMSize)
-
 				messages := receiver.read()
 
 				if (messages != "") {
@@ -434,7 +434,7 @@ class MessageManager extends PeriodicTask {
 					if (msgSize > MessageManager.kSHMSize)
 						return true
 
-					if (((StrLen(messages) * 2) + msgSize) < MessageManager.kSHMSize) {
+					if ((((StrLen(messages) + 1) * 2) + msgSize) < MessageManager.kSHMSize) {
 						buffer.write(messages . message)
 
 						return true
